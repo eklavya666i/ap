@@ -20,7 +20,7 @@
     if (rs === null) return null;
     const n = Number(dash.params().range);
     const cut = n > 0 ? new Date(Date.now() - n * 7 * 864e5).toISOString().slice(0, 10) : '';
-    return rs.map((r) => Object.assign({id: r.id}, r.data || {})).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.date || '') && d.kind !== 'Range or lesson' && d.date >= cut)
+    return rs.map((r) => Object.assign({id: r.id}, r.data || {})).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.date || '') && d.kind !== 'Range or lesson' && d.live !== true && d.date >= cut)
       .sort((a, b) => b.date.localeCompare(a.date));
   }
   const holesOf = (r) => (Array.isArray(r.holes) ? r.holes : []).filter((h) => h && isNum(h.hole) && isNum(h.par) && isNum(h.score));

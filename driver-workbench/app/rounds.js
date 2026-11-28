@@ -262,7 +262,7 @@
     const f = form.elements, r = {};
     RATINGS.forEach(([k]) => { r[k] = f['r_' + k].value; });
     store.set(DRAFT, {date: f.date.value, course: f.course.value, kind: f.kind.value, holes: f.holes.value, score: f.score.value, ratings: r,
-      what: f.what.value, workon: f.workon.value, editing, photo: photo ? {id: photo.id} : null, holesList: holes, at: Date.now()});
+      what: f.what.value, workon: f.workon.value, live: !!(f.live && f.live.checked), editing, photo: photo ? {id: photo.id} : null, holesList: holes, at: Date.now()});
   }
   function restoreDraft() {
     const d = store.get(DRAFT);
@@ -272,10 +272,12 @@
     f.holes.value = d.holes === '9' ? '9' : '18'; f.score.value = d.score || '';
     RATINGS.forEach(([k]) => { f['r_' + k].value = d.ratings && d.ratings[k] ? d.ratings[k] : ''; });
     f.what.value = d.what || ''; f.workon.value = d.workon || '';
+    if (f.live) f.live.checked = !!d.live && f.kind.value === 'Tournament';
     editing = d.editing || null; photo = d.photo && typeof d.photo.id === 'string' ? {id: d.photo.id} : null;
     holes = Array.isArray(d.holesList) ? cleanCard({holes: d.holesList}).holes : [];
     drawHoles(); showPhoto();
-    if (editing) { $('round-save').textContent = 'Update round'; $('round-cancel').hidden = false; }
+    if (editing) { $('round-save').textContent = editing.live ? 'Add to the round' : 'Update round'; $('round-cancel').hidden = false; }
+    syncLive();
     say('Draft restored from this device.', true);
     return true;
   }
@@ -302,7 +304,18 @@
     drawHoles(); showPhoto();
     $('round-save').textContent = 'Save round';
     $('round-cancel').hidden = true;
+    syncLive();
   }
+  /* Tournament mode (b33): a tournament round in progress is record only. The checkbox shows for tournaments; while a
+     saved round is live, editing adds notes without showing the earlier ones. */
+  const join = (a, b) => [String(a || '').trim(), String(b || '').trim()].filter(Boolean).join('\n\n');
+  function syncLive() {
+    const f = form.elements, t = f.kind.value === 'Tournament', w = $('round-live-wrap'), n = $('round-live-note');
+    if (w) w.hidden = !t;
+    if (!t && f.live) f.live.checked = false;
+    if (n) n.hidden = !(editing && editing.live);
+  }
+  form.elements.kind.addEventListener('change', () => { const f = form.elements; if (f.kind.value === 'Tournament' && !editing && f.live) f.live.checked = f.date.value === localDate(); syncLive(); });
   function collect() {
     const f = form.elements;
     const date = f.date.value;
@@ -310,11 +323,16 @@
     const ratings = {};
     RATINGS.forEach(([k]) => { const v = intIn(f['r_' + k].value, 1, 5); if (v !== null) ratings[k] = v; });
     const hs = holes.filter((h) => h.score !== null || h.par !== null || h.putts !== null || h.fairway !== null || h.green !== null);
-    const now = new Date().toISOString();
-    return {schema: 1, date, course: f.course.value.trim().slice(0, 80), kind: KINDS.includes(f.kind.value) ? f.kind.value : KINDS[1],
+    const now = new Date().toISOString(), kind = KINDS.includes(f.kind.value) ? f.kind.value : KINDS[1];
+    const live = kind === 'Tournament' && !!(f.live && f.live.checked), orig = editing && editing.orig && typeof editing.orig === 'object' ? editing.orig : {};
+    const what = editing && editing.live ? join(orig.what, f.what.value) : f.what.value.trim(), work = editing && editing.live ? join(orig.work_on, f.workon.value) : f.workon.value.trim();
+    const body = Object.assign({}, orig, {schema: 1, date, course: f.course.value.trim().slice(0, 80), kind,
       holes_played: f.holes.value === '9' ? 9 : 18, score: intIn(f.score.value, 18, 200), ratings,
-      what: f.what.value.trim().slice(0, 4000), work_on: f.workon.value.trim().slice(0, 2000),
-      card: photo ? {asset: photo.id} : null, holes: hs, created_at: editing ? editing.created_at : now, updated_at: now};
+      what: what.slice(0, 4000), work_on: work.slice(0, 2000),
+      card: photo ? {asset: photo.id} : null, holes: hs, created_at: editing ? editing.created_at : now, updated_at: now});
+    if (live) body.live = true;
+    else if (orig.live === true) { body.live = false; body.completed_at = now; }
+    return body;
   }
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
@@ -344,27 +362,47 @@
   function edit(gid, r) {
     const d = r.data, f = form.elements;
     reset();
-    editing = {gid, id: r.id, created_at: typeof d.created_at === 'string' ? d.created_at : new Date().toISOString()};
+    editing = {gid, id: r.id, created_at: typeof d.created_at === 'string' ? d.created_at : new Date().toISOString(), orig: d, live: d.live === true};
     f.date.value = d.date || localDate();
     f.course.value = d.course || '';
     f.kind.value = KINDS.includes(d.kind) ? d.kind : KINDS[1];
     f.holes.value = d.holes_played === 9 ? '9' : '18';
     f.score.value = d.score === null || d.score === undefined ? '' : d.score;
     RATINGS.forEach(([k]) => { const v = d.ratings && d.ratings[k]; f['r_' + k].value = v ? String(v) : ''; });
-    f.what.value = d.what || '';
-    f.workon.value = d.work_on || '';
+    f.what.value = d.live === true ? '' : d.what || '';
+    f.workon.value = d.live === true ? '' : d.work_on || '';
+    if (f.live) f.live.checked = d.live === true;
     photo = d.card && typeof d.card.asset === 'string' ? {id: d.card.asset} : null;
     holes = Array.isArray(d.holes) ? cleanCard({holes: d.holes}).holes : [];
     drawHoles(); showPhoto();
-    $('round-save').textContent = 'Update round';
+    $('round-save').textContent = d.live === true ? 'Add to the round' : 'Update round';
     $('round-cancel').hidden = false;
+    syncLive();
     form.scrollIntoView({behavior: 'smooth', block: 'start'});
   }
 
   /* The list of rounds for the golfer picked at the top. */
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  function liveItem(g, r) {
+    const d = r.data || {}, li = el('li', 'wb-card wb-round wb-round-live');
+    const scored = (Array.isArray(d.holes) ? d.holes : []).filter((h) => h && typeof h.score === 'number').length;
+    li.append(el('h3', '', [d.date, d.kind, d.course].filter(Boolean).join(' · ')));
+    const badge = el('p', 'wb-round-ratings');
+    badge.append(el('span', 'wb-chip warn', 'In progress · record only'));
+    li.append(badge);
+    li.append(el('p', 'wb-note', `${scored ? scored + ' hole' + (scored === 1 ? '' : 's') + ' scored' : 'No holes scored yet'}${d.what || d.work_on ? '; notes saved' : ''}. Notes, ratings and stats show once the round is marked complete.`));
+    const acts = el('div', 'wb-actions wb-write');
+    const add = el('button', 'wb-btn wb-btn-sm', 'Add notes'); add.type = 'button'; add.addEventListener('click', () => edit(g.id, r));
+    const done = el('button', 'wb-btn wb-btn-sm wb-btn-main', 'Mark the round complete'); done.type = 'button';
+    done.addEventListener('click', async () => { done.disabled = true; try { await WB.patch('golfers/' + g.id + '/rounds/' + r.id, {live: false, completed_at: new Date().toISOString()}); } catch (e) { done.disabled = false; say('Not saved. Try again when the connection is back.', false); } });
+    acts.append(add, done);
+    if (typeof window.confirmButton === 'function') acts.append(window.confirmButton('Delete', 'Delete this round', () => WB.remove('golfers/' + g.id + '/rounds/' + r.id)));
+    li.append(acts);
+    return li;
+  }
   function item(g, r) {
     const d = r.data || {};
+    if (d.live === true) return liveItem(g, r);
     const li = el('li', 'wb-card wb-round');
     const s = sums(Array.isArray(d.holes) ? cleanCard({holes: d.holes}).holes : []);
     const score = typeof d.score === 'number' ? d.score : s.all ? s.score : null;
@@ -398,6 +436,8 @@
     const rs = WB.roundsFor(g.id);
     if (rs === null) { box.append(el('p', 'wb-note', 'Loading rounds…')); return; }
     if (!rs.length) { box.append(el('p', 'wb-note', 'No rounds for ' + g.name + ' yet.')); return; }
+    const live = rs.filter((r) => r.data && r.data.live === true);
+    if (live.length) box.append(el('p', 'wb-msg wb-warnc wb-live-banner', `Tournament round in progress: record only. Under Rule 4.3a(3) you can record during the round for use afterwards, but not analyze it, so ${live.length === 1 ? 'its' : 'their'} notes, ratings and stats stay hidden and out of the patterns until ${live.length === 1 ? 'it is' : 'they are'} marked complete.`));
     const ul = el('ul', 'wb-rounds');
     rs.slice().sort((a, b) => String((b.data || {}).date).localeCompare(String((a.data || {}).date))).forEach((r) => ul.append(item(g, r)));
     box.append(ul);

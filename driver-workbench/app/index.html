@@ -252,6 +252,7 @@
 <label>Holes<select name="holes"><option>18</option><option>9</option></select></label>
 <label>Score<input name="score" type="number" inputmode="numeric" min="18" max="200"></label>
 </div>
+<label class="wb-live" id="round-live-wrap" hidden><input type="checkbox" name="live"><span><b>Round in progress: record only.</b> Rule 4.3a(3) allows recording during a tournament round for use afterwards, not analyzing it, so this round's notes, ratings and stats stay hidden and out of the patterns until it is marked complete.</span></label>
 <fieldset class="wb-ratings"><legend>How each part went, 1 (poor) to 5 (great)</legend>
 <label>Driving<select name="r_driving"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
 <label>Approach<select name="r_approach"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
@@ -259,6 +260,7 @@
 <label>Putting<select name="r_putting"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
 <label>Mental game<select name="r_mental"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
 </fieldset>
+<p class="wb-msg wb-warnc" id="round-live-note" hidden>Record only: notes saved earlier in this round stay hidden until it is complete. What you write here is added to them.</p>
 <label class="wb-round-text" for="round-what">What happened</label>
 <div class="wb-round-dict"><textarea id="round-what" name="what" rows="4" maxlength="4000" placeholder="Key shots, misses, decisions, how it felt"></textarea><button type="button" class="wb-btn round-mic" data-for="round-what" aria-pressed="false" hidden>Speak</button></div>
 <label class="wb-round-text" for="round-workon">What to work on</label>

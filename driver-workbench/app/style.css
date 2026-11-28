@@ -680,3 +680,10 @@ table.ph-stack2 tr>:first-child,table.ph-stack2 td.wb-wrap,table.ph-stack2 td.wb
 .wb-zonepick .wb-sub{margin:8px 0 0}
 /* Visually hidden labels stay inside their pill, so they can't widen the page on phones */
 .ph-pills label,.ph-ask,table.ph-stack{position:relative}
+/* Tournament mode for round notes (b33): record only while a tournament round is in progress */
+.wb-live{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-size:14px;line-height:1.45;color:var(--color-fg-muted);cursor:pointer}
+.wb-live input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--ph-sand)}
+.wb-live b{color:var(--color-fg)}
+.wb-round-live{border-color:#6b5426}
+.wb-live-banner{margin:0 0 12px}
+html[data-sun=on] .wb-round-live{border-color:#d9b46a}

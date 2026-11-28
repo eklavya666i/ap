@@ -495,6 +495,27 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   const swBox = doc.querySelector('[data-draw="swing"]'), scH = swBox && [...swBox.querySelectorAll('h3')].find((h) => h.textContent === 'Strike against curve');
   const scRows = scH ? [...scH.parentNode.querySelectorAll('tbody tr')].map((r) => r.cells[0].textContent) : [];
   check(zoned.length === 3 && scH && scRows.includes('Center') && scRows.includes('Toe') && scRows.includes('Low on the face'), 'Swing and strike groups the logged zones heel to toe and high to low');
+  // Tournament mode (b33): a tournament round in progress is record only until it is marked complete.
+  w.WB.setGolfer('b'); w.WB.setView('rounds');
+  await sleep(200);
+  const tf = doc.getElementById('round-form'), roundKeys = () => [...M.docs.keys()].filter((k) => k.startsWith('golfers/b/rounds/'));
+  const beforeR = new Set(roundKeys());
+  tf.elements.kind.value = 'Tournament'; tf.elements.kind.dispatchEvent(new w.Event('change'));
+  const liveShown = !doc.getElementById('round-live-wrap').hidden && tf.elements.live.checked;
+  tf.elements.course.value = 'Live Links'; tf.elements.what.value = 'Hole 3: pushed the tee shot.';
+  tf.requestSubmit();
+  await sleep(300);
+  const lk = roundKeys().find((k) => !beforeR.has(k)), rl2 = () => doc.querySelector('[data-draw="rounds"]');
+  check(liveShown && lk && M.docs.get(lk).live === true && rl2().textContent.includes('record only') && !rl2().textContent.includes('pushed the tee shot') && rl2().textContent.includes('Tournament round in progress'), 'a tournament round in progress is saved record only, with its notes hidden');
+  check(w.WB.roundPatterns(w.WB.golfer(), 'Tournament').rounds.every((r) => r.course !== 'Live Links'), 'the round in progress stays out of the patterns');
+  [...rl2().querySelectorAll('button')].find((b) => b.textContent === 'Add notes').click();
+  check(tf.elements.what.value === '' && !doc.getElementById('round-live-note').hidden && doc.getElementById('round-save').textContent === 'Add to the round', 'adding notes to it shows none of the earlier ones');
+  tf.elements.what.value = 'Hole 7: good par save.'; tf.requestSubmit();
+  await sleep(300);
+  check(/pushed the tee shot[\s\S]*good par save/.test(M.docs.get(lk).what) && M.docs.get(lk).live === true && M.docs.get(lk).course === 'Live Links', 'notes added during the round are kept with the earlier ones');
+  [...rl2().querySelectorAll('button')].find((b) => b.textContent === 'Mark the round complete').click();
+  await sleep(300);
+  check(M.docs.get(lk).live === false && !!M.docs.get(lk).completed_at && rl2().textContent.includes('good par save') && w.WB.roundPatterns(w.WB.golfer(), 'Tournament').rounds.some((r) => r.course === 'Live Links'), 'marking it complete shows the notes and adds it to the patterns');
   // Ask bar: the ten questions and variants are read, answered from the views' numbers, and open their view.
   const AP = (q) => { const x = w.WB.askParse(q); return [x.intent, x.club || '', x.len || ''].join('|'); };
   const want = [['How far am I from 260?', 'far||'], ['When will I reach 260?', 'when||'], ['What changed with the driver this week?', 'changed|dr|'], ['Why do my drives miss?', 'miss|dr|'], ['What should we practice next?', 'practice||'],
