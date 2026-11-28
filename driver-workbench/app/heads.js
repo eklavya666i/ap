@@ -98,6 +98,10 @@
       const g = WB.golfer();
       return g && typeof WB.roundFinding === 'function' ? WB.roundFinding(g) : null;
     },
+    coach() {
+      const g = WB.golfer();
+      return g && typeof WB.coachFinding === 'function' ? WB.coachFinding(g) : null;
+    },
     data() {
       const im = ok('imports_all');
       if (!im) return null;

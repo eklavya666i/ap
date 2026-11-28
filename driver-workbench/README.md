@@ -90,6 +90,11 @@ On the import station, under **Golfer settings**:
 - **Tournament mode** (Rule 4.3a(3)): a tournament round can be saved as in progress, record only. Notes can be added during the round, but earlier ones stay hidden; the round's notes, ratings and stats stay off the list, the patterns, the headlines and the Ask bar until it is marked complete.
 - **Offline drafts**: round notes typed in the workbench are kept on the device as a draft; a round that can't be saved (no connection) waits on the device and is saved when the connection is back.
 - **Rounds**: notes from rounds and practice rounds, made for the phone: ratings for driving, approach, short game, putting and the mental game, what happened, what to work on, voice notes (Claude dictation where the device offers it, else the keyboard's mic) and a scorecard photo that Claude can read into hole-by-hole scores to check and save.
+- **Coaching**: lessons, calls and video reviews with the swing, putting, mental and fitness coaches: date, coach, kind, title and the transcript, pasted, dictated, or read from a file (.txt, .md, .vtt or .srt subtitles, a Word .docx, or a PDF with a text layer). Search finds words in every lesson and transcript.
+  - **Claude's reading**: right after a lesson is saved, or from *Read it with Claude*, Claude reads the transcript for a short summary, the coach's cues, drills (how and how much), goals and targets, numbers mentioned, homework and themes. Only what the transcript says is kept; each list is checked and trimmed before it is saved.
+  - **Numbers around a lesson**: swing lessons show driver club speed, ball speed and the share in a 30-yard fairway for the two weeks before and after (at least 5 drives each side); fitness lessons show the speeds; putting lessons show putts and three-putts per 18, and mental lessons the mental-game rating, from rounds in the four weeks either side. Each links to its views (Ball flight and Swing and strike, the Round journal, the Driver lab).
+  - **The overview**: each coach's playbook (cues and drills from their latest two lessons), open homework to tick off (kept on the lesson), themes that come up in two or more lessons, and, once there are two coaches, *Compare the coaches*: where they agree and where they pull in different directions.
+  - **From the coaches** (in the Drill studio): the drills and open homework from each coach's latest lesson.
 - **Topics**, **History**, **Log a week by hand**, **Data to capture**, **Benchmarks**, **Backlog**.
 
 Launch and spin targets follow each golfer's own club speed: the model's best launch and spin at that speed, the target smash and the target attack angle, widened to a window.
@@ -119,6 +124,9 @@ Database layout:
 | `golfers/{id}/sessions/{session}` → `tags` | Optional list of shot ranges with drill, swing length, tee height, intent and target; tags merged from a drill run also carry `src: "runner"` and the run's id in `run`; a zone tapped in the shot inspector is a one-shot tag with `src: "zone"` |
 | `golfers/{id}/runs/{run}` | A Drill Runner run: date, plan, blocks (drill, swing, tee, intent, shots), one entry per shot (block, face-spray zone or none, seconds since the shot before), started, updated and ended times, done, and the session it was merged into with the first shot (`merged`) |
 | `golfers/{id}/rounds/{round}` | A round's notes: date, course, kind, score, ratings, what happened, what to work on, hole-by-hole scores, and the scorecard photo's asset id (the photo itself is an artifact asset, never in git); a tournament round in progress has `live: true`, and `live: false` with `completed_at` once marked complete. Each hole may also carry `note`, `well`, `issues` (a list), `tempo`, `mood` and `speaker`. Saving from the form keeps any stored field the form doesn't show |
+| `golfers/{id}/lessons/{lesson}` | A coaching lesson: date, area (Swing, Putting, Mental, Fitness), coach, kind (Lesson, Call, Video review), title, source and file name, characters, words, how many text parts, Claude's reading (`insights`: summary, cues, drills, goals, numbers, homework, themes; `insights_at`) and the homework ticked off (`done`, the homework's positions) |
+| `golfers/{id}/lesson_text/{lesson}` | The lesson's transcript (`-p2`, `-p3`… past 180,000 characters or about 220 KB a part); read only to show, search or read a lesson. Backups copy the lessons without it |
+| `golfers/{id}/coaching/compare` | Claude's comparison of the coaches: where they agree, where they pull in different directions, how many lessons it read, when |
 | `backlog/{id}` | Backlog items: title, area, priority, status |
 
 ## Keeping history safe as the app is upgraded
@@ -126,7 +134,7 @@ Database layout:
 - **Upgrades never touch the data.** Each upgrade publishes a new version of the same Claude artifact; its database stays as it is. Only deleting the artifact would erase it, so it is never deleted or replaced by a new artifact.
 - **Everything is kept at full detail.** Each session stores every club and every shot. From this version on it also keeps the session's original CSV lines (`golfers/{id}/raw/{session}`), so later features can read columns the app doesn't use yet, such as course, hole and round data.
 - **Older sessions can get their originals too.** Sessions saved before originals were kept show as already saved; dropping the same export folders again attaches the original lines to them, without duplicating anything.
-- **Backups.** On the import station, *Backup and restore* copies everything as one JSON file (golfers, typed weeks, sessions, rounds, drill runs, backlog). Restoring adds only what is missing and never overwrites. Keep a recent backup and the GSPro export folders together.
+- **Backups.** On the import station, *Backup and restore* copies everything as one JSON file (golfers, typed weeks, sessions, rounds, drill runs, coaching lessons without their transcripts, backlog). Restoring adds only what is missing and never overwrites. Keep a recent backup and the GSPro export folders together.
 
 Rules every upgrade follows (for whoever changes the code, including Claude):
 
@@ -165,6 +173,8 @@ app/
   runner.js     Drill Runner: block plans, shot and zone taps saved as you go, merging a run into the day's session as tags
   ask.js        Ask bar: reads the ten questions (and variants) and answers each from the views' own calculations
   watch.js      Auto-import: watches the GSPro export folder in the installed app and imports each new CSV
+  coach.js      Coaching: lessons and transcripts (typed, dictated, or read from text, subtitle, Word and PDF files), search, the lesson list
+  coaching.js   Coaching with Claude: each lesson's reading, the numbers around it, playbooks, homework, themes, the coaches compared, the Drill studio's card
 tests/
   workbench.test.js   end-to-end test in jsdom with an in-memory database
   sample-data/        synthetic GSPro range exports

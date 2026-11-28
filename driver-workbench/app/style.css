@@ -724,3 +724,27 @@ html[data-sun=on] .wb-sc.sc-d{background:#ffe3e3;color:#b42323}
 .wb-browse-roots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .wb-browse-list{list-style:none;margin:6px 0 0;padding:0;max-height:280px;overflow:auto;display:grid;gap:4px}
 .wb-browse-dir{width:100%;text-align:left;justify-content:flex-start}
+/* Coaching (b67–b69) */
+.wb-coach-title{width:100%}
+.wb-lessons{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
+.wb-lesson h3{margin:0}
+.wb-lesson-title{margin:4px 0 0;font-weight:600}
+.wb-lesson-text{white-space:pre-wrap;max-height:420px;overflow:auto;margin:10px 0 0;padding:12px;border:1px solid var(--color-border-line);border-radius:12px;background:var(--ph-raised);font-size:15px;line-height:1.5}
+.wb-coach-search{margin:8px 0}
+.wb-coach-search label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--cds-text-secondary);max-width:520px}
+.wb-coach-snip{margin:6px 0 0;font-size:14px;color:var(--color-fg-muted)}
+.wb-coach-snip mark{background:var(--ph-sand);color:var(--ph-sand-ink);border-radius:3px;padding:0 2px}
+.wb-lesson-sum{margin:8px 0 0;font-size:16px}
+.wb-lesson-h{margin:12px 0 4px;font-size:14px;font-weight:700}
+.wb-lesson-list{margin:0;padding-left:20px}
+.wb-lesson-list li{margin:2px 0}
+.wb-hw{list-style:none;margin:0;padding:0}
+.wb-hw-item{display:flex;gap:10px;align-items:flex-start;padding:4px 0;cursor:pointer}
+.wb-hw-item input[type=checkbox]{flex:none;width:20px;height:20px;min-height:0;padding:0;margin:2px 0 0;accent-color:var(--ph-sand)}
+.wb-hw-done{text-decoration:line-through;color:var(--cds-text-secondary)}
+.wb-coach-ov{display:grid;gap:12px;margin:0 0 14px}
+.wb-coach-card h3{margin:0 0 8px}
+.wb-playbooks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+.wb-playbook{border:1px solid var(--color-border-line);border-radius:12px;padding:10px 12px}
+.wb-playbook h4{margin:0}
+.wb-around{max-width:520px}

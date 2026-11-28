@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   if (!window.WB || !window.dash) return;
-  const NAMES = {command: 'Command center', progress: 'Progress and forecast', driver: 'Driver lab', flight: 'Ball flight', swing: 'Swing and strike', bag: 'Bag', partials: 'Partial shots', drills: 'Drill studio', rounds: 'Round journal', calib: 'Calibration lab', data: 'Data hub', all: 'Every view'};
+  const NAMES = {command: 'Command center', progress: 'Progress and forecast', driver: 'Driver lab', flight: 'Ball flight', swing: 'Swing and strike', bag: 'Bag', partials: 'Partial shots', drills: 'Drill studio', rounds: 'Round journal', coach: 'Coaching', calib: 'Calibration lab', data: 'Data hub', all: 'Every view'};
   const RANGE = {all: 'All weeks', 2: 'Last 2 weeks', 4: 'Last 4 weeks', 12: 'Last 12 weeks', 26: 'Last 26 weeks'};
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const chev = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'ic sm'); s.setAttribute('aria-hidden', 'true'); const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#i-chev'); s.append(u); return s; };

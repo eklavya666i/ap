@@ -12,7 +12,7 @@ function d3File() {
   throw new Error('d3 not found: run npm install in tests/ first');
 }
 html = html.replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/d3\/[^"]+"><\/script>/, () => '<script>' + fs.readFileSync(d3File(), 'utf8') + '</script>');
-for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
+for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
 html = html.replace('<link rel="stylesheet" href="style.css">', () => '<style>' + fs.readFileSync(path.join(APP, 'style.css'), 'utf8') + '</style>');
 
 // In-memory database with live listeners, shaped like the artifact db capability.
@@ -71,6 +71,7 @@ const dom = new JSDOM(html, {
   beforeParse(w) {
     w.SVGElement.prototype.getComputedTextLength = function () { return (this.textContent || '').length * 6.5; };
     w.HTMLElement.prototype.scrollIntoView = function () {};
+    if (!w.TextDecoder) w.TextDecoder = require('util').TextDecoder;
     w.addEventListener('error', (e) => errors.push(e.message));
     w.console.error = (...a) => errors.push(a.map(String).join(' '));
     w.claude = {use: async (n) => (n === 'db' ? M.db : n === 'user' ? {isOwner: async () => true} : n === 'desktop' ? {install: {state: async () => 'unavailable'}} : null)};
@@ -578,6 +579,82 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   await sleep(200);
   const gd = M.docs.get('golfers/b/rounds/pgn1test'), gh1 = gd && gd.holes.find((h) => h.hole === 1);
   check(gn.ok && gd && gd.holes.length === 2 && gh1.issues.join() === 'Tee shot' && gh1.tempo === 'Rushed' && gh1.speaker === 'Caddie' && gh1.note === 'Pulled the drive left.' && gd.holes[1].issues.join() === 'Decision', 'Import notes from a phone keeps the hole notes from Golf notes');
+  // Coaching (b67): lessons come in by paste, dictation or file; long transcripts are split and read zback whole.
+  w.WB.setGolfer('b'); w.WB.setView('coach');
+  await sleep(200);
+  const lf = doc.getElementById('coach-form'), lessonKeys = () => [...M.docs.keys()].filter((k) => k.startsWith('golfers/b/lessons/'));
+  lf.elements.area.value = 'Putting'; lf.elements.coach.value = 'Sam Putts'; lf.elements.kind.value = 'Lesson'; lf.elements.date.value = '2026-11-20';
+  const zlong = 'Keep the putter face square through impact and let the shoulders rock. '.repeat(3000) + 'Homework: gate drill, 20 putts a day.';
+  lf.elements.text.value = zlong;
+  lf.requestSubmit();
+  await sleep(400);
+  const zlk1 = lessonKeys()[0], zld1 = zlk1 && M.docs.get(zlk1), zlid = zlk1 && zlk1.split('/').pop();
+  const zparts = [...M.docs.keys()].filter((k) => k.startsWith('golfers/b/lesson_text/' + zlid)).sort();
+  const zback = await w.WB.lessonText('b', {id: zlid, data: zld1});
+  check(zld1 && zld1.area === 'Putting' && zld1.coach === 'Sam Putts' && zld1.parts === 2 && zparts.length === 2 && zback === zlong && lf.elements.text.value === '', 'a lesson saves with its transcript in zparts and reads zback whole');
+  const zvtt = 'WEBVTT\n\n1\n00:00:01.000 --> 00:00:04.000\n<v Coach>Let the arms hang.\n\n2\n00:00:04.000 --> 00:00:06.000\nLet the arms hang.\nNow rock the shoulders.\n';
+  const zsub = w.WB.coachRead.subtitles(zvtt);
+  const zenc = new TextEncoder(), zxml = zenc.encode('<w:document><w:body><w:p><w:r><w:t>Swing thought: turn and hold.</w:t></w:r></w:p><w:p><w:r><w:t>Tempo 3 to 1.</w:t></w:r></w:p></w:body></w:document>'), znm = zenc.encode('word/document.xml');
+  const zipBytes = new Uint8Array(30 + znm.length + zxml.length + 46 + znm.length + 22), zv = new DataView(zipBytes.buffer);
+  zv.setUint32(0, 0x04034b50, true); zv.setUint16(8, 0, true); zv.setUint32(18, zxml.length, true); zv.setUint32(22, zxml.length, true); zv.setUint16(26, znm.length, true); zipBytes.set(znm, 30); zipBytes.set(zxml, 30 + znm.length);
+  const zcd = 30 + znm.length + zxml.length;
+  zv.setUint32(zcd, 0x02014b50, true); zv.setUint16(zcd + 10, 0, true); zv.setUint32(zcd + 20, zxml.length, true); zv.setUint32(zcd + 24, zxml.length, true); zv.setUint16(zcd + 28, znm.length, true); zv.setUint32(zcd + 42, 0, true); zipBytes.set(znm, zcd + 46);
+  const zeo = zcd + 46 + znm.length;
+  zv.setUint32(zeo, 0x06054b50, true); zv.setUint16(zeo + 8, 1, true); zv.setUint16(zeo + 10, 1, true); zv.setUint32(zeo + 12, 46 + znm.length, true); zv.setUint32(zeo + 16, zcd, true);
+  const zdx = await w.WB.coachRead.docxText(zipBytes.buffer);
+  check(zsub === 'Let the arms hang.\nNow rock the shoulders.' && zdx === 'Swing thought: turn and hold.\nTempo 3 to 1.', 'subtitle and .docx transcripts are read on the device');
+  lf.elements.area.value = 'Mental'; lf.elements.coach.value = 'Dr. Lee'; lf.elements.kind.value = 'Call'; lf.elements.date.value = '2026-11-24'; lf.elements.text.value = 'Breathing box before every tee shot. Commit to the target.';
+  lf.requestSubmit();
+  await sleep(400);
+  const zcbox = doc.querySelector('[data-draw="coach"]');
+  const zsIn = zcbox.querySelector('.wb-coach-search input');
+  zsIn.value = 'gate drill'; zsIn.dispatchEvent(new w.Event('change'));
+  await sleep(300);
+  const zhits = zcbox.querySelectorAll('.wb-lesson');
+  check(lessonKeys().length === 2 && zhits.length === 1 && zhits[0].querySelector('mark') && zhits[0].querySelector('mark').textContent === 'gate drill' && /2 lessons from 2 coaches; the latest is mental/.test(doc.querySelector('.ph-h').textContent), 'lessons are listed, searched across transcripts and summed up in the headline');
+  zsIn.value = ''; zsIn.dispatchEvent(new w.Event('change'));
+  await sleep(150);
+  // Coaching insights (b68) and the overview (b69): Claude's reading per lesson, homework ticks, playbooks, themes, the coaches compared.
+  const asked = [];
+  const fakeSample = {json: async (prompt) => { asked.push(prompt.slice(0, 40)); return prompt.startsWith('Several coaches') ? {agree: ['Both coaches want a calm, slower tempo.'], tension: ['The putting coach wants daily reps while the mental coach wants fewer, focused ones.']}
+    : {summary: 'Square face through impact.', cues: ['Rock the shoulders', 42], drills: [{name: 'Gate drill', how: 'Putt through two tees.', dose: '20 putts a day'}, {how: 'no name'}], goals: [{goal: 'Make more 6-footers', target: '7 of 10'}], numbers: [{what: 'Putts per round', value: '31'}], homework: [{task: 'Gate drill every day', due: '2026-11-27'}, {task: 'Log putts per round', due: 'soon'}], themes: ['Tempo', 'face']}; }};
+  const useB = w.claude.use;
+  w.claude.use = async (n) => (n === 'sample' ? fakeSample : useB(n));
+  await w.WB.coachRefresh();
+  await sleep(100);
+  const card = (txt) => [...doc.querySelectorAll('[data-draw="coach"] .wb-lesson')].find((c) => c.textContent.includes(txt));
+  for (const who of ['Sam Putts', 'Dr. Lee']) { [...card(who).querySelectorAll('button')].find((b) => b.textContent === 'Read it with Claude').click(); await sleep(250); }
+  const pl = [...M.docs.entries()].find(([k, v]) => k.startsWith('golfers/b/lessons/') && v.coach === 'Sam Putts');
+  const ins = pl && pl[1].insights;
+  check(asked.length === 2 && ins && ins.cues.join() === 'Rock the shoulders' && ins.drills.length === 1 && ins.homework.length === 2 && ins.homework[1].due === '' && ins.themes.join() === 'tempo,face' && card('Sam Putts').textContent.includes('Gate drill: Putt through two tees. (20 putts a day)'), 'Claude reads a lesson into cues, drills, goals, numbers and homework, checked before it is kept');
+  const hwBox = [...doc.querySelectorAll('.wb-coach-card')].find((c) => /Open homework/.test(c.textContent));
+  const openBefore = hwBox && hwBox.querySelector('h3').textContent;
+  card('Sam Putts').querySelector('.wb-hw input').click();
+  await sleep(250);
+  const openAfter = [...doc.querySelectorAll('.wb-coach-card')].find((c) => /homework/i.test(c.querySelector('h3').textContent)).querySelector('h3').textContent;
+  check(openBefore === 'Open homework: 4' && openAfter === 'Open homework: 3' && JSON.stringify(M.docs.get(pl[0]).done) === '[0]', 'homework is ticked off on the lesson and leaves the open list');
+  const ovText = doc.querySelector('.wb-coach-ov').textContent;
+  check(ovText.includes('Each coach’s playbook') && ovText.includes('Sam Putts · Putting') && ovText.includes('Dr. Lee · Mental') && ovText.includes('tempo: 2 lessons'), 'the overview shows each coach’s playbook and the themes that repeat');
+  [...doc.querySelectorAll('.wb-coach-ov button')].find((b) => /Compare the coaches/.test(b.textContent)).click();
+  await sleep(300);
+  check(M.docs.get('golfers/b/coaching/compare') && M.docs.get('golfers/b/coaching/compare').agree.length === 1 && doc.querySelector('.wb-coach-ov').textContent.includes('Both coaches want a calm, slower tempo.'), 'Claude compares the coaches: where they agree and where they differ');
+  w.WB.setView('drills');
+  await sleep(200);
+  check(doc.querySelector('[data-draw="coachdrills"]').textContent.includes('Gate drill (20 putts a day) · Sam Putts'), 'the Drill studio lists the coaches’ drills and open homework');
+  // Transcripts split by size as well as length, so wide characters stay under the db's limit a document.
+  const zHindi = 'नमस्ते गोल्फ़ '.repeat(9000), zSplit = w.WB.coachSplit(zHindi), zAscii = w.WB.coachSplit('a'.repeat(200000));
+  check(zSplit.length === 2 && zSplit.join('') === zHindi && zSplit.every((p) => Buffer.byteLength(JSON.stringify(p)) <= 220000) && zAscii.length === 2 && zAscii[0].length === 180000, 'long transcripts split under the db’s size limit, wide characters included');
+  // A swing lesson shows the driver numbers two weeks either side of it.
+  const csB = w.WB.clubShots, zmk = (date, club, ball, offline) => ({club, ball, offline, date});
+  const zBefore = [10, 11, 12, 13, 14, 15].map((d, i) => zmk('2026-11-' + d, 90 + i * 0.1, 130, 10)), zAfter = [20, 21, 22, 23, 24, 25].map((d) => zmk('2026-11-' + d, 93, 134, 20));
+  w.WB.clubShots = () => new Map([['dr', {key: 'dr', weeks: new Map([[1, zBefore.concat([zmk('2026-10-01', 70, 100, 0)])], [2, zAfter]])}]]);
+  const zSw = w.WB.coachAround(w.WB.golfer(), {id: 'zsw', data: {area: 'Swing', date: '2026-11-20'}});
+  const zFit = w.WB.coachAround(w.WB.golfer(), {id: 'zfi', data: {area: 'Fitness', date: '2026-12-30'}});
+  check(zSw && zSw.rows && zSw.rows[0][1] === 90.25 && zSw.rows[0][2] === 93 && zSw.rows[1][2] === 134 && zSw.rows[2][1] === 100 && zSw.rows[2][2] === 0 && zSw.n.join() === '6,6' && zFit && /Needs 5 drives/.test(zFit.note), 'a swing lesson compares driver club speed, ball speed and fairway rate before and after; too few drives says so');
+  w.WB.clubShots = csB;
+  w.claude.use = useB;
+  w.WB.setView('coach');
+  await sleep(100);
   // Ask bar: the ten questions and variants are read, answered from the views' numbers, and open their view.
   const AP = (q) => { const x = w.WB.askParse(q); return [x.intent, x.club || '', x.len || ''].join('|'); };
   const want = [['How far am I from 260?', 'far||'], ['When will I reach 260?', 'when||'], ['What changed with the driver this week?', 'changed|dr|'], ['Why do my drives miss?', 'miss|dr|'], ['What should we practice next?', 'practice||'],

@@ -16,7 +16,7 @@
 <div class="ph-app">
 <aside class="ph-rail" data-only="analysis" aria-label="Pin High">
 <div class="ph-brand"><svg class="bm" viewBox="0 0 40 40" width="34" height="34" style="width:34px;height:34px" aria-hidden="true"><defs><linearGradient id="phbm1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e7cc"/><stop offset="1" stop-color="#cdb486"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#phbm1)"/><path d="M6 31.2h28" stroke="#141b27" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/><path d="M8.5 30C11.5 12.5 21.5 9.5 25.6 27.4" fill="none" stroke="#141b27" stroke-width="3" stroke-linecap="round"/><circle cx="26.7" cy="28.3" r="2.9" fill="#ffffff" stroke="#141b27" stroke-width="1.6"/><path d="M31.6 31.2V13.6" stroke="#141b27" stroke-width="2" stroke-linecap="round"/><path d="M32.2 13.4l4.6 1.7-4.6 1.7z" fill="#141b27"/></svg><span class="ph-bt">Pin High<small>GSPro performance lab</small></span></div>
-<nav class="ph-nav wb-views" aria-label="Views"><p class="ph-ng">Overview</p><button type="button" data-goto="command"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg><span>Command center</span></button><button type="button" data-goto="progress"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg><span>Progress and forecast</span></button><p class="ph-ng">Analyze</p><button type="button" data-goto="driver"><svg class="ic" aria-hidden="true"><use href="#i-driver"/></svg><span>Driver lab</span></button><button type="button" data-goto="flight"><svg class="ic" aria-hidden="true"><use href="#i-flight"/></svg><span>Ball flight</span></button><button type="button" data-goto="swing"><svg class="ic" aria-hidden="true"><use href="#i-face"/></svg><span>Swing and strike</span></button><button type="button" data-goto="bag"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span>Bag</span></button><button type="button" data-goto="partials"><svg class="ic" aria-hidden="true"><use href="#i-partial"/></svg><span>Partial shots</span></button><p class="ph-ng">Improve</p><button type="button" data-goto="drills"><svg class="ic" aria-hidden="true"><use href="#i-cone"/></svg><span>Drill studio</span></button><button type="button" data-goto="rounds"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg><span>Round journal</span></button><p class="ph-ng">Trust the numbers</p><button type="button" data-goto="calib"><svg class="ic" aria-hidden="true"><use href="#i-reticle"/></svg><span>Calibration lab</span></button><button type="button" data-goto="data"><svg class="ic" aria-hidden="true"><use href="#i-data"/></svg><span>Data hub</span></button></nav>
+<nav class="ph-nav wb-views" aria-label="Views"><p class="ph-ng">Overview</p><button type="button" data-goto="command"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg><span>Command center</span></button><button type="button" data-goto="progress"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg><span>Progress and forecast</span></button><p class="ph-ng">Analyze</p><button type="button" data-goto="driver"><svg class="ic" aria-hidden="true"><use href="#i-driver"/></svg><span>Driver lab</span></button><button type="button" data-goto="flight"><svg class="ic" aria-hidden="true"><use href="#i-flight"/></svg><span>Ball flight</span></button><button type="button" data-goto="swing"><svg class="ic" aria-hidden="true"><use href="#i-face"/></svg><span>Swing and strike</span></button><button type="button" data-goto="bag"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span>Bag</span></button><button type="button" data-goto="partials"><svg class="ic" aria-hidden="true"><use href="#i-partial"/></svg><span>Partial shots</span></button><p class="ph-ng">Improve</p><button type="button" data-goto="drills"><svg class="ic" aria-hidden="true"><use href="#i-cone"/></svg><span>Drill studio</span></button><button type="button" data-goto="rounds"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg><span>Round journal</span></button><button type="button" data-goto="coach"><svg class="ic" aria-hidden="true"><use href="#i-player"/></svg><span>Coaching</span></button><p class="ph-ng">Trust the numbers</p><button type="button" data-goto="calib"><svg class="ic" aria-hidden="true"><use href="#i-reticle"/></svg><span>Calibration lab</span></button><button type="button" data-goto="data"><svg class="ic" aria-hidden="true"><use href="#i-data"/></svg><span>Data hub</span></button></nav>
 <div class="ph-foot" data-draw="playercard"></div>
 </aside>
 <div class="ph-deck">
@@ -235,6 +235,11 @@
 <section id="drills" data-only="analysis" data-view="drills">
 <h2>Drill studio</h2>
 <div class="lab" data-draw="drills"></div>
+</section>
+<section id="coachdrills" data-only="analysis" data-view="drills">
+<h2>From the coaches</h2>
+<p class="wb-lede">Drills and open homework from each coach’s latest lesson in Coaching.</p>
+<div data-draw="coachdrills"></div>
 </section>
 <section id="runner" data-only="analysis" data-view="drills">
 <h2>Drill Runner</h2>
@@ -533,6 +538,27 @@
 </div>
 </section>
 
+<section id="coach" data-only="analysis" data-view="coach">
+<h2>Add a lesson</h2>
+<p class="wb-lede">Lessons and calls from the swing, putting, mental and fitness coaches, for the golfer picked at the top. Paste a transcript, upload the file, or say a short summary right after the lesson. Kept privately with the golfer’s data.</p>
+<form id="coach-form" class="wb-card wb-write" autocomplete="off">
+<div class="wb-fields">
+<label>Coach for<select name="area"><option>Swing</option><option>Putting</option><option>Mental</option><option>Fitness</option></select></label>
+<label>Coach’s name<input name="coach" maxlength="60" list="coach-names"></label>
+<label>Kind<select name="kind"><option>Lesson</option><option>Call</option><option>Video review</option></select></label>
+<label>Date<input name="date" type="date" required></label>
+</div>
+<datalist id="coach-names"></datalist>
+<label class="wb-round-text" for="coach-title">Title (optional)</label>
+<input id="coach-title" name="title" maxlength="120" class="wb-coach-title">
+<label class="wb-round-text" for="coach-text">Transcript or summary</label>
+<div class="wb-round-dict"><textarea id="coach-text" name="text" rows="8" maxlength="900000" placeholder="Paste the transcript, upload a file below, or say a summary"></textarea><button type="button" class="wb-btn round-mic" data-for="coach-text" aria-pressed="false" hidden>Speak</button></div>
+<div class="wb-actions"><label class="wb-btn" for="coach-file">Upload a file</label><input type="file" id="coach-file" accept=".txt,.md,.vtt,.srt,.docx,.pdf,text/plain" class="wb-visually-hidden"><span class="wb-sub" id="coach-file-note">.txt, .vtt or .srt subtitles, .docx or .pdf</span></div>
+<div class="wb-actions"><button type="submit" class="wb-btn wb-btn-main" id="coach-save">Save lesson</button><span class="wb-msg" id="coach-msg" hidden></span></div>
+</form>
+<h2>Lessons</h2>
+<div data-draw="coach"></div>
+</section>
 <section id="spincheck" data-only="analysis" data-view="calib">
 <h2>Spin check</h2>
 <p class="wb-lede">Is the monitor's spin believable? Each club's median reported spin against a typical band, and how far that moves carry and total.</p>
@@ -608,6 +634,8 @@
 <script src="heads.js"></script>
 <script src="hero.js"></script>
 <script src="runner.js"></script>
+<script src="coach.js"></script>
+<script src="coaching.js"></script>
 <script src="ask.js"></script>
 <script src="shell.js"></script>
 <script>dash.start();</script>
