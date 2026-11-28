@@ -12,7 +12,7 @@ function d3File() {
   throw new Error('d3 not found: run npm install in tests/ first');
 }
 html = html.replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/d3\/[^"]+"><\/script>/, () => '<script>' + fs.readFileSync(d3File(), 'utf8') + '</script>');
-for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
+for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'insights.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
 html = html.replace('<link rel="stylesheet" href="style.css">', () => '<style>' + fs.readFileSync(path.join(APP, 'style.css'), 'utf8') + '</style>');
 
 // In-memory database with live listeners, shaped like the artifact db capability.
@@ -245,7 +245,7 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
 
   // Command center: what's happening, how it's moving, what needs to happen, the week's fairway.
   const cmd = doc.querySelector('[data-draw="cmd"]').textContent;
-  check(cmd.includes('What’s happening') && cmd.includes('How it’s moving') && cmd.includes('What needs to happen') && /\d+ of \d+ drives in week .* finish inside a 30-yard fairway/.test(cmd) && cmd.includes('Last import'), 'command center shows the week, the trend, the plan, the fairway and imports');
+  check(cmd.includes('What’s happening') && cmd.includes('How it’s moving') && cmd.includes('What needs to happen') && /\d+ of \d+ drives in week .* finish inside a 30-yard fairway/.test(cmd) && doc.querySelector('[data-draw="recent"]').textContent.includes('Last import') && doc.querySelector('[data-draw="signals"]').textContent.includes('Auto-import'), 'command center shows the week, the trend, the plan, the fairway, signals and recent sessions');
 
   // Goal tracker: 260 median restated total and long-and-straight share, with the speed 260 needs.
   const gl = doc.querySelector('[data-draw="goals"]').textContent;
@@ -661,6 +661,44 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   w.claude.use = useB;
   w.WB.setView('coach');
   await sleep(100);
+
+  // Data audit rules (Nov 28): impossible shots come out of every number, a club speed above the ball speed on an iron or
+  // wedge drops only the club speed, and fixes relabel, move out or keep shots while the stored shots stay as they were.
+  const zg = w.WB.golfer().id, zCols = ['club', 'club_speed', 'ball_speed', 'smash', 'launch', 'hla', 'spin', 'axis', 'carry', 'total', 'offline'];
+  const zRows = [['DR', 99.6, 128.6, 1.292, 15.1, 5.9, 11235, 25.4, 165.8, 167.3, 58.1], ['DR', 90.2, 128.8, 1.428, 12.5, 1.7, 1671, -5.1, 200.5, 231.6, 0.6], ['I7', 95, 127.7, 1.345, 16, 4.6, 1320, -7.2, 208.5, 214, 9.2], ['PW', 75.5, 69.4, 0.918, 31.5, 0.6, 5754, -2.4, 79.5, 85.6, -0.1], ['DR', 100.1, 95.4, 0.953, 18, -2.7, 864, -38.4, 124.3, 181.7, -16.3]];
+  await w.WB.save(`golfers/${zg}/sessions/zaudit`, {schema: 2, week: 1, date: '2026-10-30', file: 'gspro-export10-30-26-20-31-31.csv', driver: 'DR', cols: zCols, shots_json: JSON.stringify(zRows), fp: 'zaudit', src_fp: 'zaudit'});
+  await sleep(250);
+  let zS = (w.WB.sessionsFor(zg) || []).find((x) => x.id === 'zaudit');
+  check(zS && zS.arows[0][0] === 'DR (removed)' && /spin of 11,235 rpm/.test(zS.why[0]) && zS.arows[4][0] === 'DR (removed)' && /above the ball speed/.test(zS.why[4]) && zS.arows[3][0] === 'PW' && zS.arows[3][1] === null && zS.nocs[3] === 75.5 && zS.shots.length === 1, 'impossible shots are removed from every number; a wedge reading club speed above its ball speed keeps its ball numbers');
+  w.WB.openShot('zaudit', 4);
+  await sleep(250);
+  check(doc.querySelector('.wb-inspect') && doc.querySelector('.wb-inspect').textContent.includes('Removed from every number') && [...doc.querySelectorAll('.wb-inspect button')].some((b) => b.textContent === 'Keep this shot'), 'the shot inspector says why a shot was removed and offers to keep it');
+  await w.WB.save(`golfers/${zg}/fixes/zaudit`, {schema: 1, clubs: {2: 'DR'}, out: {1: 'moved to Iva'}, keep: [0]});
+  await sleep(250);
+  zS = (w.WB.sessionsFor(zg) || []).find((x) => x.id === 'zaudit');
+  check(zS && zS.arows[2][0] === 'DR' && zS.arows[1][0] === 'DR (moved)' && zS.why[1] === 'moved to Iva' && zS.arows[0][0] === 'DR' && zS.shots.length === 2 && JSON.parse(M.docs.get(`golfers/${zg}/sessions/zaudit`).shots_json)[2][0] === 'I7', 'fixes relabel a shot, move one out and keep one the rules would remove; the stored shots are unchanged');
+  await w.WB.remove(`golfers/${zg}/fixes/zaudit`);
+  await w.WB.remove(`golfers/${zg}/sessions/zaudit`);
+  await sleep(250);
+  const zo = w.WB.golfers().find((x) => x.id !== zg).id;
+  await w.WB.save(`golfers/${zg}/sessions/zmove`, {schema: 2, week: 1, date: '2026-10-30', file: 'move.csv', driver: 'DR', cols: zCols, shots_json: JSON.stringify(zRows.slice(1, 2)), fp: 'zmove', src_fp: 'zmove'});
+  await w.WB.save(`golfers/${zg}/fixes/zmove`, {schema: 1, to: zo, why: 'ball speed matches'});
+  await sleep(300);
+  const zHome = (w.WB.sessionsFor(zg) || []).some((x) => x.id === 'zmove'), zThere = (w.WB.sessionsFor(zo) || []).find((x) => x.id === 'zmove');
+  check(!zHome && zThere && zThere.home === zg && zThere.owner === zo && zThere.moved_from.golfer === zg && zThere.shots.length === 1 && w.WB.sessionPath('zmove', zo) === `golfers/${zg}/sessions/zmove`, 'a fix moves a whole session to the other golfer while its doc stays where it was');
+  await w.WB.remove(`golfers/${zg}/fixes/zmove`);
+  await w.WB.remove(`golfers/${zg}/sessions/zmove`);
+  await sleep(250);
+
+  // Insight engine (b49): a real change comes with the shots behind it, how sure it is, the evidence and the action.
+  const zIns = (wk, club, n, ball) => Array.from({length: n}, (_, i) => ({key: 'dr', used: true, week: wk, swing: null, drill: null, club_speed: club + (i % 5) * 0.2 - 0.4, ball_speed: ball + (i % 5) * 0.3 - 0.6, smash: ball / club, total: 230 + (i % 5), offline: (i % 7) - 3, hla: (i % 5) - 2, axis: (i % 7) - 3}));
+  const zI = w.WB.insightChecks(zIns(3, 88, 20, 128).concat(zIns(4, 90, 20, 130)), {half: 15, ratio: () => 1, speedFor: 98, drills: null});
+  const zCh = zI.items.find((x) => x.id === 'chg-club_speed');
+  check(zI.week === 4 && zI.prev === 3 && zCh && zCh.headline === 'Club speed up 2.0 mph on week 3' && zCh.confidence === 'High' && zCh.shots === '20 and 20 drives' && /standard error/.test(zCh.evidence) && !!zCh.action, 'the insight engine finds a real change with its shots, confidence, evidence and action');
+  w.WB.setView('command');
+  await sleep(250);
+  const zDig = w.WB.digestText(w.WB.golfer(), w.WB.digestOf(w.WB.golfer(), zI.week));
+  check(doc.querySelector('[data-draw="insights"]').textContent.length > 20 && /^Pin High weekly digest: /.test(zDig) && /Practice: /.test(zDig) && doc.querySelector('[data-draw="digest"]').textContent.includes('Copy the digest') && doc.querySelector('[data-draw="plan"]').textContent.length > 10, 'the Command center shows insights, next week’s plan and the weekly digest');
   // Ask bar: the ten questions and variants are read, answered from the views' numbers, and open their view.
   const AP = (q) => { const x = w.WB.askParse(q); return [x.intent, x.club || '', x.len || ''].join('|'); };
   const want = [['How far am I from 260?', 'far||'], ['When will I reach 260?', 'when||'], ['What changed with the driver this week?', 'changed|dr|'], ['Why do my drives miss?', 'miss|dr|'], ['What should we practice next?', 'practice||'],

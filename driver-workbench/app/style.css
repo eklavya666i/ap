@@ -748,3 +748,26 @@ html[data-sun=on] .wb-sc.sc-d{background:#ffe3e3;color:#b42323}
 .wb-playbook{border:1px solid var(--color-border-line);border-radius:12px;padding:10px 12px}
 .wb-playbook h4{margin:0}
 .wb-around{max-width:520px}
+/* Command center: insights, next week's plan, signals, recent sessions and the weekly digest (b49, b73) */
+.ph-ins-list{display:grid;gap:12px}
+.ph-ins{border:1px solid var(--color-border-line);border-left-width:4px;border-radius:14px;padding:12px 14px}
+.ph-ins.good{border-left-color:var(--color-ok)}
+.ph-ins.watch{border-left-color:var(--color-warn)}
+.ph-ins-h{margin:0 0 8px;font-size:17px;line-height:1.35}
+.ph-ins-h .lab-st{margin-right:4px}
+.ph-ins-m{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.ph-ins-chip{font-size:13px;padding:2px 9px;border-radius:999px;border:1px solid var(--color-border-line);color:var(--color-fg-muted)}
+.ph-ins-a{margin:8px 0 0}
+.ph-plan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.ph-plan-item p{margin:6px 0 0}
+.ph-sig{list-style:none;margin:0;padding:0}
+.ph-sig-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--color-border-line);flex-wrap:wrap}
+.ph-sig-row:first-child{border-top:0;padding-top:0}
+.ph-sig-t{flex:1 1 220px}
+.ph-sig-row .lab-st{min-width:46px}
+.ph-digest h3{margin:0 0 6px}
+.ph-digest-dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:12px 0}
+.ph-digest-dl dt{font-weight:700;color:var(--color-fg-muted)}
+.ph-digest-dl dd{margin:0}
+.ph-digest-text{width:100%;margin-top:8px}
+@media(max-width:600px){.ph-digest-dl{grid-template-columns:1fr;gap:2px}.ph-digest-dl dd{margin-bottom:8px}}

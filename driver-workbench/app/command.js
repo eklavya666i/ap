@@ -1,5 +1,5 @@
-/* Command center (FR-07 in the dashboards spec): what's happening, how it's moving, what needs to happen,
-   this week's drives on a fairway, alerts and import status, for the golfer and date range picked. */
+/* Command center (FR-07 in the dashboards spec): what's happening, how it's moving, what needs to happen and
+   this week's drives on a fairway, for the golfer and date range picked. Signals and Recent sessions are in insights.js. */
 (function () {
   'use strict';
   if (!window.WB || !window.dash) return;
@@ -73,10 +73,6 @@
       if (typeof chartTable === 'function') chartTable(f.querySelector('svg'), 'This week’s drives', ['Carry (yd)', 'Offline (yd, + is right)', 'Inside the fairway'], c.drives.map((q) => [Math.round(q.carry), Math.round(q.offline * 10) / 10, Math.abs(q.offline) <= c.corridor / 2 ? 'Yes' : 'No']));
     }
 
-    if (c.alerts.length) { const al = card('Alerts', 'wb-cmd-alerts'); const ul3 = el('ul', 'wb-cmd-list'); c.alerts.forEach((t) => ul3.append(el('li', '', t))); al.append(ul3); }
-
-    const im = card('Imports');
-    im.append(el('p', '', c.lastAt ? `Last import ${new Date(c.lastAt).toLocaleString([], {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'})}: ${c.batch} session${c.batch === 1 ? '' : 's'}. Latest session ${c.lastDate || '—'}.` : 'Nothing imported yet.'));
   });
 
   /* Top-down fairway: drives as dots, the corridor shaded, the target line dashed. */

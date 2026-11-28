@@ -177,7 +177,7 @@
     runs.forEach((r) => {
       const d = r.data, zones = d.shots.filter((s) => s.zone).length, row = el('div', 'ph-run-row');
       row.append(el('p', '', `${fmtDay(d.date)} · ${d.plan || 'Custom'} · ${d.blocks.length} block${d.blocks.length === 1 ? '' : 's'}, ${d.shots.length} shots${zones ? `, ${zones} zones` : ''}`));
-      const path = (sid) => `golfers/${g.id}/sessions/${sid}`;
+      const path = (sid) => WB.sessionPath(sid, g.id);
       if (d.merged && d.merged.sid) {
         const s = sessions.find((x) => x.id === d.merged.sid);
         const p = el('p', 'wb-sub', `Merged into ${s ? s.file || 'the session' : 'a session'} from shot ${d.merged.offset + 1}.`);

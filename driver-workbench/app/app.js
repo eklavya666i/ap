@@ -480,11 +480,11 @@ dash.draw('histrows', (el) => {
         const w = Number(inp.value);
         if (!Number.isInteger(w) || Math.abs(w) > 260 || w === r.week) return;
         mv.disabled = true;
-        try { await WB.patch('golfers/' + g.id + '/sessions/' + r.id, {week: w}); } catch (err) { mv.textContent = 'Not saved'; }
+        try { await WB.patch(WB.sessionPath(r.id, g.id), {week: w}); } catch (err) { mv.textContent = 'Not saved'; }
         mv.disabled = false;
       });
       wrap.append(inp, mv);
-      box.append(wrap, condEditor(r, 'golfers/' + g.id + '/sessions/' + r.id), confirmButton('Remove', 'Confirm remove', () => WB.remove('golfers/' + g.id + '/sessions/' + r.id)));
+      box.append(wrap, condEditor(r, WB.sessionPath(r.id, g.id)), confirmButton('Remove', 'Confirm remove', () => WB.remove(WB.sessionPath(r.id, g.id))));
     }
     tr.append(td);
     el.append(tr);
@@ -1139,6 +1139,7 @@ dash.draw('gsettings', (el) => {
 /* ---------- Whole bag: every club from the saved sessions, with gapping ---------- */
 function clubInfo(label) {
   const raw = String(label || '').trim(), c = raw.toLowerCase().replace(/[\s_-]+/g, '');
+  if (/ \((removed|moved)\)$/.test(raw) || /^unknown/i.test(raw)) return null;
   let m;
   if (/^(dr|driver|1w|w1|d|drv|1wood|wood1)$/.test(c) || /driver/.test(c)) return {key: 'dr', name: 'Driver', order: 0, cat: 'wood'};
   if ((m = c.match(/^(\d)(?:w|wood)$/) || c.match(/^w(\d)$/))) return {key: 'w' + m[1], name: m[1] + ' wood', order: 10 + Number(m[1]), cat: 'wood'};

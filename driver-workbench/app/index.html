@@ -136,14 +136,37 @@
 <h2>This week</h2>
 <div class="wb-cmd" data-draw="cmd"></div>
 </section>
+<section id="insights" data-only="analysis" data-view="command">
+<h2>Insights</h2>
+<p class="wb-lede">Checked on every import: what moved for real, the shots behind it, how sure it is and what to do about it.</p>
+<div data-draw="insights"></div>
+</section>
 <section id="ruler" data-only="analysis" data-view="command">
 <h2>Path to 260</h2>
 <div class="wb-card ph-ruler" data-draw="ruler"></div>
+</section>
+<section id="plan" data-only="analysis" data-view="command">
+<h2>Next week’s plan</h2>
+<p class="wb-lede">Up to three drills from the latest data, each with why, the change to expect and what the flight model says it is worth.</p>
+<div data-draw="plan"></div>
+</section>
+<section id="signals" data-only="analysis" data-view="command">
+<h2>Signals</h2>
+<div class="wb-card" data-draw="signals"></div>
 </section>
 <section id="ask" data-only="analysis" data-view="command">
 <h2>Ask Pin High</h2>
 <p class="wb-lede">Ten questions answered from the same numbers as the views. Tap one, or type your own in the Ask field at the top: any club works for carry and roll, and naming a golfer picks them.</p>
 <div data-draw="askchips"></div>
+</section>
+<section id="recent" data-only="analysis" data-view="command">
+<h2>Recent sessions</h2>
+<div class="wb-card" data-draw="recent"></div>
+</section>
+<section id="digest" data-only="analysis" data-view="command">
+<h2>Weekly digest</h2>
+<p class="wb-lede">One program week in a few lines: practice, the driver’s numbers, what moved, rounds, coaching and next week’s plan. Copy it into a message to the golfer or a coach.</p>
+<div data-draw="digest"></div>
 </section>
 <section id="week" data-only="analysis" data-view="command">
 <h2>Logged week check</h2>
@@ -636,6 +659,7 @@
 <script src="runner.js"></script>
 <script src="coach.js"></script>
 <script src="coaching.js"></script>
+<script src="insights.js"></script>
 <script src="ask.js"></script>
 <script src="shell.js"></script>
 <script>dash.start();</script>

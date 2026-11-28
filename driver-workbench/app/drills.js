@@ -73,7 +73,7 @@
     const grid = X.el('div', 'lab-grid2');
     box.append(grid);
     const ec = X.card(grid, 'Did the drills work?', 'Before against after, on stock shots outside the drill blocks. A change of 3% or less counts as no clear change.', 'lab-c7');
-    if (!D.eff.length) ec.append(X.el('p', 'wb-note', 'No drill blocks are tagged in this date range. Tag shot ranges with a drill in Shots (Data hub); Drill Runner will tag them by shot order when it ships.'));
+    if (!D.eff.length) ec.append(X.el('p', 'wb-note', 'No drill blocks are tagged in this date range. Run a plan in Drill Runner below, or tag shot ranges with a drill in Shots (Data hub).'));
     D.eff.forEach((e) => {
       const it = X.el('div', 'lab-eff'), hd = X.el('div', 'lab-effh');
       hd.append(X.el('b', '', e.name));
@@ -100,7 +100,7 @@
       it.append(hd, X.el('p', 'wb-sub', r.why));
       rc.append(it);
     });
-    rc.append(X.el('p', 'wb-note', 'Drill Runner, the phone screen that tags each shot by its place in the plan, is next (b50). Until then, tag blocks in Shots.'));
+    rc.append(X.el('p', 'wb-note', 'The top three are next week’s plan on the Command center. Drill Runner, below, tags each shot by its place in the plan.'));
 
     if (D.tees.some((t) => t.n)) {
       const tc = X.card(box, 'Tee height ladder', 'Driver shots tagged with a tee height.');

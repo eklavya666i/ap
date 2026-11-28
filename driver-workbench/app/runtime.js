@@ -142,10 +142,11 @@
       var g = raw[gid];
       out.golfers[gid] = {
         weeks: (g.typed || []).map(function (t) { var o = Object.assign({}, t); var id = o.id; delete o.id; return {id: id, data: o}; }),
-        sessions: (g.imports || []).map(function (x) { return {id: x.id, data: x._doc}; }),
+        sessions: (g.sdocs || []).map(function (d) { return {id: d.id, data: d.data()}; }),
         rounds: (g.rounds || []).map(function (x) { return {id: x.id, data: x.data}; }),
         runs: (g.runs || []).map(function (x) { return {id: x.id, data: x.data}; }),
         lessons: (g.lessons || []).map(function (x) { return {id: x.id, data: x.data}; }),
+        fixes: Object.keys(g.fixes || {}).map(function (id) { return {id: id, data: g.fixes[id]}; }),
       };
     });
     var bl = datasets.backlog && datasets.backlog.data;
@@ -214,6 +215,8 @@
   WB.conditions = function () { var o = WB.cleanConditions(conditionsDoc || {}); o.assumed = !conditionsDoc; return o; };
 
   WB.roundsFor = function (gid) { var g = raw[gid]; return g ? g.rounds : null; };
+  WB.fixesFor = function (gid) { var g = raw[gid]; return g ? g.fixes : null; };
+  WB.sessionsFor = function (gid) { var g = raw[gid]; return g ? g.imports : null; };
   WB.runsFor = function (gid) { var g = raw[gid]; return g ? g.runs : null; };
   WB.lessonsFor = function (gid) { var g = raw[gid]; return g ? g.lessons : null; };
   WB.rawFor = function (gid) { var g = raw[gid]; return g ? {typed: g.typed, imports: g.imports} : null; };
@@ -325,8 +328,35 @@
   /* One imported session. All clubs are kept (arows: [club, ...cols]); the analysis reads the club marked as the driver (drows).
      Columns a monitor fills with zeros for a club (attack, path, face when it reads no club data) count as not measured.
      Sessions saved before peak_unit was stored hold GSPro's peak height in feet; it is read in yards here. */
-  function sessionRow(d) {
-    if (parsedCache && parsedCache.has(d)) return parsedCache.get(d);
+  /* Shots with impossible numbers come out of every number: their row is relabelled "… (removed)", which no club
+     reads. Limits by kind of club: smash (ball ÷ club speed) above the most a face can give, spin under 300 rpm or above
+     the kind's ceiling, launch outside −10° to 40° (woods) or 50°, a spin axis beyond ±60°, a full-swing carry of 5 yards
+     or less, club speed under 10 or over 130 mph, ball speed over 190 mph. A wood or hybrid reading club speed above
+     its ball speed is removed too; on irons and wedges the ball numbers stay and only the club speed (and smash) is
+     dropped. */
+  var CATMAX = {wood: [1.56, 8000, 40], hybrid: [1.52, 9000, 50], iron: [1.5, 11000, 50], wedge: [1.4, 13000, 50]};
+  function absurd(label, o) {
+    var info = typeof clubInfo === 'function' ? clubInfo(label) : null;
+    if (!info) return null;
+    var cat = info.cat, mx = CATMAX[cat] || CATMAX.iron, b = o.ball_speed, c = o.club_speed, r1 = function (v) { return Math.round(v * 10) / 10; };
+    if (b === null || b === undefined || b <= 0) return 'no ball speed';
+    if (b > 190) return 'ball speed of ' + r1(b) + ' mph';
+    if (typeof c === 'number' && (c > 130 || c < 10)) return 'club speed of ' + r1(c) + ' mph';
+    if (typeof c === 'number' && c > 0 && b / c > mx[0]) return 'smash of ' + (b / c).toFixed(2) + ', above what a ' + cat + ' can give';
+    if (typeof c === 'number' && c > 0 && b / c < 1 && (cat === 'wood' || cat === 'hybrid')) return 'club speed (' + r1(c) + ' mph) above the ball speed (' + r1(b) + ' mph)';
+    if (typeof o.spin === 'number' && (o.spin < 300 || o.spin > mx[1])) return 'spin of ' + Math.round(o.spin).toLocaleString('en-US') + ' rpm';
+    if (typeof o.launch === 'number' && (o.launch < -10 || o.launch > mx[2])) return 'launch of ' + o.launch + '°';
+    if (typeof o.axis === 'number' && Math.abs(o.axis) > 60) return 'spin axis of ' + o.axis + '°';
+    if (cat !== 'wedge' && typeof o.carry === 'number' && o.carry <= 5) return 'carry of ' + o.carry + ' yds';
+    return null;
+  }
+  WB.absurd = absurd;
+  /* gid is the golfer whose sessions hold the doc (its home); owner is the golfer it counts for, which differs when a
+     fix moved the whole session ({to: owner}). */
+  function sessionRow(d, gid, owner) {
+    owner = owner || gid;
+    var fix = gid && raw[gid] && raw[gid].fixes ? raw[gid].fixes[d.id] || null : null, stamp = owner + '|' + (fix ? JSON.stringify(fix) : '');
+    if (parsedCache && parsedCache.has(d)) { var hit = parsedCache.get(d); if (hit.stamp === stamp) return hit.row; }
     var b = d.data() || {}, shots = [];
     try {
       var s = JSON.parse(typeof b.shots_json === 'string' ? b.shots_json : '[]');
@@ -352,15 +382,42 @@
         if (g.every(function (r) { return r[j + 1] === 0 || r[j + 1] === null; })) g.forEach(function (r) { r[j + 1] = null; });
       });
     });
+    /* Fixes (golfers/{id}/fixes/{session}) and the rules: relabels, shots moved out or removed by hand, shots kept
+       despite the rules, and the rules themselves. The stored shots are never changed. */
+    var why = {}, nocs = {}, ix = {}, keep = fix && Array.isArray(fix.keep) ? fix.keep : [];
+    dcols.forEach(function (c, j) { ix[c] = j + 1; });
+    arows.forEach(function (r, k) {
+      if (fix && fix.clubs && typeof fix.clubs[k] === 'string' && fix.clubs[k]) r[0] = fix.clubs[k].slice(0, 30);
+      if (fix && fix.out && typeof fix.out[k] === 'string') { why[k] = fix.out[k].slice(0, 120); r[0] = r[0] + (/^moved/i.test(fix.out[k]) ? ' (moved)' : ' (removed)'); return; }
+      var o = {};
+      Object.keys(ix).forEach(function (c) { o[c] = r[ix[c]]; });
+      var info = typeof clubInfo === 'function' ? clubInfo(r[0]) : null;
+      if (info && (info.cat === 'iron' || info.cat === 'wedge') && typeof o.club_speed === 'number' && o.club_speed > 0 && typeof o.ball_speed === 'number' && o.ball_speed / o.club_speed < 1) {
+        nocs[k] = o.club_speed;
+        if (ix.club_speed) r[ix.club_speed] = null;
+        if (ix.smash) r[ix.smash] = null;
+        o.club_speed = null;
+      }
+      if (keep.indexOf(k) >= 0) return;
+      var w = absurd(r[0], o);
+      if (w) { why[k] = w; r[0] = r[0] + ' (removed)'; }
+    });
     var drows = arows.filter(function (r) { return ci < 0 || r[0] === driver; }).map(function (r) { return r.slice(1); });
-    var clubs = Array.isArray(b.clubs) ? b.clubs.filter(function (c) { return c && typeof c.club === 'string'; }).map(function (c) { return {club: c.club.slice(0, 30), n: WB.num(c.n) || 0}; }).slice(0, 30) : [];
+    var cc = {}, order = [];
+    arows.forEach(function (r) { if (/ \((removed|moved)\)$/.test(r[0])) return; if (!cc[r[0]]) { cc[r[0]] = 0; order.push(r[0]); } cc[r[0]]++; });
+    var clubs = order.map(function (c) { return {club: c.slice(0, 30), n: cc[c]}; }).slice(0, 30);
+    var date = str(b.date, 10), week = WB.num(b.week);
+    if (fix && typeof fix.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(fix.date)) date = fix.date;
+    if ((date !== str(b.date, 10) || owner !== gid) && date) { var pw = WB.programWeek(owner, date); if (pw !== null) week = pw; }
     var row = {
-      id: d.id, week: WB.num(b.week), date: str(b.date, 10), file: str(b.file, 160), units: str(b.units, 40), imported_at: str(b.imported_at, 40),
+      id: d.id, week: week, date: date, file: str(b.file, 160), units: str(b.units, 40), imported_at: str(b.imported_at, 40),
       driver: driver, clubs: clubs, n_all: shots.length, cols: dcols, shots: drows, arows: arows,
       fp: str(b.fp, 60) || WB.fp(str(b.date, 10), shots, cols), src_fp: str(b.src_fp, 60), date_from: str(b.date_from, 10),
       has_raw: b.has_raw === true, schema: WB.num(b.schema) || 1, _doc: b,
+      why: why, nocs: nocs, fix: fix, n_out: Object.keys(why).length, home: gid, owner: owner,
+      moved_from: owner !== gid ? {golfer: gid, why: fix && typeof fix.why === 'string' ? fix.why.slice(0, 200) : ''} : null,
     };
-    if (parsedCache) parsedCache.set(d, row);
+    if (parsedCache) parsedCache.set(d, {stamp: stamp, row: row});
     return row;
   }
 
@@ -424,9 +481,33 @@
     });
   }
 
+  /* Every golfer's sessions with their fixes applied, including whole sessions a fix moved to them from another golfer.
+     Waits until each golfer's sessions and fixes have both arrived. */
+  function rebuildSessions() {
+    var ids = Object.keys(raw);
+    if (!ids.every(function (o) { return raw[o].sdocs && raw[o].fixes; })) return;
+    var incoming = {};
+    ids.forEach(function (o) { incoming[o] = []; });
+    ids.forEach(function (o) {
+      raw[o].imports = [];
+      raw[o].sdocs.forEach(function (d) {
+        var f = raw[o].fixes[d.id], to = f && typeof f.to === 'string' && f.to !== o && raw[f.to] ? f.to : null;
+        if (to) incoming[to].push(sessionRow(d, o, to));
+        else raw[o].imports.push(sessionRow(d, o, o));
+      });
+    });
+    ids.forEach(function (o) { raw[o].imports = raw[o].imports.concat(incoming[o]); });
+  }
+  /* Where a session's doc lives: its home golfer, which differs from the golfer it counts for after a move. */
+  WB.sessionPath = function (sid, gid) {
+    var home = null;
+    Object.keys(raw).some(function (o) { if ((raw[o].sdocs || []).some(function (d) { return d.id === sid; })) { home = o; return true; } return false; });
+    return 'golfers/' + (home || gid) + '/sessions/' + sid;
+  };
   function subscribeGolfer(db, gid) {
     if (subs[gid]) return;
-    raw[gid] = {typed: null, imports: null, rounds: null, runs: null, lessons: null};
+    raw[gid] = {typed: null, imports: null, rounds: null, runs: null, lessons: null, fixes: null, sdocs: null};
+    var rebuild = rebuildSessions;
     var fail = function (k, what) {
       return function () { raw[gid][k] = []; note('db-note', true, 'Some ' + what + ' couldn’t be loaded. Reopen the workbench to try again.'); schedule(); };
     };
@@ -435,9 +516,17 @@
       schedule();
     }, fail('typed', 'typed weeks'));
     var u2 = db.collection('golfers/' + gid + '/sessions').onSnapshot(function (snap) {
-      raw[gid].imports = snap.docs.filter(function (d) { return d.exists; }).map(sessionRow);
+      raw[gid].sdocs = snap.docs.filter(function (d) { return d.exists; });
+      rebuild();
       schedule();
-    }, fail('imports', 'imported sessions'));
+    }, function () { raw[gid].sdocs = []; rebuildSessions(); note('db-note', true, 'Some imported sessions couldn’t be loaded. Reopen the workbench to try again.'); schedule(); });
+    var u6 = db.collection('golfers/' + gid + '/fixes').onSnapshot(function (snap) {
+      var m = {};
+      snap.docs.forEach(function (d) { if (d.exists) m[d.id] = d.data(); });
+      raw[gid].fixes = m;
+      rebuild();
+      schedule();
+    }, function () { raw[gid].fixes = {}; rebuild(); schedule(); });
     var u3 = db.collection('golfers/' + gid + '/rounds').onSnapshot(function (snap) {
       raw[gid].rounds = snap.docs.filter(function (d) { return d.exists; }).map(function (d) { return {id: d.id, data: d.data()}; });
       schedule();
@@ -450,7 +539,7 @@
       raw[gid].lessons = snap.docs.filter(function (d) { return d.exists; }).map(function (d) { return {id: d.id, data: d.data()}; });
       schedule();
     }, fail('lessons', 'coaching lessons'));
-    subs[gid] = [u1, u2, u3, u4, u5];
+    subs[gid] = [u1, u2, u3, u4, u5, u6];
   }
 
   async function boot() {

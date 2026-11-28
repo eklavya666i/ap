@@ -23,6 +23,7 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const go = (o) => { Object.assign(D, o); dash.schedule(); const s = document.getElementById('shots'); if (s && s.scrollIntoView) s.scrollIntoView({block: 'start'}); };
   /* Other views open a shot here: a tap on a tracer or dot in Ball flight, Swing and strike or Partial shots. */
+  WB.openSession = (sid) => { const s = (imports() || []).find((i) => i.id === sid); if (!s) return; if (WB.view() !== 'all') WB.setView('data'); go({week: Number.isInteger(s.week) ? s.week : null, sid, shot: null}); };
   WB.openShot = (sid, k) => { const s = (imports() || []).find((i) => i.id === sid); if (!s || !Number.isInteger(k)) return; if (WB.view() !== 'all') WB.setView('data'); go({week: Number.isInteger(s.week) ? s.week : null, sid, shot: k}); };
   const fmt = (k, v) => { if (typeof v !== 'number' || !isFinite(v)) return '—'; const f = FIELDS[k]; const d = f ? f[2] : 1; return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toLocaleString('en-US') + (f && f[1] ? (f[1] === '°' ? '°' : ' ' + f[1]) : ''); };
   const imports = () => { const d = dash.data('imports'); return d.status === 'ok' ? d.data : null; };
@@ -107,11 +108,12 @@
     const s = session();
     if (D.shot === null) {
       const pk = typeof WB.pickedClub === 'function' ? WB.pickedClub() : null;
-      const all = s.arows.map((r, k) => { const o = rowOf(s, k), f = flagOf(o); return {key: k, flag: !!f, club: r[0], cells: [k + 1, o.club, fmt('club_speed', o.club_speed), fmt('ball_speed', o.ball_speed), fmt('smash', o.smash), fmt('launch', o.launch), fmt('spin', o.spin), fmt('carry', o.carry), fmt('offline', o.offline), f ? 'Check' : '', tagsAt(s, k).map(tagText).join('; ')]}; });
+      const all = s.arows.map((r, k) => { const o = rowOf(s, k), f = s.why && s.why[k] ? (/ \(moved\)$/.test(r[0]) ? 'Moved' : 'Removed') : flagOf(o); return {key: k, flag: !!f, club: r[0], cells: [k + 1, o.club, fmt('club_speed', o.club_speed), fmt('ball_speed', o.ball_speed), fmt('smash', o.smash), fmt('launch', o.launch), fmt('spin', o.spin), fmt('carry', o.carry), fmt('offline', o.offline), f ? 'Check' : '', tagsAt(s, k).map(tagText).join('; ')]}; });
       const rows = pk ? all.filter((r) => { const i = clubInfo(r.club); return i && i.key === pk.key; }) : all;
       box.append(tagForm(g, s));
       if (pk) box.append(el('p', 'wb-note wb-club-only', `Showing ${pk.name} shots only (Club at the top): ${rows.length} of ${all.length}. Shot numbers stay as in the file.`));
-      box.append(el('p', 'wb-note', 'Rows marked Check sit outside the misread limits for their club and are left out of the analysis.'));
+      box.append(el('p', 'wb-note', 'Rows marked Check sit outside the misread limits for their club and are left out of the analysis. Removed: impossible numbers, out of every number. Moved: the shot belongs to the other golfer and counts there.'));
+      if (s.moved_from) box.append(el('p', 'wb-note', `Moved here from ${WB.csv && WB.csv.golferName ? WB.csv.golferName(s.moved_from.golfer) : s.moved_from.golfer} in the data audit${s.moved_from.why ? ': ' + s.moved_from.why : ''}.`));
       box.append(table(['Shot', 'Club', 'Club speed', 'Ball', 'Smash', 'Launch', 'Spin', 'Carry', 'Offline', '', 'Tags'], rows, (k) => go({shot: k})));
       return;
     }
@@ -124,7 +126,26 @@
     const card = el('div', 'wb-card wb-inspect');
     const f = flagOf(o);
     card.append(el('h3', '', `Shot ${k + 1} of ${s.arows.length} · ${o.club}`));
-    card.append(el('p', f ? 'wb-msg wb-badc' : 'wb-msg wb-good', f || 'Within the misread limits for this club; it counts in the analysis.'));
+    const why = s.why && s.why[k];
+    if (why) {
+      const moved = / \(moved\)$/.test(o.club), byHand = !!(s.fix && s.fix.out && s.fix.out[k]);
+      card.append(el('p', 'wb-msg wb-badc', moved ? `Moved: ${why}. It counts for the other golfer.` : `Removed from every number: ${why}.`));
+      if (!moved) {
+        const w = el('div', 'wb-actions wb-write'), b = el('button', 'wb-btn wb-btn-sm', byHand ? 'Put it back' : 'Keep this shot');
+        b.type = 'button';
+        b.addEventListener('click', async () => {
+          const home = s.home || g.id, cur = (WB.fixesFor(home) || {})[s.id] || {}, nx = Object.assign({}, cur);
+          if (byHand) { nx.out = Object.assign({}, cur.out); delete nx.out[k]; }
+          else nx.keep = [...new Set((Array.isArray(cur.keep) ? cur.keep : []).concat([k]))].sort((x, y) => x - y);
+          nx.at = new Date().toISOString();
+          b.disabled = true;
+          try { await WB.save(`golfers/${home}/fixes/${s.id}`, nx); } catch (e) { b.disabled = false; b.textContent = 'That wasn’t saved. Try again.'; }
+        });
+        w.append(b); card.append(w);
+      }
+    } else card.append(el('p', f ? 'wb-msg wb-badc' : 'wb-msg wb-good', f || 'Within the misread limits for this club; it counts in the analysis.'));
+    if (s.nocs && s.nocs[k]) card.append(el('p', 'wb-note', `Club speed read ${s.nocs[k]} mph, above the ball speed: a misread, so this shot counts without club speed and smash.`));
+    if (s.fix && s.fix.clubs && s.fix.clubs[k]) card.append(el('p', 'wb-note', `Club corrected in the data audit (stored as ${String(((s._doc && JSON.parse(s._doc.shots_json || '[]')[k]) || [])[0] || '—')}).`));
     const dl = el('dl', 'wb-fields-list');
     Object.keys(FIELDS).forEach((c) => { if (!s.cols.includes(c) && c !== 'smash') return; dl.append(el('dt', '', FIELDS[c][0]), el('dd', '', fmt(c, o[c]))); });
     card.append(dl);
@@ -142,7 +163,7 @@
     if (k < s.arows.length - 1) { const n = el('button', 'wb-btn wb-btn-sm', 'Next shot'); n.type = 'button'; n.addEventListener('click', () => go({shot: k + 1})); nav.append(n); }
     card.append(nav);
     box.append(card);
-    if (s.has_raw) originalLine(g.id, s.id, k).then((t) => { line.textContent = t || 'Not found in the kept file.'; });
+    if (s.has_raw) originalLine(s.home || g.id, s.id, k).then((t) => { line.textContent = t || 'Not found in the kept file.'; });
   }
 
   /* Face-spray zone for one shot (backlog b30): a tap saves it as the shot's target, which the strike map reads, and
@@ -164,7 +185,7 @@
         const rest = stored.filter((t) => !mine(t));
         const tags = on ? rest : [{from: k, to: k, drill: '', swing: '', tee: '', intent: '', target: z, at: new Date().toISOString(), src: 'zone'}].concat(rest);
         grid.querySelectorAll('button').forEach((x) => { x.disabled = true; });
-        try { await WB.patch('golfers/' + g.id + '/sessions/' + s.id, {tags}); }
+        try { await WB.patch(WB.sessionPath(s.id, g.id), {tags}); }
         catch (e) { note.textContent = 'Not saved. Try again.'; grid.querySelectorAll('button').forEach((x) => { x.disabled = false; }); }
       });
       grid.append(b);
@@ -186,7 +207,7 @@
     const target = field('Target', Object.assign(el('input'), {type: 'text', maxLength: 40, placeholder: 'e.g. 150 yd flag'}));
     const save = el('button', 'wb-btn wb-btn-sm', 'Save tag'); save.type = 'button';
     const msg = el('span', 'wb-msg', ''); msg.hidden = true;
-    const path = 'golfers/' + g.id + '/sessions/' + s.id;
+    const path = WB.sessionPath(s.id, g.id);
     save.addEventListener('click', async () => {
       const a = Math.round(Number(from.value)) - 1, b = Math.round(Number(to.value)) - 1;
       if (!(a >= 0 && b >= a && b < s.arows.length)) { msg.textContent = `Shots run 1 to ${s.arows.length}.`; msg.className = 'wb-msg wb-badc'; msg.hidden = false; return; }

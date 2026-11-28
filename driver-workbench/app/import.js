@@ -343,6 +343,7 @@
     const files = Array.from(list || []).filter((f) => f && typeof f.name === 'string');
     if (!files.length) return false;
     S.onReady = opts && typeof opts.onReady === 'function' ? opts.onReady : null;
+    S.via = opts && opts.via === 'watch' ? 'watch' : null;
     if (mode === 'card' && !gid) mode = 'auto';
     S.mode = mode; S.golfer = gid || null; S.files = []; S.club = null; S.choice = {}; S.week = null; S.weekTouched = false; S.sessions = [];
     msg(null);
@@ -673,6 +674,7 @@
         const sid = WB.newId('s');
         const rawOk = await saveRaw(j.gid, sid, j.s, j.raws, now);
         const doc = docFor(j, now, rawOk);
+        if (S.via) doc.via = S.via;
         if (JSON.stringify(doc).length > 240000) failed++;
         else if (await saveOne('golfers/' + j.gid + '/sessions/' + sid, doc)) { ok++; counts[j.gid] = (counts[j.gid] || 0) + 1; } else failed++;
       }
@@ -697,7 +699,7 @@
     refresh();
     return {ok, attached, failed, counts};
   }
-  function clear() { if (S.busy) return; S.files = []; S.sessions = []; S.choice = {}; S.week = null; S.club = null; S.onReady = null; msg(null); refresh(); }
+  function clear() { if (S.busy) return; S.files = []; S.sessions = []; S.choice = {}; S.week = null; S.club = null; S.onReady = null; S.via = null; msg(null); refresh(); }
 
   WB.csv = {parse, standardize, toNum, normHeader, clubRatio, split2, start, startText, startFolder, folderFiles, save, plan, clear, golferName, state: S};
 

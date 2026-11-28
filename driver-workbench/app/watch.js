@@ -58,7 +58,7 @@
       let settled = false;
       const finish = () => { if (!settled) { settled = true; resolve(); } };
       const names = list.map((x) => x.f.name).join(', ');
-      const started = WB.csv.start('auto', null, list.map((x) => x.file), {onReady: async () => {
+      const started = WB.csv.start('auto', null, list.map((x) => x.file), {via: 'watch', onReady: async () => {
         try {
           const I = WB.csv.state, n = I.sessions.length, dups = I.sessions.filter((s) => s.dup && !s.attachTo).length;
           const r = await WB.csv.save();
