@@ -516,6 +516,37 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   [...rl2().querySelectorAll('button')].find((b) => b.textContent === 'Mark the round complete').click();
   await sleep(300);
   check(M.docs.get(lk).live === false && !!M.docs.get(lk).completed_at && rl2().textContent.includes('good par save') && w.WB.roundPatterns(w.WB.golfer(), 'Tournament').rounds.some((r) => r.course === 'Live Links'), 'marking it complete shows the notes and adds it to the patterns');
+  // Per-hole journal (b48): the hole template, hole notes under the round and in the filterable list, issue costs.
+  const hf = doc.getElementById('round-form');
+  hf.elements.kind.value = 'Practice round'; hf.elements.kind.dispatchEvent(new w.Event('change'));
+  hf.elements.course.value = 'Note Links';
+  doc.getElementById('round-hnotes').open = true;
+  const chip = (box, t) => [...doc.getElementById(box).querySelectorAll('button')].find((b) => b.textContent === t);
+  chip('hn-issues', 'Tee shot').click(); chip('hn-tempo', 'Rushed').click(); chip('hn-mood', 'Frustrated').click();
+  const spk = doc.getElementById('hn-speaker'); spk.value = 'Caddie'; spk.dispatchEvent(new w.Event('change'));
+  const hnote = doc.getElementById('round-hnote'); hnote.value = 'Pushed the drive into the trees.'; hnote.dispatchEvent(new w.Event('input', {bubbles: true}));
+  const hwell = doc.getElementById('hn-well'); hwell.value = 'Good recovery.'; hwell.dispatchEvent(new w.Event('input', {bubbles: true}));
+  doc.getElementById('hn-next').click();
+  const hpar = doc.getElementById('hn-par'); hpar.value = '4'; hpar.dispatchEvent(new w.Event('change'));
+  const hsc = doc.getElementById('hn-score'); hsc.value = '6'; hsc.dispatchEvent(new w.Event('input', {bubbles: true}));
+  chip('hn-issues', 'Putting').click();
+  hnote.value = 'Three-putt from 30 feet.'; hnote.dispatchEvent(new w.Event('input', {bubbles: true}));
+  const onHole2 = doc.getElementById('hn-title').textContent === 'Hole 2 · par 4' && chip('hn-issues', 'Putting').classList.contains('on') && !chip('hn-issues', 'Tee shot').classList.contains('on');
+  const beforeN = new Set(roundKeys());
+  hf.requestSubmit();
+  await sleep(300);
+  const nk = roundKeys().find((k) => !beforeN.has(k)), nd = nk && M.docs.get(nk), h1 = nd && nd.holes.find((h) => h.hole === 1), h2 = nd && nd.holes.find((h) => h.hole === 2);
+  check(onHole2 && h1 && h1.issues.join() === 'Tee shot' && h1.tempo === 'Rushed' && h1.mood === 'Frustrated' && h1.speaker === 'Caddie' && h1.note === 'Pushed the drive into the trees.' && h1.well === 'Good recovery.' && h2 && h2.par === 4 && h2.score === 6 && h2.issues.join() === 'Putting', 'the hole template saves issues, tempo, mood, speaker and notes per hole');
+  check(rl2().textContent.includes('Pushed the drive into the trees. (Caddie)') && rl2().textContent.includes('Went well: Good recovery.'), 'hole notes show under the round');
+  const hnBox = doc.querySelector('[data-draw="holenotes"]');
+  const allNotes = hnBox.querySelectorAll('.wb-hn-item').length;
+  [...hnBox.querySelectorAll('.wb-hn-chips button')].find((b) => b.textContent === 'Putting').click();
+  await sleep(100);
+  check(allNotes >= 2 && hnBox.querySelectorAll('.wb-hn-item').length === 1 && hnBox.textContent.includes('Three-putt from 30 feet.'), 'the hole notes list filters by what went wrong');
+  for (const [i, dte] of [['p1', '2026-11-01'], ['p2', '2026-11-08'], ['p3', '2026-11-15']]) await M.db.doc('golfers/b/rounds/' + i).set({schema: 1, date: dte, course: 'Pen Links', kind: 'Practice round', holes_played: 18, ratings: {}, what: '', work_on: '', card: null, holes: [{hole: 1, par: 4, score: 6, putts: 2, fairway: false, green: false, issues: ['Penalty']}, {hole: 2, par: 4, score: 4, putts: 2, fairway: true, green: true}]});
+  await sleep(300);
+  const fin = w.WB.roundFinding(w.WB.golfer());
+  check(fin && /^Penalty costs the most: \+2\.0 strokes a hole across 3 rounds$/.test(fin.title) && doc.querySelector('[data-draw="patterns"]').textContent.includes('What the issues cost'), 'a recurring issue becomes the Round journal headline');
   // Ask bar: the ten questions and variants are read, answered from the views' numbers, and open their view.
   const AP = (q) => { const x = w.WB.askParse(q); return [x.intent, x.club || '', x.len || ''].join('|'); };
   const want = [['How far am I from 260?', 'far||'], ['When will I reach 260?', 'when||'], ['What changed with the driver this week?', 'changed|dr|'], ['Why do my drives miss?', 'miss|dr|'], ['What should we practice next?', 'practice||'],

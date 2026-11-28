@@ -56,6 +56,17 @@
     add('Back nine', H.filter((h) => h.hole >= 10));
     return out;
   }
+  /* What each issue tag on a hole costs (b48): its holes' average over par and how many rounds it shows up in. Holes
+     with a rushed tempo count as "Rushed tempo". */
+  function issueCost(rounds) {
+    const by = new Map();
+    rounds.forEach((r) => holesOf(r).forEach((h) => {
+      const tags = [...new Set((Array.isArray(h.issues) ? h.issues.filter((t) => typeof t === 'string') : []).concat(h.tempo === 'Rushed' ? ['Rushed tempo'] : []))];
+      tags.forEach((t) => { const g = by.get(t) || {issue: t, v: [], rounds: new Set()}; g.v.push(h.score - h.par); g.rounds.add(r.id); by.set(t, g); });
+    }));
+    return [...by.values()].map((g) => ({issue: g.issue, n: g.v.length, avg: avg(g.v), r: g.rounds.size})).sort((a, b) => b.avg - a.avg || b.n - a.n);
+  }
+  WB.issueCost = (g) => { const rs = roundsOf(g); return rs === null ? null : issueCost(rs); };
   /* Holes on courses played two or more times, by average over par. */
   function costly(rounds) {
     const by = new Map();
@@ -127,6 +138,8 @@
     if (rounds === null) return null;
     if (!rounds.length) return {title: 'No rounds in this date range yet', sub: 'Save a round below, with hole-by-hole scores where you can, or import notes from a phone.'};
     const withHoles = rounds.filter((r) => holesOf(r).length);
+    const ic = issueCost(rounds).filter((x) => x.r >= 3 && x.avg > 0.3)[0];
+    if (ic) return {title: `${ic.issue} costs the most: ${sg1(ic.avg)} strokes a hole across ${ic.r} rounds`, sub: `${ic.n} holes tagged ${ic.issue.toLowerCase()} average ${sg1(ic.avg)} against par. Tag what went wrong on each hole in the round form to keep this current.`};
     const ty = byType(rounds).filter((t) => /^Par/.test(t.label) && t.n >= 9).sort((a, b) => b.v - a.v);
     if (ty.length >= 2 && ty[0].v - ty[ty.length - 1].v >= 0.2) return {title: `${ty[0].label} cost the most: ${sg1(ty[0].v)} strokes a hole across ${withHoles.length} round${withHoles.length === 1 ? '' : 's'}`, sub: `${ty[ty.length - 1].label} score best at ${sg1(ty[ty.length - 1].v)} a hole. Issue tags per hole will show which part of the game costs the strokes.`};
     const rr = ratings(rounds).filter((a) => isNum(a.recent)).sort((a, b) => a.recent - b.recent);
@@ -155,6 +168,17 @@
       grid.append(c);
     });
     box.append(grid);
+
+    const ic = issueCost(rounds);
+    if (ic.length) {
+      box.append(el('h3', 'wb-pat-h', 'What the issues cost'));
+      box.append(el('p', 'wb-sub', 'Holes tagged with what went wrong, with their average against par. An issue counts as recurring at 3 rounds and more than 0.3 strokes a hole.'));
+      const t = el('table', 'wb-table wb-pat-t'), hr = t.createTHead().insertRow();
+      ['Issue', 'Holes', 'Rounds', 'To par a hole'].forEach((x, k) => { const th = el('th', k ? '' : 'wb-l', x); th.scope = 'col'; hr.append(th); });
+      const tb = t.createTBody();
+      ic.forEach((x) => { const tr = tb.insertRow(); const th = el('th', 'wb-l', x.issue + (x.r >= 3 && x.avg > 0.3 ? ' (recurring)' : '')); th.scope = 'row'; tr.append(th); tr.insertCell().textContent = String(x.n); tr.insertCell().textContent = String(x.r); tr.insertCell().textContent = sg1(x.avg); });
+      scroll(box, t);
+    }
 
     if (types.length) {
       box.append(el('h3', 'wb-pat-h', 'Scoring by hole'));

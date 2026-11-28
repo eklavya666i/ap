@@ -271,6 +271,23 @@
 <img id="round-thumb" class="wb-round-thumb" alt="Scorecard photo" hidden>
 <div class="wb-actions"><button type="button" id="round-holes-add" class="wb-btn">Enter hole by hole</button></div>
 <div id="round-holes"></div>
+<details class="wb-hnotes" id="round-hnotes">
+<summary>Hole notes: issues, tempo, mood and what happened, hole by hole</summary>
+<div class="wb-hn-nav"><button type="button" class="wb-btn wb-btn-sm" id="hn-prev">Previous hole</button><b id="hn-title">Hole 1</b><button type="button" class="wb-btn wb-btn-sm" id="hn-next">Next hole</button></div>
+<div class="wb-fields wb-hn-fields">
+<label>Par<select id="hn-par"><option value="">–</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label>Score<input id="hn-score" type="number" min="1" max="15" inputmode="numeric"></label>
+<label>Who is speaking<select id="hn-speaker"></select></label>
+</div>
+<p class="wb-hn-l" id="hn-issues-l">What went wrong</p><div class="wb-hn-chips" id="hn-issues" role="group" aria-labelledby="hn-issues-l"></div>
+<p class="wb-hn-l" id="hn-tempo-l">Tempo</p><div class="wb-hn-chips" id="hn-tempo" role="group" aria-labelledby="hn-tempo-l"></div>
+<p class="wb-hn-l" id="hn-mood-l">Mood and energy</p><div class="wb-hn-chips" id="hn-mood" role="group" aria-labelledby="hn-mood-l"></div>
+<label class="wb-round-text" for="round-hnote">Note</label>
+<div class="wb-round-dict"><textarea id="round-hnote" rows="3" maxlength="1000" placeholder="Tee shot intent and result, approach, short game, putts"></textarea><button type="button" class="wb-btn round-mic" data-for="round-hnote" aria-pressed="false" hidden>Speak</button></div>
+<label class="wb-round-text" for="hn-well">Went well</label>
+<input id="hn-well" type="text" maxlength="200" class="wb-hn-well">
+<p class="wb-sub" id="hn-sub">Hole notes are saved with the round.</p>
+</details>
 <div class="wb-actions"><button type="submit" id="round-save" class="wb-btn wb-btn-main">Save round</button><button type="button" id="round-cancel" class="wb-btn" hidden>Cancel edit</button><span class="wb-msg" id="round-msg" hidden></span></div>
 </form>
 <div class="wb-actions wb-write"><label class="wb-btn" for="round-import">Import notes from a phone</label><input id="round-import" type="file" accept=".json,application/json" class="wb-vh"></div>
@@ -278,6 +295,11 @@
 <div data-draw="rounds"></div>
 </section>
 
+<section id="holenotes" data-only="analysis" data-view="rounds">
+<h2>Hole notes</h2>
+<p class="wb-lede">Every hole note from the rounds in the date range, newest first. Filter by what went wrong, course, kind of round or hole.</p>
+<div data-draw="holenotes"></div>
+</section>
 <section id="patterns" data-only="analysis" data-view="rounds">
 <h2>What’s working and what isn’t</h2>
 <p class="wb-note">Patterns across <b data-draw="gname">—</b>’s rounds, from hole-by-hole scores where they were entered and the 1–5 ratings; range or lesson entries are left out. The date range above applies.</p>

@@ -9,6 +9,10 @@
   const $ = (id) => document.getElementById(id);
   const RATINGS = [['driving', 'Driving'], ['approach', 'Approach'], ['short', 'Short game'], ['putting', 'Putting'], ['mental', 'Mental game']];
   const KINDS = ['Tournament', 'Practice round', 'Casual round', 'Range or lesson'];
+  /* Per-hole journal (b48): what went wrong, tempo, mood and energy, who is speaking, a note and what went well. */
+  const ISSUES = ['Tee shot', 'Approach', 'Short game', 'Putting', 'Penalty', 'Decision'], TEMPOS = ['Rushed', 'Smooth', 'Slow'], MOODS = ['Confident', 'Calm', 'Nervous', 'Frustrated', 'Tired'];
+  WB.HOLE_ISSUES = ISSUES.slice();
+  const hasNote = (h) => !!(h && (h.note || h.well || (Array.isArray(h.issues) && h.issues.length) || h.tempo || h.mood));
   const caps = {dictation: null, assets: null, sample: null, images: false};
   let editing = null;   // {gid, id, created_at} while a saved round is in the form
   let photo = null;     // {id, blob?} of the scorecard photo in the form
@@ -54,7 +58,7 @@
     d.onPartial(({text}) => { live.textContent = text || ''; live.hidden = !text; });
     d.onFinal(({text}) => {
       const t = String(text || '').trim();
-      if (target && t) target.value = (target.value.trim() ? target.value.trim() + ' ' : '') + t;
+      if (target && t) { target.value = (target.value.trim() ? target.value.trim() + ' ' : '') + t; target.dispatchEvent(new Event('input', {bubbles: true})); }
       live.textContent = ''; live.hidden = true;
     });
     d.onState(({state}) => { label(state); if (state !== 'listening') live.hidden = true; });
@@ -118,7 +122,15 @@
       const hole = intIn(h.hole, 1, 27);
       if (hole === null || seen.has(hole)) return;
       seen.add(hole);
-      hs.push({hole, par: intIn(h.par, 3, 6), score: intIn(h.score, 1, 15), putts: intIn(h.putts, 0, 9), fairway: yesNo(h.fairway), green: yesNo(h.green)});
+      const txt = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : ''), o2 = {hole, par: intIn(h.par, 3, 6), score: intIn(h.score, 1, 15), putts: intIn(h.putts, 0, 9), fairway: yesNo(h.fairway), green: yesNo(h.green)};
+      const tags = Array.isArray(h.issues) ? [...new Set(h.issues.filter((t) => typeof t === 'string' && t.trim()).map((t) => t.trim().slice(0, 30)))].slice(0, 10) : [];
+      if (txt(h.note, 1000)) o2.note = txt(h.note, 1000);
+      if (txt(h.well, 200)) o2.well = txt(h.well, 200);
+      if (tags.length) o2.issues = tags;
+      if (TEMPOS.includes(h.tempo)) o2.tempo = h.tempo;
+      if (MOODS.includes(h.mood)) o2.mood = h.mood;
+      if (txt(h.speaker, 40)) o2.speaker = txt(h.speaker, 40);
+      hs.push(o2);
     });
     hs.sort((a, b) => a.hole - b.hole);
     return {holes: hs, course: typeof o.course === 'string' ? o.course.trim().slice(0, 80) : '', note: typeof o.note === 'string' ? o.note.trim().slice(0, 300) : ''};
@@ -204,12 +216,13 @@
     row.textContent = '';
     ['Total', '', s.score === null ? '' : s.score + (s.toPar === null ? '' : ' (' + (s.toPar > 0 ? '+' : '') + s.toPar + ')'), s.putts === null ? '' : s.putts,
       s.fwOf ? s.fw + '/' + s.fwOf : '', s.girOf ? s.gir + '/' + s.girOf : ''].forEach((v) => { const td = row.insertCell(); td.textContent = v; });
-    if (s.all && !form.elements.score.value) form.elements.score.value = s.score;
+    if (s.all && holes.filter((h) => h.score !== null).length >= (form.elements.holes.value === '9' ? 9 : 18) && !form.elements.score.value) form.elements.score.value = s.score;
+    syncHoleNums();
   }
   $('round-holes-add').addEventListener('click', () => {
-    if (holes.length) return;
-    const n = form.elements.holes.value === '9' ? 9 : 18;
-    holes = Array.from({length: n}, (_, i) => ({hole: i + 1, par: null, score: null, putts: null, fairway: null, green: null}));
+    const n = form.elements.holes.value === '9' ? 9 : 18, have = new Set(holes.map((h) => h.hole));
+    for (let i = 1; i <= n; i++) if (!have.has(i)) holes.push({hole: i, par: null, score: null, putts: null, fairway: null, green: null});
+    holes.sort((a, b) => a.hole - b.hole);
     drawHoles();
   });
 
@@ -276,6 +289,7 @@
     editing = d.editing || null; photo = d.photo && typeof d.photo.id === 'string' ? {id: d.photo.id} : null;
     holes = Array.isArray(d.holesList) ? cleanCard({holes: d.holesList}).holes : [];
     drawHoles(); showPhoto();
+    fillHole();
     if (editing) { $('round-save').textContent = editing.live ? 'Add to the round' : 'Update round'; $('round-cancel').hidden = false; }
     syncLive();
     say('Draft restored from this device.', true);
@@ -304,7 +318,9 @@
     drawHoles(); showPhoto();
     $('round-save').textContent = 'Save round';
     $('round-cancel').hidden = true;
+    hn = 1;
     syncLive();
+    fillHole();
   }
   /* Tournament mode (b33): a tournament round in progress is record only. The checkbox shows for tournaments; while a
      saved round is live, editing adds notes without showing the earlier ones. */
@@ -322,9 +338,10 @@
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { say('Add the date.', false); return null; }
     const ratings = {};
     RATINGS.forEach(([k]) => { const v = intIn(f['r_' + k].value, 1, 5); if (v !== null) ratings[k] = v; });
-    const hs = holes.filter((h) => h.score !== null || h.par !== null || h.putts !== null || h.fairway !== null || h.green !== null);
+    let hs = holes.filter((h) => h.score !== null || h.par !== null || h.putts !== null || h.fairway !== null || h.green !== null || hasNote(h));
     const now = new Date().toISOString(), kind = KINDS.includes(f.kind.value) ? f.kind.value : KINDS[1];
     const live = kind === 'Tournament' && !!(f.live && f.live.checked), orig = editing && editing.orig && typeof editing.orig === 'object' ? editing.orig : {};
+    if (editing && editing.live) hs = mergeHoles(Array.isArray(orig.holes) ? cleanCard({holes: orig.holes}).holes : [], hs);
     const what = editing && editing.live ? join(orig.what, f.what.value) : f.what.value.trim(), work = editing && editing.live ? join(orig.work_on, f.workon.value) : f.workon.value.trim();
     const body = Object.assign({}, orig, {schema: 1, date, course: f.course.value.trim().slice(0, 80), kind,
       holes_played: f.holes.value === '9' ? 9 : 18, score: intIn(f.score.value, 18, 200), ratings,
@@ -374,12 +391,134 @@
     if (f.live) f.live.checked = d.live === true;
     photo = d.card && typeof d.card.asset === 'string' ? {id: d.card.asset} : null;
     holes = Array.isArray(d.holes) ? cleanCard({holes: d.holes}).holes : [];
+    if (d.live === true) holes = holes.map((h) => ({hole: h.hole, par: h.par, score: h.score, putts: h.putts, fairway: h.fairway, green: h.green}));
+    hn = 1;
     drawHoles(); showPhoto();
     $('round-save').textContent = d.live === true ? 'Add to the round' : 'Update round';
     $('round-cancel').hidden = false;
     syncLive();
     form.scrollIntoView({behavior: 'smooth', block: 'start'});
   }
+
+  /* The hole notes template in the form (b48): one hole at a time, for the phone. */
+  let hn = 1;
+  const hnMax = () => (form.elements.holes.value === '9' ? 9 : 18);
+  function holeAt(n, make) {
+    let h = holes.find((x) => x.hole === n);
+    if (!h && make) { h = {hole: n, par: null, score: null, putts: null, fairway: null, green: null}; holes.push(h); holes.sort((a, b) => a.hole - b.hole); }
+    return h || null;
+  }
+  function chipRow(box, list, multi, get, set) {
+    box.replaceChildren();
+    list.forEach((t) => {
+      const b = document.createElement('button'), on = get().includes(t);
+      b.type = 'button'; b.className = 'wb-chipbtn' + (on ? ' on' : ''); b.textContent = t; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.addEventListener('click', () => {
+        const cur = get();
+        set(multi ? (cur.includes(t) ? cur.filter((x) => x !== t) : cur.concat([t])) : (cur.includes(t) ? [] : [t]));
+        fillHole(); keepDraft();
+        const again = [...box.children].find((x) => x.textContent === t);
+        if (again) again.focus();
+      });
+      box.append(b);
+    });
+  }
+  function syncHoleNums() {
+    if (!$('round-hnotes')) return;
+    const h = holeAt(hn, false) || {}, a = document.activeElement;
+    if (a !== $('hn-par')) $('hn-par').value = h.par ? String(h.par) : '';
+    if (a !== $('hn-score')) $('hn-score').value = h.score === null || h.score === undefined ? '' : h.score;
+    $('hn-title').textContent = 'Hole ' + hn + (h.par ? ' · par ' + h.par : '');
+  }
+  function fillHole() {
+    if (!$('round-hnotes')) return;
+    hn = Math.max(1, Math.min(hnMax(), hn));
+    const h = holeAt(hn, false) || {}, g = WB.golfer(), sp = $('hn-speaker');
+    const opts = [g ? g.name : 'Golfer', 'Caddie', 'Coach'];
+    if (h.speaker && !opts.includes(h.speaker)) opts.push(h.speaker);
+    sp.replaceChildren(...[''].concat(opts).map((o) => { const e = document.createElement('option'); e.value = o; e.textContent = o || '–'; return e; }));
+    sp.value = h.speaker || '';
+    const keyed = (k) => () => { const x = holeAt(hn, false); return x && x[k] ? [x[k]] : []; };
+    const setOne = (k) => (v) => { const x = holeAt(hn, true); if (v.length) x[k] = v[0]; else delete x[k]; };
+    chipRow($('hn-issues'), ISSUES, true, () => (holeAt(hn, false) || {}).issues || [], (v) => { const x = holeAt(hn, true); if (v.length) x.issues = v; else delete x.issues; });
+    chipRow($('hn-tempo'), TEMPOS, false, keyed('tempo'), setOne('tempo'));
+    chipRow($('hn-mood'), MOODS, false, keyed('mood'), setOne('mood'));
+    $('round-hnote').value = h.note || '';
+    $('hn-well').value = h.well || '';
+    $('hn-prev').disabled = hn <= 1; $('hn-next').disabled = hn >= hnMax();
+    $('hn-sub').textContent = editing && editing.live ? 'Record only: notes saved earlier in this round stay hidden; what you add is kept with them.' : 'Hole notes are saved with the round.';
+    syncHoleNums();
+  }
+  /* A live round's earlier hole notes are merged with what was added, never shown in the form. */
+  function mergeHoles(a, b) {
+    const by = new Map(a.map((h) => [h.hole, h]));
+    b.forEach((h) => {
+      const o = by.get(h.hole) || {};
+      const m = Object.assign({}, o, {hole: h.hole, par: h.par, score: h.score, putts: h.putts, fairway: h.fairway, green: h.green});
+      const note = join(o.note, h.note), well = [o.well, h.well].filter(Boolean).join('; '), iss = [...new Set([].concat(o.issues || [], h.issues || []))];
+      if (note) m.note = note.slice(0, 1000); if (well) m.well = well.slice(0, 200); if (iss.length) m.issues = iss;
+      ['tempo', 'mood', 'speaker'].forEach((k) => { if (h[k]) m[k] = h[k]; });
+      by.set(h.hole, m);
+    });
+    return [...by.values()].sort((x, y) => x.hole - y.hole);
+  }
+  if ($('round-hnotes')) {
+    const upd = (k, v) => { const x = holeAt(hn, true); if (v) x[k] = v; else delete x[k]; keepDraft(); };
+    $('hn-par').addEventListener('change', () => { holeAt(hn, true).par = intIn($('hn-par').value, 3, 6); drawHoles(); keepDraft(); });
+    $('hn-score').addEventListener('input', () => { holeAt(hn, true).score = intIn($('hn-score').value, 1, 15); drawHoles(); keepDraft(); });
+    $('hn-speaker').addEventListener('change', () => upd('speaker', $('hn-speaker').value.slice(0, 40)));
+    $('round-hnote').addEventListener('input', () => upd('note', $('round-hnote').value.slice(0, 1000)));
+    $('hn-well').addEventListener('input', () => upd('well', $('hn-well').value.slice(0, 200)));
+    $('hn-prev').addEventListener('click', () => { hn--; fillHole(); });
+    $('hn-next').addEventListener('click', () => { hn++; fillHole(); });
+    form.elements.holes.addEventListener('change', fillHole);
+  }
+  /* One hole note: hole, par and score coloured by result, what went wrong, tempo, mood, the note, who said it. */
+  function noteItem(h, d) {
+    const li = el('li', 'wb-hn-item'), head = el('p', 'wb-hn-h');
+    if (d) head.append(el('span', 'wb-hn-where', [d.date, d.kind, d.course].filter(Boolean).join(' · ') + ' · '));
+    head.append(el('b', '', 'Hole ' + h.hole));
+    if (h.par) head.append(el('span', 'wb-sub', ' · par ' + h.par));
+    if (h.score !== null && h.score !== undefined) { const dv = h.par ? h.score - h.par : null; head.append(' ', el('span', 'wb-sc ' + (dv === null ? '' : dv <= -1 ? 'sc-b' : dv === 0 ? 'sc-p' : dv === 1 ? 'sc-o' : 'sc-d'), String(h.score))); }
+    li.append(head);
+    const tags = [].concat(h.issues || [], h.tempo ? [h.tempo + ' tempo'] : [], h.mood ? [h.mood] : []);
+    if (tags.length) { const p = el('p', 'wb-round-ratings'); tags.forEach((t, i) => p.append(el('span', 'wb-chip ' + (i < (h.issues || []).length ? 'warn' : 'none'), t))); li.append(p); }
+    if (h.note) li.append(el('p', '', h.note + (h.speaker ? ' (' + h.speaker + ')' : '')));
+    if (h.well) li.append(el('p', 'wb-note', 'Went well: ' + h.well));
+    return li;
+  }
+  const HF = {issue: [], course: '', kind: '', hole: ''};
+  dash.draw('holenotes', (box) => {
+    box.replaceChildren();
+    const g = WB.golfer();
+    if (!g) return;
+    const rs = WB.roundsFor(g.id);
+    if (rs === null) { box.append(el('p', 'wb-note', 'Loading rounds…')); return; }
+    const n = Number(dash.params().range), cut = n > 0 ? new Date(Date.now() - n * 7 * 864e5).toISOString().slice(0, 10) : '';
+    const rounds = rs.map((r) => Object.assign({id: r.id}, r.data || {})).filter((d) => d.live !== true && /^\d{4}-\d{2}-\d{2}$/.test(d.date || '') && d.date >= cut);
+    const all = [];
+    rounds.forEach((d) => cleanCard({holes: d.holes}).holes.filter(hasNote).forEach((h) => all.push({d, h})));
+    if (!all.length) { box.append(el('p', 'wb-note', `No hole notes for ${g.name} in this date range yet. Add them under Hole notes in the round form.`)); return; }
+    const bar = el('div', 'wb-hn-filters');
+    const found = [...new Set(all.flatMap(({h}) => h.issues || []))], list = ISSUES.filter((t) => found.includes(t)).concat(found.filter((t) => !ISSUES.includes(t)));
+    const chips = el('div', 'wb-hn-chips');
+    chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Filter by what went wrong');
+    list.forEach((t) => { const on = HF.issue.includes(t), b = el('button', 'wb-chipbtn' + (on ? ' on' : ''), t); b.type = 'button'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.addEventListener('click', () => { HF.issue = on ? HF.issue.filter((x) => x !== t) : HF.issue.concat([t]); dash.redraw('holenotes'); }); chips.append(b); });
+    const sel = (label, key, opts) => { const l = el('label', '', label), s2 = el('select'); [['', 'All']].concat(opts.map((o) => [String(o), String(o)])).forEach(([v, t]) => { const o = el('option', '', t); o.value = v; s2.append(o); }); s2.value = HF[key]; s2.addEventListener('change', () => { HF[key] = s2.value; dash.redraw('holenotes'); }); l.append(s2); return l; };
+    const courses = [...new Set(rounds.map((d) => d.course).filter(Boolean))].sort(), kinds = KINDS.filter((k) => rounds.some((d) => d.kind === k));
+    const holesN = [...new Set(all.map(({h}) => h.hole))].sort((a, b) => a - b);
+    bar.append(chips);
+    const row = el('div', 'wb-hn-sels');
+    row.append(sel('Course', 'course', courses), sel('Kind', 'kind', kinds), sel('Hole', 'hole', holesN));
+    bar.append(row);
+    box.append(bar);
+    const shown = all.filter(({d, h}) => (!HF.issue.length || (h.issues || []).some((t) => HF.issue.includes(t))) && (!HF.course || d.course === HF.course) && (!HF.kind || d.kind === HF.kind) && (!HF.hole || h.hole === Number(HF.hole)))
+      .sort((a, b) => b.d.date.localeCompare(a.d.date) || a.h.hole - b.h.hole);
+    box.append(el('p', 'wb-sub', `${shown.length} of ${all.length} hole note${all.length === 1 ? '' : 's'}${shown.length > 200 ? '; the newest 200 are shown' : ''}.`));
+    const ul = el('ul', 'wb-hn-list');
+    shown.slice(0, 200).forEach(({d, h}) => ul.append(noteItem(h, d)));
+    box.append(ul);
+  });
 
   /* The list of rounds for the golfer picked at the top. */
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
@@ -417,6 +556,8 @@
     if (chips.childNodes.length) li.append(chips);
     if (typeof d.what === 'string' && d.what) li.append(el('p', '', d.what.slice(0, 4000)));
     if (typeof d.work_on === 'string' && d.work_on) li.append(el('p', 'wb-note', 'Work on: ' + d.work_on.slice(0, 2000)));
+    const hnotes = (Array.isArray(d.holes) ? cleanCard({holes: d.holes}).holes : []).filter(hasNote);
+    if (hnotes.length) { const ul = el('ul', 'wb-hn-list wb-hn-in'); hnotes.forEach((h) => ul.append(noteItem(h, null))); li.append(ul); }
     if (d.card && typeof d.card.asset === 'string' && /^[A-Za-z0-9_-]+$/.test(d.card.asset)) {
       const a = el('a'); a.href = '/_blob/' + d.card.asset; a.target = '_blank'; a.rel = 'noopener';
       const img = el('img', 'wb-round-thumb'); img.src = a.href; img.alt = 'Scorecard photo, ' + (d.date || ''); img.loading = 'lazy';

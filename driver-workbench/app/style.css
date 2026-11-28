@@ -687,3 +687,28 @@ table.ph-stack2 tr>:first-child,table.ph-stack2 td.wb-wrap,table.ph-stack2 td.wb
 .wb-round-live{border-color:#6b5426}
 .wb-live-banner{margin:0 0 12px}
 html[data-sun=on] .wb-round-live{border-color:#d9b46a}
+/* Per-hole round journal (b48): the hole template in the form, hole notes, score colours */
+.wb-hnotes{margin:14px 0 4px;border:1px solid var(--color-border-line);border-radius:14px;padding:12px 14px}
+.wb-hnotes>summary{cursor:pointer;font-weight:700;min-height:28px}
+.wb-hn-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 8px}
+.wb-hn-nav b{font-size:17px}
+.wb-hn-fields{margin:0 0 6px}
+.wb-hn-l{margin:10px 0 6px;font-size:13px;font-weight:600;color:var(--cds-text-secondary)}
+.wb-hn-chips{display:flex;flex-wrap:wrap;gap:8px}
+.wb-hn-well{width:100%}
+.wb-hn-list{list-style:none;margin:10px 0 0;padding:0}
+.wb-hn-item{padding:10px 0;border-top:1px solid var(--color-border-line)}
+.wb-hn-item p{margin:4px 0 0}
+.wb-hn-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px}
+.wb-hn-where{color:var(--cds-text-secondary);font-size:13px}
+.wb-hn-in{margin-top:12px}
+.wb-hn-filters{display:grid;gap:10px;margin:0 0 6px}
+.wb-hn-sels{display:flex;flex-wrap:wrap;gap:10px}
+.wb-hn-sels label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--cds-text-secondary)}
+.wb-sc{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:13px;font-weight:800;font-variant-numeric:tabular-nums;border:1px solid var(--ph-line2)}
+.wb-sc.sc-b{background:#1f6f43;border-color:#1f6f43;color:#fff}
+.wb-sc.sc-p{background:transparent}
+.wb-sc.sc-o{background:#3a3020;border-color:#7a5a1e;color:#fbb315}
+.wb-sc.sc-d{background:#4a1f1f;border-color:#a33;color:#ff8080}
+html[data-sun=on] .wb-sc.sc-o{background:#fff4dc;color:#9a6400}
+html[data-sun=on] .wb-sc.sc-d{background:#ffe3e3;color:#b42323}
