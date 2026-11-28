@@ -644,6 +644,12 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   // Transcripts split by size as well as length, so wide characters stay under the db's limit a document.
   const zHindi = 'नमस्ते गोल्फ़ '.repeat(9000), zSplit = w.WB.coachSplit(zHindi), zAscii = w.WB.coachSplit('a'.repeat(200000));
   check(zSplit.length === 2 && zSplit.join('') === zHindi && zSplit.every((p) => Buffer.byteLength(JSON.stringify(p)) <= 220000) && zAscii.length === 2 && zAscii[0].length === 180000, 'long transcripts split under the db’s size limit, wide characters included');
+  // A mental lesson shows the mental rating around it and the tournaments that followed, never one still in progress.
+  const rfB = w.WB.roundsFor;
+  w.WB.roundsFor = () => [{data: {date: '2026-11-10', kind: 'Practice round', ratings: {mental: 3}}}, {data: {date: '2026-11-26', kind: 'Tournament', course: 'Sahalee', score: 78, ratings: {mental: 4}, what: 'Stayed calm after the double on 7.'}}, {data: {date: '2026-11-27', kind: 'Tournament', live: true, what: 'hidden', ratings: {mental: 1}}}];
+  const zMe = w.WB.coachAround(w.WB.golfer(), {data: {area: 'Mental', date: '2026-11-24'}});
+  w.WB.roundsFor = rfB;
+  check(zMe && zMe.rows && zMe.rows[0][1] === 3 && zMe.rows[0][2] === 4 && zMe.tours.length === 1 && zMe.tours[0].what.startsWith('Stayed calm') && zMe.tours[0].score === 78, 'a mental lesson shows the mental rating before and after and the tournament rounds since, never one in progress');
   // A swing lesson shows the driver numbers two weeks either side of it.
   const csB = w.WB.clubShots, zmk = (date, club, ball, offline) => ({club, ball, offline, date});
   const zBefore = [10, 11, 12, 13, 14, 15].map((d, i) => zmk('2026-11-' + d, 90 + i * 0.1, 130, 10)), zAfter = [20, 21, 22, 23, 24, 25].map((d) => zmk('2026-11-' + d, 93, 134, 20));

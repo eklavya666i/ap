@@ -84,13 +84,16 @@
     }
     const rs = (WB.roundsFor(g.id) || []).map((r) => r.data || {}).filter((r) => r.live !== true && /^\d{4}-\d{2}-\d{2}$/.test(r.date || ''));
     const A = rs.filter((r) => win(r.date, -28, 0)), B = rs.filter((r) => win(r.date, 0, 29));
-    if (!A.length || !B.length) return {note: `Needs a round in the four weeks before and after; there ${A.length === 1 ? 'is' : 'are'} ${A.length} and ${B.length}.`};
+    /* After a mental lesson, the tournament rounds that followed it (complete ones only) with what happened. */
+    const tours = d.area !== 'Mental' ? [] : B.filter((r) => r.kind === 'Tournament').sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3)
+      .map((r) => ({date: r.date, course: str(r.course, 60), score: isNum(r.score) ? r.score : null, mental: r.ratings && isNum(r.ratings.mental) ? r.ratings.mental : null, what: str(r.what, 220)}));
+    if (!A.length || !B.length) return {note: `Needs a round in the four weeks before and after; there ${A.length === 1 ? 'is' : 'are'} ${A.length} and ${B.length}.`, tours};
     if (d.area === 'Putting') {
       const per18 = (list, f) => { let n = 0, holes = 0; list.forEach((r) => (Array.isArray(r.holes) ? r.holes : []).forEach((h) => { if (h && isNum(h.putts)) { n += f(h.putts); holes++; } })); return holes ? n / holes * 18 : null; };
       return {rows: [['Putts per 18', per18(A, (p) => p), per18(B, (p) => p), 1], ['Three-putts per 18', per18(A, (p) => (p >= 3 ? 1 : 0)), per18(B, (p) => (p >= 3 ? 1 : 0)), 1]], n: [A.length, B.length], span: '28 days', unit: 'rounds'};
     }
     const avg = (list) => { const v = list.map((r) => r.ratings && r.ratings.mental).filter(isNum); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
-    return {rows: [['Mental game rating (1–5)', avg(A), avg(B), 1]], n: [A.length, B.length], span: '28 days', unit: 'rounds'};
+    return {rows: [['Mental game rating (1–5)', avg(A), avg(B), 1]], n: [A.length, B.length], span: '28 days', unit: 'rounds', tours};
   }
   WB.coachAround = around;
 
@@ -139,6 +142,12 @@
         a.rows.forEach(([lab, b, c, k]) => { const tr = tb.insertRow(), th = el('th', 'wb-l', lab); th.scope = 'row'; tr.append(th); tr.insertCell().textContent = fx(b, k); tr.insertCell().textContent = fx(c, k); const r = isNum(b) && isNum(c) ? +(c - b).toFixed(k) : null; tr.insertCell().textContent = r === null ? '—' : r === 0 ? '0' : (r > 0 ? '+' : '−') + Math.abs(r).toFixed(k); });
         const w = el('div', 'wb-scroll'); w.append(t); li.append(w);
         li.append(el('p', 'wb-sub', `${a.span} either side of ${fmtDay(d.date)}: ${a.n[0]} and ${a.n[1]} ${a.unit}. A change this small can be noise.`));
+      }
+      if (a.tours && a.tours.length) {
+        li.append(el('h4', 'wb-lesson-h', 'Tournament rounds since'));
+        const ul = el('ul', 'wb-lesson-list');
+        a.tours.forEach((t) => ul.append(el('li', '', `${fmtDay(t.date)} · ${t.course || 'Tournament'}${t.score !== null ? ' · ' + t.score : ''}${t.mental !== null ? ` · mental ${t.mental}/5` : ''}${t.what ? ': ' + t.what + (t.what.length >= 220 ? '…' : '') : ''}`)));
+        li.append(ul);
       }
       const vs = VIEW[d.area] || [];
       if (vs.length) { const w = el('div', 'wb-actions'); vs.forEach((v) => w.append(button('Open ' + WB.viewName(v), () => WB.setView(v)))); li.append(w); }
