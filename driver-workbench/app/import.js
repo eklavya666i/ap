@@ -214,7 +214,8 @@
   }
 
   /* Best split of speeds into a slower and a faster group; a session is mixed when the groups sit well apart. */
-  function split2(vals) {
+  function split2(vals, near) {
+    near = near || NEAR;
     const v = vals.slice().sort((a, b) => a - b), n = v.length;
     if (n < 6) return null;
     let best = null;
@@ -224,12 +225,29 @@
       if (!best || ss < best.ss) best = {ss, ml, mh, nl: lo.length, nh: hi.length, t: (v[i - 1] + v[i]) / 2};
     }
     const sd = Math.sqrt(best.ss / Math.max(1, n - 2));
-    return best.mh - best.ml >= NEAR - 1 && best.mh - best.ml >= 2.5 * sd ? Object.assign(best, {sd}) : null;
+    return best.mh - best.ml >= near - 1 && best.mh - best.ml >= 2.5 * sd ? Object.assign(best, {sd}) : null;
   }
   function validClubSpeed(row, cols) {
     const ci = cols.indexOf('club_speed'), bi = cols.indexOf('ball_speed');
     const c = ci < 0 ? null : row[ci + 1], b = bi < 0 ? null : row[bi + 1];
     return typeof c === 'number' && c > 0 && (typeof b !== 'number' || (b / c >= WB.LIMITS.smash[0] && b / c <= WB.LIMITS.smash[1])) ? c : null;
+  }
+  /* Ball speed reads steadily where club speed jumps (a junior's club speed can read 68–93 mph on drives that all leave
+     at about 100 mph), so golfers are told apart by driver ball speed once each has one in Golfer settings. */
+  function validBallSpeed(row, cols) {
+    const bi = cols.indexOf('ball_speed'), b = bi < 0 ? null : row[bi + 1];
+    return typeof b === 'number' && b >= 30 && b <= 200 ? b : null;
+  }
+  function ballRatio(label) {
+    if (isDriver(label)) return 1;
+    const c = String(label || '').toLowerCase().replace(/[\s_-]+/g, ''), r = clubRatio(label);
+    if (!r || /^(pw|p|pitchingwedge|pitching|gw|aw|uw|gapwedge|approachwedge|sw|sandwedge|lw|lobwedge)$/.test(c) || /^\d{2}(°|deg)?$/.test(c)) return null;
+    const m = c.match(/^(\d)(?:i|iron)$/) || c.match(/^i(\d)$/), smash = m ? 1.38 - 0.012 * (Number(m[1]) - 3) : /h/.test(c) ? 1.42 : 1.46;
+    return r * smash / 1.48;
+  }
+  function ballProfiles() {
+    const prof = WB.golfers().map((g) => ({id: g.id, name: g.name, d: typeof g.ball === 'number' ? g.ball : null}));
+    return prof.length >= 2 && prof.every((p) => p.d !== null) ? prof : null;
   }
   function golferName(id) { const g = WB.golfers().find((x) => x.id === id); return g ? g.name : 'this golfer'; }
   function profiles(batchSpeeds) {
@@ -273,9 +291,10 @@
         rows.forEach((r) => clubs.set(r[0], (clubs.get(r[0]) || 0) + 1));
         const driver = driverOf(clubs);
         const dvals = rows.filter((r) => r[0] === driver).map((r) => validClubSpeed(r, st.cols)).filter((v) => v !== null);
+        const bvals = rows.filter((r) => r[0] === driver).map((r) => validBallSpeed(r, st.cols)).filter((v) => v !== null);
         const fp = WB.fp(date, rows, ['club'].concat(st.cols)), bk = WB.bodyKey(WB.speedPairs(rows, ['club'].concat(st.cols)));
         const s = {key: f.name + '|' + date, file: f.name, label: multi ? f.name + ' · ' + date : f.name, date, dateFrom: st.dates.some(Boolean) ? 'file' : fd.from,
-          cols: st.cols, rows, rawLines, head, units: st.units, assumed: st.assumed, dropped: idxAll.length - rows.length, clubs, driver, dvals, dspeed: median(dvals), fp, dup: saved.has(fp) || saved.has(bk) || seen.has(fp) || seen.has(bk)};
+          cols: st.cols, rows, rawLines, head, units: st.units, assumed: st.assumed, dropped: idxAll.length - rows.length, clubs, driver, dvals, dspeed: median(dvals), bvals, dball: median(bvals), fp, dup: saved.has(fp) || saved.has(bk) || seen.has(fp) || seen.has(bk)};
         const k = saved.get(fp) || saved.get(bk);
         s.attachTo = k && k.whole && !k.has_raw && !seen.has(fp) && !seen.has(bk) ? k : null;
         seen.add(fp); seen.add(bk);
@@ -290,11 +309,20 @@
     });
     const batch = [];
     out.forEach((s) => { if (s.mix && s.dvals.length >= 6) batch.push(s.mix.ml, s.mix.mh); else if (s.dspeed !== null) batch.push(s.dspeed); });
-    const prof = profiles(batch);
+    let prof = profiles(batch);
+    const bprof = ballProfiles(), cprof = prof;
+    if (bprof) { prof = bprof; out.forEach((s) => { s.mix = s.bvals.length >= 6 ? split2(s.bvals, 12) : null; }); }
     const known = prof.filter((p) => p.d !== null).length;
+    const byClub = (s, votes, pr) => s.rows.map((r) => { const cs = validClubSpeed(r, s.cols), ratio = clubRatio(r[0]); const o = cs !== null && ratio ? nearest(cs, ratio, pr) : null; if (o) votes[o] = (votes[o] || 0) + 1; return o; });
     out.forEach((s) => {
-      const votes = {};
-      s.owner = s.rows.map((r) => { const cs = validClubSpeed(r, s.cols), ratio = clubRatio(r[0]); const o = cs !== null && ratio ? nearest(cs, ratio, prof) : null; if (o) votes[o] = (votes[o] || 0) + 1; return o; });
+      let votes = {};
+      if (bprof) {
+        /* Woods, hybrids and irons by ball speed; wedges (often partial swings) follow the session's majority, and a
+           wedge-only session falls back to club speed, which the data audit asks about later. */
+        s.owner = s.rows.map((r) => { const b = validBallSpeed(r, s.cols), br = ballRatio(r[0]); const o = b !== null && br ? nearest(b, br, prof) : null; if (o) votes[o] = (votes[o] || 0) + 1; return o; });
+        if (!Object.keys(votes).length) { votes = {}; s.owner = byClub(s, votes, cprof); }
+        s.dspeed = s.dball;
+      } else s.owner = byClub(s, votes, prof);
       const tot = Object.values(votes).reduce((a, b) => a + b, 0);
       const top = Object.entries(votes).sort((a, b) => b[1] - a[1])[0];
       const share = top && tot ? top[1] / tot : 0;
@@ -307,7 +335,7 @@
         if (mixed) s.flag = 'Both golfers’ speeds in one session: split by speed.';
         else if (top && top[0] !== S.golfer && share >= 0.7 && s.dspeed !== null) {
           const pd = prof.find((p) => p.id === S.golfer);
-          if (!pd || pd.d === null || Math.abs(s.dspeed - pd.d) > NEAR) s.flag = `Driver speed ${s.dspeed.toFixed(1)} mph looks like ${golferName(top[0])}’s.`;
+          if (!pd || pd.d === null || Math.abs(s.dspeed - pd.d) > (bprof ? 12 : NEAR)) s.flag = `Driver ${bprof ? 'ball ' : ''}speed ${s.dspeed.toFixed(1)} mph looks like ${golferName(top[0])}’s.`;
         }
       } else {
         s.guess = mixed ? 'split' : top && share >= 0.6 ? top[0] : s.dspeed !== null ? nearest(s.dspeed, 1, prof) : null;

@@ -145,6 +145,21 @@
       }
     } else card.append(el('p', f ? 'wb-msg wb-badc' : 'wb-msg wb-good', f || 'Within the misread limits for this club; it counts in the analysis.'));
     if (s.nocs && s.nocs[k]) card.append(el('p', 'wb-note', `Club speed read ${s.nocs[k]} mph, above the ball speed: a misread, so this shot counts without club speed and smash.`));
+    /* Move one shot to the other golfer (b61): stored as a fix on the session, which can be undone here. */
+    if (!(s.fix && s.fix.to) && (!why || (s.home && s.owner && s.home !== s.owner))) {
+      const home = s.home || g.id, mv = el('div', 'wb-actions wb-write');
+      const put = async (b, fn) => { b.disabled = true; const cur = (WB.fixesFor(home) || {})[s.id] || {}, nx = JSON.parse(JSON.stringify(cur)); fn(nx); nx.schema = 1; nx.at = new Date().toISOString(); try { await WB.save(`golfers/${home}/fixes/${s.id}`, nx); } catch (e) { b.disabled = false; b.textContent = 'That wasn’t saved. Try again.'; } };
+      if (s.owner && s.owner !== home && !(s.fix && s.fix.to)) {
+        const b = el('button', 'wb-btn wb-btn-sm', `Give it back to ${WB.csv && WB.csv.golferName ? WB.csv.golferName(home) : home}`); b.type = 'button';
+        b.addEventListener('click', () => put(b, (nx) => { nx.give = Object.assign({}, nx.give); delete nx.give[k]; }));
+        mv.append(b);
+      } else if (!why) WB.golfers().filter((x) => x.id !== g.id).forEach((x) => {
+        const b = el('button', 'wb-btn wb-btn-sm', `Move this shot to ${x.name}`); b.type = 'button';
+        b.addEventListener('click', () => put(b, (nx) => { nx.give = Object.assign({}, nx.give, {[k]: x.id}); }));
+        mv.append(b);
+      });
+      if (mv.children.length) card.append(mv);
+    }
     if (s.fix && s.fix.clubs && s.fix.clubs[k]) card.append(el('p', 'wb-note', `Club corrected in the data audit (stored as ${String(((s._doc && JSON.parse(s._doc.shots_json || '[]')[k]) || [])[0] || '—')}).`));
     const dl = el('dl', 'wb-fields-list');
     Object.keys(FIELDS).forEach((c) => { if (!s.cols.includes(c) && c !== 'smash') return; dl.append(el('dt', '', FIELDS[c][0]), el('dd', '', fmt(c, o[c]))); });

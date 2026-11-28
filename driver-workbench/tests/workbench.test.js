@@ -673,6 +673,13 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   w.WB.openShot('zaudit', 4);
   await sleep(250);
   check(doc.querySelector('.wb-inspect') && doc.querySelector('.wb-inspect').textContent.includes('Removed from every number') && [...doc.querySelectorAll('.wb-inspect button')].some((b) => b.textContent === 'Keep this shot'), 'the shot inspector says why a shot was removed and offers to keep it');
+  w.WB.openShot('zaudit', 1);
+  await sleep(250);
+  const zMv = [...doc.querySelectorAll('.wb-inspect button')].find((b) => /^Move this shot to /.test(b.textContent));
+  zMv.click();
+  await sleep(300);
+  const zGv = M.docs.get(`golfers/${zg}/fixes/zaudit`);
+  check(zGv && zGv.give && zGv.give[1] && (w.WB.sessionsFor(zGv.give[1]) || []).some((x) => x.id === 'zaudit' && x.arows[1][0] === 'DR' && x.arows[0][0] === 'DR (moved)'), 'one shot moves to the other golfer from the shot inspector and counts there alone');
   await w.WB.save(`golfers/${zg}/fixes/zaudit`, {schema: 1, clubs: {2: 'DR'}, out: {1: 'moved to Iva'}, keep: [0]});
   await sleep(250);
   zS = (w.WB.sessionsFor(zg) || []).find((x) => x.id === 'zaudit');
@@ -709,6 +716,19 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   zUndo.querySelector('button').click();
   await sleep(400);
   check(!M.docs.has('golfers/a/fixes/zaud1') && (w.WB.sessionsFor('a') || []).some((x) => x.id === 'zaud1'), 'Undo puts the session back');
+  // With ball speeds set in Golfer settings, the import sorts by ball speed: club speed that jumps (72–93 mph) on drives
+  // that all leave at about 100 mph no longer splits one golfer's session in two.
+  const zJ = [HDR].concat(Array.from({length: 16}, (_, i) => [i + 1, 'DR', 140, 160, (99 + (i % 3) * 0.8).toFixed(1), (72 + (i % 8) * 3).toFixed(1), 2100, 0, 0, 14, 2, 25, 0, 0, 0, 0].join(','))).join('\n');
+  w.WB.setMode('ingest');
+  await sleep(50);
+  P.start('auto', null, [file('jumpy_2026-11-07.csv', zJ)]);
+  await sleep(300);
+  const zSs = P.state.sessions;
+  check(zSs.length === 1 && zSs[0].guess === 'b' && !zSs[0].mixed, 'with ball speeds set, a session whose club speed jumps but ball speed holds goes to one golfer');
+  doc.getElementById('csvcancel').click();
+  await sleep(50);
+  w.WB.setMode('analysis');
+  await sleep(50);
   await w.WB.remove('golfers/a/sessions/zaud1');
   await w.WB.save('config/golfers', zCfg);
   await sleep(300);
