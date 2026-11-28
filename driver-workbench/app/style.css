@@ -623,3 +623,32 @@ html[data-sun=on] .wb-kpis .wb-badc,html[data-sun=on] .wb-badc{color:#b3261e}
 .ph-run-mergeform{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
 .ph-run-mergeform label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--cds-text-secondary)}
 .ph-run-mergeform input{width:7em}
+/* Ask bar (design package §3): the Ask field in the top bar, the answer card, the question chips */
+.ph-ask{display:flex;align-items:center;gap:4px;flex:1 1 300px;max-width:520px;min-width:0;margin:0;background:var(--color-panel);border:1px solid var(--ph-line2);border-radius:999px;padding:3px 3px 3px 12px}
+.ph-ask:focus-within{border-color:var(--ph-sand);box-shadow:0 0 0 3px rgba(233,216,180,.22)}
+.ph-ask-l{display:flex;align-items:center;color:var(--cds-text-secondary);flex:none}
+.ph-ask input{flex:1 1 auto;min-width:0;border:0;background:transparent;color:var(--color-fg);font:500 15px var(--font-anthropic-sans);padding:8px 6px;outline:none;-webkit-appearance:none;appearance:none}
+.ph-ask input::placeholder{color:var(--cds-text-secondary);opacity:1}
+.ph-ask input::-webkit-search-cancel-button{display:none}
+.ph-ask-go{flex:none;border:0;border-radius:999px;background:var(--ph-sand);color:var(--ph-sand-ink);font:700 14px var(--font-anthropic-sans);min-height:36px;padding:6px 16px;cursor:pointer}
+.ph-ask-go:hover{background:var(--ph-sand-hover)}
+.ph-answer{margin:18px 0 0;padding:18px 20px 20px;border-color:#4a4536;border-top-color:var(--ph-sand)}
+.ph-answer:empty{display:none}
+.ph-ans-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ph-ans-q{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:600;color:var(--cds-text-secondary)}
+.ph-ans-x{flex:none;display:grid;place-items:center;width:40px;height:40px;margin:-8px -10px 0 0;border:0;border-radius:10px;background:transparent;color:var(--cds-text-secondary);cursor:pointer}
+.ph-ans-x:hover{background:var(--ph-raised);color:var(--color-fg)}
+.ph-ans-h{font:800 clamp(22px,2.4vw,30px)/1.12 var(--font-anthropic-sans);letter-spacing:-.02em;margin:8px 0 0;max-width:36ch;text-wrap:balance}
+.ph-ans-h:focus,.ph-ans-h:focus-visible{outline:none}
+.ph-ans-p{margin:8px 0 0;color:var(--color-fg-muted);font-size:16px;line-height:1.5;max-width:78ch}
+.ph-answer .wb-scroll{margin-top:14px;max-width:760px}
+.ph-ans-t th.wb-l{white-space:normal;min-width:110px}
+.ph-ans-t td.wb-wrap{min-width:180px}
+.ph-answer .wb-actions{margin-top:16px}
+.ph-askchips{display:flex;flex-wrap:wrap;gap:8px}
+.ph-askchips.sm{margin-top:14px}
+@media(max-width:600px){.ph-ask{order:5;flex:1 1 100%;max-width:none}.ph-answer{padding:14px 14px 16px}}
+html[data-sun=on] .ph-ask{background:#ffffff;border-color:#d2cbbd}
+html[data-sun=on] .ph-ask input{color:#141b27}
+html[data-sun=on] .ph-ask-go{background:#1b2433;color:#ffffff}
+html[data-sun=on] .ph-answer{border-color:#d2cbbd}

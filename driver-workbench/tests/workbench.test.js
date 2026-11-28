@@ -12,7 +12,7 @@ function d3File() {
   throw new Error('d3 not found: run npm install in tests/ first');
 }
 html = html.replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/d3\/[^"]+"><\/script>/, () => '<script>' + fs.readFileSync(d3File(), 'utf8') + '</script>');
-for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
+for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
 html = html.replace('<link rel="stylesheet" href="style.css">', () => '<style>' + fs.readFileSync(path.join(APP, 'style.css'), 'utf8') + '</style>');
 
 // In-memory database with live listeners, shaped like the artifact db capability.
@@ -476,6 +476,41 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   [...rbox.querySelectorAll('button')].find((b) => b.textContent === 'Cancel the run').click();
   await sleep(150);
   check(nRuns === 2 && [...M.docs.keys()].filter((k) => k.startsWith('golfers/a/runs/')).length === 1 && doc.getElementById('run-start'), 'a run with no shots can be cancelled without leaving an empty run');
+  // Ask bar: the ten questions and variants are read, answered from the views' numbers, and open their view.
+  const AP = (q) => { const x = w.WB.askParse(q); return [x.intent, x.club || '', x.len || ''].join('|'); };
+  const want = [['How far am I from 260?', 'far||'], ['When will I reach 260?', 'when||'], ['What changed with the driver this week?', 'changed|dr|'], ['Why do my drives miss?', 'miss|dr|'], ['What should we practice next?', 'practice||'],
+    ['How far is my ½ sand wedge?', 'carry|sw|½'], ['How much does my 7-iron roll?', 'roll|i7|'], ['Are my yardages calibrated?', 'calib||'], ['What keeps going wrong in tournaments?', 'tourn||'], ['Compare the two golfers.', 'golfers||'],
+    ['how far does my three quarter pitching wedge go', 'carry|pw|¾'], ['when do I get to my 260 goal', 'when||'], ['is my 5 wood straight', 'miss|w5|'], ['what is the weather', '||']];
+  const parsed = want.map(([q]) => AP(q));
+  check(want.every(([, v], i) => parsed[i] === v), 'the Ask bar reads the ten questions and their variants' + (want.every(([, v], i) => parsed[i] === v) ? '' : ': ' + parsed.join(' / ')));
+  w.WB.setGolfer('b'); w.WB.setView('command');
+  await sleep(200);
+  const askQ = doc.getElementById('ask-q'), askF = doc.getElementById('ask-form'), ansBox = doc.getElementById('ask-answer');
+  const askIt = async (q) => { askQ.value = q; askF.dispatchEvent(new w.Event('submit', {cancelable: true, bubbles: true})); await sleep(150); };
+  await askIt('How far am I from 260?');
+  const openBtn = () => [...ansBox.querySelectorAll('button')].find((b) => /^Open /.test(b.textContent));
+  check(/260/.test(ansBox.querySelector('.ph-ans-h').textContent) && ansBox.textContent.includes('Golfer B · How far am I from 260?') && openBtn() && openBtn().textContent === 'Open Command center', 'asking in the top bar answers with a headline and the view to open');
+  let bad = [];
+  for (const q of w.WB.askQuestions) { await askIt(q); const h = ansBox.querySelector('.ph-ans-h'); if (!h || !h.textContent || /couldn’t be worked out|Loading/.test(h.textContent) || /questions I can answer/.test(h.textContent)) bad.push(q + ' → ' + (h ? h.textContent : 'none')); }
+  check(!bad.length && !errors.length, 'each of the ten questions gets an answer' + (bad.length ? ': ' + bad.join(' | ') : ''));
+  await askIt('Compare the two golfers.');
+  const ansHeads = [...ansBox.querySelectorAll('thead th')].map((t) => t.textContent);
+  check(ansHeads.includes('Golfer A') && ansHeads.includes('Golfer B') && !ansBox.textContent.includes('Golfer B ·'), 'comparing the golfers shows both side by side');
+  await askIt('what is the weather');
+  const listed = ansBox.querySelectorAll('.ph-askchips.sm button');
+  check(listed.length === 10 && /questions I can answer/.test(ansBox.querySelector('.ph-ans-h').textContent), 'an unknown question lists the ten');
+  listed[3].click();
+  await sleep(150);
+  check(/miss|line|swings/i.test(ansBox.querySelector('.ph-ans-h').textContent) && askQ.value === 'Why do my drives miss?', 'tapping a listed question answers it');
+  await askIt('How far does Golfer A hit the 7 iron?');
+  check(w.WB.golfer().id === 'a' && ansBox.textContent.includes('Golfer A ·'), 'naming a golfer in the question picks them');
+  await askIt('Are my yardages calibrated?');
+  openBtn().click();
+  await sleep(200);
+  check(w.WB.view() === 'calib' && !ansBox.firstChild, 'Open goes to the view and closes the answer');
+  w.WB.setGolfer('b'); w.WB.setView('command');
+  await sleep(150);
+  check(doc.querySelectorAll('[data-draw="askchips"] button').length === 10, 'the Command center lists the ten questions');
   w.WB.setGolfer('b'); w.WB.setView('all');
   await sleep(150);
   w.WB.setView('all');

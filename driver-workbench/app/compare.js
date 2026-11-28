@@ -61,41 +61,44 @@
     return (row.better === 'up') === (j.dv > 0) ? 'better' : 'worse';
   }
 
+  /* One club's two weeks compared (weeks wa and wb, else the last two): used by Compare two weeks and the Ask bar. */
+  function compareClub(imports, c, wa, wb, picked) {
+    const p = dash.params();
+    const g = WB.clubShots(imports, c.key).get(c.key);
+    const weeks = g ? [...g.weeks.entries()].sort((a, b) => a[0] - b[0]).map(([week, shots]) => ({week, shots, n: shots.length, dates: [...new Set(shots.map((s) => s.date).filter(Boolean))].sort()})) : [];
+    const target = WB.clubTarget(c.key), corridor = Number(p.corridor) || 30;
+    const find = (w) => (w === undefined || w === null || w === '' ? null : weeks.find((x) => x.week === Number(w)));
+    const B = find(wb) || weeks[weeks.length - 1] || null;
+    const A = find(wa) || weeks[weeks.length - 2] || B;
+    const base = {key: c.key, name: c.name, picked: !!picked, target, weeks: weeks.map((w) => ({week: w.week, n: w.n, dates: w.dates}))};
+    /* The strike view: every shot in the date range in the order hit, a gap between weeks, and a running median. */
+    let x = 0;
+    const pts = [], groups = [];
+    weeks.forEach((w, wi) => {
+      if (wi) x += 3;
+      const x0 = x, sm = [];
+      w.shots.forEach((s) => { if (isNum(s.smash)) { pts.push({x, week: w.week, smash: s.smash, ball: s.ball, club: s.club, date: s.date}); sm.push(s.smash); x++; } });
+      if (sm.length) groups.push({week: w.week, x0, x1: x - 1, n: sm.length, avg: mean(sm), at: isNum(target) ? sm.filter((v) => v >= target - 0.0049).length / sm.length : null});
+    });
+    /* Running median of the last 9 shots, restarted each week. */
+    groups.forEach((gr) => {
+      const wk = pts.filter((q) => q.week === gr.week);
+      wk.forEach((q, i) => { const win = wk.slice(Math.max(0, i - (RUN - 1)), i + 1).map((z) => z.smash).sort((a, b) => a - b); q.run = win.length >= 3 ? (win.length % 2 ? win[win.length >> 1] : (win[win.length / 2 - 1] + win[win.length / 2]) / 2) : null; });
+    });
+    if (!B) return Object.assign(base, {a: null, b: null, rows: [], pts, groups});
+    const SA = stats(A.shots, target, p.cview === 'sea', corridor), SB = stats(B.shots, target, p.cview === 'sea', corridor);
+    const bs = SB.ball.v, cs = SB.club.v, win = WB.clubWindows(c.key, cs, bs);
+    const rows = ROWS.filter((r) => !r.driver || c.key === 'dr').filter((r) => r.k !== 'at' || isNum(target)).map((r) => {
+      const j = judge(r, SA, SB);
+      const label = (r.k === 'carry' && !r.spread && p.cview === 'sea' ? 'Carry at sea level' : r.label) + (r.unit && r.unit !== '°' ? ' (' + r.unit + ')' : '');
+      return Object.assign({label, unit: r.unit, d: r.d, share: !!r.share, dir: j.real ? direction(r, j, win) : null}, j);
+    });
+    return Object.assign(base, {a: A.week, b: B.week, nA: SA.n, nB: SB.n, rows, pts, groups, corridor});
+  }
+  WB.compareClub = compareClub;
   dash.calc('cmpdata', {
     inputs: ['imports', 'clublist', 'windows'],
-    fn: (imports) => {
-      const p = dash.params(), c = WB.pickedClub() || {key: 'dr', name: 'Driver'};
-      const g = WB.clubShots(imports, c.key).get(c.key);
-      const weeks = g ? [...g.weeks.entries()].sort((a, b) => a[0] - b[0]).map(([week, shots]) => ({week, shots, n: shots.length, dates: [...new Set(shots.map((s) => s.date).filter(Boolean))].sort()})) : [];
-      const target = WB.clubTarget(c.key), corridor = Number(p.corridor) || 30;
-      const find = (w) => weeks.find((x) => x.week === Number(w));
-      const B = find(p.cmp_b) || weeks[weeks.length - 1] || null;
-      const A = find(p.cmp_a) || weeks[weeks.length - 2] || B;
-      const base = {key: c.key, name: c.name, picked: !!WB.pickedClub(), target, weeks: weeks.map((w) => ({week: w.week, n: w.n, dates: w.dates}))};
-      /* The strike view: every shot in the date range in the order hit, a gap between weeks, and a running median. */
-      let x = 0;
-      const pts = [], groups = [];
-      weeks.forEach((w, wi) => {
-        if (wi) x += 3;
-        const x0 = x, sm = [];
-        w.shots.forEach((s) => { if (isNum(s.smash)) { pts.push({x, week: w.week, smash: s.smash, ball: s.ball, club: s.club, date: s.date}); sm.push(s.smash); x++; } });
-        if (sm.length) groups.push({week: w.week, x0, x1: x - 1, n: sm.length, avg: mean(sm), at: isNum(target) ? sm.filter((v) => v >= target - 0.0049).length / sm.length : null});
-      });
-      /* Running median of the last 9 shots, restarted each week. */
-      groups.forEach((gr) => {
-        const wk = pts.filter((q) => q.week === gr.week);
-        wk.forEach((q, i) => { const win = wk.slice(Math.max(0, i - (RUN - 1)), i + 1).map((z) => z.smash).sort((a, b) => a - b); q.run = win.length >= 3 ? (win.length % 2 ? win[win.length >> 1] : (win[win.length / 2 - 1] + win[win.length / 2]) / 2) : null; });
-      });
-      if (!B) return Object.assign(base, {a: null, b: null, rows: [], pts, groups});
-      const SA = stats(A.shots, target, p.cview === 'sea', corridor), SB = stats(B.shots, target, p.cview === 'sea', corridor);
-      const bs = SB.ball.v, cs = SB.club.v, win = WB.clubWindows(c.key, cs, bs);
-      const rows = ROWS.filter((r) => !r.driver || c.key === 'dr').filter((r) => r.k !== 'at' || isNum(target)).map((r) => {
-        const j = judge(r, SA, SB);
-        const label = (r.k === 'carry' && !r.spread && p.cview === 'sea' ? 'Carry at sea level' : r.label) + (r.unit && r.unit !== '°' ? ' (' + r.unit + ')' : '');
-        return Object.assign({label, unit: r.unit, d: r.d, share: !!r.share, dir: j.real ? direction(r, j, win) : null}, j);
-      });
-      return Object.assign(base, {a: A.week, b: B.week, nA: SA.n, nB: SB.n, rows, pts, groups, corridor});
-    },
+    fn: (imports) => { const p = dash.params(), pc = WB.pickedClub(); return compareClub(imports, pc || {key: 'dr', name: 'Driver'}, p.cmp_a, p.cmp_b, !!pc); },
   });
 
   dash.draw('cmpweek', (sel) => {

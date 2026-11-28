@@ -21,6 +21,12 @@
 <div class="ph-deck">
 <header class="ph-bar" id="top">
 <div class="ph-brand ph-brand-bar" data-only="ingest" hidden><svg class="bm" viewBox="0 0 40 40" width="30" height="30" style="width:30px;height:30px" aria-hidden="true"><defs><linearGradient id="phbm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e7cc"/><stop offset="1" stop-color="#cdb486"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#phbm2)"/><path d="M6 31.2h28" stroke="#141b27" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/><path d="M8.5 30C11.5 12.5 21.5 9.5 25.6 27.4" fill="none" stroke="#141b27" stroke-width="3" stroke-linecap="round"/><circle cx="26.7" cy="28.3" r="2.9" fill="#ffffff" stroke="#141b27" stroke-width="1.6"/><path d="M31.6 31.2V13.6" stroke="#141b27" stroke-width="2" stroke-linecap="round"/><path d="M32.2 13.4l4.6 1.7-4.6 1.7z" fill="#141b27"/></svg><span class="ph-bt">Pin High<small>Import station</small></span></div>
+<form class="ph-ask" id="ask-form" role="search" data-only="analysis" autocomplete="off">
+<label class="ph-ask-l" for="ask-q"><svg class="ic" aria-hidden="true"><use href="#i-ask"/></svg><span class="ph-vh-sr">Ask Pin High</span></label>
+<input id="ask-q" name="q" type="search" list="ask-list" maxlength="200" placeholder="Ask: how far am I from 260?" enterkeyhint="search">
+<datalist id="ask-list"></datalist>
+<button type="submit" class="ph-ask-go">Ask</button>
+</form>
 <p class="wb-trust ph-trust" data-draw="trust" data-only="analysis" aria-label="What the monitor data can be trusted for"></p>
 <div class="wb-head-actions"><div class="wb-segs wb-modes" data-draw="modeswitch" role="group" aria-label="View"></div><button type="button" id="install" class="wb-btn wb-btn-accent" hidden>Install as desktop app</button></div>
 </header>
@@ -33,6 +39,7 @@
 </div>
 <details class="ph-fnote" data-only="analysis"><summary>How the filters apply</summary><p class="wb-note">The golfer is picked at the top. Dates and Carry apply to every view. Club picks one club for Club by club (under Bag), Compare two weeks (under Progress; the driver when no club is picked) and the shot list in Data hub; the other driver views always show the driver. Imported files on the import station always lists everything.</p></details>
 <main class="wb">
+<section id="ask-answer" class="wb-card ph-answer" data-only="analysis" data-draw="askanswer" aria-live="polite" aria-label="Answer"></section>
 <div class="ph-crumb" data-only="analysis" data-draw="crumb" aria-label="Where you are"></div>
 <div class="ph-head" data-only="analysis" data-draw="viewhead"></div>
 <section id="hero" data-only="analysis" data-view="command">
@@ -130,6 +137,11 @@
 <section id="ruler" data-only="analysis" data-view="command">
 <h2>Path to 260</h2>
 <div class="wb-card ph-ruler" data-draw="ruler"></div>
+</section>
+<section id="ask" data-only="analysis" data-view="command">
+<h2>Ask Pin High</h2>
+<p class="wb-lede">Ten questions answered from the same numbers as the views. Tap one, or type your own in the Ask field at the top: any club works for carry and roll, and naming a golfer picks them.</p>
+<div data-draw="askchips"></div>
 </section>
 <section id="week" data-only="analysis" data-view="command">
 <h2>Logged week check</h2>
@@ -569,6 +581,7 @@
 <script src="heads.js"></script>
 <script src="hero.js"></script>
 <script src="runner.js"></script>
+<script src="ask.js"></script>
 <script src="shell.js"></script>
 <script>dash.start();</script>
 </body>

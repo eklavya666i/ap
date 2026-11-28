@@ -9,7 +9,7 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const mean = (a) => (a.length ? a.reduce((s, v) => s + v, 0) / a.length : null);
   const median = (a) => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-  const day = (d) => d.toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
+  const day = (d, y) => d.toLocaleDateString('en-US', y ? {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'} : {month: 'short', day: 'numeric', timeZone: 'UTC'});
   const ok = (name) => { const d = dash.data(name); return d.status === 'ok' ? d.data : null; };
 
   /* The last two weeks' counted drives, as the goal tracker uses them. */
@@ -61,7 +61,7 @@
       const t1 = Math.abs(ch) < 0.5 ? `Level over ${span} weeks` : `${ch > 0 ? 'Up' : 'Down'} ${Math.abs(Math.round(ch))} yards in ${span} weeks`;
       let t2 = '260 is not on this trend yet';
       if (q.median >= GOAL) t2 = '260 is reached';
-      else if (q.eta) { const ld = lastDate(); if (ld) { const d = new Date(ld + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + q.eta * 7); t2 = `260 arrives around ${day(d)} on this trend`; } else t2 = `260 is about ${q.eta} weeks away on this trend`; }
+      else if (q.eta) { const ld = lastDate(); if (ld) { const d = new Date(ld + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + q.eta * 7); t2 = `260 arrives around ${day(d, d.getUTCFullYear() !== Number(ld.slice(0, 4)))} on this trend`; } else t2 = `260 is about ${q.eta} weeks away on this trend`; }
       return {title: `${t1}; ${t2}`, sub: `Theil–Sen trend on weekly medians, weeks with 5 or more drives: ${q.slope >= 0 ? '+' : '−'}${Math.abs(q.slope).toFixed(1)} yards a week, restated at sea level and firmness 3.`};
     },
     driver() {

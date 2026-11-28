@@ -111,6 +111,15 @@
     return {good, bad};
   }
 
+  /* One kind of round against the rest (the Ask bar's tournament question): stats, hole types, ratings and verdicts. */
+  WB.roundPatterns = (g, kind) => {
+    const rounds = roundsOf(g);
+    if (rounds === null) return null;
+    const rs = kind ? rounds.filter((r) => r.kind === kind) : rounds, other = kind ? rounds.filter((r) => r.kind !== kind) : [];
+    const all = stats(rs), types = byType(rs), rates = ratings(rs);
+    return {rounds: rs, other, stats: all, otherStats: stats(other), types, rates, verdicts: verdicts(all, types, rates, kind ? null : rangeFairway()), costly: costly(rs), holes: rs.filter((r) => holesOf(r).length).length};
+  };
+
   /* The Round journal headline (design package §3). Issue tags per hole come later; until then the costliest hole type,
      else the lowest-rated area. */
   WB.roundFinding = (g) => {
