@@ -244,8 +244,8 @@
       RATINGS.forEach(([k]) => { const v = intIn(n.ratings && n.ratings[k], 1, 5); if (v !== null) ratings[k] = v; });
       const now = new Date().toISOString();
       const body = {schema: 1, date: /^\d{4}-\d{2}-\d{2}$/.test(n.date) ? n.date : localDate(), course: String(n.course || '').slice(0, 80),
-        kind: KINDS.includes(n.kind) ? n.kind : KINDS[1], holes_played: 18, score: intIn(n.score, 18, 200), ratings,
-        what: String(n.what || '').slice(0, 4000), work_on: String(n.work_on || '').slice(0, 2000), card, holes: [],
+        kind: KINDS.includes(n.kind) ? n.kind : KINDS[1], holes_played: n.holes_played === 9 ? 9 : 18, score: intIn(n.score, 18, 200), ratings,
+        what: String(n.what || '').slice(0, 4000), work_on: String(n.work_on || '').slice(0, 2000), card, holes: Array.isArray(n.holes) ? cleanCard({holes: n.holes}).holes : [],
         created_at: typeof n.created_at === 'string' ? n.created_at.slice(0, 40) : now, updated_at: now, from: 'phone', by: String(data.golfer || '').slice(0, 30)};
       try { await WB.save('golfers/' + g.id + '/rounds/' + n.id, body); added++; have.add(n.id); } catch (e) { skipped++; }
     }

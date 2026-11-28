@@ -572,6 +572,12 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   w.WB.watch.stop();
   w.claude.use = useBefore;
   if (autoDoc) { const asid = autoDoc[0].split('/').pop(); await M.db.doc(autoDoc[0]).delete(); for (const k of [...M.docs.keys()].filter((x) => x.startsWith('golfers/a/raw/' + asid))) await M.db.doc(k).delete(); await sleep(150); }
+  // Golf notes with hole notes (b72): Import notes from a phone keeps each hole's notes, issues, tempo and speaker.
+  const gn = await w.WB.importNotes({app: 'driver-workbench-notes', format: 1, golfer: 'Golfer B', exported_at: '2026-11-28T20:00:00Z', rounds: [{id: 'pgn1test', schema: 1, date: '2026-11-21', kind: 'Tournament', course: 'Phone Links', score: 80, ratings: {mental: 3}, what: 'Front nine steady.', work_on: '', complete: true, photo: null,
+    holes: [{hole: 1, par: 4, score: 5, issues: ['Tee shot'], tempo: 'Rushed', speaker: 'Caddie', note: 'Pulled the drive left.'}, {hole: 14, par: 4, score: 7, issues: ['Decision'], note: 'Went for the green from the trees.'}], created_at: '2026-11-21T18:00:00Z', updated_at: '2026-11-21T22:00:00Z', sent_at: null}]});
+  await sleep(200);
+  const gd = M.docs.get('golfers/b/rounds/pgn1test'), gh1 = gd && gd.holes.find((h) => h.hole === 1);
+  check(gn.ok && gd && gd.holes.length === 2 && gh1.issues.join() === 'Tee shot' && gh1.tempo === 'Rushed' && gh1.speaker === 'Caddie' && gh1.note === 'Pulled the drive left.' && gd.holes[1].issues.join() === 'Decision', 'Import notes from a phone keeps the hole notes from Golf notes');
   // Ask bar: the ten questions and variants are read, answered from the views' numbers, and open their view.
   const AP = (q) => { const x = w.WB.askParse(q); return [x.intent, x.club || '', x.len || ''].join('|'); };
   const want = [['How far am I from 260?', 'far||'], ['When will I reach 260?', 'when||'], ['What changed with the driver this week?', 'changed|dr|'], ['Why do my drives miss?', 'miss|dr|'], ['What should we practice next?', 'practice||'],

@@ -37,6 +37,15 @@ img.thumb{max-width:100%;max-height:220px;border-radius:8px;border:1px solid var
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--flag);outline-offset:2px}
 [hidden]{display:none!important}
+details.holes{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:16px 0}
+details.holes summary{font-weight:700;cursor:pointer;min-height:28px}
+.hnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
+.hnav b{font-size:18px}
+.lab{margin:12px 0 6px;font-size:14px;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 14px;font-size:15px}
+.chip.on{background:var(--flag);border-color:var(--flag);color:#1a1a00;font-weight:700}
+.ro{color:var(--warn);font-size:14px;margin:8px 0}
 </style>
 </head>
 <body>
@@ -60,7 +69,7 @@ img.thumb{max-width:100%;max-height:220px;border-radius:8px;border:1px solid var
 <label>Course<input name="course" maxlength="80"></label>
 <label>Score<input name="score" type="number" inputmode="numeric" min="18" max="200"></label>
 </div>
-<div class="banner" id="t-banner" hidden><b>Tournament: record only.</b> Your notes save on this phone. Nothing is reviewed or sent until you mark the round complete (Rules of Golf 4.3a(3)).
+<div class="banner" id="t-banner" hidden><b>Tournament: record only.</b> Your notes save on this phone. Notes saved earlier in the round stay hidden, and nothing is sent, until you mark the round complete (Rules of Golf 4.3a(3)).
 <label style="flex-direction:row;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" name="complete" style="width:22px;height:22px;min-height:0"> The round is complete</label></div>
 <div class="rate" role="group" aria-label="How each part went, 1 poor to 5 great">
 <label>Driving<select name="r_driving"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
@@ -69,6 +78,22 @@ img.thumb{max-width:100%;max-height:220px;border-radius:8px;border:1px solid var
 <label>Putting<select name="r_putting"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
 <label>Mental game<select name="r_mental"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
 </div>
+<p class="ro" id="ro-note" hidden>Record only: what you saved earlier in this round stays hidden until it’s complete. What you write now is added to it.</p>
+<details class="holes" id="holes-box">
+<summary>Hole by hole</summary>
+<div class="hnav"><button type="button" id="h-prev">Previous hole</button><b id="h-title">Hole 1</b><button type="button" id="h-next">Next hole</button></div>
+<div class="grid">
+<label>Par<select id="h-par"><option value="">–</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>Score<input id="h-score" type="number" inputmode="numeric" min="1" max="15"></label>
+</div>
+<label style="margin-top:10px">Who is speaking<select id="h-speaker"></select></label>
+<p class="lab" id="h-issues-l">What went wrong</p><div class="chips" id="h-issues" role="group" aria-labelledby="h-issues-l"></div>
+<p class="lab" id="h-tempo-l">Tempo</p><div class="chips" id="h-tempo" role="group" aria-labelledby="h-tempo-l"></div>
+<p class="lab" id="h-mood-l">Mood and energy</p><div class="chips" id="h-mood" role="group" aria-labelledby="h-mood-l"></div>
+<label style="margin-top:12px">Note<textarea id="h-note" maxlength="1000" placeholder="Tee shot plan and result, approach, short game, putts"></textarea></label>
+<label style="margin-top:10px">Went well<input id="h-well" maxlength="200"></label>
+<p class="muted" id="h-sub">To talk instead of typing, tap the mic on your keyboard.</p>
+</details>
 <h2>What happened</h2>
 <label class="vh" for="what">What happened</label>
 <textarea id="what" name="what" maxlength="4000" placeholder="Key shots, misses, decisions, how it felt"></textarea>
@@ -91,7 +116,14 @@ img.thumb{max-width:100%;max-height:220px;border-radius:8px;border:1px solid var
   const $ = (id) => document.getElementById(id);
   const KINDS = ['Practice round', 'Tournament', 'Casual round', 'Range or lesson'];
   const RATE = ['driving', 'approach', 'short', 'putting', 'mental'];
-  let db = null, notes = [], editing = null, photo = null, armed = false;
+  let db = null, notes = [], editing = null, photo = null, armed = false, golfer = '';
+  /* Hole by hole, in the same shape as Pin High's hole notes. */
+  const ISSUES = ['Tee shot', 'Approach', 'Short game', 'Putting', 'Penalty', 'Decision'], TEMPOS = ['Rushed', 'Smooth', 'Slow'], MOODS = ['Confident', 'Calm', 'Nervous', 'Frustrated', 'Tired'];
+  let holes = [], hn = 1;
+  const recordOnly = (n) => !!(n && n.kind === 'Tournament' && !n.complete);
+  const join = (a, b) => [String(a || '').trim(), String(b || '').trim()].filter(Boolean).join('\n\n');
+  const hasNote = (h) => !!(h && (h.note || h.well || (h.issues && h.issues.length) || h.tempo || h.mood));
+  const hasAny = (h) => !!(h && (h.par || h.score || hasNote(h)));
 
   /* Storage: IndexedDB on this phone only. */
   function open() {
@@ -118,7 +150,7 @@ img.thumb{max-width:100%;max-height:220px;border-radius:8px;border:1px solid var
     notes.forEach((n) => {
       const d = document.createElement('div'); d.className = 'note';
       const b = document.createElement('b'); b.textContent = [n.date, n.kind, n.course].filter(Boolean).join(' · ') + (n.score ? ' · ' + n.score : ''); d.append(b);
-      const t = document.createElement('span'); t.className = 'tag' + (n.sent_at ? ' sent' : ''); t.textContent = n.sent_at ? 'Sent' : n.kind === 'Tournament' && !n.complete ? 'Round in progress' : 'Not sent yet'; d.append(t);
+      const t = document.createElement('span'); t.className = 'tag' + (n.sent_at ? ' sent' : ''); t.textContent = n.sent_at ? 'Sent' : recordOnly(n) ? 'Round in progress · record only' : 'Not sent yet'; d.append(t);
       const e = document.createElement('button'); e.type = 'button'; e.textContent = 'Open'; e.addEventListener('click', () => edit(n)); d.append(e);
       box.append(d);
     });
@@ -132,9 +164,12 @@ img.thumb{max-width:100%;max-height:220px;border-radius:8px;border:1px solid var
     f.course.value = n ? n.course || '' : ''; f.score.value = n && n.score ? n.score : '';
     f.complete.checked = !!(n && n.complete);
     RATE.forEach((k) => { f['r_' + k].value = n && n.ratings && n.ratings[k] ? String(n.ratings[k]) : ''; });
-    f.what.value = n ? n.what || '' : ''; f.workon.value = n ? n.work_on || '' : '';
+    const ro = recordOnly(n);
+    f.what.value = n && !ro ? n.what || '' : ''; f.workon.value = n && !ro ? n.work_on || '' : '';
+    holes = (n && Array.isArray(n.holes) ? n.holes : []).map((h) => (ro ? {hole: h.hole, par: h.par || null, score: h.score || null} : Object.assign({}, h)));
+    hn = 1; $('ro-note').hidden = !ro; $('holes-box').open = false;
     $('delete').hidden = !n; $('delete').textContent = 'Delete';
-    tbanner(); showPhoto(); show(true);
+    tbanner(); showPhoto(); fillHole(); show(true);
     $('form').scrollIntoView({behavior: 'smooth', block: 'start'});
   }
   function tbanner() { $('t-banner').hidden = $('form').elements.kind.value !== 'Tournament'; }
@@ -169,13 +204,75 @@ img.thumb{max-width:100%;max-height:220px;border-radius:8px;border:1px solid var
     ev.preventDefault();
     const f = $('form').elements, now = new Date().toISOString(), ratings = {};
     RATE.forEach((k) => { const v = int(f['r_' + k].value, 1, 5); if (v !== null) ratings[k] = v; });
+    const ro = recordOnly(editing), hs = holes.filter(hasAny);
     const n = {id: editing ? editing.id : newId(), schema: 1, date: f.date.value || today(), kind: KINDS.includes(f.kind.value) ? f.kind.value : KINDS[0],
-      course: f.course.value.trim().slice(0, 80), score: int(f.score.value, 18, 200), ratings, what: f.what.value.trim().slice(0, 4000),
-      work_on: f.workon.value.trim().slice(0, 2000), complete: f.complete.checked, photo: photo || null,
+      course: f.course.value.trim().slice(0, 80), score: int(f.score.value, 18, 200), ratings,
+      what: (ro ? join(editing.what, f.what.value) : f.what.value.trim()).slice(0, 4000),
+      work_on: (ro ? join(editing.work_on, f.workon.value) : f.workon.value.trim()).slice(0, 2000), complete: f.complete.checked, photo: photo || null,
+      holes: ro ? mergeHoles(editing.holes || [], hs) : hs,
       created_at: editing ? editing.created_at : now, updated_at: now, sent_at: null};
     await tx('notes', 'readwrite', (s) => s.put(n));
     show(false); editing = null; refresh();
   });
+
+  function holeAt(k, make) {
+    let h = holes.find((x) => x.hole === k);
+    if (!h && make) { h = {hole: k, par: null, score: null}; holes.push(h); holes.sort((a, b) => a.hole - b.hole); }
+    return h || null;
+  }
+  function chips(box, list, multi, get, set) {
+    box.textContent = '';
+    list.forEach((t) => {
+      const b = document.createElement('button'), on = get().includes(t);
+      b.type = 'button'; b.className = 'chip' + (on ? ' on' : ''); b.textContent = t; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.addEventListener('click', () => {
+        const cur = get();
+        set(multi ? (cur.includes(t) ? cur.filter((x) => x !== t) : cur.concat([t])) : (cur.includes(t) ? [] : [t]));
+        fillHole();
+        const again = [...box.children].find((x) => x.textContent === t);
+        if (again) again.focus();
+      });
+      box.append(b);
+    });
+  }
+  function fillHole() {
+    hn = Math.max(1, Math.min(18, hn));
+    const h = holeAt(hn, false) || {}, sp = $('h-speaker'), opts = [golfer || 'Me', 'Caddie', 'Coach'];
+    if (h.speaker && !opts.includes(h.speaker)) opts.push(h.speaker);
+    sp.textContent = '';
+    [''].concat(opts).forEach((o) => { const e = document.createElement('option'); e.value = o; e.textContent = o || '–'; sp.append(e); });
+    sp.value = h.speaker || '';
+    $('h-title').textContent = 'Hole ' + hn + (h.par ? ' · par ' + h.par : '');
+    $('h-par').value = h.par ? String(h.par) : ''; $('h-score').value = h.score || '';
+    const one = (k) => () => { const x = holeAt(hn, false); return x && x[k] ? [x[k]] : []; };
+    const setOne = (k) => (v) => { const x = holeAt(hn, true); if (v.length) x[k] = v[0]; else delete x[k]; };
+    chips($('h-issues'), ISSUES, true, () => (holeAt(hn, false) || {}).issues || [], (v) => { const x = holeAt(hn, true); if (v.length) x.issues = v; else delete x.issues; });
+    chips($('h-tempo'), TEMPOS, false, one('tempo'), setOne('tempo'));
+    chips($('h-mood'), MOODS, false, one('mood'), setOne('mood'));
+    $('h-note').value = h.note || ''; $('h-well').value = h.well || '';
+    $('h-prev').disabled = hn <= 1; $('h-next').disabled = hn >= 18;
+  }
+  /* A round in progress: earlier hole notes are never shown; what was added joins them. */
+  function mergeHoles(a, b) {
+    const by = new Map(a.map((h) => [h.hole, Object.assign({}, h)]));
+    b.forEach((h) => {
+      const o = by.get(h.hole) || {hole: h.hole}, m = Object.assign({}, o);
+      if (h.par) m.par = h.par; if (h.score) m.score = h.score;
+      const note = join(o.note, h.note), well = [o.well, h.well].filter(Boolean).join('; '), iss = [...new Set([].concat(o.issues || [], h.issues || []))];
+      if (note) m.note = note.slice(0, 1000); if (well) m.well = well.slice(0, 200); if (iss.length) m.issues = iss;
+      ['tempo', 'mood', 'speaker'].forEach((k) => { if (h[k]) m[k] = h[k]; });
+      by.set(h.hole, m);
+    });
+    return [...by.values()].sort((x, y) => x.hole - y.hole);
+  }
+  const hset = (k, v) => { const x = holeAt(hn, true); if (v === null || v === '') delete x[k]; else x[k] = v; };
+  $('h-prev').addEventListener('click', () => { hn--; fillHole(); });
+  $('h-next').addEventListener('click', () => { hn++; fillHole(); });
+  $('h-par').addEventListener('change', () => { hset('par', int($('h-par').value, 3, 6)); $('h-title').textContent = 'Hole ' + hn + ($('h-par').value ? ' · par ' + $('h-par').value : ''); });
+  $('h-score').addEventListener('input', () => hset('score', int($('h-score').value, 1, 15)));
+  $('h-speaker').addEventListener('change', () => hset('speaker', $('h-speaker').value.slice(0, 40)));
+  $('h-note').addEventListener('input', () => hset('note', $('h-note').value.slice(0, 1000)));
+  $('h-well').addEventListener('input', () => hset('well', $('h-well').value.slice(0, 200)));
 
   /* Send to coach: unsent notes (tournament rounds only once complete) as one file, shared from the phone. */
   const dataUrl = (blob) => new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(null); r.readAsDataURL(blob); });
@@ -204,7 +301,7 @@ img.thumb{max-width:100%;max-height:220px;border-radius:8px;border:1px solid var
     if (!v) return;
     await setMeta('name', v); start(v);
   });
-  function start(name) { $('name-card').hidden = true; $('app').hidden = false; $('who').textContent = `${name}'s notes stay on this phone until you send them to your coach.`; refresh(); }
+  function start(name) { golfer = name; $('name-card').hidden = true; $('app').hidden = false; $('who').textContent = `${name}'s notes stay on this phone until you send them to your coach.`; refresh(); }
 
   (async () => {
     try { db = await open(); } catch (e) { $('who').textContent = 'This browser can’t store notes. Open it in Safari or Chrome.'; return; }
