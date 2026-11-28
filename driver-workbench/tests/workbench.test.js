@@ -12,7 +12,7 @@ function d3File() {
   throw new Error('d3 not found: run npm install in tests/ first');
 }
 html = html.replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/d3\/[^"]+"><\/script>/, () => '<script>' + fs.readFileSync(d3File(), 'utf8') + '</script>');
-for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
+for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
 html = html.replace('<link rel="stylesheet" href="style.css">', () => '<style>' + fs.readFileSync(path.join(APP, 'style.css'), 'utf8') + '</style>');
 
 // In-memory database with live listeners, shaped like the artifact db capability.
@@ -547,6 +547,31 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   await sleep(300);
   const fin = w.WB.roundFinding(w.WB.golfer());
   check(fin && /^Penalty costs the most: \+2\.0 strokes a hole across 3 rounds$/.test(fin.title) && doc.querySelector('[data-draw="patterns"]').textContent.includes('What the issues cost'), 'a recurring issue becomes the Round journal headline');
+  // Auto-import (b08): the installed app watches the export folder and imports each new GSPro file once.
+  const FS = {'C:/GSPro/Exports': {'old_2026-11-01.csv': {text: FILES['slow_2026-11-25.csv'], mtime: Date.now() - 864e5}}};
+  const at = (p) => { const i = p.lastIndexOf('/'); return FS[p.slice(0, i)][p.slice(i + 1)]; };
+  const fakeDesk = {install: {state: async () => 'installed'}, permissions: {state: async () => 'granted', request: async () => ({'full-access': 'granted'}), manage: async () => {}}, os: {platform: async () => 'win32'},
+    fs: {readdir: async (p) => { const d = FS[p.replace(/\/$/, '')]; if (!d) throw new Error('ENOENT: ' + p); return Object.keys(d).map((name) => ({name, isFile: true, isDirectory: false, isSymbolicLink: false})); },
+      stat: async (p) => ({size: at(p).text.length, mtimeMs: at(p).mtime, isFile: true, isDirectory: false, isSymbolicLink: false}), readFile: async (p) => at(p).text}};
+  const useBefore = w.claude.use;
+  w.claude.use = async (n) => (n === 'desktop' ? fakeDesk : useBefore(n));
+  await w.WB.watch.refresh();
+  await w.WB.watch.browseTo('C:/GSPro/Exports');
+  const brOk = !!w.WB.watch.state.browse && w.WB.watch.state.browse.csv === 1;
+  const sessCount = () => [...M.docs.keys()].filter((k) => /^golfers\/[ab]\/sessions\//.test(k)).length;
+  const n0 = sessCount();
+  await w.WB.watch.watchHere(false);
+  const afterSetup = sessCount();
+  FS['C:/GSPro/Exports']['auto_2026-11-27.csv'] = {text: [HDR, ...rows(12, 97.0, 1)].join('\n'), mtime: Date.now() - 60000};
+  await w.WB.watch.poll();
+  await sleep(300);
+  const n1 = sessCount(), autoDoc = [...M.docs.entries()].find(([k, v]) => /\/sessions\//.test(k) && v.file === 'auto_2026-11-27.csv');
+  await w.WB.watch.poll();
+  await sleep(200);
+  check(brOk && afterSetup === n0 && n1 === n0 + 1 && autoDoc && autoDoc[0].startsWith('golfers/a/') && sessCount() === n1 && /^Saved 1 session/.test(w.WB.watch.cfg().log[0].text) && doc.querySelector('[data-draw="watch"]').textContent.includes('Watching C:/GSPro/Exports'), 'the watched folder imports each new GSPro file once, to the golfer by club speed');
+  w.WB.watch.stop();
+  w.claude.use = useBefore;
+  if (autoDoc) { const asid = autoDoc[0].split('/').pop(); await M.db.doc(autoDoc[0]).delete(); for (const k of [...M.docs.keys()].filter((x) => x.startsWith('golfers/a/raw/' + asid))) await M.db.doc(k).delete(); await sleep(150); }
   // Ask bar: the ten questions and variants are read, answered from the views' numbers, and open their view.
   const AP = (q) => { const x = w.WB.askParse(q); return [x.intent, x.club || '', x.len || ''].join('|'); };
   const want = [['How far am I from 260?', 'far||'], ['When will I reach 260?', 'when||'], ['What changed with the driver this week?', 'changed|dr|'], ['Why do my drives miss?', 'miss|dr|'], ['What should we practice next?', 'practice||'],

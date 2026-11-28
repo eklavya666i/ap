@@ -338,10 +338,11 @@
   function msg(id) { ['imp-saved', 'imp-week', 'imp-bad', 'imp-unsaved'].forEach((m) => { const el = $(m); if (el) el.hidden = m !== id; }); }
   function refresh() { dash.redraw('dropcards'); dash.redraw('pvstate'); dash.redraw('importpreview'); }
 
-  function start(mode, gid, list) {
-    if (WB.canWrite === false || S.busy) return;
+  function start(mode, gid, list, opts) {
+    if (WB.canWrite === false || S.busy) return false;
     const files = Array.from(list || []).filter((f) => f && typeof f.name === 'string');
-    if (!files.length) return;
+    if (!files.length) return false;
+    S.onReady = opts && typeof opts.onReady === 'function' ? opts.onReady : null;
     if (mode === 'card' && !gid) mode = 'auto';
     S.mode = mode; S.golfer = gid || null; S.files = []; S.club = null; S.choice = {}; S.week = null; S.weekTouched = false; S.sessions = [];
     msg(null);
@@ -352,7 +353,7 @@
     take.forEach((file) => {
       const entry = {name: String(file.name || 'file').slice(0, 140), lastModified: file.lastModified || null, parsed: null, error: null};
       S.files.push(entry);
-      const done = () => { S.reading--; if (!S.reading) { build(); refresh(); const pv = $('import-preview'); if (pv && pv.scrollIntoView) pv.scrollIntoView({behavior: 'smooth', block: 'nearest'}); } };
+      const done = () => { S.reading--; if (!S.reading) { build(); refresh(); const pv = $('import-preview'); if (pv && pv.scrollIntoView) pv.scrollIntoView({behavior: 'smooth', block: 'nearest'}); const cb = S.onReady; S.onReady = null; if (cb) cb(); } };
       if (file.size > MAX_BYTES) { entry.error = 'Over 20 MB; export a shorter range of dates.'; done(); return; }
       const read = file.text ? file.text() : new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result || '')); r.onerror = rej; r.readAsText(file); });
       read.then((t) => { const p = parse(t); if (p.error) entry.error = p.error; else entry.parsed = p; }, () => { entry.error = 'Couldn’t be read.'; }).then(done);
@@ -652,10 +653,10 @@
     }
   }
   async function save() {
-    if (S.busy) return;
-    if (S.sessions.length === 1 && S.week !== null && (!Number.isInteger(S.week) || Math.abs(S.week) > 260)) { msg('imp-week'); return; }
+    if (S.busy) return null;
+    if (S.sessions.length === 1 && S.week !== null && (!Number.isInteger(S.week) || Math.abs(S.week) > 260)) { msg('imp-week'); return null; }
     const jobs = plan();
-    if (!jobs.length) { msg('imp-bad'); return; }
+    if (!jobs.length) { msg('imp-bad'); return {ok: 0, attached: 0, failed: 0, counts: {}}; }
     S.busy = true;
     const sb = $('csvsave'), prog = $('imp-progress');
     if (sb) sb.disabled = true;
@@ -684,7 +685,7 @@
       const u = $('imp-unsaved');
       if (u) u.textContent = WB.noDb ? 'Saving is off in this view. Open the workbench in the Claude app or on claude.ai while signed in.' : WB.canWrite === false ? 'Not saved. Only the owner can import.' : 'Not saved. Try again in a moment.';
       msg('imp-unsaved');
-      return;
+      return {ok: 0, attached: 0, failed: failed || jobs.length, counts: {}};
     }
     const dups = S.sessions.filter((s) => s.dup && !s.attachTo).length;
     const sv = $('imp-saved');
@@ -694,9 +695,11 @@
     S.files = []; S.sessions = []; S.choice = {}; S.week = null; S.club = null;
     if (only.length === 1) WB.setGolfer(only[0]);
     refresh();
+    return {ok, attached, failed, counts};
   }
+  function clear() { if (S.busy) return; S.files = []; S.sessions = []; S.choice = {}; S.week = null; S.club = null; S.onReady = null; msg(null); refresh(); }
 
-  WB.csv = {parse, standardize, toNum, normHeader, clubRatio, split2, start, startText, startFolder, folderFiles, save, plan, state: S};
+  WB.csv = {parse, standardize, toNum, normHeader, clubRatio, split2, start, startText, startFolder, folderFiles, save, plan, clear, golferName, state: S};
 
   const rebuild = () => { const keep = S.choice; build(); S.choice = keep; dash.redraw('importpreview'); };
   const cl = $('csvclub');

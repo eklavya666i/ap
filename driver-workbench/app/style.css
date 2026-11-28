@@ -712,3 +712,15 @@ html[data-sun=on] .wb-round-live{border-color:#d9b46a}
 .wb-sc.sc-d{background:#4a1f1f;border-color:#a33;color:#ff8080}
 html[data-sun=on] .wb-sc.sc-o{background:#fff4dc;color:#9a6400}
 html[data-sun=on] .wb-sc.sc-d{background:#ffe3e3;color:#b42323}
+/* Auto-import from the GSPro export folder (b08) */
+.wb-watch{margin:14px 0}
+.wb-watch h3{margin:0 0 6px}
+.wb-watch-st{font-weight:600;margin:0 0 8px;overflow-wrap:anywhere}
+.wb-watch-log{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.wb-watch-log li{padding:4px 0;border-top:1px solid var(--color-border-line);overflow-wrap:anywhere}
+.wb-watch-file{font-weight:600}
+.wb-browse{margin:12px 0 0;padding:12px;border:1px solid var(--ph-line2);border-radius:14px;background:var(--ph-raised)}
+.wb-browse-path{font-weight:700;margin:0 0 8px;overflow-wrap:anywhere}
+.wb-browse-roots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.wb-browse-list{list-style:none;margin:6px 0 0;padding:0;max-height:280px;overflow:auto;display:grid;gap:4px}
+.wb-browse-dir{width:100%;text-align:left;justify-content:flex-start}
