@@ -58,7 +58,7 @@
     const rows = d.data;
     if (!rows.length) { box.append(el('p', 'wb-note', 'Import sessions with spin to run the spin check (five or more shots a club).')); return; }
     const low = rows.filter((r) => r.reads === 'Low');
-    box.append(el('p', '', low.length ? `${g.name}'s reported spin is low on ${low.length} of ${rows.length} clubs. If the real spin is typical, carry and total for those clubs are off by about the shifts below. The shifts come from the workbench's flight model, which isn't fitted to GSPro yet, so GSPro's own numbers may move differently.` : `${g.name}'s reported spin sits in the typical band on every club with enough shots.`));
+    box.append(el('p', '', low.length ? `${g.name}'s reported spin is low on ${low.length} of ${rows.length} clubs. If the real spin is typical, carry and total for those clubs are off by about the shifts below. The shifts come from the workbench's flight model. Its fit to GSPro only covers the low spins GSPro has reported, so GSPro's own numbers at typical spin may move differently.` : `${g.name}'s reported spin sits in the typical band on every club with enough shots.`));
     const wrap = el('div', 'wb-holes-wrap'), t = el('table', 'wb-table');
     const hr = t.createTHead().insertRow();
     ['Club', 'Shots', 'Median spin', 'Typical band', 'Reads', 'Carry shift', 'Total shift'].forEach((h) => { const th = el('th', '', h); th.scope = 'col'; hr.append(th); });

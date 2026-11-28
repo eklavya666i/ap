@@ -511,6 +511,15 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   w.WB.setGolfer('b'); w.WB.setView('command');
   await sleep(150);
   check(doc.querySelectorAll('[data-draw="askchips"] button').length === 10, 'the Command center lists the ten questions');
+  // Tables as stacked rows on phones: tables of 4 columns or more get column labels on every cell; narrower ones don't.
+  w.WB.setView('bag');
+  await sleep(250);
+  const bagT = doc.getElementById('bag-table'), bagRow = bagT && bagT.tBodies[0] && bagT.tBodies[0].rows[0];
+  const bagHead = bagT ? [...bagT.tHead.rows[0].cells].map((c) => c.textContent.trim()) : [];
+  const cmpT = doc.querySelector('[data-draw="compare"] table');
+  check(bagT && bagT.classList.contains('ph-stack') && bagRow && bagRow.cells[1].getAttribute('data-label') === bagHead[1] && !bagRow.cells[0].hasAttribute('data-label') && bagRow.getAttribute('role') === 'row' && bagT.getAttribute('role') === 'table' && cmpT && !cmpT.classList.contains('ph-stack'), 'wide tables carry column labels for stacked rows on phones');
+  w.WB.setView('command');
+  await sleep(150);
   w.WB.setGolfer('b'); w.WB.setView('all');
   await sleep(150);
   w.WB.setView('all');

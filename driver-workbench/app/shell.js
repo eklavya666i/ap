@@ -63,4 +63,59 @@
 
   document.querySelectorAll('.ph-nav [data-goto]').forEach((b) => b.addEventListener('click', () => setTimeout(showTab, 30)));
   setTimeout(showTab, 300);
+
+  /* Tables as stacked rows on phones (backlog b66; design package §1 Shell). Every table of 4 columns or more gets
+     its column names on each cell (data-label) and the class ph-stack; under 600 px the CSS shows each row as a small
+     block, the first cell as its title and then label-value pairs (two to a line for tables of 7 columns or more),
+     instead of scrolling sideways. ARIA roles keep the
+     table's meaning for screen readers, since display:block drops it in some browsers. Rows are labelled as they are
+     drawn, so redrawn tables and new rows pick it up. */
+  const STACK_MIN = 4;
+  function headLabels(t) {
+    const h = t.tHead, hr = h && h.rows.length ? h.rows[h.rows.length - 1] : null;
+    if (!hr) return null;
+    const out = [];
+    [...hr.cells].forEach((c) => { const txt = c.textContent.replace(/\s+/g, ' ').trim(); for (let i = 0; i < Math.max(1, c.colSpan || 1); i++) out.push(txt); });
+    return out;
+  }
+  function stackTable(t) {
+    const labels = headLabels(t);
+    if (!labels || labels.length < STACK_MIN) {
+      if (t.classList.contains('ph-stack')) { t.classList.remove('ph-stack', 'ph-stack2'); delete t.dataset.phCols; }
+      return;
+    }
+    const sig = labels.join('|');
+    if (t.dataset.phCols !== sig || !t.classList.contains('ph-stack')) {
+      t.dataset.phCols = sig;
+      t.classList.add('ph-stack');
+      t.classList.toggle('ph-stack2', labels.length >= 7);
+      t.setAttribute('role', 'table');
+      t.tHead.setAttribute('role', 'rowgroup');
+      [...t.tHead.rows].forEach((r) => { r.setAttribute('role', 'row'); [...r.cells].forEach((c) => c.setAttribute('role', 'columnheader')); });
+      [...t.tBodies].forEach((b) => [...b.rows].forEach((r) => { delete r.dataset.ph; }));
+    }
+    [...t.tBodies].forEach((b) => {
+      if (b.getAttribute('role') !== 'rowgroup') b.setAttribute('role', 'rowgroup');
+      [...b.rows].forEach((r) => {
+        if (r.dataset.ph === '1') return;
+        r.dataset.ph = '1';
+        r.setAttribute('role', 'row');
+        let col = 0;
+        [...r.cells].forEach((c, i) => {
+          const lab = labels[col] || '';
+          if (lab && i > 0) c.setAttribute('data-label', lab); else c.removeAttribute('data-label');
+          c.setAttribute('role', i === 0 && c.tagName === 'TH' ? 'rowheader' : 'cell');
+          col += Math.max(1, c.colSpan || 1);
+        });
+      });
+    });
+  }
+  let stackQueued = false;
+  function sweep() { stackQueued = false; document.querySelectorAll('table.wb-table').forEach(stackTable); }
+  WB.stackTables = sweep;
+  if (window.MutationObserver) {
+    new MutationObserver(() => { if (!stackQueued) { stackQueued = true; (window.requestAnimationFrame || ((f) => setTimeout(f, 0)))(sweep); } })
+      .observe(document.body, {childList: true, subtree: true});
+  }
+  sweep();
 })();
