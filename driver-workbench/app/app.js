@@ -1100,7 +1100,7 @@ dash.draw('ingeststatus', (el) => {
 });
 dash.draw('gsettings', (el) => {
   const list = WB.golfers();
-  const key = list.map((g) => [g.id, g.name, g.start, g.speed].join(':')).join('|') + '#' + WB.configLoaded();
+  const key = list.map((g) => [g.id, g.name, g.start, g.speed, g.ball].join(':')).join('|') + '#' + WB.configLoaded();
   if (el.dataset.key === key && el.children.length) return;
   el.dataset.key = key;
   el.replaceChildren();
@@ -1115,7 +1115,11 @@ dash.draw('gsettings', (el) => {
     const learned = WB.profileSpeed(g.id, true);
     i2.placeholder = learned ? 'Learned: ' + learned.toFixed(1) : 'Learned from files';
     l2.append(i2);
-    row.append(nm, l1, l2);
+    const l3 = document.createElement('label'); l3.textContent = 'Typical driver ball speed (mph)';
+    const i3 = document.createElement('input'); i3.type = 'number'; i3.name = 'ball'; i3.min = '60'; i3.max = '200'; i3.step = '0.1'; i3.inputMode = 'decimal'; i3.value = g.ball === null || g.ball === undefined ? '' : String(g.ball);
+    i3.placeholder = 'Sorts files by golfer';
+    l3.append(i3);
+    row.append(nm, l1, l2, l3);
     el.append(row);
   });
 });
@@ -1128,8 +1132,8 @@ dash.draw('gsettings', (el) => {
     const list = WB.golfers().map((g) => {
       const row = form.querySelector('.wb-gset[data-g="' + g.id + '"]');
       const st = row ? row.querySelector('input[name=start]').value : g.start;
-      const sp = row ? Number(row.querySelector('input[name=speed]').value) : g.speed;
-      return {id: g.id, name: g.name, start: /^\d{4}-\d{2}-\d{2}$/.test(st || '') ? st : null, speed: sp && sp >= 40 && sp <= 160 ? Math.round(sp * 10) / 10 : null};
+      const sp = row ? Number(row.querySelector('input[name=speed]').value) : g.speed, bs = row ? Number(row.querySelector('input[name=ball]').value) : g.ball;
+      return {id: g.id, name: g.name, start: /^\d{4}-\d{2}-\d{2}$/.test(st || '') ? st : null, speed: sp && sp >= 40 && sp <= 160 ? Math.round(sp * 10) / 10 : null, ball: bs && bs >= 60 && bs <= 200 ? Math.round(bs * 10) / 10 : null};
     });
     try { await WB.save('config/golfers', {list}); if (msgEl) { msgEl.textContent = 'Saved.'; msgEl.className = 'wb-msg wb-good'; msgEl.hidden = false; } }
     catch (err) { if (msgEl) { msgEl.textContent = WB.noDb ? 'Saving is off in this view.' : 'That wasn’t saved.'; msgEl.className = 'wb-msg wb-badc'; msgEl.hidden = false; } }

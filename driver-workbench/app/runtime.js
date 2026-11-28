@@ -353,10 +353,11 @@
   WB.absurd = absurd;
   /* gid is the golfer whose sessions hold the doc (its home); owner is the golfer it counts for, which differs when a
      fix moved the whole session ({to: owner}). */
-  function sessionRow(d, gid, owner) {
+  function nameOf(id) { var g = golfers.filter(function (x) { return x.id === id; })[0]; return g ? g.name : id; }
+  function sessionRow(d, gid, owner, only) {
     owner = owner || gid;
-    var fix = gid && raw[gid] && raw[gid].fixes ? raw[gid].fixes[d.id] || null : null, stamp = owner + '|' + (fix ? JSON.stringify(fix) : '');
-    if (parsedCache && parsedCache.has(d)) { var hit = parsedCache.get(d); if (hit.stamp === stamp) return hit.row; }
+    var fix = gid && raw[gid] && raw[gid].fixes ? raw[gid].fixes[d.id] || null : null, stamp = owner + '|' + (only ? only.join(',') : '') + '|' + (fix ? JSON.stringify(fix) : '');
+    if (parsedCache && parsedCache.has(d)) { var hit = parsedCache.get(d)[stamp]; if (hit) return hit; }
     var b = d.data() || {}, shots = [];
     try {
       var s = JSON.parse(typeof b.shots_json === 'string' ? b.shots_json : '[]');
@@ -387,6 +388,8 @@
     var why = {}, nocs = {}, ix = {}, keep = fix && Array.isArray(fix.keep) ? fix.keep : [];
     dcols.forEach(function (c, j) { ix[c] = j + 1; });
     arows.forEach(function (r, k) {
+      if (only && only.indexOf(k) < 0) { why[k] = 'stays with ' + nameOf(gid); r[0] = r[0] + ' (moved)'; return; }
+      if (!only && fix && fix.give && typeof fix.give[k] === 'string' && fix.give[k] !== gid && raw[fix.give[k]]) { why[k] = 'moved to ' + nameOf(fix.give[k]); r[0] = r[0] + ' (moved)'; return; }
       if (fix && fix.clubs && typeof fix.clubs[k] === 'string' && fix.clubs[k]) r[0] = fix.clubs[k].slice(0, 30);
       if (fix && fix.out && typeof fix.out[k] === 'string') { why[k] = fix.out[k].slice(0, 120); r[0] = r[0] + (/^moved/i.test(fix.out[k]) ? ' (moved)' : ' (removed)'); return; }
       var o = {};
@@ -417,7 +420,7 @@
       why: why, nocs: nocs, fix: fix, n_out: Object.keys(why).length, home: gid, owner: owner,
       moved_from: owner !== gid ? {golfer: gid, why: fix && typeof fix.why === 'string' ? fix.why.slice(0, 200) : ''} : null,
     };
-    if (parsedCache) parsedCache.set(d, {stamp: stamp, row: row});
+    if (parsedCache) { var ent = parsedCache.get(d) || {}; if (Object.keys(ent).length > 8) ent = {}; ent[stamp] = row; parsedCache.set(d, ent); }
     return row;
   }
 
@@ -492,8 +495,12 @@
       raw[o].imports = [];
       raw[o].sdocs.forEach(function (d) {
         var f = raw[o].fixes[d.id], to = f && typeof f.to === 'string' && f.to !== o && raw[f.to] ? f.to : null;
-        if (to) incoming[to].push(sessionRow(d, o, to));
-        else raw[o].imports.push(sessionRow(d, o, o));
+        if (to) { incoming[to].push(sessionRow(d, o, to)); return; }
+        raw[o].imports.push(sessionRow(d, o, o));
+        /* Shots given to another golfer ({give: {shot: golfer}}) count for that golfer in a session of their own. */
+        var by = {};
+        if (f && f.give && typeof f.give === 'object') Object.keys(f.give).forEach(function (k) { var t = f.give[k]; if (typeof t === 'string' && t !== o && raw[t] && /^\d+$/.test(k)) (by[t] = by[t] || []).push(Number(k)); });
+        Object.keys(by).forEach(function (t) { incoming[t].push(sessionRow(d, o, t, by[t].sort(function (a, b) { return a - b; }))); });
       });
     });
     ids.forEach(function (o) { raw[o].imports = raw[o].imports.concat(incoming[o]); });
@@ -564,7 +571,8 @@
       golfers = list.filter(function (g) { return g && typeof g.id === 'string' && ID_RE.test(g.id) && typeof g.name === 'string'; })
         .map(function (g) {
           var sp = WB.num(g.speed);
-          return {id: g.id, name: g.name.slice(0, 30), start: typeof g.start === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(g.start) ? g.start : null, speed: sp !== null && sp >= 40 && sp <= 160 ? sp : null};
+          var bs = WB.num(g.ball);
+          return {id: g.id, name: g.name.slice(0, 30), start: typeof g.start === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(g.start) ? g.start : null, speed: sp !== null && sp >= 40 && sp <= 160 ? sp : null, ball: bs !== null && bs >= 60 && bs <= 200 ? bs : null};
         }).slice(0, 8);
       golfers.forEach(function (g) { subscribeGolfer(db, g.id); });
       if (!golfers.some(function (g) { return g.id === selected; })) selected = golfers.length ? golfers[0].id : null;

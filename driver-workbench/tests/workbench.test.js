@@ -12,7 +12,7 @@ function d3File() {
   throw new Error('d3 not found: run npm install in tests/ first');
 }
 html = html.replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/d3\/[^"]+"><\/script>/, () => '<script>' + fs.readFileSync(d3File(), 'utf8') + '</script>');
-for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'insights.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
+for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'insights.js', 'audit.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
 html = html.replace('<link rel="stylesheet" href="style.css">', () => '<style>' + fs.readFileSync(path.join(APP, 'style.css'), 'utf8') + '</style>');
 
 // In-memory database with live listeners, shaped like the artifact db capability.
@@ -689,6 +689,29 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   await w.WB.remove(`golfers/${zg}/fixes/zmove`);
   await w.WB.remove(`golfers/${zg}/sessions/zmove`);
   await sleep(250);
+
+  // Data audit: drives filed under the wrong golfer are found by ball speed, moved on one tap, and summarised for checks.
+  const zCfg = JSON.parse(JSON.stringify(M.docs.get('config/golfers')));
+  await w.WB.save('config/golfers', {list: zCfg.list.map((x) => Object.assign({}, x, {ball: x.id === 'a' ? 130 : 100}))});
+  const zDrv = Array.from({length: 8}, (_, i) => ['DR', 78 + (i % 4), 99 + (i % 5) * 0.8, null, 14, 0.5, 2100, 3, 130 + i, 150 + i, 2]);
+  await w.WB.save('golfers/a/sessions/zaud1', {schema: 2, week: 2, date: '2026-11-05', file: 'gspro-export11-06-26-18-00-00.csv (split by speed)', driver: 'DR', cols: zCols, shots_json: JSON.stringify(zDrv), fp: 'zaud1', src_fp: 'zaud1'});
+  await sleep(300);
+  w.WB.setView('data');
+  await sleep(400);
+  const zAud = doc.querySelector('[data-draw="audit"]');
+  const zItem = [...zAud.querySelectorAll('.ph-audit-item')].find((li) => li.textContent.includes('Nov 5, 2026') && li.textContent.includes('match Golfer B'));
+  const zDate = [...zAud.querySelectorAll('.ph-audit-item')].find((li) => li.textContent.includes('the GSPro file name says Nov 6, 2026'));
+  check(/sessions and .* shots checked/.test(zAud.textContent) && zItem && zDate && M.docs.get('audit/summary') && M.docs.get('audit/summary').counts.sessions > 0, 'the data audit finds drives filed under the wrong golfer by ball speed and a date unlike the file name, and keeps a summary for checks');
+  [...zItem.querySelectorAll('button')].find((b) => b.textContent === 'Move to Golfer B').click();
+  await sleep(400);
+  check(M.docs.get('golfers/a/fixes/zaud1') && M.docs.get('golfers/a/fixes/zaud1').to === 'b' && (w.WB.sessionsFor('b') || []).some((x) => x.id === 'zaud1') && !(w.WB.sessionsFor('a') || []).some((x) => x.id === 'zaud1'), 'one tap moves the session to the golfer whose drives they are');
+  const zUndo = [...doc.querySelectorAll('[data-draw="audit"] .ph-audit-item')].find((li) => li.textContent.includes('counts for Golfer B'));
+  zUndo.querySelector('button').click();
+  await sleep(400);
+  check(!M.docs.has('golfers/a/fixes/zaud1') && (w.WB.sessionsFor('a') || []).some((x) => x.id === 'zaud1'), 'Undo puts the session back');
+  await w.WB.remove('golfers/a/sessions/zaud1');
+  await w.WB.save('config/golfers', zCfg);
+  await sleep(300);
 
   // Insight engine (b49): a real change comes with the shots behind it, how sure it is, the evidence and the action.
   const zIns = (wk, club, n, ball) => Array.from({length: n}, (_, i) => ({key: 'dr', used: true, week: wk, swing: null, drill: null, club_speed: club + (i % 5) * 0.2 - 0.4, ball_speed: ball + (i % 5) * 0.3 - 0.6, smash: ball / club, total: 230 + (i % 5), offline: (i % 7) - 3, hla: (i % 5) - 2, axis: (i % 7) - 3}));
