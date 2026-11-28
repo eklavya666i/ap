@@ -781,3 +781,28 @@ html[data-sun=on] .wb-sc.sc-d{background:#ffe3e3;color:#b42323}
 .ph-audit-item:first-child{border-top:0}
 .ph-audit-item p{margin:0 0 4px}
 .ph-audit-s{font-weight:700}
+/* Phones: one compact bar (Ask and the data chips that need a check), filters in one sideways row, no breadcrumb or
+   filter note, explanations clamped with More (design pass, Nov 28) */
+@media(max-width:600px){
+.ph-bar{flex-wrap:nowrap;gap:8px;padding:8px 12px;min-height:0}
+.ph-bar .ph-ask{order:0;flex:1 1 auto;max-width:none;min-width:0;padding:2px 2px 2px 10px}
+.ph-ask input{min-height:36px;font-size:15px}
+.ph-ask .ph-ask-go{min-height:34px;padding:4px 14px}
+.ph-trust{flex:none;display:flex;gap:4px;flex-wrap:nowrap}
+.ph-trust .wb-chip.ok,.ph-trust .wb-chip.none{display:none}
+.ph-trust .wb-chip{white-space:nowrap}
+html[data-mode=analysis] .ph-bar .wb-head-actions{display:none}
+.ph-fnote,.ph-crumb{display:none}
+.ph-pills{padding:6px 32px 6px 12px;gap:6px}
+.ph-head{margin-top:14px}
+.ph-clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-bottom:2px}
+.ph-sub.ph-clamp{-webkit-line-clamp:3}
+.ph-clamp.ph-open{display:block;-webkit-line-clamp:unset;overflow:visible}
+.ph-more{display:block;background:none;border:0;padding:2px 0 10px;margin:0;color:#e9d8b4;font:inherit;font-size:14px;font-weight:700;min-height:28px;cursor:pointer}
+html[data-sun=on] .ph-more{color:#1b2433}
+.ph-figs>.ph-fig:last-child:nth-child(odd){grid-column:1/-1}
+.ph-figs-note{display:none}
+.ph-sig-row{gap:6px 10px}
+.ph-sig-row .wb-btn-sm{min-height:36px;padding:4px 12px;font-size:14px}
+}
+@media(max-width:600px){table.ph-stack [data-rh]::before{content:attr(data-rh) " "}}

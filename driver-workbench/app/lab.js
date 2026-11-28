@@ -160,6 +160,7 @@
   let SCN = 0;
   function scene(W, H, list, o) {
     o = o || {};
+    if (o.view === 'side') return sceneSide(W, H, list, o);
     const goal = o.goal !== undefined ? o.goal : null, cw = o.half || 15, narrow = W < 560, u = 'lab' + (++SCN);
     let q0 = 11;
     const R = () => { q0 = q0 * 16807 % 2147483647; return q0 / 2147483647; };
@@ -210,6 +211,64 @@
       const an = o.anim ? ` class="lab-draw" style="animation-delay:${dl}ms"` : '', fa = o.anim ? ` class="lab-fade" style="animation-delay:${dl + 1100}ms"` : '';
       shd += `<path d="${lp(t.pts.map((p) => P(p[0], 0, p[2])))}" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="1.4"/>`;
       tr += `<g${x.act ? ` data-shot="${esc(x.act)}" tabindex="0" role="button"` : ''} class="lab-tracer"><title>${esc(x.title || '')}</title><path d="${dd}" fill="none" stroke="${col}" stroke-opacity="${(op * 0.24).toFixed(2)}" stroke-width="${wd + 5}" stroke-linecap="round" pathLength="1"${an}/><path d="${dd}" fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width="${wd}" stroke-linecap="round" pathLength="1"${an}/><path d="${dd}" fill="none" stroke="transparent" stroke-width="14"/><g${fa}><line x1="${land[0].toFixed(1)}" y1="${land[1].toFixed(1)}" x2="${end[0].toFixed(1)}" y2="${end[1].toFixed(1)}" stroke="${col}" stroke-opacity="${(op * 0.8).toFixed(2)}" stroke-width="1.5"/><circle cx="${end[0].toFixed(1)}" cy="${end[1].toFixed(1)}" r="${x.hot ? 4.4 : 3.4}" fill="#f4faf6" fill-opacity="${op}" stroke="${col}" stroke-width="1.5"/></g></g>`;
+    });
+    return g + shd + tr;
+  }
+
+  /* The range from the side, lifted a little (the Command center hero): the tee on the left, distance to the right, the
+     corridor as a band of fairway, so each drive reads as a flight that rises, peaks and lands short of or past the flag.
+     Heights are drawn up to 3.2 times the distance scale so the arcs read; distances, landing spread and roll are true. */
+  function sceneSide(W, H, list, o) {
+    const goal = o.goal !== undefined ? o.goal : null, cw = o.half || 15, narrow = W < 560, u = 'lab' + (++SCN);
+    let q0 = 7;
+    const R = () => { q0 = q0 * 16807 % 2147483647; return q0 / 2147483647; };
+    const reach = Math.max(60, ...list.map((x) => x.t.total));
+    const Xf = Math.max(goal ? goal + (narrow ? 42 : 22) : 0, reach * 1.1), x0 = W * (narrow ? 0.07 : 0.05), x1 = W * (narrow ? 0.95 : 0.965), ppy = (x1 - x0) / Xf;
+    const hy = Math.round(H * (narrow ? 0.3 : 0.54)), pb = 8, gTop = hy + 4, gBot = H - pb - 22, zr = cw + 24, kz = (gBot - gTop) / (2 * zr), gy0 = (gTop + gBot) / 2, tilt = (gBot - gTop) * 0.1;
+    const gyx = (x) => gy0 - (x / Xf) * tilt;
+    let maxY = 1;
+    list.forEach((x) => x.t.pts.forEach((p) => { if (p[1] > maxY) maxY = p[1]; }));
+    const top = narrow ? Math.max(14, H * 0.08) : H * 0.36, ky = Math.max(0.5, Math.min((gy0 - cw * kz - top) / maxY, ppy * 2.8));
+    const P = (x, y, z) => [x0 + x * ppy, gyx(x) + z * kz - y * ky], pt = (x, y, z) => { const q = P(x, y, z); return q[0].toFixed(1) + ',' + q[1].toFixed(1); };
+    const L2 = (a, b, at) => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" ${at}/>`;
+    let g = `<defs><linearGradient id="${u}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060a13"/><stop offset=".7" stop-color="#0f1b2e"/><stop offset="1" stop-color="#25324c"/></linearGradient><linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16422c"/><stop offset=".45" stop-color="#14532f"/><stop offset="1" stop-color="#0c2a1b"/></linearGradient><radialGradient id="${u}l"><stop offset="0" stop-color="#fff6dc" stop-opacity=".55"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient><linearGradient id="${u}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd083" stop-opacity=".2"/><stop offset="1" stop-color="#3fd083" stop-opacity=".08"/></linearGradient></defs>`;
+    g += `<rect width="${W}" height="${hy + 2}" fill="url(#${u}k)"/>`;
+    (narrow ? [W * 0.86] : [W * 0.3, W * 0.88]).forEach((fx) => {
+      const ty = Math.max(12, hy * 0.2);
+      g += `<circle cx="${fx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${(H * (narrow ? 0.18 : 0.32)).toFixed(1)}" fill="url(#${u}l)" opacity="${narrow ? 0.6 : 1}"/><line x1="${fx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${fx.toFixed(1)}" y2="${hy}" stroke="#2c3a52" stroke-width="2"/><rect x="${(fx - 9).toFixed(1)}" y="${(ty - 3).toFixed(1)}" width="18" height="5" rx="2" fill="#fff6dc"/>`;
+    });
+    let tl = `M0 ${hy + 2}`;
+    for (let x = 0; x <= W + 8; x += 8) { const h = 7 + 4 * Math.sin(x / 47) + 3 * Math.sin(x / 15 + 1.3) + 2.5 * R(); tl += `L${x} ${(hy - h).toFixed(1)}`; }
+    g += `<path d="${tl}L${W + 8} ${hy + 2}Z" fill="#070c12"/><rect y="${hy}" width="${W}" height="${H - hy}" fill="url(#${u}g)"/>`;
+    const band = Xf > 200 ? 10 : 5;
+    for (let x = 0; x < Xf; x += band * 2) g += `<rect x="${(x0 + x * ppy).toFixed(1)}" y="${hy}" width="${(band * ppy).toFixed(1)}" height="${H - hy}" fill="#000" fill-opacity=".1"/>`;
+    g += `<path d="M${pt(0, 0, -cw)}L${pt(Xf, 0, -cw)}L${pt(Xf, 0, cw)}L${pt(0, 0, cw)}Z" fill="url(#${u}f)"/>`;
+    g += `<path d="M${pt(0, 0, -cw)}L${pt(Xf, 0, -cw)}M${pt(0, 0, cw)}L${pt(Xf, 0, cw)}" stroke="#f2ead8" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="9 7" fill="none"/>`;
+    const step = Xf > 220 ? 50 : Xf > 110 ? 25 : 10;
+    for (let x = step; x < Xf - 4; x += step) g += L2(P(x, 0, -cw - 4), P(x, 0, cw + 4), `stroke="#f2ead8" stroke-opacity="${x % (step * 2) ? 0.14 : 0.26}"`);
+    let lastX = -Infinity;
+    for (let x = step; x < Xf - 6; x += step) {
+      if (goal && Math.abs(x - goal) < step * 0.6) continue;
+      const q = P(x, 0, cw + 6);
+      if (q[0] - lastX < (narrow ? 46 : 52) || q[1] + 26 > H - 2) continue;
+      lastX = q[0];
+      g += `<line x1="${q[0].toFixed(1)}" y1="${q[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${(q[1] + 6).toFixed(1)}" stroke="#d9cdb4" stroke-width="1.5"/><rect x="${(q[0] - 18).toFixed(1)}" y="${(q[1] + 6).toFixed(1)}" width="36" height="19" rx="4" fill="#f4ecdb"/><text x="${q[0].toFixed(1)}" y="${(q[1] + 20).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#141b27">${x}</text>`;
+    }
+    const tee = P(0, 0, 0);
+    g += `<rect x="${(tee[0] - 5).toFixed(1)}" y="${(tee[1] - 3).toFixed(1)}" width="10" height="6" rx="2" fill="#e9d8b4"/>`;
+    const ends = list.map((x) => x.t.end);
+    if (ends.length >= 8) { const E = ellipse(ends.map((e) => e[1]), ends.map((e) => e[0])); g += `<path d="M${E.map((q) => pt(Math.max(0, q[1]), 0, q[0])).join('L')}Z" fill="#f2ead8" fill-opacity=".06" stroke="#f2ead8" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="4 4"/>`; }
+    if (goal && Xf > goal + 2) {
+      const a = P(goal, 0, -cw - 6), b = P(goal, 0, cw + 6), fb = P(goal, 0, 0), ft = P(goal, Math.max(6, maxY * 0.35), 0);
+      g += L2(a, b, 'stroke="#ffd23f" stroke-opacity=".3" stroke-width="7"') + L2(a, b, 'stroke="#ffd23f" stroke-width="2"') + L2(fb, ft, 'stroke="#ffd23f" stroke-width="2"') + `<path d="M${ft[0].toFixed(1)} ${ft[1].toFixed(1)}l14 5-14 5z" fill="#ffd23f"/><text x="${(ft[0] + 18).toFixed(1)}" y="${(ft[1] + 9).toFixed(1)}" font-size="13" font-weight="800" fill="#ffd23f">${goal}</text>`;
+    }
+    let shd = '', tr = '';
+    list.slice().sort((a, b) => (a.op || 0.9) - (b.op || 0.9)).forEach((x, k) => {
+      const t = x.t, op = x.hot ? 1 : x.op || 0.9, wd = x.hot ? 3.4 : x.wd || 2, col = x.hot ? '#ffffff' : x.col, dd = lp(t.pts.map((p) => P(p[0], p[1], p[2])));
+      const land = P(t.land[0], 0, t.land[1]), end = P(t.end[0], 0, t.end[1]), dl = Math.min(k * 32, 1300);
+      const an = o.anim ? ` class="lab-draw" style="animation-delay:${dl}ms"` : '', fa = o.anim ? ` class="lab-fade" style="animation-delay:${dl + 1100}ms"` : '';
+      shd += `<path d="${lp(t.pts.map((p) => P(p[0], 0, p[2])))}" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/>`;
+      tr += `<g${x.act ? ` data-shot="${esc(x.act)}" tabindex="0" role="button"` : ''} class="lab-tracer"><title>${esc(x.title || '')}</title><path d="${dd}" fill="none" stroke="${col}" stroke-opacity="${(op * 0.22).toFixed(2)}" stroke-width="${wd + 5}" stroke-linecap="round" pathLength="1"${an}/><path d="${dd}" fill="none" stroke="${col}" stroke-opacity="${op.toFixed(2)}" stroke-width="${wd}" stroke-linecap="round" pathLength="1"${an}/><path d="M${land[0].toFixed(1)} ${land[1].toFixed(1)}L${end[0].toFixed(1)} ${end[1].toFixed(1)}" stroke="${col}" stroke-opacity="${(op * 0.6).toFixed(2)}" stroke-width="1.4" stroke-dasharray="2 3"${fa}/><circle cx="${end[0].toFixed(1)}" cy="${end[1].toFixed(1)}" r="${x.hot ? 5 : 3.6}" fill="#f2f1ed" stroke="${col}" stroke-width="1.6"${fa}/></g>`;
     });
     return g + shd + tr;
   }
