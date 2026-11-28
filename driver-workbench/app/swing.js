@@ -73,7 +73,28 @@
       }));
       return F.base + `<g clip-path="url(#${F.u}c)">${z}</g><path d="${F.ol}" fill="none" stroke="#6f8379" stroke-width="1.5"/>` + F.lab;
     }, 'lab-face');
-    fc.append(X.el('p', 'wb-note', S.zones.length ? `Large number: hits in the zone; small: their median smash. ${S.zones.length} hits logged.` : 'Needs data: face-spray zones. Tag driver shots in Shots with a target such as “Mid center” or “Low toe” (Drill Runner will log them by tap). Until then contact can’t be split from swing.'));
+    fc.append(X.el('p', 'wb-note', S.zones.length ? `Large number: hits in the zone; small: their median smash. ${S.zones.length} hits logged.` : 'Needs data: face-spray zones. Log them by tap with the Drill Runner at the range, or in the shot inspector under Shots. Until then contact can’t be split from swing.'));
+
+    /* Strike against curve (backlog b30): logged zones grouped heel to toe and high to low, with each group's medians.
+       On woods the gear effect curves toe strikes left and heel strikes right. */
+    if (S.zones.length) {
+      const wood = S.club && (S.club.cat === 'wood' || S.club.cat === 'hybrid'), nm = S.club ? S.club.name.toLowerCase() : 'club';
+      const sc = X.card(box, 'Strike against curve', `Logged ${nm} zones grouped heel to toe and high to low, with each group’s medians.${wood ? ' On woods, toe strikes curve left and heel strikes curve right (the gear effect).' : ''}`);
+      const zn = (q) => String(q.zone || q.target).toLowerCase();
+      const grp = (f) => S.zones.filter((q) => f(zn(q)));
+      const G = [['Heel', grp((z) => z.endsWith('heel'))], ['Center', grp((z) => /cent(er|re)$/.test(z))], ['Toe', grp((z) => z.endsWith('toe'))], ['High on the face', grp((z) => z.startsWith('high'))], ['Middle', grp((z) => z.startsWith('mid'))], ['Low on the face', grp((z) => z.startsWith('low'))]];
+      const M = (a, k) => X.med(a.map((q) => q[k]).filter(X.fin)), by = Object.fromEntries(G);
+      const lines = [];
+      if (by.Center.length >= 3) [['Toe'], ['Heel']].forEach(([l]) => {
+        const a = by[l];
+        if (a.length < 3) return;
+        const dAx = M(a, 'axis') - M(by.Center, 'axis'), dSm = M(a, 'smash') - M(by.Center, 'smash');
+        if (X.fin(dAx)) lines.push(`${l} strikes curve ${Math.abs(dAx).toFixed(1)}° more to the ${dAx < 0 ? 'left' : 'right'} than centered ones${!X.fin(dSm) ? '' : Math.abs(dSm) < 0.005 ? ', with about the same smash' : ` and ${dSm < 0 ? 'lose' : 'gain'} ${Math.abs(dSm).toFixed(2)} of smash`}.`);
+      });
+      sc.append(X.el('p', lines.length ? '' : 'wb-note', lines.length ? lines.join(' ') : 'A comparison needs 3 centered strikes and 3 on the toe or heel.'));
+      const fx = (v, d) => (X.fin(v) ? (d === 0 ? Math.round(v).toLocaleString('en-US') : v.toFixed(d)) : '—'), sgx = (v) => (X.fin(v) ? X.sg(v) + '°' : '—');
+      X.table(sc, ['Strike', 'Shots', 'Smash', 'Curve (spin axis)', 'Start line', 'Launch', 'Spin (rpm)', 'Carry (yd)'], G.filter(([, a]) => a.length).map(([l, a]) => [l, String(a.length), fx(M(a, 'smash'), 2), sgx(M(a, 'axis')), sgx(M(a, 'hla')), X.fin(M(a, 'launch')) ? fx(M(a, 'launch'), 1) + '°' : '—', fx(M(a, 'spin'), 0), fx(M(a, 'carry'), 0)]), [1, 2, 3, 4, 5, 6, 7]);
+    }
 
     const ct = X.card(box, 'Delivery consistency', `Spread is one standard deviation across ${S.sh.length} shots; the change compares the first two weeks in range with the last two.${S.cm ? '' : ' Not measured by this export: attack angle, dynamic loft, spin loft and impact location.'}`);
     const stc = {ok: ['Tight', 'wb-ok'], warn: ['Close', 'wb-warnc'], bad: ['Wide', 'wb-badc']};

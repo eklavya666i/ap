@@ -107,7 +107,17 @@
       const dp = X.dplane(F.key, F.club.cat);
       why.append(X.el('p', '', `${X.PNAME[F.sel]} shots curve ${X.sg(dAx)}° more than in-corridor shots, which points to a face-to-path about ${X.sg(dAx / dp.k)}° ${dAx >= 0 ? 'more open' : 'more closed'}. They start ${X.sg(dH)}° ${dH >= 0 ? 'further right' : 'further left'}.`));
       X.table(why, ['Measure', 'In corridor', X.PNAME[F.sel], 'Difference'], F.cmp.filter((r) => X.fin(r.good) && X.fin(r.pat)).map((r) => { const u = U[r.k], fm = (v) => (u[2] === 0 ? X.f0(v) : v.toFixed(u[2])) + u[1]; return [u[0], fm(r.good), fm(r.pat), (r.pat - r.good > 0 ? '+' : r.pat - r.good < 0 ? '−' : '±') + (u[2] === 0 ? X.f0(Math.abs(r.pat - r.good)) : Math.abs(r.pat - r.good).toFixed(u[2])) + u[1]]; }), [1, 2, 3]);
-      why.append(X.el('p', 'wb-note', 'Swing or strike: not split yet. Toe and heel strikes also bend the curve (gear effect); face-spray zones from Drill Runner will split the two.'));
+      const zs = F.selSh.filter((s) => s.zone), wood = F.club.cat === 'wood' || F.club.cat === 'hybrid';
+      if (zs.length >= 3) {
+        const sh = (c) => zs.filter((s) => s.zone.endsWith(c)).length / zs.length, toe = sh('toe'), heel = sh('heel'), cen = sh('center'), p = (v) => Math.round(v * 100) + '%';
+        const parts = [[cen, 'center'], [toe, 'on the toe'], [heel, 'on the heel']].filter(([v]) => v > 0).sort((a, b) => b[0] - a[0]);
+        let t = `Swing or strike: ${zs.length} of these shots have a face-spray zone, ${parts.length === 1 ? 'all ' + parts[0][1] : parts.map(([v, l]) => p(v) + ' ' + l).join(', ')}.`;
+        if (wood && F.sel.endsWith('-draw') && toe >= 0.4) t += ' Toe strikes curve the ball left (gear effect), so strike is part of this miss.';
+        else if (wood && F.sel.endsWith('-fade') && heel >= 0.4) t += ' Heel strikes curve the ball right (gear effect), so strike is part of this miss.';
+        else if (cen >= 0.6) t += ' Most were struck in the center, so the curve comes from the swing: the face against the path.';
+        else t += ' Strike and swing both play a part.';
+        why.append(X.el('p', 'wb-note', t));
+      } else why.append(X.el('p', 'wb-note', `Swing or strike: not split yet${zs.length ? ` (${zs.length} of these shots ${zs.length === 1 ? 'has' : 'have'} a zone; 3 are needed)` : ''}. Toe and heel strikes also bend the curve (gear effect); log face-spray zones with the Drill Runner or in the shot inspector to split the two.`));
     } else why.append(X.el('p', 'wb-note', 'Pick a miss pattern with at least 3 shots, with 3 or more in-corridor shots to compare.'));
 
     const tr = X.card(grid3, `Is ${X.PNAME[F.sel].toLowerCase()} fading out?`, 'Weekly share of the pattern against the corridor rate.', 'lab-c5');

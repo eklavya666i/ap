@@ -36,6 +36,9 @@
     return t.filter((x) => x && Number.isInteger(x.from) && Number.isInteger(x.to) && x.from >= 0 && x.to >= x.from && x.to < s.arows.length).slice(0, 200);
   }
 
+  /* Face-spray zones (Drill Runner taps, the shot inspector, or a typed target such as "Low toe"), as "Mid center". */
+  const ZONE = /^(high|mid|low)[ -](heel|center|centre|toe)$/i;
+  const zoneName = (t) => { const m = ZONE.exec(String(t).trim()); return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() + ' ' + m[2].toLowerCase().replace('centre', 'center') : null; };
   /* One record per stored shot of every club, with its tags, the misread check, and delivery measured or inferred. */
   function shotsOf(imports) {
     const out = [];
@@ -51,7 +54,9 @@
         const lim = typeof CLUB_LIMITS === 'object' ? CLUB_LIMITS[info.cat] : null;
         o.used = o.ball_speed !== null && !(lim && o.smash !== null && (o.smash < lim.sm[0] || o.smash > lim.sm[1])) && !(lim && o.spin !== null && o.spin > lim.sp) && (o.carry === null || o.carry > 5);
         const at = tags.filter((x) => k >= x.from && k <= x.to), pick = (f) => { const t = at.find((x) => typeof x[f] === 'string' && x[f]); return t ? t[f].slice(0, 60) : null; };
-        o.swing = pick('swing'); o.drill = pick('drill'); o.tee = pick('tee'); o.intent = pick('intent'); o.target = pick('target');
+        const zt = at.find((x) => typeof x.target === 'string' && ZONE.test(x.target.trim()));
+        o.zone = zt ? zoneName(zt.target) : null;
+        o.swing = pick('swing'); o.drill = pick('drill'); o.tee = pick('tee'); o.intent = pick('intent'); o.target = o.zone || pick('target');
         const dp = dplane(info.key, info.cat);
         o.measured = o.face !== null && o.path !== null;
         o.f2pE = o.axis !== null ? o.axis / dp.k : null;
@@ -265,5 +270,5 @@
   }
   const tipOf = (s) => `${s.name}, ${s.date || 'week ' + WB.wk(s.week)}, shot ${s.n}: carry ${f0(s.carry)} yd, total ${f0(s.total)} yd, offline ${fin(s.offline) ? sg(s.offline, 0) : '—'} yd; ball ${f1(s.ball_speed)} mph, launch ${f1(s.launch)}°, spin ${f0(s.spin)} rpm; start ${fin(s.hla) ? sg(s.hla) : '—'}°, curve ${fin(s.axis) ? sg(s.axis) : '—'}°`;
 
-  window.LAB = {fin, esc, mean, med, sd, qt, el, sg, f0, f1, f2, dplane, patternOf, PNAME, traj, fig, reset, axes, lp, dot, ellipse, scene, face, head, card, legend, chips, table, wireShots, tipOf, state: {club: 'dr', pat: null, cell: null, scl: 'dr'}};
+  window.LAB = {ZONE, zoneName, fin, esc, mean, med, sd, qt, el, sg, f0, f1, f2, dplane, patternOf, PNAME, traj, fig, reset, axes, lp, dot, ellipse, scene, face, head, card, legend, chips, table, wireShots, tipOf, state: {club: 'dr', pat: null, cell: null, scl: 'dr'}};
 })();

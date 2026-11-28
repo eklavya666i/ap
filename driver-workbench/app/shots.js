@@ -130,6 +130,7 @@
     card.append(dl);
     const tg = tagsAt(s, k);
     if (tg.length) card.append(el('p', 'wb-note', 'Tags: ' + tg.map(tagText).join('; ')));
+    card.append(zonePick(g, s, k));
     card.append(flight(o));
     const src = el('div', 'wb-source');
     src.append(el('h4', '', 'Line in the GSPro file'));
@@ -142,6 +143,34 @@
     card.append(nav);
     box.append(card);
     if (s.has_raw) originalLine(g.id, s.id, k).then((t) => { line.textContent = t || 'Not found in the kept file.'; });
+  }
+
+  /* Face-spray zone for one shot (backlog b30): a tap saves it as the shot's target, which the strike map reads, and
+     replaces an earlier zone for that shot; tapping the marked zone clears it. Other tags are kept as stored. */
+  const ZONE = /^(high|mid|low)[ -](heel|center|centre|toe)$/i;
+  function zonePick(g, s, k) {
+    const wrap = el('div', 'wb-zonepick wb-write');
+    const stored = s._doc && Array.isArray(s._doc.tags) ? s._doc.tags : [];
+    const mine = (t) => t && t.from === k && t.to === k && typeof t.target === 'string' && ZONE.test(t.target.trim());
+    const cur = stored.find(mine), curZ = cur ? cur.target.trim().toLowerCase().replace('centre', 'center') : '';
+    wrap.append(el('h4', '', 'Face-spray zone'));
+    const grid = el('div', 'ph-zones sm');
+    grid.setAttribute('role', 'group'); grid.setAttribute('aria-label', 'Face-spray zone of this shot');
+    const note = el('p', 'wb-sub', cur ? `Logged: ${cur.target.trim()}. Tap it again to clear it.` : 'Heel is on the left, toe on the right, as you look at the face.');
+    ['High', 'Mid', 'Low'].forEach((r) => ['heel', 'center', 'toe'].forEach((c) => {
+      const z = `${r} ${c}`, on = curZ === z.toLowerCase(), b = el('button', 'ph-zone' + (on ? ' on' : ''), z);
+      b.type = 'button'; b.dataset.zone = z; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.addEventListener('click', async () => {
+        const rest = stored.filter((t) => !mine(t));
+        const tags = on ? rest : [{from: k, to: k, drill: '', swing: '', tee: '', intent: '', target: z, at: new Date().toISOString(), src: 'zone'}].concat(rest);
+        grid.querySelectorAll('button').forEach((x) => { x.disabled = true; });
+        try { await WB.patch('golfers/' + g.id + '/sessions/' + s.id, {tags}); }
+        catch (e) { note.textContent = 'Not saved. Try again.'; grid.querySelectorAll('button').forEach((x) => { x.disabled = false; }); }
+      });
+      grid.append(b);
+    }));
+    wrap.append(grid, note);
+    return wrap;
   }
 
   function tagForm(g, s) {

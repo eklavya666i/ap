@@ -672,3 +672,11 @@ table.ph-stack td.wb-wrap::before,table.ph-stack td.wb-acttd::before{display:blo
 table.ph-stack2 tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
 table.ph-stack2 tr>:first-child,table.ph-stack2 td.wb-wrap,table.ph-stack2 td.wb-acttd{grid-column:1/-1}
 }
+/* Face-spray zone picker in the shot inspector (b30) */
+.wb-zonepick{margin:12px 0 4px;max-width:420px}
+.wb-zonepick h4{margin:0 0 8px}
+.ph-zones.sm .ph-zone{min-height:44px;font-size:14px;border-radius:12px}
+.ph-zone.on{background:var(--ph-sand);border-color:var(--ph-sand);color:var(--ph-sand-ink)}
+.wb-zonepick .wb-sub{margin:8px 0 0}
+/* Visually hidden labels stay inside their pill, so they can't widen the page on phones */
+.ph-pills label,.ph-ask,table.ph-stack{position:relative}

@@ -476,6 +476,25 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   [...rbox.querySelectorAll('button')].find((b) => b.textContent === 'Cancel the run').click();
   await sleep(150);
   check(nRuns === 2 && [...M.docs.keys()].filter((k) => k.startsWith('golfers/a/runs/')).length === 1 && doc.getElementById('run-start'), 'a run with no shots can be cancelled without leaving an empty run');
+  // Strike location (b30): a zone tapped in the shot inspector becomes that shot's target; tapping it again clears it.
+  const fastSid = fastKey.split('/').pop();
+  w.WB.openShot(fastSid, 5);
+  await sleep(300);
+  const zbtn = (z) => doc.querySelector(`.wb-zonepick [data-zone="${z}"]`);
+  zbtn('High toe').click();
+  await sleep(300);
+  const ztags = M.docs.get(fastKey).tags, lab5 = (w.dash.data('labshots').data || []).find((x) => x.sid === fastSid && x.k === 5);
+  check(ztags[0].from === 5 && ztags[0].to === 5 && ztags[0].target === 'High toe' && ztags.some((t) => t.src === 'runner') && lab5 && lab5.zone === 'High toe' && zbtn('High toe').classList.contains('on'), 'a zone tapped in the shot inspector is saved as that shot’s target');
+  zbtn('High toe').click();
+  await sleep(300);
+  check(!M.docs.get(fastKey).tags.some((t) => t.from === 5 && t.to === 5 && /toe/i.test(t.target || '')) && M.docs.get(fastKey).tags.some((t) => t.src === 'runner') && !zbtn('High toe').classList.contains('on'), 'tapping the logged zone again clears it and keeps the other tags');
+  const zoned = (w.dash.data('labshots').data || []).filter((x) => x.zone);
+  w.LAB.state.scl = zoned.length ? zoned[0].key : 'dr';
+  w.WB.setView('swing');
+  await sleep(300);
+  const swBox = doc.querySelector('[data-draw="swing"]'), scH = swBox && [...swBox.querySelectorAll('h3')].find((h) => h.textContent === 'Strike against curve');
+  const scRows = scH ? [...scH.parentNode.querySelectorAll('tbody tr')].map((r) => r.cells[0].textContent) : [];
+  check(zoned.length === 3 && scH && scRows.includes('Center') && scRows.includes('Toe') && scRows.includes('Low on the face'), 'Swing and strike groups the logged zones heel to toe and high to low');
   // Ask bar: the ten questions and variants are read, answered from the views' numbers, and open their view.
   const AP = (q) => { const x = w.WB.askParse(q); return [x.intent, x.club || '', x.len || ''].join('|'); };
   const want = [['How far am I from 260?', 'far||'], ['When will I reach 260?', 'when||'], ['What changed with the driver this week?', 'changed|dr|'], ['Why do my drives miss?', 'miss|dr|'], ['What should we practice next?', 'practice||'],
