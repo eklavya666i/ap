@@ -180,12 +180,26 @@
   WB.wk = function (w) { return w === null || w === undefined ? '—' : w < 0 ? '−' + Math.abs(w) : String(w); };
   /* Two views of one app: the import station (the GSPro PC) and analysis by player (the iPad). */
   var mode = store('wb-mode');
+  /* More detail (b85, design audit of Nov 29): each view opens on the cards that answer its question; the rest
+     sit under a More detail bar, closed until opened and remembered per view on this device. Every view shows all. */
+  var more = {};
+  try { more = JSON.parse(store('wb-more') || '{}') || {}; } catch (e) { more = {}; }
   function applyMode() {
     var m = mode === 'ingest' ? 'ingest' : 'analysis';
     document.documentElement.setAttribute('data-mode', m);
     document.querySelectorAll('[data-only]').forEach(function (el) {
       var v = el.getAttribute('data-view');
-      el.hidden = el.getAttribute('data-only') !== m || (!!v && view !== 'all' && v !== view);
+      el.hidden = el.getAttribute('data-only') !== m || (!!v && view !== 'all' && v !== view) || (el.hasAttribute('data-more') && view !== 'all' && !more[v]) || (el.hasAttribute('data-more-bar') && view === 'all');
+    });
+    document.querySelectorAll('[data-more-bar]').forEach(function (bar) {
+      var v = bar.getAttribute('data-view'), open = !!more[v], btn = bar.querySelector('.ph-more-btn');
+      var secs = Array.prototype.slice.call(document.querySelectorAll('[data-more][data-view="' + v + '"]'));
+      var names = secs.map(function (x) { return x.getAttribute('data-more'); }).join(' · ');
+      if (!btn) return;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-controls', secs.map(function (x) { return x.id; }).join(' '));
+      btn.querySelector('.ph-more-t').textContent = open ? 'Less detail' : 'More detail';
+      btn.querySelector('.ph-more-l').textContent = open ? 'Hide ' + names : names;
     });
     document.querySelectorAll('[data-goto]').forEach(function (b) { if (b.getAttribute('data-goto') === view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   }
@@ -197,6 +211,22 @@
   WB.mode = function () { return mode === 'ingest' ? 'ingest' : 'analysis'; };
   WB.setMode = function (m, keep) { mode = m; if (keep !== false) store('wb-mode', m); applyMode(); clearCache(); render(); };
   WB.applyMode = applyMode;
+  WB.more = function (v) { return !!more[v || view]; };
+  WB.setMore = function (v, open) { more[v] = !!open; store('wb-more', JSON.stringify(more)); applyMode(); clearCache(); render(); };
+  /* Opens the More detail fold that holds an element, for links and answers that point into it. */
+  WB.reveal = function (t) {
+    var s = t && t.closest ? t.closest('[data-more]') : null, v = s && s.getAttribute('data-view');
+    if (v && !more[v]) WB.setMore(v, true);
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.ph-more-btn') : null;
+    if (!b) return;
+    var bar = b.closest('[data-more-bar]'), v = bar && bar.getAttribute('data-view');
+    if (!v) return;
+    var wasOpen = !!more[v];
+    WB.setMore(v, !wasOpen);
+    if (wasOpen && bar.scrollIntoView && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({block: 'center'});
+  });
   /* GSPro's conditions: they change carry with no swing change. Until set, the SLC preset from the project notes is assumed. */
   WB.cleanConditions = function (c, d) {
     c = c && typeof c === 'object' ? c : {}; d = d && typeof d === 'object' ? d : {};

@@ -1,4 +1,4 @@
-/* Goal tracker (FR-17) and the Driver lab's path to 260 (FR-08), with the dashboards spec's definitions:
+/* Goal tracker (FR-17) and the Driver screen's path to 260 (FR-08), with the dashboards spec's definitions:
    260 is the median driver total over the last 2 weeks (30 or more drives), restated at sea level, fairway firmness 3;
    long and straight is a drive of 250 or more, restated the same way, finishing inside the fairway corridor. */
 (function () {

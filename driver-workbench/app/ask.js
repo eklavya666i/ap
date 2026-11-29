@@ -352,6 +352,7 @@
         close();
         WB.setView(a.view);
         const t = a.anchor ? document.querySelector(a.anchor) : null;
+        if (t && WB.reveal) WB.reveal(t);
         setTimeout(() => { const e = a.anchor ? document.querySelector(a.anchor) || t : document.getElementById('top'); if (e && e.scrollIntoView) e.scrollIntoView({block: 'start'}); }, 80);
       });
       acts.append(go);

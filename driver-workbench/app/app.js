@@ -1503,7 +1503,10 @@ function chartTable(el, title, cols, rows) {
     const id = decodeURIComponent((location.hash || '').slice(1));
     const t = id && document.getElementById(id);
     const holder = t && (t.matches('[data-view]') ? t : t.closest('[data-view]'));
+    const folded = !!(t && t.closest('[data-more]') && !WB.more(t.closest('[data-more]').getAttribute('data-view')));
+    if (folded) WB.reveal(t);
     if (holder && holder.getAttribute('data-view') !== WB.view() && WB.view() !== 'all') { WB.setView(holder.getAttribute('data-view')); setTimeout(() => t.scrollIntoView(), 50); }
+    else if (folded && t.scrollIntoView) setTimeout(() => t.scrollIntoView(), 50);
   };
   window.addEventListener('hashchange', openHash);
   openHash();

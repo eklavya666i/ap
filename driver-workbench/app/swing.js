@@ -69,9 +69,9 @@
       ZR.forEach((r, ri) => ZC.forEach((c, ci) => {
         const a = cnt(r, c), sm = X.med(a.map((s) => s.smash).filter(X.fin)), x0 = F.X(XE[ci]), x1 = F.X(XE[ci + 1]), y0 = F.Y(YE[ri]), y1 = F.Y(YE[ri + 1]), mx2 = (x0 + x1) / 2, my = F.Y([18, 0, -14.5][ri]) + 7;
         const mix = a.length ? Math.round(25 + a.length / mxz * 60) : 0;
-        z += `<g><title>${r} ${c.toLowerCase()}: ${a.length} logged hits${a.length ? ', median smash ' + X.f2(sm) : ''}</title><rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${(x1 - x0).toFixed(1)}" height="${(y1 - y0).toFixed(1)}" fill="#338ced" fill-opacity="${(mix / 100).toFixed(2)}" stroke="#121925" stroke-width="2"/>${S.zones.length ? `<text x="${mx2.toFixed(1)}" y="${my.toFixed(1)}" text-anchor="middle" class="lab-zone"><tspan class="lab-zn" style="font-size:${fz}px">${a.length}</tspan>${a.length ? `<tspan dx="5">${X.f2(sm)}</tspan>` : ''}</text>` : ''}</g>`;
+        z += `<g><title>${r} ${c.toLowerCase()}: ${a.length} logged hits${a.length ? ', median smash ' + X.f2(sm) : ''}</title><rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${(x1 - x0).toFixed(1)}" height="${(y1 - y0).toFixed(1)}" fill="#338ced" fill-opacity="${(mix / 100).toFixed(2)}" stroke="${F.zs}" stroke-width="2"/>${S.zones.length ? `<text x="${mx2.toFixed(1)}" y="${my.toFixed(1)}" text-anchor="middle" class="lab-zone"><tspan class="lab-zn" style="font-size:${fz}px">${a.length}</tspan>${a.length ? `<tspan dx="5">${X.f2(sm)}</tspan>` : ''}</text>` : ''}</g>`;
       }));
-      return F.base + `<g clip-path="url(#${F.u}c)">${z}</g><path d="${F.ol}" fill="none" stroke="#6f8379" stroke-width="1.5"/>` + F.lab;
+      return F.base + `<g clip-path="url(#${F.u}c)">${z}</g><path d="${F.ol}" fill="none" stroke="${F.os}" stroke-width="1.5"/>` + F.lab;
     }, 'lab-face');
     fc.append(X.el('p', 'wb-note', S.zones.length ? `Large number: hits in the zone; small: their median smash. ${S.zones.length} hits logged.` : 'Needs data: face-spray zones. Log them by tap with the Drill Runner at the range, or in the shot inspector under Shots. Until then contact can’t be split from swing.'));
 

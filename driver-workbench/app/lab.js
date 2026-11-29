@@ -220,7 +220,7 @@
     return g + shd + tr;
   }
 
-  /* The range from the side, lifted a little (the Command center hero): the tee on the left, distance to the right, the
+  /* The range from the side, lifted a little (This week hero): the tee on the left, distance to the right, the
      corridor as a band of fairway, so each drive reads as a flight that rises, peaks and lands short of or past the flag.
      Heights are drawn up to 3.2 times the distance scale so the arcs read; distances, landing spread and roll are true. */
   function sceneSide(W, H, list, o) {
@@ -286,9 +286,10 @@
     const ol = `M${P(-50, -22)}Q${P(0, -31)} ${P(48, -24)}C${P(58, -18)} ${P(61, 8)} ${P(50, 22)}C${P(36, 33)} ${P(-20, 34)} ${P(-40, 25)}C${P(-54, 17)} ${P(-57, -12)} ${P(-50, -22)}Z`;
     let sl = '';
     for (let y = -14; y <= 14; y += 4.7) sl += `M${P(-30, y)}L${P(30, y)}`;
-    const base = `<defs><linearGradient id="${u}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34433d"/><stop offset=".5" stop-color="#1d2925"/><stop offset="1" stop-color="#121a17"/></linearGradient><clipPath id="${u}c"><path d="${ol}"/></clipPath></defs><path d="M${P(-47, 19)}L${P(-64, 48)}L${P(-56, 50)}L${P(-38, 25)}Z" fill="url(#${u}m)" stroke="#5d6f66" stroke-width="1.2"/><path d="${ol}" fill="url(#${u}m)" stroke="#6f8379" stroke-width="1.5"/><path d="${sl}" stroke="#ffffff" stroke-opacity=".07" stroke-width="1.2"/>`;
+    const dk = !DAY(), fc = dk ? ['#34433d', '#1d2925', '#121a17', '#5d6f66', '#6f8379', '#ffffff', '.07'] : ['#f7f9fc', '#e6ebf2', '#d2dae5', '#a3afbf', '#8f9cae', '#1b2433', '.1'];
+    const base = `<defs><linearGradient id="${u}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${fc[0]}"/><stop offset=".5" stop-color="${fc[1]}"/><stop offset="1" stop-color="${fc[2]}"/></linearGradient><clipPath id="${u}c"><path d="${ol}"/></clipPath></defs><path d="M${P(-47, 19)}L${P(-64, 48)}L${P(-56, 50)}L${P(-38, 25)}Z" fill="url(#${u}m)" stroke="${fc[3]}" stroke-width="1.2"/><path d="${ol}" fill="url(#${u}m)" stroke="${fc[4]}" stroke-width="1.5"/><path d="${sl}" stroke="${fc[5]}" stroke-opacity="${fc[6]}" stroke-width="1.2"/>`;
     const lab = `<text x="${X(-50).toFixed(1)}" y="${(Y(-31) + 22).toFixed(1)}" class="lab-tick">Heel</text><text x="${X(50).toFixed(1)}" y="${(Y(-31) + 22).toFixed(1)}" text-anchor="end" class="lab-tick">Toe</text>`;
-    return {X, Y, P, sc, u, ol, base, lab};
+    return {X, Y, P, sc, u, ol, base, lab, os: fc[4], zs: dk ? '#121925' : '#ffffff'};
   }
 
   /* Small HTML pieces shared by the views. */

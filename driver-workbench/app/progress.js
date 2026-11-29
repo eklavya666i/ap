@@ -1,4 +1,4 @@
-/* Progress and forecast (FR-17; design package v1, b74). Below the goal tracker: the weekly driver total with its middle
+/* Progress (FR-17; design package v1, b74). Below the goal tracker: the weekly driver total with its middle
    half, the 260 line and the projection; small multiples (club speed against the speed 260 needs, smash against the
    target, corridor % against 65); what changed between the first two weeks and the last two, as dumbbells; and
    milestones, the longest drive opening its shot. Totals and carries are restated at sea level and fairway firmness 3,

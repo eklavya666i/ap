@@ -1,4 +1,4 @@
-/* Calibration lab (FR-13): the spin check (FR-27 in the dashboards spec v0.4). Median reported spin per club against
+/* Simulator check (FR-13): the spin check (FR-27 in the dashboards spec v0.4). Median reported spin per club against
    a typical band, how much carry and total that difference moves on the workbench's flight model, and the steps to check. */
 (function () {
   'use strict';

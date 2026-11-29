@@ -1,4 +1,4 @@
-/* Command center (FR-07 in the dashboards spec): what's happening, how it's moving, what needs to happen and
+/* This week (FR-07 in the dashboards spec): what's happening, how it's moving, what needs to happen and
    this week's drives on a fairway, for the golfer and date range picked. Signals and Recent sessions are in insights.js. */
 (function () {
   'use strict';

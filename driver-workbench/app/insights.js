@@ -1,4 +1,4 @@
-/* Insight engine and weekly digest (FR-19, backlog b49), and the Command center's Next week's plan, Signals and Recent
+/* Insight engine and weekly digest (FR-19, backlog b49), and This week's Next week's plan, Signals and Recent
    sessions (design package v1.1 §3, cards 5, 6 and 8; backlog b73).
    The checks run on the stored sessions every time the data changes, so each import is checked as soon as it lands:
    what moved for real between the last two weeks with drives (a change of at least twice its standard error), the club
@@ -41,7 +41,7 @@
     club_speed: ['Speed work is landing: keep the speed ladder in the plan and check smash holds at the new speed.', 'Slower than the week before: check for a short or tired session; if it repeats next week, put the speed ladder back in the plan.'],
     ball_speed: ['More ball speed: see how much came from strike (smash) and how much from club speed.', 'Less ball speed: check smash first (strike), then club speed.'],
     smash: ['Strike is better: keep a centered-strike block in the warm-up.', 'Strike slipped: log face-spray zones this week to see where on the face it moved (Centered strike drill).'],
-    std: ['Longer at standard conditions: the Path to 260 shows what is left and where it comes from.', 'Shorter at standard conditions: compare launch and spin in the Driver lab at the same speed.'],
+    std: ['Longer at standard conditions: the Path to 260 shows what is left and where it comes from.', 'Shorter at standard conditions: compare launch and spin in the Driver screen at the same speed.'],
     corr: ['More drives in play: keep the full routine on every ball.', 'Fewer drives in play: Ball flight shows the most common miss and why; the start-line gate fits a start problem.'],
     hla: ['Start line is tighter: keep the gate drill in the warm-up.', 'Start line is wider: run the start-line gate (10 drives through a 2–3° gate).'],
     axis: ['Curve is steadier: the stock shape is settling.', 'Curve spread widened: run the stock shape window drill.'],
@@ -281,8 +281,8 @@
     if (tr && tr.spin === 'check') out.push({level: 'warn', text: `Driver spin reads about ${fx(tr.spinMed, 0)} rpm, under its typical band: spin-based numbers are estimates until the spin check passes.`, view: 'calib', btn: 'Open the spin check'});
     if (cd.assumed) out.push({level: 'warn', text: 'GSPro conditions aren’t set, so the SLC preset (4,450 ft) is assumed.', mode: 'ingest', btn: 'Open the import station'});
     const dft = drift(shots);
-    if (dft.drifting) out.push({level: 'warn', text: `7-iron carry has drifted ${fx(Math.abs(dft.d), 0)} yards ${dft.d > 0 ? 'longer' : 'shorter'} than its usual ${fx(dft.ref, 0)} in week ${WB.wk(dft.week)}: recheck the unit.`, view: 'calib', btn: 'Open the Calibration lab'});
-    else out.push({level: 'info', text: dft.weeks >= 4 ? `7-iron carry is steady: week ${WB.wk(dft.week)} sits ${plural(Math.round(Math.abs(dft.d)), 'yard')} from its usual ${fx(dft.ref, 0)}.` : `Drift watch needs 4 weeks with 5 or more full 7-irons (now ${dft.weeks}).`, view: 'calib', btn: 'Open the Calibration lab', good: dft.weeks >= 4});
+    if (dft.drifting) out.push({level: 'warn', text: `7-iron carry has drifted ${fx(Math.abs(dft.d), 0)} yards ${dft.d > 0 ? 'longer' : 'shorter'} than its usual ${fx(dft.ref, 0)} in week ${WB.wk(dft.week)}: recheck the unit.`, view: 'calib', btn: 'Open Simulator check'});
+    else out.push({level: 'info', text: dft.weeks >= 4 ? `7-iron carry is steady: week ${WB.wk(dft.week)} sits ${plural(Math.round(Math.abs(dft.d)), 'yard')} from its usual ${fx(dft.ref, 0)}.` : `Drift watch needs 4 weeks with 5 or more full 7-irons (now ${dft.weeks}).`, view: 'calib', btn: 'Open Simulator check', good: dft.weeks >= 4});
     const ic = typeof WB.issueCost === 'function' ? (WB.issueCost(g) || []).filter((x) => x.r >= 3 && x.avg > 0.3)[0] : null;
     if (ic) out.push({level: 'warn', text: `${ic.issue} keeps costing strokes: ${ic.avg.toFixed(1)} over par a hole across ${plural(ic.r, 'round')}.`, view: 'rounds', btn: 'Open the Round journal'});
     if (shots.length) {
@@ -290,7 +290,7 @@
       if (bad) out.push({level: bad / wk.length > 0.2 ? 'warn' : 'info', text: `${bad} of ${wk.length} shots in week ${WB.wk(top)} look like misreads and stay out of the stats.`, view: 'data', btn: 'Open Shots'});
     }
     const hi = ims.filter((i) => { const c = i._doc && i._doc.conditions, alt = c && isNum(c.altitude_ft) ? c.altitude_ft : cd.altitude_ft; return isNum(alt) && alt > 500; });
-    if (hi.length) out.push({level: 'info', text: `${hi.length} of ${plural(ims.length, 'session')} were hit with GSPro set to altitude; their totals are restated at sea level for the 260 goal.`, view: 'calib', btn: 'Open the Calibration lab'});
+    if (hi.length) out.push({level: 'info', text: `${hi.length} of ${plural(ims.length, 'session')} were hit with GSPro set to altitude; their totals are restated at sea level for the 260 goal.`, view: 'calib', btn: 'Open Simulator check'});
     let lastW = null, lastDate = '';
     all.forEach((i) => { if (i._doc && i._doc.via === 'watch' && (!lastW || i.imported_at > lastW.imported_at)) lastW = i; if (i.date > lastDate) lastDate = i.date; });
     out.push(lastW ? {level: 'info', good: true, text: `Auto-import is on: the GSPro PC last brought in ${lastW.file || 'a file'} on ${new Date(lastW.imported_at).toLocaleString([], {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'})}. Live capture after each shot waits on the capture agent (b37).`, mode: 'ingest', btn: 'Open the import station'}

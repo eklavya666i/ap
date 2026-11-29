@@ -804,7 +804,7 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   const zI = w.WB.insightChecks(zIns(3, 88, 20, 128).concat(zIns(4, 90, 20, 130)), {half: 15, ratio: () => 1, speedFor: 98, drills: null});
   const zCh = zI.items.find((x) => x.id === 'chg-club_speed');
   check(zI.week === 4 && zI.prev === 3 && zCh && zCh.headline === 'Club speed up 2.0 mph on week 3' && zCh.confidence === 'High' && zCh.shots === '20 and 20 drives' && /standard error/.test(zCh.evidence) && !!zCh.action, 'the insight engine finds a real change with its shots, confidence, evidence and action');
-  w.WB.setView('command');
+  w.WB.setView('command'); w.WB.setMore('command', true);
   await sleep(250);
   const zDig = w.WB.digestText(w.WB.golfer(), w.WB.digestOf(w.WB.golfer(), zI.week));
   check(doc.querySelector('[data-draw="insights"]').textContent.length > 20 && /^Pin High weekly digest: /.test(zDig) && /Practice: /.test(zDig) && doc.querySelector('[data-draw="digest"]').textContent.includes('Copy the digest') && doc.querySelector('[data-draw="plan"]').textContent.length > 10, 'the Command center shows insights, next week’s plan and the weekly digest');
@@ -821,7 +821,7 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   const askIt = async (q) => { askQ.value = q; askF.dispatchEvent(new w.Event('submit', {cancelable: true, bubbles: true})); await sleep(150); };
   await askIt('How far am I from 260?');
   const openBtn = () => [...ansBox.querySelectorAll('button')].find((b) => /^Open /.test(b.textContent));
-  check(/260/.test(ansBox.querySelector('.ph-ans-h').textContent) && ansBox.textContent.includes('Golfer B · How far am I from 260?') && openBtn() && openBtn().textContent === 'Open Command center', 'asking in the top bar answers with a headline and the view to open');
+  check(/260/.test(ansBox.querySelector('.ph-ans-h').textContent) && ansBox.textContent.includes('Golfer B · How far am I from 260?') && openBtn() && openBtn().textContent === 'Open This week', 'asking in the top bar answers with a headline and the view to open');
   let bad = [];
   for (const q of w.WB.askQuestions) { await askIt(q); const h = ansBox.querySelector('.ph-ans-h'); if (!h || !h.textContent || /couldn’t be worked out|Loading/.test(h.textContent) || /questions I can answer/.test(h.textContent)) bad.push(q + ' → ' + (h ? h.textContent : 'none')); }
   check(!bad.length && !errors.length, 'each of the ten questions gets an answer' + (bad.length ? ': ' + bad.join(' | ') : ''));
@@ -840,9 +840,23 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   openBtn().click();
   await sleep(200);
   check(w.WB.view() === 'calib' && !ansBox.firstChild, 'Open goes to the view and closes the answer');
-  w.WB.setGolfer('b'); w.WB.setView('command');
+  // More detail (b85): each view opens on its main cards; the rest wait under a bar that remembers itself per view.
+  w.WB.setMore('command', false); w.WB.setGolfer('b'); w.WB.setView('command');
   await sleep(150);
-  check(doc.querySelectorAll('[data-draw="askchips"] button').length === 10, 'the Command center lists the ten questions');
+  const zBar = doc.querySelector('[data-more-bar][data-view="command"]'), zBtn = zBar && zBar.querySelector('.ph-more-btn');
+  const zShut = doc.getElementById('ask').hidden && doc.getElementById('digest').hidden && !doc.getElementById('ruler').hidden && zBar && !zBar.hidden && zBtn.getAttribute('aria-expanded') === 'false' && zBtn.textContent.includes('More detail') && zBtn.textContent.includes('Questions to ask') && zBtn.textContent.includes('Weekly digest');
+  zBtn.click();
+  await sleep(150);
+  check(zShut && !doc.getElementById('ask').hidden && zBtn.getAttribute('aria-expanded') === 'true' && zBtn.textContent.includes('Less detail') && w.WB.more('command') && !w.WB.more('progress'), 'More detail folds This week’s lower cards away until it is opened, and remembers it');
+  check(doc.querySelectorAll('[data-draw="askchips"] button').length === 10, 'This week lists the ten questions');
+  w.WB.setView('progress');
+  await sleep(100);
+  const zHistShut = doc.getElementById('history').hidden && !doc.getElementById('goals').hidden;
+  w.WB.reveal(doc.getElementById('compare'));
+  await sleep(100);
+  w.WB.setView('all');
+  await sleep(100);
+  check(zHistShut && w.WB.more('progress') && !doc.getElementById('history').hidden && [...doc.querySelectorAll('[data-more-bar]')].every((b) => b.hidden) && !doc.getElementById('backlog').hidden, 'a link into a fold opens it, and Every view shows every card with no bars');
   // Your week (b85 phase 2): the weekly loop on Home in four steps, each opening its screen.
   const zLoop = doc.querySelector('[data-draw="weekloop"] .ph-loop'), zSteps = zLoop ? [...zLoop.querySelectorAll('.ph-step')] : [];
   check(zSteps.length === 4 && ['Import this week’s sessions', 'See what changed', 'Plan the practice', 'Log rounds and lessons'].every((t, i) => zSteps[i].querySelector('b').textContent === t) && zSteps.every((li) => li.querySelector('button')), 'Home shows the week in four steps, each with a button');
@@ -852,7 +866,7 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   w.WB.setView('command');
   await sleep(150);
   // Tables as stacked rows on phones: tables of 4 columns or more get column labels on every cell; narrower ones don't.
-  w.WB.setView('bag');
+  w.WB.setView('bag'); w.WB.setMore('bag', true);
   await sleep(250);
   const bagT = doc.getElementById('bag-table'), bagRow = bagT && bagT.tBodies[0] && bagT.tBodies[0].rows[0];
   const bagHead = bagT ? [...bagT.tHead.rows[0].cells].map((c) => c.textContent.trim()) : [];

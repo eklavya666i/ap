@@ -1,4 +1,4 @@
-/* Command center hero (design package v1.1 §3, backlog b64): the range scene of the last two weeks' stock drives with
+/* This week hero (design package v1.1 §3, backlog b64): the range scene of the last two weeks' stock drives with
    the hero figure, the figures row (in the corridor, long and straight, ball speed, club speed, smash: this week, the
    change on last week and 8 weekly points) and the Path-to-260 ruler (strike, launch and spin, speed). */
 (function () {
