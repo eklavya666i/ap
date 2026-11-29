@@ -628,6 +628,21 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   check(lessonKeys().length === 2 && zhits.length === 1 && zhits[0].querySelector('mark') && zhits[0].querySelector('mark').textContent === 'gate drill' && /2 lessons from 2 coaches; the latest is mental/.test(doc.querySelector('.ph-h').textContent), 'lessons are listed, searched across transcripts and summed up in the headline');
   zsIn.value = ''; zsIn.dispatchEvent(new w.Event('change'));
   await sleep(150);
+  // Coaching across the years (b86): what is still being called out, new or growing, gone quiet, said by more than one
+  // coach, and themes by year, from lessons dated across five years.
+  const zyl = (id, date, coach, themes) => w.WB.save(`golfers/b/lessons/${id}`, {schema: 1, date, coach, area: 'Swing', kind: 'Lesson', title: 'Lesson ' + id, insights: {summary: 'Notes.', cues: [], drills: [], goals: [], numbers: [], homework: [], themes}});
+  await zyl('zy1', '2021-05-02', 'Brian', ['tempo', 'grip']);
+  await zyl('zy2', '2023-06-10', 'Brian', ['Tempo', 'posture']);
+  await zyl('zy3', '2026-03-01', 'Craig Welty', ['tempo', 'wedge distance']);
+  await zyl('zy4', '2026-09-15', 'Bill Maher', ['wedge distances', 'start line']);
+  await zyl('zy5', '2022-02-02', 'Brian', ['grip']);
+  await zyl('zy6', '2022-08-02', 'Brian', ['grip']);
+  await sleep(300);
+  const zyc = doc.querySelector('[data-draw="coach"] .ph-years'), zyt = zyc ? zyc.textContent : '';
+  check(/Still being called out/.test(zyt) && /tempo: 3 lessons, 2021–2026 \(Brian, Craig Welty\)/.test(zyt) && /New or growing/.test(zyt) && /wedge distance: 2 in the last year, none before \(Bill Maher, Craig Welty\)/.test(zyt) && /Gone quiet/.test(zyt) && /grip: 3 lessons, 2021–2022; last Aug 2, 2022/.test(zyt) && /More than one coach says it/.test(zyt) && zyc.querySelector('table.ph-years-t') && [...zyc.querySelectorAll('table.ph-years-t thead th')].map((x) => x.textContent).join(' ').includes('2021'),
+    'Coaching across the years shows what is still called out, new, gone quiet, shared by coaches, and themes by year');
+  for (const id of ['zy1', 'zy2', 'zy3', 'zy4', 'zy5', 'zy6']) await w.WB.remove(`golfers/b/lessons/${id}`);
+  await sleep(200);
   // Coaching insights (b68) and the overview (b69): Claude's reading per lesson, homework ticks, playbooks, themes, the coaches compared.
   const asked = [];
   const fakeSample = {json: async (prompt) => { asked.push(prompt.slice(0, 40)); return prompt.startsWith('Several coaches') ? {agree: ['Both coaches want a calm, slower tempo.'], tension: ['The putting coach wants daily reps while the mental coach wants fewer, focused ones.']}

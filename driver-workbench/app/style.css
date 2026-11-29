@@ -902,3 +902,8 @@ html[data-look=day] .ph-hl,html[data-look=day] .ph-hs,html[data-look=day] .ph-hv
 html[data-look=day] .ph-hv{color:#0b1220}
 /* What each screen answers, under its name (b85). */
 .ph-purpose{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--color-fg-muted)}
+/* Coaching across the years (b86) */
+.ph-years-t td{text-align:center}
+.ph-years-t td:last-child{text-align:left;white-space:normal}
+.ph-yr-on{font-weight:700;background:color-mix(in srgb,var(--series-1) calc(var(--n) * 30% + 8%),transparent)}
+.ph-yr-off{color:var(--color-fg-muted)}

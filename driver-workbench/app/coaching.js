@@ -180,6 +180,67 @@
     dash.redraw('coach');
   }
   const who = (d) => d.coach || 'The ' + d.area.toLowerCase() + ' coach';
+  /* Across the years (Eki, Nov 29: Brian's lessons go back five years, Bill Maher's two, and Craig Welty's too; show what keeps
+     getting called out so the gaps show, and what is emerging). Themes are Claude's one- or two-word tags on each lesson,
+     matched in lower case with a trailing s dropped. "The last year" counts back 12 months from today. */
+  const normTheme = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/([a-z]{3,})s$/, '$1');
+  const fmtYDay = (t) => new Date(t).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'});
+  function acrossYears(ls) {
+    const c = el('div', 'wb-card wb-coach-card ph-years'), Y = 365.25 * 864e5, now = Date.now(), th = new Map();
+    ls.forEach((l) => {
+      const d = l.data, t = Date.parse((d.date || '') + 'T12:00:00Z');
+      if (!isFinite(t)) return;
+      [...new Set((d.insights.themes || []).map(normTheme).filter(Boolean))].forEach((k) => {
+        const a = th.get(k) || {label: k, ts: [], coaches: new Set(), years: new Map()};
+        a.ts.push(t); a.coaches.add(who(d)); a.years.set(d.date.slice(0, 4), (a.years.get(d.date.slice(0, 4)) || 0) + 1);
+        th.set(k, a);
+      });
+    });
+    const all = [...th.values()].map((a) => { a.ts.sort((x, y) => x - y); a.n = a.ts.length; a.first = a.ts[0]; a.last = a.ts[a.n - 1]; a.recent = a.ts.filter((t) => now - t <= Y).length; a.before = a.n - a.recent; return a; });
+    const dates = ls.map((l) => l.data.date).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '')).sort(), coaches = new Set(ls.map((l) => who(l.data)));
+    c.append(el('h3', '', 'Across the years'));
+    if (!all.length) { c.append(el('p', 'wb-note', 'As lessons from different years come in, this shows what the coaches keep calling out, what is still open, what is new and what has gone quiet.')); return c; }
+    c.append(el('p', 'wb-sub', `${ls.length} lesson${ls.length === 1 ? '' : 's'} from ${dates[0].slice(0, 4)} to ${dates[dates.length - 1].slice(0, 4)}, ${coaches.size} coach${coaches.size === 1 ? '' : 'es'}. Themes are Claude’s tags on each lesson.`));
+    const coachList = (a) => [...a.coaches].sort().join(', ');
+    const span = (a) => { const y0 = new Date(a.first).getUTCFullYear(), y1 = new Date(a.last).getUTCFullYear(); return y0 === y1 ? String(y0) : `${y0}–${y1}`; };
+    let shown = 0;
+    const sec = (title, note, items, line) => {
+      if (!items.length) return;
+      shown++;
+      c.append(el('p', 'wb-lesson-h', title));
+      if (note) c.append(el('p', 'wb-sub', note));
+      const ul = el('ul', 'wb-lesson-list');
+      items.slice(0, 6).forEach((a) => ul.append(el('li', '', line(a))));
+      c.append(ul);
+    };
+    const still = all.filter((a) => a.n >= 3 && a.last - a.first >= Y / 2 && a.recent >= 1).sort((a, b) => b.n - a.n);
+    sec('Still being called out', 'Raised in 3 or more lessons over six months or more, and again in the last year: the gaps that haven’t closed.', still, (a) => `${a.label}: ${a.n} lessons, ${span(a)} (${coachList(a)}); last ${fmtYDay(a.last)}`);
+    sec('New or growing', 'Raised more in the last 12 months than in all the time before.', all.filter((a) => a.recent >= 2 && a.recent > a.before && still.indexOf(a) < 0).sort((a, b) => b.recent - a.recent), (a) => `${a.label}: ${a.recent} in the last year${a.before ? `, ${a.before} before` : ', none before'} (${coachList(a)})`);
+    sec('Gone quiet', 'Raised 3 or more times before but not in the last 12 months: maybe sorted, worth checking.', all.filter((a) => a.n >= 3 && a.recent === 0).sort((a, b) => b.n - a.n), (a) => `${a.label}: ${a.n} lessons, ${span(a)}; last ${fmtYDay(a.last)}`);
+    sec('More than one coach says it', '', all.filter((a) => a.coaches.size >= 2).sort((a, b) => b.coaches.size - a.coaches.size || b.n - a.n), (a) => `${a.label}: ${coachList(a)} (${a.n} lessons)`);
+    const years = [...new Set(dates.map((d) => d.slice(0, 4)))];
+    const top = all.filter((a) => a.n >= 2).sort((a, b) => b.n - a.n).slice(0, 10);
+    if (years.length >= 2 && top.length) {
+      shown++;
+      c.append(el('p', 'wb-lesson-h', 'Themes by year'));
+      const t = el('table', 'wb-table ph-years-t'), th2 = el('thead'), hr = el('tr'), tb = el('tbody');
+      ['Theme'].concat(years, ['Coaches']).forEach((h) => hr.append(el('th', '', h)));
+      th2.append(hr);
+      top.forEach((a) => {
+        const tr = el('tr');
+        tr.append(el('th', 'wb-l', a.label));
+        years.forEach((y) => { const n = a.years.get(y) || 0, td = el('td', n ? 'ph-yr-on' : 'ph-yr-off', n ? String(n) : '·'); td.style.setProperty('--n', String(Math.min(1, n / 4))); tr.append(td); });
+        tr.append(el('td', '', coachList(a)));
+        tb.append(tr);
+      });
+      t.append(th2, tb);
+      const wrap = el('div', 'wb-scroll');
+      wrap.append(t);
+      c.append(wrap);
+    }
+    if (!shown) c.append(el('p', 'wb-note', 'Nothing repeats yet. A theme shows here once it comes up in two lessons or more.'));
+    return c;
+  }
   function openHomework(ls) {
     const out = [];
     ls.forEach((l) => { const done = new Set(Array.isArray(l.data.done) ? l.data.done : []); ((l.data.insights && l.data.insights.homework) || []).forEach((h, i) => { if (!done.has(i)) out.push({l, h, i}); }); });
@@ -215,11 +276,14 @@
       [...groups.values()].forEach(({l, items}) => { hc.append(el('p', 'wb-sub', `${who(l.data)} · ${fmtDay(l.data.date)}`)); hc.append(homeworkList(g, l, items.map((x) => ({h: x.h, i: x.i})))); });
     }
     ov.append(hc);
+    /* Across the years (b86). */
+    ov.append(acrossYears(withIns));
     /* Themes that come up in two or more lessons. */
     const th = new Map();
     withIns.forEach((l) => (l.data.insights.themes || []).forEach((t) => { const a = th.get(t) || {t, lessons: 0, coaches: new Set()}; a.lessons++; a.coaches.add(who(l.data)); th.set(t, a); }));
     const rep = [...th.values()].filter((x) => x.lessons >= 2).sort((a, b) => b.lessons - a.lessons);
     const tc = el('div', 'wb-card wb-coach-card');
+    tc.hidden = withIns.some((l) => l.data.insights.themes && l.data.insights.themes.length) && rep.length > 0 && new Set(withIns.map((l) => String(l.data.date || '').slice(0, 4))).size >= 2;
     tc.append(el('h3', '', 'Themes that keep coming up'));
     if (rep.length) { const ul = el('ul', 'wb-lesson-list'); rep.slice(0, 8).forEach((x) => ul.append(el('li', '', `${x.t}: ${x.lessons} lessons (${[...x.coaches].join(', ')})`))); tc.append(ul); }
     else tc.append(el('p', 'wb-note', 'No theme has come up in two lessons yet.'));
