@@ -1224,7 +1224,13 @@ dash.draw('gapchart', (el) => {
   const pct = (v) => Math.max(0, Math.min(100, (v / max) * 100)) + '%';
   clubs.forEach((c) => {
     const row = document.createElement('div'); row.className = 'wb-gap-row' + (c.n_used < 3 ? ' thin' : '');
-    const nm = document.createElement('div'); nm.className = 'wb-gap-name'; nm.textContent = c.name;
+    const nm = document.createElement('div'); nm.className = 'wb-gap-name';
+    if (c.n_used >= 3) {
+      /* A club with 3 counted shots opens its page in Club detail (b51). */
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'wb-gap-open'; b.textContent = c.name; b.title = `Open ${c.name} in Club detail`;
+      b.addEventListener('click', () => { dash.setParams({bagclub: c.key}); const s = document.getElementById('bagclub'); if (s && s.scrollIntoView) s.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+      nm.append(b);
+    } else nm.textContent = c.name;
     const tr = document.createElement('div'); tr.className = 'wb-gap-track';
     if (c.total !== null && c.total > c.carry) { const t = document.createElement('i'); t.className = 'wb-gap-total'; t.style.left = pct(c.carry); t.style.width = `calc(${pct(c.total)} - ${pct(c.carry)})`; tr.append(t); }
     const bar = document.createElement('i'); bar.className = 'wb-gap-carry'; bar.style.width = pct(c.carry); tr.append(bar);
@@ -1316,6 +1322,8 @@ dash.draw('bagrows', (el) => {
       (Array.isArray(g.rounds) ? g.rounds : []).forEach((x) => { if (plain(x) && ID.test(String(x.id)) && plain(x.data) && typeof x.data.date === 'string' && !haveR.has(x.id)) jobs.push({path: `golfers/${gid}/rounds/${x.id}`, data: x.data}); });
       const haveU = new Set((WB.runsFor(gid) || []).map((x) => x.id));
       (Array.isArray(g.runs) ? g.runs : []).forEach((x) => { if (plain(x) && ID.test(String(x.id)) && plain(x.data) && Array.isArray(x.data.blocks) && !haveU.has(x.id)) jobs.push({path: `golfers/${gid}/runs/${x.id}`, data: x.data}); });
+      const haveV = new Set((typeof WB.bagFor === 'function' ? WB.bagFor(gid) || [] : []).map((x) => x.id));
+      (Array.isArray(g.bag) ? g.bag : []).forEach((x) => { if (plain(x) && ID.test(String(x.id)) && plain(x.data) && typeof x.data.date === 'string' && typeof x.data.change === 'string' && !haveV.has(x.id)) jobs.push({path: `golfers/${gid}/bag/${x.id}`, data: x.data}); });
       const haveL = new Set((WB.lessonsFor(gid) || []).map((x) => x.id));
       (Array.isArray(g.lessons) ? g.lessons : []).forEach((x) => { if (plain(x) && ID.test(String(x.id)) && plain(x.data) && typeof x.data.date === 'string' && !haveL.has(x.id)) jobs.push({path: `golfers/${gid}/lessons/${x.id}`, data: x.data}); });
       (Array.isArray(g.weeks) ? g.weeks : []).forEach((w) => { if (plain(w) && ID.test(String(w.id)) && plain(w.data) && !haveW.has(w.id) && WB.num(w.data.week) !== null) jobs.push({path: `golfers/${gid}/weeks/${w.id}`, data: w.data}); });

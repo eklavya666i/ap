@@ -137,7 +137,7 @@
   /* Everything saved, as one JSON-ready object: golfers, typed weeks, sessions (all clubs and shots) and the backlog.
      Original CSV files stay out: they live in the raw collections and in the export folders. */
   WB.backup = function () {
-    var out = {app: 'driver-workbench', format: 1, exported_at: new Date().toISOString(), config: configDoc, conditions: conditionsDoc, golfers: {}, backlog: []};
+    var out = {app: 'driver-workbench', format: 1, exported_at: new Date().toISOString(), config: configDoc, conditions: conditionsDoc, yardages: yardDoc, golfers: {}, backlog: []};
     Object.keys(raw).forEach(function (gid) {
       var g = raw[gid];
       out.golfers[gid] = {
@@ -147,6 +147,7 @@
         runs: (g.runs || []).map(function (x) { return {id: x.id, data: x.data}; }),
         lessons: (g.lessons || []).map(function (x) { return {id: x.id, data: x.data}; }),
         fixes: Object.keys(g.fixes || {}).map(function (id) { return {id: id, data: g.fixes[id]}; }),
+        bag: (g.bagv || []).map(function (x) { return {id: x.id, data: x.data}; }),
       };
     });
     var bl = datasets.backlog && datasets.backlog.data;
@@ -219,6 +220,9 @@
   WB.sessionsFor = function (gid) { var g = raw[gid]; return g ? g.imports : null; };
   WB.runsFor = function (gid) { var g = raw[gid]; return g ? g.runs : null; };
   WB.lessonsFor = function (gid) { var g = raw[gid]; return g ? g.lessons : null; };
+  WB.bagFor = function (gid) { var g = raw[gid]; return g ? g.bagv : null; };
+  var yardDoc = null;
+  WB.statedYards = function () { return yardDoc && yardDoc.golfers && typeof yardDoc.golfers === 'object' ? yardDoc.golfers : null; };
   WB.rawFor = function (gid) { var g = raw[gid]; return g ? {typed: g.typed, imports: g.imports} : null; };
   WB.golfer = function () { return golfers.filter(function (g) { return g.id === selected; })[0] || null; };
   WB.configLoaded = function () { return configLoaded; };
@@ -513,7 +517,7 @@
   };
   function subscribeGolfer(db, gid) {
     if (subs[gid]) return;
-    raw[gid] = {typed: null, imports: null, rounds: null, runs: null, lessons: null, fixes: null, sdocs: null};
+    raw[gid] = {typed: null, imports: null, rounds: null, runs: null, lessons: null, fixes: null, sdocs: null, bagv: null};
     var rebuild = rebuildSessions;
     var fail = function (k, what) {
       return function () { raw[gid][k] = []; note('db-note', true, 'Some ' + what + ' couldn’t be loaded. Reopen the workbench to try again.'); schedule(); };
@@ -546,7 +550,12 @@
       raw[gid].lessons = snap.docs.filter(function (d) { return d.exists; }).map(function (d) { return {id: d.id, data: d.data()}; });
       schedule();
     }, fail('lessons', 'coaching lessons'));
-    subs[gid] = [u1, u2, u3, u4, u5, u6];
+    /* Dated bag versions (DR-03, b51): what changed in the bag and when. */
+    var u7 = db.collection('golfers/' + gid + '/bag').onSnapshot(function (snap) {
+      raw[gid].bagv = snap.docs.filter(function (d) { return d.exists; }).map(function (d) { return {id: d.id, data: d.data()}; });
+      schedule();
+    }, function () { raw[gid].bagv = []; schedule(); });
+    subs[gid] = [u1, u2, u3, u4, u5, u6, u7];
   }
 
   async function boot() {
@@ -565,6 +574,8 @@
       if (!configLoaded || (g && (g.typed === null || g.imports === null))) note('db-note', true, 'Your saved data can’t be reached yet. Anything shown may be out of date.');
     }, 10000);
     db.doc('config/conditions').onSnapshot(function (snap) { conditionsDoc = snap.exists ? snap.data() : null; schedule(); }, function () {});
+    /* The yardages Eki gave for each golfer's clubs (Nov 29), used by the data audit. */
+    db.doc('config/yardages').onSnapshot(function (snap) { yardDoc = snap.exists ? snap.data() : null; schedule(); }, function () {});
     db.doc('config/golfers').onSnapshot(function (snap) {
       configDoc = snap.exists ? snap.data() : null;
       var list = configDoc && Array.isArray(configDoc.list) ? configDoc.list : [];

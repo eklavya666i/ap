@@ -27,8 +27,14 @@
   /* The time in a GSPro file name (gspro-exportMM-DD-YY-hh-mm-ss), as minutes after midnight. */
   const nameTime = (name) => { const m = String(name || '').match(/gspro[-_ ]?export[-_ ]?\d{2}-\d{2}-\d{2}-(\d{2})-(\d{2})(?:\D|$)/i); return m && +m[1] <= 23 && +m[2] <= 59 ? +m[1] * 60 + +m[2] : null; };
   const sessTime = (s) => (nameDate(s.file) === s.date ? nameTime(s.file) : null);
+  /* Yardages Eki gave for each golfer's clubs (config/yardages, Nov 29): {lo, hi, of: 'total'|'carry', est: filled in}. */
+  const stated = (gid, key) => { const y = typeof WB.statedYards === 'function' ? WB.statedYards() : null, g = y && y[gid]; return g && g[key] && (isNum(g[key].lo) || isNum(g[key].hi)) ? g[key] : null; };
+  const statedText = (gid, key) => { const y = stated(gid, key); if (!y) return ''; const r = isNum(y.lo) && isNum(y.hi) ? (y.lo === y.hi ? `about ${y.lo}` : `${y.lo}–${y.hi}`) : isNum(y.hi) ? `under ${y.hi}` : `${y.lo}+`; return `${r}${y.of === 'total' ? ' total' : ''}${y.est ? ' (filled in)' : ''}`; };
+  /* How far a yardage sits outside a stated range, as a share of the range's edge (0 inside it). */
+  const offRange = (v, y) => (isNum(y.lo) && v < y.lo ? (y.lo - v) / y.lo : isNum(y.hi) && v > y.hi ? (v - y.hi) / y.hi : 0);
   const clock = (t) => { if (!isNum(t)) return ''; const h = Math.floor(t / 60), m = t % 60; return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
   const M = ['ball_speed', 'launch', 'spin', 'carry'];
+  const X_med = (a) => median(a);
   const MNAME = {ball_speed: 'Ball speed', launch: 'Launch', spin: 'Spin', carry: 'Carry'};
   const MFMT = {ball_speed: (v) => `${r0(v)} mph`, launch: (v) => (isNum(v) ? `${v.toFixed(1)}°` : '—'), spin: (v) => `${r0(v)} rpm`, carry: (v) => `${r0(v)} yds`};
 
@@ -44,7 +50,7 @@
       const info = typeof clubInfo === 'function' ? clubInfo(r[0]) : null;
       if (!info) return;
       const o = {k, label: r[0], key: info.key, cat: info.cat, name: info.name, order: info.order};
-      ['club_speed'].concat(M).forEach((c) => { o[c] = ix[c] && isNum(r[ix[c]]) ? r[ix[c]] : null; });
+      ['club_speed', 'total'].concat(M).forEach((c) => { o[c] = ix[c] && isNum(r[ix[c]]) ? r[ix[c]] : null; });
       out.push(o);
     });
     shotMemo.set(s, out);
@@ -94,7 +100,7 @@
     if (!s) return null;
     const gs = WB.golfers(), ids = gs.map((x) => x.id), sh = shotsOf(s), t = sessTime(s);
     const by = new Map();
-    sh.forEach((o) => { if (!isNum(o.ball_speed)) return; const a = by.get(o.key) || {key: o.key, name: o.name, order: o.order, v: [], c: []}; a.v.push(o.ball_speed); if (isNum(o.carry)) a.c.push(o.carry); by.set(o.key, a); });
+    sh.forEach((o) => { if (!isNum(o.ball_speed)) return; const a = by.get(o.key) || {key: o.key, name: o.name, order: o.order, v: [], c: [], t: []}; a.v.push(o.ball_speed); if (isNum(o.carry)) a.c.push(o.carry); if (isNum(o.total)) a.t.push(o.total); by.set(o.key, a); });
     const clubs = [...by.values()].filter((a) => a.v.length >= 3).sort((a, b) => a.order - b.order).map((a) => {
       const r = {key: a.key, name: a.name, n: a.v.length, med: median(a.v), top: pct(a.v, 0.85), carry: median(a.c), g: {}, out: [], fit: [], both: false}, d = {};
       gs.forEach((x) => {
@@ -107,6 +113,13 @@
       const near = Object.keys(d).filter((id) => d[id] <= 0.08);
       if (Object.keys(d).length + r.out.length >= 2 && near.length === 1 && Object.keys(d).every((id) => id === near[0] || d[id] >= 0.15)) r.fit = near;
       else if (near.length > 1) r.both = true;
+      /* Against the yardages Eki gave: carry (or total, where he gave total) within 8% of one golfer's range and 15% or
+         more outside every other golfer's. */
+      const yd = {};
+      gs.forEach((x) => { const y = stated(x.id, a.key), v = y && (y.of === 'total' ? X_med(a.t) : X_med(a.c)); if (y && isNum(v)) yd[x.id] = {off: offRange(v, y), v}; });
+      const yn = Object.keys(yd).filter((id) => yd[id].off <= 0.08);
+      r.yfit = Object.keys(yd).length >= 2 && yn.length === 1 && Object.keys(yd).every((id) => id === yn[0] || yd[id].off >= 0.15) ? yn[0] : null;
+      r.yv = r.yfit ? yd[r.yfit].v : null;
       return r;
     });
     const out = new Set(), why = [];
@@ -120,27 +133,37 @@
          golfer ruled out (that could be both golfers in one session). */
       const contra = clubs.filter((r) => r.fit.length && r.fit[0] !== to);
       strength = clubs.some((r) => r.out.length && r.g[to]) && !contra.length ? 'strong' : 'lean';
-      clubs.filter((r) => r.out.length).slice(0, 2).forEach((r) => why.push(`the ${low(r.name)}’s top speed, ${r0(r.top)} mph, is faster than ${r.out.map(gname).join(' or ')} has hit a ${low(r.name)} (fastest ${r.out.map((id) => r0(r.g[id].max)).join(' and ')} mph)`));
-      if (contra.length) also(`though the ${contra.map((r) => low(r.name)).join(' and ')} speeds fit ${gname(contra[0].fit[0])}’s (both golfers in one session?)`);
+      clubs.filter((r) => r.out.length).slice(0, 2).forEach((r) => why.push(`the ${low(r.name)} shots here reach ${r0(r.top)} mph ball speed, and ${r.out.map(gname).join(' and ')}’s fastest ${low(r.name)} is ${r.out.map((id) => r0(r.g[id].max)).join(' and ')} mph`));
+      if (contra.length) also(`but the ${contra.map((r) => low(r.name)).join(' and ')} shots match ${gname(contra[0].fit[0])}, so both may have hit in this session`);
     } else if (out.size && !cand.length) {
       to = 'else'; strength = 'lean';
       const r = clubs.find((x) => x.out.length);
-      why.push(`the ${low(r.name)}’s top speed, ${r0(r.top)} mph, is faster than either golfer has hit a ${low(r.name)}`);
+      why.push(`the ${low(r.name)} shots here reach ${r0(r.top)} mph ball speed, faster than either golfer has ever hit a ${low(r.name)}`);
     } else {
       const votes = {};
       clubs.forEach((r) => r.fit.forEach((id) => { if (cand.indexOf(id) >= 0) votes[id] = (votes[id] || 0) + 1; }));
       const vk = Object.keys(votes);
-      if (vk.length === 1) { to = vk[0]; strength = 'lean'; why.push(`the ${clubs.filter((r) => r.fit[0] === to).map((r) => low(r.name)).join(' and ')} speeds fit ${gname(to)}’s`); }
-      else if (vk.length > 1) why.push('some clubs fit one golfer and some the other');
-      else if (clubs.some((r) => r.both)) why.push('the speeds fit both golfers');
-      else if (!clubs.some((r) => ids.filter((id) => r.g[id]).length >= 2)) why.push('too few certain shots with these clubs to compare');
-      else why.push('the speeds fit neither golfer’s usual closely');
+      if (vk.length === 1) { to = vk[0]; strength = 'lean'; why.push(`the ${clubs.filter((r) => r.fit[0] === to).map((r) => low(r.name)).join(' and ')} speeds match ${gname(to)}’s`); }
+      else if (vk.length > 1) why.push('some clubs match one golfer and some the other');
+      else if (clubs.some((r) => r.both)) why.push('these speeds fit both golfers');
+      else if (!clubs.some((r) => ids.filter((id) => r.g[id]).length >= 2)) why.push('there aren’t enough sure sessions with these clubs to compare');
+      else why.push('the speeds don’t closely match either golfer');
     }
+    /* Eki's rule (Nov 29): sessions with the shorter yardages are Iva's. Clubs whose carries fit one golfer's stated range
+       and not the other's settle the session unless the speeds rule that golfer out. */
+    const yv = [...new Set(clubs.filter((r) => r.yfit).map((r) => r.yfit))];
+    if (yv.length === 1) {
+      const x = yv[0], rs = clubs.filter((r) => r.yfit === x), note = `the ${rs.map((r) => low(r.name)).join(' and ')} ${rs.length > 1 ? 'yardages fit' : 'yardage fits'} what you said for ${gname(x)} (${rs.map((r) => `${r0(r.yv)} yds against ${statedText(x, r.key)}`).join('; ')})`;
+      const contraY = clubs.some((r) => r.fit.length && r.fit[0] !== x);
+      if (out.has(x)) { strength = 'none'; to = null; why.push('but ' + note + ', so the speeds and yardages disagree'); }
+      else if (to === x || to === null) { if (to === null) why.length = 0; to = x; why.push(note); strength = contraY ? 'lean' : 'strong'; }
+      else if (to !== 'else') { strength = 'none'; to = null; also('but ' + note); }
+    } else if (yv.length > 1) why.push('the yardages point to different golfers');
     const all = (C.byDay.get(s.date) || []).map((e) => Object.assign({}, e, {me: e.sid === s.id && e.gid === f.gid}));
     all.sort((a, b) => (isNum(a.t) ? a.t : 1e9) - (isNum(b.t) ? b.t : 1e9));
     const sure = [...new Set(all.filter((e) => !e.me && e.how).map((e) => e.gid))];
     if (sure.length === 1) {
-      const x = sure[0], note = `the day’s other certain sessions are ${gname(x)}’s`;
+      const x = sure[0], note = `the other sessions that day were ${gname(x)}’s`;
       if (strength === 'none' && cand.indexOf(x) >= 0) { to = x; strength = 'lean'; why.unshift(note); }
       else if (to === x) why.push(note);
       else if (strength === 'lean' && to !== 'else') { strength = 'none'; to = null; also('but ' + note); }
@@ -184,7 +207,7 @@
         Object.keys(s.why || {}).forEach((k) => { if (!/^(moved|stays)/.test(s.why[k])) out.counts.removed++; });
         out.counts.nocs += Object.keys(s.nocs || {}).length;
         const ok = (s.fix && s.fix.ok) || {}, sh = shotsOf(s), dr = sh.filter((o) => o.key === 'dr' && isNum(o.ball_speed));
-        const base = {gid: g.id, home: s.home || g.id, sid: s.id, date: s.date, file: s.file, n: sh.length, moved: !!s.moved_from};
+        const base = {gid: g.id, home: s.home || g.id, sid: s.id, date: s.date, file: s.file, n: sh.length, moved: !!s.moved_from, t: sessTime(s)};
         const add = (o) => out.items.push(Object.assign({}, base, o));
         /* Drives: whose they are by ball speed. A drive counts as the other golfer's only within 8 mph of their typical
            ball speed and 20 mph or more from this golfer's. */
@@ -215,7 +238,7 @@
           if (!isNum(dOwn) || dOwn <= 4) return;
           let best = null;
           P.forEach((p) => { if (p.key === o.key || p.n < 10 || p.cat === 'wedge') return; const d = dist(o, p); if (isNum(d) && (!best || d < best.d)) best = {p, d}; });
-          if (best && best.d < 1.5 && Math.abs(best.p.med.ball_speed - own.med.ball_speed) >= own.med.ball_speed * 0.15) add({type: 'club', k: o.k, from: o.label, to: best.p.label, toName: best.p.name, fromName: o.name, ball: o.ball_speed, carry: o.carry, spin: o.spin, rec: true});
+          if (best && best.d < 1.5 && Math.abs(best.p.med.ball_speed - own.med.ball_speed) >= own.med.ball_speed * 0.15) add({type: 'club', k: o.k, from: o.label, to: best.p.label, toName: best.p.name, fromName: o.name, ball: o.ball_speed, carry: o.carry, spin: o.spin, fromBall: own.med.ball_speed, fromCarry: own.med.carry, toBall: best.p.med.ball_speed, toCarry: best.p.med.carry, rec: true});
         });
         /* No driver: whose session by the top end of each club's ball speed against each golfer's. */
         if (!dr.length && !ok.who && sh.length && !s.moved_from) {
@@ -245,26 +268,37 @@
   }
   WB.audit = audit;
 
-  /* Plain words for each finding, and its choices: [label, apply(fix) or null to skip, recommended, choice id]. */
+  /* Plain words for each finding (Eki, Nov 29: "the questions are not that clear"): the session by its day and time, a short
+     question, the facts behind it, and choices that say what they do: [label, apply(fix) or null, recommended, choice id]. */
   function describe(f) {
-    const who = gname(f.gid), sess = `${who}, ${day(f.date)} · ${String(f.file || 'session').replace(/\.csv$/i, '').slice(0, 44)}`;
+    const who = gname(f.gid), home = gname(f.home), A = (WB.audit.last && WB.audit.last.anchors) || {};
+    const t = isNum(f.t) ? f.t : nameDate(f.file) === f.date ? nameTime(f.file) : null;
+    const sess = `${f.home !== f.gid ? `Filed under ${home}, counts for ${who}` : `Filed under ${home}`} · ${wday(f.date)}${isNum(t) ? ', ' + clock(t) : ''} · ${plural(f.n, 'shot')}`;
     const out = (fx, reason, ks) => { fx.out = Object.assign({}, fx.out); ks.forEach((k) => { fx.out[k] = reason; }); };
+    const away = (fx) => { out(fx, 'someone else hit it', [...Array(2000).keys()]); };
     switch (f.type) {
-      case 'golfer': return {sess, text: f.nodriver ? `No driver here, but every club’s top speeds match ${gname(f.to)}.` : `${plural(f.nd, 'drive')} at a median ${r0(f.m)} mph ball speed match ${gname(f.to)} (about ${r0(WB.audit.last && WB.audit.last.anchors[f.to])}), not ${who} (about ${r0(WB.audit.last && WB.audit.last.anchors[f.gid])}).`,
-        choices: [[`Move to ${gname(f.to)}`, (fx) => { if (f.to === f.home) delete fx.to; else fx.to = f.to; }, true], [`Keep with ${who}`, (fx) => { fx.ok = Object.assign({}, fx.ok, {golfer: true}); }], ['Someone else', (fx) => { out(fx, 'someone else hit it', [...Array(2000).keys()]); fx.ok = Object.assign({}, fx.ok, {golfer: true}); }]]};
-      case 'mixed': return {sess, text: `Both golfers’ drives: ${plural(f.ks.length, 'drive')} at a median ${r0(f.m2)} mph are ${gname(f.to)}’s; the rest sit at ${r0(f.m1)} mph.`,
-        choices: [[`Give those ${f.ks.length} to ${gname(f.to)}`, (fx) => { fx.give = Object.assign({}, fx.give); f.ks.forEach((k) => { fx.give[k] = f.to; }); fx.ok = Object.assign({}, fx.ok, {golfer: true}); }, true], ['Keep as it is', (fx) => { fx.ok = Object.assign({}, fx.ok, {golfer: true}); }]]};
-      case 'unlike': return {sess, text: `${plural(f.nd, 'drive')} at a median ${r0(f.m)} mph ball speed, well under ${who}’s usual ${r0(WB.audit.last && WB.audit.last.anchors[f.gid])}. Half swings, another club or another player?`,
-        choices: [['Half swings', (fx) => { fx.clubs = Object.assign({}, fx.clubs); f.ks.forEach((k) => { fx.clubs[k] = 'Unknown (half driver)'; }); fx.ok = Object.assign({}, fx.ok, {unlike: true}); }], ['Another club', (fx) => { fx.clubs = Object.assign({}, fx.clubs); f.ks.forEach((k) => { fx.clubs[k] = 'Unknown club'; }); fx.ok = Object.assign({}, fx.ok, {unlike: true}); }], ['Someone else', (fx) => { out(fx, 'someone else hit it', f.ks); fx.ok = Object.assign({}, fx.ok, {unlike: true}); }], ['Real drives', (fx) => { fx.ok = Object.assign({}, fx.ok, {unlike: true}); }]]};
-      case 'clubmatch': return {sess, text: `${plural(f.ks.length, f.name + ' shot')} read like the driver: ${r0(f.m)} mph ball speed against ${r0(f.dm)}${isNum(f.sp) ? `, ${r0(f.sp)} rpm` : ''}. Was GSPro left on the ${f.name.toLowerCase()}?`,
-        choices: [['They were drives', (fx) => { fx.clubs = Object.assign({}, fx.clubs); f.ks.forEach((k) => { fx.clubs[k] = 'DR'; }); }, true], [`Keep as ${f.name.toLowerCase()}`, (fx) => { fx.ok = Object.assign({}, fx.ok, {['club:' + f.key]: true}); }]]};
-      case 'club': return {sess, text: `Shot ${f.k + 1}, stored as ${f.fromName.toLowerCase()}, reads like ${f.toName.toLowerCase()}: ${r0(f.ball)} mph ball speed, ${r0(f.carry)} yds carry${isNum(f.spin) ? `, ${r0(f.spin)} rpm` : ''}.`,
-        choices: [[`Make it ${f.toName.toLowerCase()}`, (fx) => { fx.clubs = Object.assign({}, fx.clubs, {[f.k]: f.to}); }, true], ['Keep it', (fx) => { fx.ok = Object.assign({}, fx.ok, {['shot:' + f.k]: true}); }]]};
-      case 'who': return {sess, text: `${plural(f.n, 'shot')} with no driver (${f.clubs.join(', ').toLowerCase()}; top ball speed ${r0(f.top)} mph): their speeds can’t tell the golfer. Who hit them?`,
-        choices: WB.golfers().map((x) => [x.name, (fx) => { if (x.id === f.home) delete fx.to; else fx.to = x.id; fx.golfer = x.id; fx.ok = Object.assign({}, fx.ok, {who: true}); }, false, x.id]).concat([['Someone else', (fx) => { out(fx, 'someone else hit it', [...Array(2000).keys()]); fx.ok = Object.assign({}, fx.ok, {who: true}); }, false, 'else'], ['Not sure', (fx) => { fx.ok = Object.assign({}, fx.ok, {who: true}); }, false, 'unsure']])};
-      case 'date': return {sess, text: `Saved as ${day(f.date)}, but the GSPro file name says ${day(f.to)}.`,
-        choices: [[`Use ${day(f.to)}`, (fx) => { fx.date = f.to; }, true], ['Keep the saved date', (fx) => { fx.ok = Object.assign({}, fx.ok, {date: true}); }]]};
-      default: return {sess, text: '', choices: []};
+      case 'golfer': return {sess, ask: f.nodriver ? `${gname(f.to)}’s session filed under ${who}?` : `${gname(f.to)}’s drives filed under ${who}?`,
+        text: f.nodriver ? `There’s no driver to go by, but every club’s speeds match ${gname(f.to)}’s sessions, not ${who}’s.` : `These ${plural(f.nd, 'drive')} left the club at about ${r0(f.m)} mph ball speed. ${gname(f.to)}’s drives go about ${r0(A[f.to])} mph; ${who}’s about ${r0(A[f.gid])}.`,
+        choices: [[`Move to ${gname(f.to)}`, (fx) => { if (f.to === f.home) delete fx.to; else fx.to = f.to; }, true], [`Keep with ${who}`, (fx) => { fx.ok = Object.assign({}, fx.ok, {golfer: true}); }], ['Someone else (leave it out)', (fx) => { away(fx); fx.ok = Object.assign({}, fx.ok, {golfer: true}); }]]};
+      case 'mixed': return {sess, ask: 'Both golfers in one session?',
+        text: `${plural(f.ks.length, 'drive')} went about ${r0(f.m2)} mph ball speed, like ${gname(f.to)}; the other drives went about ${r0(f.m1)} mph, like ${who}.`,
+        choices: [[`Give those ${f.ks.length} to ${gname(f.to)}`, (fx) => { fx.give = Object.assign({}, fx.give); f.ks.forEach((k) => { fx.give[k] = f.to; }); fx.ok = Object.assign({}, fx.ok, {golfer: true}); }, true], [`Keep it all with ${who}`, (fx) => { fx.ok = Object.assign({}, fx.ok, {golfer: true}); }]]};
+      case 'unlike': return {sess, ask: `Slow drives for ${who}: what were they?`,
+        text: `${plural(f.nd, 'drive')} went about ${r0(f.m)} mph ball speed, well below ${who}’s usual ${r0(A[f.gid])} mph.`,
+        choices: [['Half swings', (fx) => { fx.clubs = Object.assign({}, fx.clubs); f.ks.forEach((k) => { fx.clubs[k] = 'Unknown (half driver)'; }); fx.ok = Object.assign({}, fx.ok, {unlike: true}); }], ['Another club', (fx) => { fx.clubs = Object.assign({}, fx.clubs); f.ks.forEach((k) => { fx.clubs[k] = 'Unknown club'; }); fx.ok = Object.assign({}, fx.ok, {unlike: true}); }], ['Someone else (leave them out)', (fx) => { out(fx, 'someone else hit it', f.ks); fx.ok = Object.assign({}, fx.ok, {unlike: true}); }], ['Real drives (keep)', (fx) => { fx.ok = Object.assign({}, fx.ok, {unlike: true}); }]]};
+      case 'clubmatch': return {sess, ask: `Drives saved as ${low(f.name)}?`,
+        text: `${plural(f.ks.length, 'shot')} saved as ${low(f.name)} went about ${r0(f.m)} mph ball speed${isNum(f.sp) ? ` with ${Math.round(f.sp).toLocaleString('en-US')} rpm spin` : ''}: driver numbers (${who}’s drives: about ${r0(f.dm)} mph). GSPro may have been left on the ${low(f.name)}.`,
+        choices: [['Yes, they were drives', (fx) => { fx.clubs = Object.assign({}, fx.clubs); f.ks.forEach((k) => { fx.clubs[k] = 'DR'; }); }, true], [`No, keep as ${low(f.name)}`, (fx) => { fx.ok = Object.assign({}, fx.ok, {['club:' + f.key]: true}); }]]};
+      case 'club': return {sess, ask: `Shot ${f.k + 1}: a ${low(f.toName)}, not a ${low(f.fromName)}?`,
+        text: `Saved as a ${low(f.fromName)}, but it went ${r0(f.ball)} mph and carried ${r0(f.carry)} yards${isNum(f.spin) ? ` with ${Math.round(f.spin).toLocaleString('en-US')} rpm spin` : ''}.${isNum(f.toBall) ? ` ${who}’s ${low(f.toName)} usually goes ${r0(f.toBall)} mph and ${r0(f.toCarry)} yards; ${who}’s ${low(f.fromName)}, ${r0(f.fromBall)} mph and ${r0(f.fromCarry)} yards.` : ''}`,
+        choices: [[`Change to ${low(f.toName)}`, (fx) => { fx.clubs = Object.assign({}, fx.clubs, {[f.k]: f.to}); }, true], [`Keep as ${low(f.fromName)}`, (fx) => { fx.ok = Object.assign({}, fx.ok, {['shot:' + f.k]: true}); }]]};
+      case 'who': return {sess, ask: 'Who hit this session?',
+        text: `${plural(f.n, 'shot')} with ${f.clubs.map(low).join(', ')} and no driver, so there’s no drive speed to tell the golfers apart by.`,
+        choices: WB.golfers().map((x) => [x.name, (fx) => { if (x.id === f.home) delete fx.to; else fx.to = x.id; fx.golfer = x.id; fx.ok = Object.assign({}, fx.ok, {who: true}); }, false, x.id]).concat([['Someone else (leave it out)', (fx) => { away(fx); fx.ok = Object.assign({}, fx.ok, {who: true}); }, false, 'else'], [`Not sure (keep with ${home})`, (fx) => { fx.ok = Object.assign({}, fx.ok, {who: true}); }, false, 'unsure']])};
+      case 'date': return {sess, ask: 'Which day was it?',
+        text: `Saved as ${wday(f.date)}, but the GSPro file name says ${wday(f.to)}.`,
+        choices: [[`Use ${day(f.to)}`, (fx) => { fx.date = f.to; }, true], [`Keep ${day(f.date)}`, (fx) => { fx.ok = Object.assign({}, fx.ok, {date: true}); }]]};
+      default: return {sess, ask: '', text: '', choices: []};
     }
   }
   async function answer(f, apply) {
@@ -280,10 +314,10 @@
   const leanOf = (f) => (f.ev && (f.type === 'who' || f.type === 'unlike') ? f.ev : null);
   function leanText(f) {
     const v = f.ev, who = v.to === 'else' ? 'someone else' : v.to ? gname(v.to) : '';
-    const where = v.to && v.to !== 'else' ? (v.to === f.gid ? ' (where it’s filed)' : ` (filed under ${gname(f.gid)})`) : '';
-    return `${v.strength === 'none' ? 'No lean' : `${v.strength === 'strong' ? 'Points to' : 'Leans'} ${who}${where}`}${v.why.length ? ': ' + v.why.join('; ') : ''}.`;
+    const where = v.to && v.to !== 'else' ? (v.to === f.gid ? ' (where it’s filed)' : ` (it’s filed under ${gname(f.gid)})`) : '';
+    return `${v.strength === 'none' ? 'Can’t tell' : `${v.strength === 'strong' ? 'Probably' : 'Maybe'} ${who}${where}`}${v.why.length ? ': ' + v.why.join('; ') : ''}.`;
   }
-  const dayText = (e) => `${isNum(e.t) ? clock(e.t) : 'Time unknown'} · ${gname(e.gid)} · ${e.nd >= 3 ? `${e.nd} drives at ${r0(e.dm)} mph` : `${plural(e.n, 'shot')}${e.clubs.length ? ' (' + e.clubs.slice(0, 3).map(low).join(', ') + (e.clubs.length > 3 ? '…' : '') + ')' : ''}`}${e.me ? ' · this session' : e.how ? ' · certain' : ''}`;
+  const dayText = (e) => `${isNum(e.t) ? clock(e.t) : 'Time unknown'} · ${gname(e.gid)} · ${e.nd >= 3 ? `${e.nd} drives at ${r0(e.dm)} mph` : `${plural(e.n, 'shot')}${e.clubs.length ? ' (' + e.clubs.slice(0, 3).map(low).join(', ') + (e.clubs.length > 3 ? '…' : '') + ')' : ''}`}${e.me ? ' · this session' : e.how ? ' · sure' : ''}`;
   const fitText = (r) => [r.fit.length ? gname(r.fit[0]) : r.both ? 'Both' : '', r.out.length ? 'not ' + r.out.map(gname).join(' or ') : ''].filter(Boolean).join(', ') || '—';
   function table(head, body) {
     const t = el('table', 'wb-table ph-audit-t'), th = el('thead'), hr = el('tr'), tb = el('tbody');
@@ -296,23 +330,23 @@
   function dataBox(f) {
     const v = f.ev, gs = WB.golfers(), box = el('details', 'ph-audit-ev');
     box.append(el('summary', '', 'Show the data'));
-    box.append(el('p', '', `When: ${wday(f.date)}${isNum(v.t) ? ', ' + clock(v.t) + ' (the file’s time)' : ''}. Filed under ${gname(f.home)}${f.home !== f.gid ? `; counts for ${gname(f.gid)}` : ''}.`));
+    box.append(el('p', '', `When: ${wday(f.date)}${isNum(v.t) ? ', ' + clock(v.t) : ''}. File: ${String(f.file || '—')}.`));
     if (v.day.length > 1) {
-      box.append(el('p', 'ph-audit-h', 'That day'));
+      box.append(el('p', 'ph-audit-h', 'Sessions that day'));
       const ul = el('ul', 'ph-audit-day');
       v.day.forEach((e) => ul.append(el('li', e.me ? 'ph-audit-me' : '', dayText(e))));
       box.append(ul);
-    } else box.append(el('p', '', 'That day: no other sessions.'));
+    } else box.append(el('p', '', 'No other sessions that day.'));
     if (v.clubs.length) {
-      box.append(el('p', 'ph-audit-h', 'Ball speed by club: median / top, and carry'));
-      box.append(table(['Club', 'Shots', 'This session'].concat(gs.map((x) => x.name), ['Fits']), v.clubs.map((r) => [r.name, String(r.n), `${r0(r.med)} / top ${r0(r.top)} mph${isNum(r.carry) ? `, ${r0(r.carry)} yds` : ''}`].concat(gs.map((x) => { const g = r.g[x.id]; return g ? `${r0(g.med)} / top ${r0(g.top)} mph, fastest ${r0(g.max)}${isNum(g.carry) ? `, ${r0(g.carry)} yds` : ''} (${g.n} shots)` : 'Too few certain shots'; }), [fitText(r)]))));
+      box.append(el('p', 'ph-audit-h', 'Ball speed and carry by club, against each golfer’s sure sessions'));
+      box.append(table(['Club', 'Shots', 'This session'].concat(gs.map((x) => x.name), ['Matches']), v.clubs.map((r) => [r.name, String(r.n), `${r0(r.med)} mph, high ${r0(r.top)}${isNum(r.carry) ? ` · ${r0(r.carry)} yds` : ''}`].concat(gs.map((x) => { const g = r.g[x.id], st = statedText(x.id, r.key); return (g ? `${r0(g.med)} mph, high ${r0(g.top)}, best ${r0(g.max)}${isNum(g.carry) ? ` · ${r0(g.carry)} yds` : ''} (${g.n} shots)` : 'Too few sure shots') + (st ? ` · you said ${st}` : ''); }), [fitText(r)]))));
     }
-    if (v.hours) box.append(el('p', '', `Certain sessions within an hour of ${clock(v.t)}: ${v.hours.map((h) => `${gname(h.id)} ${h.near} of ${h.all}`).join(', ')}.`));
+    if (v.hours) box.append(el('p', '', `Sure sessions within an hour of ${clock(v.t)}: ${v.hours.map((h) => `${gname(h.id)} ${h.near} of ${h.all}`).join(', ')}.`));
     if (v.extra) {
       box.append(el('p', 'ph-audit-h', v.extra.title));
       box.append(table(v.extra.cols, v.extra.rows.map(([c, ...vals]) => [MNAME[c]].concat(vals.map(MFMT[c])))));
     }
-    box.append(el('p', 'wb-sub', 'Top is the 85th percentile; fastest the 98th. Golfers’ numbers come only from certain sessions: drives at that golfer’s ball speed, or ones you answered.'));
+    box.append(el('p', 'wb-sub', 'Ball speed: the typical shot, the high end (85th percentile) and the best (98th). Sure sessions: drives at that golfer’s ball speed, or sessions you answered. “You said”: the yardages you gave.'));
     return box;
   }
   function evLines(f) {
@@ -320,8 +354,8 @@
     if (!v) return [];
     const lines = [];
     if (leanOf(f)) lines.push('  Data: ' + leanText(f));
-    lines.push(`  When: ${wday(f.date)}${isNum(v.t) ? ' ' + clock(v.t) : ''}. That day: ${v.day.filter((e) => !e.me).map(dayText).join('; ') || 'no other sessions'}.`);
-    if (v.clubs.length) lines.push('  Clubs: ' + v.clubs.map((r) => `${low(r.name)} ${r0(r.med)}/top ${r0(r.top)} mph (${WB.golfers().map((x) => { const g = r.g[x.id]; return `${x.name} ${g ? `${r0(g.med)}/top ${r0(g.top)}/fastest ${r0(g.max)}` : '—'}`; }).join(', ')}; fits ${fitText(r)})`).join('; ') + '.');
+    lines.push(`  File: ${f.file || '—'}. Sessions that day: ${v.day.filter((e) => !e.me).map(dayText).join('; ') || 'none'}.`);
+    if (v.clubs.length) lines.push('  Clubs: ' + v.clubs.map((r) => `${low(r.name)} ${r0(r.med)} mph, high ${r0(r.top)} (${WB.golfers().map((x) => { const g = r.g[x.id]; return `${x.name} ${g ? `${r0(g.med)}, high ${r0(g.top)}, best ${r0(g.max)}` : '—'}`; }).join('; ')}; matches ${fitText(r)})`).join('; ') + '.');
     return lines;
   }
   const newest = (a, b) => String(b.date || '').localeCompare(String(a.date || '')) || ((b.ev && isNum(b.ev.t) ? b.ev.t : -1) - (a.ev && isNum(a.ev.t) ? a.ev.t : -1));
@@ -357,13 +391,13 @@
         }, 'wb-btn-main'), say);
         c.append(w);
       } else {
-        c.append(el('p', 'wb-sub', 'Each golfer you name adds that session to that golfer’s numbers, so the questions left get clearer.'));
+        c.append(el('p', 'wb-sub', 'Sessions the app couldn’t place by itself. Answer what you know; “Not sure” leaves a session where it’s filed. Each golfer you name adds that session to that golfer’s numbers, so the questions left get clearer.'));
         /* Questions where a club's top speed rules one golfer out: answer them all with the data's golfer. */
         const sure = items.filter((f) => f.type === 'who' && f.ev && f.ev.strength === 'strong' && gs.some((x) => x.id === f.ev.to));
         if (sure.length) {
           const w = el('div', 'wb-actions wb-write'), msg = el('p', 'wb-msg', '');
           msg.setAttribute('role', 'status');
-          w.append(button(`Answer the ${sure.length} the data points to`, async () => {
+          w.append(button(`Accept the ${sure.length} “Probably” answers`, async () => {
             if (busy) return;
             busy = true; msg.textContent = 'Answering…';
             for (const f of sure) {
@@ -372,13 +406,13 @@
             }
             busy = false; msg.textContent = 'Answered. Each one can be undone under Fixes in place.';
           }, 'wb-btn-main'), msg);
-          c.append(el('p', 'wb-sub', `In ${plural(sure.length, 'question')}, a club’s top speed is faster than one golfer has ever hit it.`), w);
+          c.append(el('p', 'wb-sub', `${plural(sure.length, 'question')} where a club was hit faster than one golfer ever has: the data says “Probably” the other.`), w);
         }
       }
       const ul = el('ul', 'ph-audit-items');
       items.slice(0, 60).forEach((f) => {
         const d = describe(f), li = el('li', 'ph-audit-item'), ln = leanOf(f);
-        li.append(el('p', 'ph-audit-s', d.sess), el('p', '', d.text));
+        li.append(el('p', 'ph-audit-s', d.sess), el('p', 'ph-audit-q', d.ask), el('p', '', d.text));
         if (ln) { const p = el('p', 'ph-audit-lean ph-lean-' + ln.strength); p.append(el('b', '', 'Data: '), document.createTextNode(leanText(f))); li.append(p); }
         if (f.ev) li.append(dataBox(f));
         const w = el('div', 'wb-actions wb-write');
@@ -415,7 +449,7 @@
     const copy = el('div', 'wb-actions');
     copy.append(button('Copy the audit as text', async (ev) => {
       const text = [`Pin High data audit, ${new Date(R.at).toLocaleString()}`, `${R.counts.sessions} sessions, ${R.counts.shots} shots; ${R.counts.removed} removed; ${R.counts.nocs} club speeds dropped; ${R.counts.fixes} sessions with fixes.`]
-        .concat(...asks.concat(clear).map((f) => { const d = describe(f); return [`- [${f.rec ? 'fix' : 'question'}] ${d.sess}: ${d.text}`].concat(evLines(f)); })).join('\n');
+        .concat(...asks.concat(clear).map((f) => { const d = describe(f); return [`- [${f.rec ? 'fix' : 'question'}] ${d.sess}: ${d.ask} ${d.text}`].concat(evLines(f)); })).join('\n');
       try { await navigator.clipboard.writeText(text); ev.target.textContent = 'Copied'; } catch (e) { ev.target.textContent = 'Copying isn’t allowed here'; }
     }, 'wb-btn-sm'));
     box.append(copy);
@@ -423,7 +457,7 @@
     const sk = JSON.stringify([R.counts, R.items.length]);
     if (WB.canWrite === true && (sk !== lastKey || Date.now() - lastSaved > 6e5) && Date.now() - lastSaved > 6e4) {
       lastKey = sk; lastSaved = Date.now();
-      const items = asks.concat(clear).slice(0, 150).map((f) => { const d = describe(f), v = f.ev; return {type: f.type, gid: f.gid, sid: f.sid, date: f.date, file: String(f.file || '').slice(0, 60), rec: !!f.rec, text: d.text.slice(0, 220), lean: v && v.strength !== 'none' ? v.to : null, strength: v ? v.strength : null, why: v ? v.why.join('; ').slice(0, 200) : ''}; });
+      const items = asks.concat(clear).slice(0, 150).map((f) => { const d = describe(f), v = f.ev; return {type: f.type, gid: f.gid, sid: f.sid, date: f.date, file: String(f.file || '').slice(0, 60), rec: !!f.rec, text: (d.ask + ' ' + d.text).slice(0, 260), lean: v && v.strength !== 'none' ? v.to : null, strength: v ? v.strength : null, why: v ? v.why.join('; ').slice(0, 200) : ''}; });
       WB.save('audit/summary', {schema: 1, at: R.at, anchors: R.anchors, counts: R.counts, open: R.items.length, items}).catch(() => {});
     }
   });

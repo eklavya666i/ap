@@ -12,7 +12,7 @@ function d3File() {
   throw new Error('d3 not found: run npm install in tests/ first');
 }
 html = html.replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/d3\/[^"]+"><\/script>/, () => '<script>' + fs.readFileSync(d3File(), 'utf8') + '</script>');
-for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'progress.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'insights.js', 'audit.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
+for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'progress.js', 'bagx.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'insights.js', 'audit.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
 html = html.replace('<link rel="stylesheet" href="style.css">', () => '<style>' + fs.readFileSync(path.join(APP, 'style.css'), 'utf8') + '</style>');
 
 // In-memory database with live listeners, shaped like the artifact db capability.
@@ -720,13 +720,13 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   w.WB.setView('data');
   await sleep(400);
   const zAud = doc.querySelector('[data-draw="audit"]');
-  const zItem = [...zAud.querySelectorAll('.ph-audit-item')].find((li) => li.textContent.includes('Nov 5, 2026') && li.textContent.includes('match Golfer B'));
-  const zDate = [...zAud.querySelectorAll('.ph-audit-item')].find((li) => li.textContent.includes('the GSPro file name says Nov 6, 2026'));
+  const zItem = [...zAud.querySelectorAll('.ph-audit-item')].find((li) => li.textContent.includes('Nov 5, 2026') && li.textContent.includes('Golfer B’s drives filed under Golfer A'));
+  const zDate = [...zAud.querySelectorAll('.ph-audit-item')].find((li) => li.textContent.includes('the GSPro file name says') && li.textContent.includes('Nov 6, 2026'));
   check(/sessions and .* shots checked/.test(zAud.textContent) && zItem && zDate && M.docs.get('audit/summary') && M.docs.get('audit/summary').counts.sessions > 0, 'the data audit finds drives filed under the wrong golfer by ball speed and a date unlike the file name, and keeps a summary for checks');
   [...zItem.querySelectorAll('button')].find((b) => b.textContent === 'Move to Golfer B').click();
   await sleep(400);
   check(M.docs.get('golfers/a/fixes/zaud1') && M.docs.get('golfers/a/fixes/zaud1').to === 'b' && (w.WB.sessionsFor('b') || []).some((x) => x.id === 'zaud1') && !(w.WB.sessionsFor('a') || []).some((x) => x.id === 'zaud1'), 'one tap moves the session to the golfer whose drives they are');
-  const zUndo = [...doc.querySelectorAll('[data-draw="audit"] .ph-audit-item')].find((li) => li.textContent.includes('counts for Golfer B'));
+  const zUndo = [...doc.querySelectorAll('[data-draw="audit"] .ph-audit-item')].find((li) => li.textContent.includes('counts for Golfer B') && [...li.querySelectorAll('button')].some((b) => b.textContent === 'Undo'));
   zUndo.querySelector('button').click();
   await sleep(400);
   check(!M.docs.has('golfers/a/fixes/zaud1') && (w.WB.sessionsFor('a') || []).some((x) => x.id === 'zaud1'), 'Undo puts the session back');
@@ -740,23 +740,24 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   await w.WB.save('golfers/b/sessions/zwho', {schema: 2, week: 3, date: '2026-11-12', file: 'gspro-export11-12-26-20-10-30.csv', driver: 'I6', cols: zCols, shots_json: JSON.stringify(zRun('I6', 103, 8, 16, 5300).concat(zRun('SW', 66, 10, 31, 8000))), fp: 'zwho', src_fp: 'zwho'});
   // A session whose 6 irons rule Golfer B out but whose sand wedges fit her could hold both golfers: a lean, not an answer.
   await w.WB.save('golfers/b/sessions/zmix', {schema: 2, week: 3, date: '2026-11-12', file: 'gspro-export11-12-26-20-40-00.csv', driver: 'I6', cols: zCols, shots_json: JSON.stringify(zRun('I6', 103, 8, 16, 5300).concat(zRun('SW', 58, 10, 31, 8000))), fp: 'zmix', src_fp: 'zmix'});
+  await w.WB.save('config/yardages', {schema: 1, golfers: {a: {i6: {lo: 145, hi: 155}}, b: {i6: {lo: 100, hi: 110}}}});
   await sleep(400);
   w.WB.setView('data');
   await sleep(400);
-  const zWho = [...doc.querySelectorAll('[data-draw="audit"] .ph-audit-item')].find((li) => li.textContent.includes('gspro-export11-12-26-20-10-30') && li.textContent.includes('Who hit them?'));
+  const zWho = [...doc.querySelectorAll('[data-draw="audit"] .ph-audit-item')].find((li) => li.textContent.includes('gspro-export11-12-26-20-10-30') && li.textContent.includes('Who hit this session?'));
   const zLean = zWho && zWho.querySelector('.ph-audit-lean'), zEv = zWho && zWho.querySelector('details.ph-audit-ev');
   const zRowI6 = zEv && [...zEv.querySelectorAll('table tbody tr')].find((tr) => tr.textContent.includes('6 iron'));
   const zDay = zEv && [...zEv.querySelectorAll('.ph-audit-day li')].map((li) => li.textContent);
-  check(zLean && /Points to Golfer A/.test(zLean.textContent) && /6 iron’s top speed, 107 mph, is faster than Golfer B has hit a 6 iron \(fastest 83 mph\)/.test(zLean.textContent) && zLean.classList.contains('ph-lean-strong'),
+  check(zLean && /Probably Golfer A \(it’s filed under Golfer B\)/.test(zLean.textContent) && /the 6 iron shots here reach 107 mph ball speed, and Golfer B’s fastest 6 iron is 83 mph/.test(zLean.textContent) && /the 6 iron yardage fits what you said for Golfer A \(149 yds against 145–155\)/.test(zLean.textContent) && zLean.classList.contains('ph-lean-strong'),
     'a question with no driver says where the data points: a 6-iron top speed faster than Golfer B has ever hit rules Golfer B out');
-  check(zRowI6 && /107 mph/.test(zRowI6.textContent) && /fastest 83/.test(zRowI6.textContent) && /Golfer A, not Golfer B/.test(zRowI6.textContent) && zDay && zDay.some((t) => /^5:05 pm · Golfer B · 4 drives at 100 mph · certain/.test(t)) && zDay.some((t) => /^7:40 pm · Golfer A · 4 drives at 129 mph · certain/.test(t)) && zDay.some((t) => /^8:10 pm · Golfer B .*this session/.test(t)) && /Thu, Nov 12, 2026, 8:10 pm/.test(zEv.textContent),
+  check(zRowI6 && /high 107/.test(zRowI6.textContent) && /best 83/.test(zRowI6.textContent) && /you said 145–155/.test(zRowI6.textContent) && /Golfer A, not Golfer B/.test(zRowI6.textContent) && zDay && zDay.some((t) => /^5:05 pm · Golfer B · 4 drives at 100 mph · sure/.test(t)) && zDay.some((t) => /^7:40 pm · Golfer A · 4 drives at 129 mph · sure/.test(t)) && zDay.some((t) => /^8:10 pm · Golfer B .*this session/.test(t)) && /Thu, Nov 12, 2026, 8:10 pm/.test(zEv.textContent),
     'Show the data lists each club against both golfers’ certain sessions and the day’s sessions by the file’s time');
   const zMix = [...doc.querySelectorAll('[data-draw="audit"] .ph-audit-item')].find((li) => li.textContent.includes('gspro-export11-12-26-20-40-00'));
   const zMixLean = zMix && zMix.querySelector('.ph-audit-lean');
-  check(zMixLean && zMixLean.classList.contains('ph-lean-lean') && /Leans Golfer A \(filed under Golfer B\)/.test(zMixLean.textContent) && /though the sand wedge speeds fit Golfer B’s \(both golfers in one session\?\)/.test(zMixLean.textContent),
+  check(zMixLean && zMixLean.classList.contains('ph-lean-lean') && /Maybe Golfer A \(it’s filed under Golfer B\)/.test(zMixLean.textContent) && /but the sand wedge shots match Golfer B, so both may have hit in this session/.test(zMixLean.textContent),
     'a session whose clubs point to different golfers only leans, and says it could hold both');
   const zMainA = [...zWho.querySelectorAll('button')].find((b) => b.textContent === 'Golfer A');
-  const zBulk = [...doc.querySelectorAll('[data-draw="audit"] button')].find((b) => /^Answer the \d+ the data points to$/.test(b.textContent));
+  const zBulk = [...doc.querySelectorAll('[data-draw="audit"] button')].find((b) => /^Accept the \d+ “Probably” answers$/.test(b.textContent));
   check(zMainA && zMainA.classList.contains('wb-btn-main') && zBulk, 'the golfer the data points to is the main choice, and one button answers every question the data points to');
   zBulk.click();
   await sleep(500);
@@ -764,7 +765,7 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   check(zWf && zWf.to === 'a' && zWf.golfer === 'a' && zWf.ok && zWf.ok.who && /^Data: the 6 iron/.test(zWf.why) && (w.WB.sessionsFor('a') || []).some((x) => x.id === 'zwho') && !M.docs.has('golfers/b/fixes/zmix'), 'answering by the data moves the session to Golfer A, with the reason kept in the fix, and leaves the session that only leans');
   await w.WB.remove('golfers/b/sessions/zmix');
   const zDataFixes = [...M.docs.keys()].filter((k) => /^golfers\/[^/]+\/fixes\//.test(k) && /^Data: /.test(String((M.docs.get(k) || {}).why || '')));
-  for (const p of zDataFixes.concat(['golfers/b/sessions/zwho', 'golfers/a/sessions/zcerta', 'golfers/b/sessions/zcertb'])) await w.WB.remove(p);
+  for (const p of zDataFixes.concat(['golfers/b/sessions/zwho', 'golfers/a/sessions/zcerta', 'golfers/b/sessions/zcertb', 'config/yardages'])) await w.WB.remove(p);
   await sleep(300);
   // With ball speeds set in Golfer settings, the import sorts by ball speed: club speed that jumps (72–93 mph) on drives
   // that all leave at about 100 mph no longer splits one golfer's session in two.
@@ -834,6 +835,39 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   const bagHead = bagT ? [...bagT.tHead.rows[0].cells].map((c) => c.textContent.trim()) : [];
   const cmpT = doc.querySelector('[data-draw="compare"] table');
   check(bagT && bagT.classList.contains('ph-stack') && bagRow && bagRow.cells[1].getAttribute('data-label') === bagHead[1] && !bagRow.cells[0].hasAttribute('data-label') && bagRow.getAttribute('role') === 'row' && bagT.getAttribute('role') === 'table' && cmpT && !cmpT.classList.contains('ph-stack'), 'wide tables carry column labels for stacked rows on phones');
+  // Bag (b51): landing angle against roll share, a page per club (also opened from the whole bag) with roll if the
+  // fairways change, and dated bag changes saved, backed up and removed.
+  const bgCols = ['club', 'club_speed', 'ball_speed', 'launch', 'spin', 'carry', 'total', 'offline', 'descent'];
+  const bgRun = (club, cs, ball, launch, spin, carry, total, desc) => Array.from({length: 6}, (_, i) => [club, cs + (i % 3) * 0.4, ball + (i % 3) * 0.6, launch, spin + i * 20, carry + (i % 3), total + (i % 3), (i % 2 ? 1 : -1) * (2 + i), desc + (i % 2)]);
+  const bgSpan = w.dash.params().bagspan;
+  w.dash.setParams({bagspan: 'all'});
+  await w.WB.save('golfers/b/sessions/zbag', {schema: 2, week: 4, date: '2026-11-26', file: 'gspro-export11-26-26-18-00-00.csv', driver: 'DR', cols: bgCols, shots_json: JSON.stringify(bgRun('DR', 95, 140, 12, 2500, 220, 245, 38).concat(bgRun('I7', 80, 110, 17, 6500, 155, 165, 46), bgRun('PW', 72, 92, 24, 8800, 115, 119, 50))), fp: 'zbag', src_fp: 'zbag'});
+  await sleep(400);
+  const bgRoll = doc.querySelector('[data-draw="bagroll"]'), bgClub = doc.querySelector('[data-draw="bagclub"]');
+  check(bgRoll && bgRoll.querySelector('svg') && /Landing angle sets the roll/.test(bgRoll.textContent) && /Each 5° steeper landing cuts roll by about \d+ points/.test(bgRoll.textContent), 'the bag sets landing angle against roll share');
+  const bgI7 = bgClub && [...bgClub.querySelectorAll('.lab-chip')].find((b) => b.textContent === '7 iron');
+  if (bgI7) bgI7.click();
+  await sleep(150);
+  const bgCard = doc.querySelector('[data-draw="bagclub"] .wb-card'), bgFirm = bgCard && bgCard.querySelector('table.ph-firm');
+  check(w.dash.params().bagclub === 'i7' && bgCard && bgCard.querySelector('h3').textContent === '7 iron' && /Carry/.test(bgCard.querySelector('.ph-figs').textContent) && bgFirm && bgFirm.tBodies[0].rows.length === 4 && /Soft/.test(bgFirm.textContent) && /Baked/.test(bgFirm.textContent) && /\(GSPro now\)/.test(bgFirm.textContent),
+    'a club’s page shows its figures and its roll if the fairways change');
+  const bgOpen = [...doc.querySelectorAll('[data-draw="gapchart"] .wb-gap-open')].find((b) => b.textContent === 'Pitching wedge');
+  if (bgOpen) bgOpen.click();
+  await sleep(150);
+  check(bgOpen && w.dash.params().bagclub === 'pw' && doc.querySelector('[data-draw="bagclub"] .wb-card h3').textContent === 'Pitching wedge', 'tapping a club in the whole bag opens its page');
+  const bgForm = doc.querySelector('[data-draw="bagver"] form'), bgIn = bgForm && bgForm.querySelector('input[type="text"]'), bgSel = bgForm && bgForm.querySelector('select'), bgDate = bgForm && bgForm.querySelector('input[type="date"]');
+  bgDate.value = '2026-11-20'; bgSel.value = 'i7'; bgIn.value = 'New 7 iron: 1° stronger loft';
+  bgForm.dispatchEvent(new w.Event('submit', {cancelable: true, bubbles: true}));
+  await sleep(300);
+  const bgKey = [...M.docs.keys()].find((k) => /^golfers\/b\/bag\/v/.test(k)), bgDoc = bgKey && M.docs.get(bgKey);
+  check(bgDoc && bgDoc.date === '2026-11-20' && bgDoc.club === 'i7' && bgDoc.clubName === '7 iron' && bgDoc.change === 'New 7 iron: 1° stronger loft' && /New 7 iron/.test(doc.querySelector('[data-draw="bagver"]').textContent) && (w.WB.backup().golfers.b.bag || []).some((x) => x.data && x.data.change === bgDoc.change),
+    'a bag change is saved with its date and club, listed and kept in the backup');
+  const bgRm = [...doc.querySelectorAll('[data-draw="bagver"] button')].find((b) => b.textContent === 'Remove');
+  bgRm.click(); await sleep(30); bgRm.click(); await sleep(300);
+  check(!M.docs.has(bgKey), 'a bag change can be removed');
+  await w.WB.remove('golfers/b/sessions/zbag');
+  w.dash.setParams({bagspan: bgSpan || 'last4', bagclub: null});
+  await sleep(200);
   w.WB.setView('command');
   await sleep(150);
   w.WB.setGolfer('b'); w.WB.setView('all');
