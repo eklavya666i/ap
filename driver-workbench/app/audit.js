@@ -357,7 +357,7 @@
         }, 'wb-btn-main'), say);
         c.append(w);
       } else {
-        c.append(el('p', 'wb-sub', 'Each golfer you name adds that session to her numbers, so the questions left get clearer.'));
+        c.append(el('p', 'wb-sub', 'Each golfer you name adds that session to that golfer’s numbers, so the questions left get clearer.'));
         /* Questions where a club's top speed rules one golfer out: answer them all with the data's golfer. */
         const sure = items.filter((f) => f.type === 'who' && f.ev && f.ev.strength === 'strong' && gs.some((x) => x.id === f.ev.to));
         if (sure.length) {
