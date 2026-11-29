@@ -12,7 +12,7 @@ function d3File() {
   throw new Error('d3 not found: run npm install in tests/ first');
 }
 html = html.replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/d3\/[^"]+"><\/script>/, () => '<script>' + fs.readFileSync(d3File(), 'utf8') + '</script>');
-for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'insights.js', 'audit.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
+for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'progress.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'insights.js', 'audit.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
 html = html.replace('<link rel="stylesheet" href="style.css">', () => '<style>' + fs.readFileSync(path.join(APP, 'style.css'), 'utf8') + '</style>');
 
 // In-memory database with live listeners, shaped like the artifact db capability.
@@ -250,6 +250,20 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   // Goal tracker: 260 median restated total and long-and-straight share, with the speed 260 needs.
   const gl = doc.querySelector('[data-draw="goals"]').textContent;
   check(/: 260 yards\d+ yd/.test(gl) && gl.includes('Long and straight') && /\d+ of \d+ drives in the last 2 weeks/.test(gl) && /260 needs about \d+\.\d mph/.test(gl), 'goal tracker shows 260, long-and-straight and the speed needed');
+  // Progress and forecast (b74): the goals' first two weeks against the last two, the weekly total, small multiples,
+  // what changed and milestones, the longest drive opening its shot.
+  const goalT = doc.querySelector('[data-draw="goals"] table.ph-goalt'), pgT = doc.querySelector('[data-draw="pgtrend"]'), pgS = doc.querySelector('[data-draw="pgsmall"]'), pgC = doc.querySelector('[data-draw="pgchange"]'), pgM = doc.querySelector('[data-draw="pgmiles"]');
+  check(goalT && ['Driver total (median)', 'In the corridor', 'Smash', 'Club speed', '½ sand wedge spread', 'Rushed-tempo holes per tournament round', 'Long and straight'].every((t) => goalT.textContent.includes(t)) && /Target/.test(goalT.textContent) && /Change/.test(goalT.textContent),
+    'the goal tracker sets the first two weeks against the last two for each goal');
+  check(pgT && (pgT.querySelector('svg') || /Two weeks with 5 or more drives/.test(pgT.textContent)) && pgS && pgS.querySelectorAll('.ph-sm').length === 3 && pgM && ['Longest drive', 'Best corridor week', 'First 245+ week', 'Best smash week'].every((t) => pgM.textContent.includes(t)),
+    'Progress shows the weekly driver total, three small multiples and the milestones');
+  check(pgC && (pgC.querySelectorAll('.lab-dumb').length >= 5 || /Four weeks are needed/.test(pgC.textContent)), 'What changed sets the first two weeks against the last two as dumbbells, or says four weeks are needed');
+  const pgOpen = pgM && [...pgM.querySelectorAll('button')].find((b) => b.textContent === 'Open the shot'), pgOS = w.WB.openShot;
+  let pgOpened = null;
+  w.WB.openShot = (sid, k) => { pgOpened = [sid, k]; };
+  if (pgOpen) pgOpen.click();
+  w.WB.openShot = pgOS;
+  check(pgOpened && typeof pgOpened[0] === 'string' && Number.isInteger(pgOpened[1]), 'the longest drive opens its shot in the inspector');
 
   // Data trust: a chip says what the monitor data can be trusted for.
   const trust = doc.querySelector('[data-draw="trust"]').textContent;

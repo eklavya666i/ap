@@ -821,3 +821,18 @@ html[data-sun=on] .ph-more{color:#1b2433}
 .ph-sig-row .wb-btn-sm{min-height:36px;padding:4px 12px;font-size:14px}
 }
 @media(max-width:600px){table.ph-stack [data-rh]::before{content:attr(data-rh) " "}}
+/* Progress and forecast (b74) */
+.ph-goalt td,.ph-goalt th{white-space:nowrap}
+.ph-goalt th.wb-l{white-space:normal}
+.ph-flagline{stroke:var(--ph-flag);stroke-width:1.5;stroke-dasharray:6 4}
+.ph-flagtx{fill:var(--ph-flag);font-size:12px;font-weight:700}
+.ph-proj{stroke:var(--color-fg-muted);stroke-width:2;stroke-dasharray:5 5;fill:none}
+.ph-med{stroke:var(--series-1);stroke-width:2.2;fill:none}
+.ph-tline{stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 4}
+.ph-sm3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--cds-gap-md)}
+.ph-sm-v{font-size:26px;font-weight:700;margin:2px 0 0;font-variant-numeric:tabular-nums}
+.ph-miles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.ph-miles li{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:12px 14px;display:grid;gap:4px;align-content:start}
+.ph-mk{color:var(--color-fg-muted);font-size:13px}
+.ph-mv{font-size:22px;font-variant-numeric:tabular-nums}
+.ph-miles .wb-btn{justify-self:start;margin-top:4px}

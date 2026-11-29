@@ -49,47 +49,58 @@
     },
   });
 
+  /* The goal tracker (design package v1): the 260 figure, then the first two weeks against the last two for each goal
+     (windows from progress.js), the projection and the club speed 260 needs. */
+  const isNum = (v) => typeof v === 'number' && isFinite(v);
   dash.draw('goals', (box) => {
     box.replaceChildren();
     const g = WB.golfer();
     if (!g) return;
     const d = dash.data('goals');
     if (d.status !== 'ok' || !d.data) { box.append(el('p', 'wb-note', d.status === 'loading' ? 'Loading…' : 'Import GSPro CSVs with driver total to track the goals.')); return; }
-    const q = d.data;
-    const a = el('div', 'wb-card wb-goal');
+    const q = d.data, P = typeof WB.progressWindows === 'function' ? WB.progressWindows() : null;
+    const a = el('div', 'wb-card wb-goal ph-goal');
     a.append(el('h3', '', `${g.name}: ${GOAL} yards`));
     a.append(el('p', 'wb-num', q.median === null ? '—' : Math.round(q.median) + ' yd'));
     a.append(el('p', 'wb-note', `Median driver total over the last 2 weeks, restated at sea level and firmness 3: ${q.n} drives` + (q.provisional ? `, under the ${MIN_N} the goal needs, so treat it as provisional.` : '.')));
-    const ms = el('ul', 'wb-cmd-list');
-    [240, 250, 260].forEach((m) => ms.append(el('li', '', `${m} yd: ` + (q.median !== null && q.median >= m ? 'reached' : q.median === null ? '—' : `${Math.round(m - q.median)} yd to go`))));
-    a.append(ms);
     a.append(el('p', '', q.median !== null && q.median >= GOAL ? 'Goal reached.' : q.eta ? `At the current rate (${q.slope.toFixed(1)} yd a week), about ${q.eta} weeks to ${GOAL}.` : 'Not enough rising weeks yet to project a date.'));
+    if (P && P.last) {
+      const F = P.first, L = P.last, wr = (w) => (w[0] === w[1] ? `Week ${WB.wk(w[0])}` : `Weeks ${WB.wk(w[0])}–${WB.wk(w[1])}`);
+      const pct = (v) => Math.round(v) + '%', yd = (v) => Math.round(v) + ' yds';
+      const rows = [
+        ['Driver total (median)', F && F.total, L.total, GOAL, yd, 1, `${GOAL} yds`],
+        ['In the corridor', F && F.cor, L.cor, 65, pct, 1, '65%'],
+        ['Smash', F && F.sm, L.sm, P.smT, (v) => v.toFixed(2), 1, P.smT.toFixed(2)],
+        ['Club speed', F && F.cs, L.cs, q.speedFor, (v) => v.toFixed(1) + ' mph', 1, `${q.speedFor.toFixed(1)} mph, for ${GOAL}`],
+        ['½ sand wedge spread', F && F.sw, L.sw, 3, (v) => v.toFixed(1) + ' yds', -1, '3 yds'],
+        ['Rushed-tempo holes per tournament round', F && F.rushed, L.rushed, 0, (v) => v.toFixed(1), -1, '0'],
+        ['Long and straight (250+ in the corridor)', F && F.nTot ? (F.ls / F.nTot) * 100 : null, L.nTot ? (L.ls / L.nTot) * 100 : null, null, pct, 1, 'Higher'],
+      ];
+      const t = el('table', 'wb-table ph-goalt'), hr = el('tr'), th = el('thead'), tb = el('tbody');
+      ['Goal', F ? wr(P.firstW) : 'First two weeks', wr(P.lastW), 'Target', 'Change'].forEach((h) => hr.append(el('th', '', h)));
+      th.append(hr);
+      rows.forEach(([label, fv, lv, target, f, dir, tl]) => {
+        const tr = el('tr');
+        tr.append(el('th', 'wb-l', label), el('td', '', isNum(fv) ? f(fv) : '—'));
+        const met = isNum(lv) && isNum(target) && (dir > 0 ? lv >= target : lv <= target);
+        tr.append(el('td', met ? 'wb-okc' : '', isNum(lv) ? f(lv) + (met ? ' ✓' : '') : '—'), el('td', '', tl));
+        let ch = '—', cls = '';
+        if (isNum(fv) && isNum(lv)) { const dv = lv - fv, better = dv * dir > 0, txt = f(Math.abs(dv)); ch = Math.abs(dv) < 1e-9 || txt === f(0) ? 'No change' : `${dv > 0 ? '+' : '−'}${txt}`; cls = ch === 'No change' ? '' : better ? 'wb-okc' : 'wb-badc'; }
+        tr.append(el('td', cls, ch));
+        tb.append(tr);
+      });
+      t.append(th, tb);
+      const wrap = el('div', 'wb-scroll');
+      wrap.append(t);
+      a.append(wrap);
+      const notes = [];
+      if (!F) notes.push(`The first two weeks show once four weeks are in (the data runs ${wr([P.firstW[0], P.top]).toLowerCase()}).`);
+      if (!isNum(L.sw)) notes.push('½ sand wedge: needs 3 half swings in a window, tagged or suggested from club speed as in Partial shots.');
+      if (!isNum(L.rushed)) notes.push('Rushed tempo: needs tournament rounds marked complete, with tempo in the per-hole journal.');
+      if (notes.length) a.append(el('p', 'wb-note', notes.join(' ')));
+    }
+    a.append(el('p', 'wb-note', `Long and straight: ${q.ls} of ${q.lsN} drives in the last 2 weeks went ${LONG} yards or more (restated) and finished inside a ${q.corridor}-yard fairway. Change the fairway width in the filter row.`));
     a.append(el('p', 'wb-note', `With a ${q.smT.toFixed(2)} smash and the best launch and spin, ${GOAL} needs about ${q.speedFor.toFixed(1)} mph of club speed.`));
-    const b = el('div', 'wb-card wb-goal');
-    b.append(el('h3', '', 'Long and straight'));
-    b.append(el('p', 'wb-num', q.lsN ? Math.round((q.ls / q.lsN) * 100) + '%' : '—'));
-    b.append(el('p', 'wb-note', `${q.ls} of ${q.lsN} drives in the last 2 weeks went ${LONG} yards or more (restated) and finished inside a ${q.corridor}-yard fairway. Change the fairway width in the filter row.`));
-    const t = el('div', 'wb-card wb-goal');
-    t.append(el('h3', '', 'Median total by week'));
-    t.append(spark(q));
-    box.append(a, b, t);
-    if (typeof chartTable === 'function') chartTable(t.querySelector('svg'), 'Median restated driver total by week', ['Week', 'Median total (yd)', 'Drives'], q.weeks.map((w) => [WB.wk(w.week), Math.round(w.median), w.n]));
+    box.append(a);
   });
-
-  function spark(q) {
-    const ns = 'http://www.w3.org/2000/svg', W = 300, H = 120, pad = 18, s = q.weeks.filter((w) => w.median !== null);
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', 'Median restated driver total by week against the 260 goal');
-    if (!s.length) return svg;
-    const vals = s.map((w) => w.median).concat([GOAL]), y0 = Math.min(...vals) - 5, y1 = Math.max(...vals) + 5;
-    const x0 = s[0].week, x1 = Math.max(s[s.length - 1].week, x0 + 1);
-    const X = (v) => pad + ((v - x0) / (x1 - x0)) * (W - 2 * pad), Y = (v) => H - pad - ((v - y0) / (y1 - y0)) * (H - 2 * pad);
-    const add = (tag, attrs) => { const e = document.createElementNS(ns, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); svg.append(e); return e; };
-    add('line', {x1: pad, x2: W - pad, y1: Y(GOAL), y2: Y(GOAL), class: 'wb-goal-line'});
-    const lbl = add('text', {x: W - pad, y: Y(GOAL) - 4, 'text-anchor': 'end', class: 'wb-fw-label'}); lbl.textContent = GOAL + ' yd';
-    add('path', {d: s.map((w, i) => (i ? 'L' : 'M') + X(w.week) + ' ' + Y(w.median)).join(' '), class: 'wb-fl-ball'});
-    s.forEach((w) => add('circle', {cx: X(w.week), cy: Y(w.median), r: 3, class: 'wb-fw-in'}));
-    return svg;
-  }
 })();

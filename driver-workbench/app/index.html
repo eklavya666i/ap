@@ -422,6 +422,24 @@
 <div class="wb-cmd" data-draw="goals"></div>
 </section>
 
+<section id="pgtrend" data-only="analysis" data-view="progress">
+<div data-draw="pgtrend"></div>
+</section>
+
+<section id="pgsmall" data-only="analysis" data-view="progress">
+<h2>Speed, strike and corridor by week</h2>
+<div data-draw="pgsmall"></div>
+</section>
+
+<section id="pgchange" data-only="analysis" data-view="progress">
+<h2>What changed</h2>
+<div data-draw="pgchange"></div>
+</section>
+
+<section id="pgmiles" data-only="analysis" data-view="progress">
+<div data-draw="pgmiles"></div>
+</section>
+
 <section id="outlook" data-only="analysis" data-view="progress">
 <h2>Speed and ball-speed outlook</h2>
 <p class="wb-note">Logged weeks, then the weeks ahead at the speed gain set above. Each week’s gain is <b data-draw="const" data-c="decay">—</b> of the week before, since speed programs tend to jump first and then plateau. The band runs from <b data-draw="const" data-c="band_lo">—</b> to <b data-draw="const" data-c="band_hi">—</b> of that gain. Projected ball speed ramps the strike from the starting smash to the target.</p>
@@ -657,6 +675,7 @@
 <script src="flight.js"></script>
 <script src="swing.js"></script>
 <script src="partials.js"></script>
+<script src="progress.js"></script>
 <script src="drills.js"></script>
 <script src="patterns.js"></script>
 <script src="heads.js"></script>
