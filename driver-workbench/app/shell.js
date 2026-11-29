@@ -22,7 +22,7 @@
     const on = sunOn(), root = document.documentElement;
     if (root.getAttribute('data-sun') !== (on ? 'on' : 'off')) root.setAttribute('data-sun', on ? 'on' : 'off');
     const m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', on ? '#f7f5f0' : '#0f1520');
+    if (m) m.setAttribute('content', on ? '#f7f5f0' : document.documentElement.getAttribute('data-look') === 'day' ? '#ffffff' : '#0f1520');
     const b = document.getElementById('sun-toggle');
     if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); const st = b.querySelector('.ph-sunst'); if (st) st.textContent = on ? 'On' : 'Off'; }
   }

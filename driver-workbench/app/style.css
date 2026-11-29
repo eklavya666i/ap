@@ -18,6 +18,47 @@ panels stack.
 --fx:'Sofia Sans Extra Condensed','Sofia Sans Condensed','Arial Narrow',system-ui,sans-serif;
 --ph-frame:#121925;--ph-raised:#1c2534;--ph-sel:#243045;--ph-line2:#344157;--ph-sand:#e9d8b4;--ph-sand-ink:#1a1408;--ph-sand-hover:#f3e6cb;--ph-flag:#ffd23f;--ph-turf:#3fd083;--ph-serious:#f18a59}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+/* Day look (Eki, Nov 29: white, crisp and contemporary, not black; b85). The default (index.html sets data-look=day);
+   sunlight mode in the Round journal still overrides it, as its rules come later. */
+html[data-look=day]{color-scheme:light;
+--bg:#ffffff;--color-bg:#ffffff;--color-fg:#0b1220;--color-fg-muted:#4b5565;--color-panel:#ffffff;--color-border-line:#e6e8ee;
+--color-ok:#15803d;--color-warn:#b45309;--color-bad:#dc2626;--accent:#3355ff;--band:#f4f6fb;--band-ink:#0b1220;--band-muted:#4b5565;
+--series-1:#3355ff;--series-2:#f97316;--series-3:#10b981;
+--cds-chart-grid:#eef0f4;--cds-chart-axis:#cfd5df;--cds-chart-muted:#dbe3ff;--cds-chart-reference:#6b7280;
+--cds-text-secondary:#5b6474;--cds-surface-popover:#ffffff;--cds-border:#dfe3ea;--cds-shadow-popover:0 12px 32px rgba(16,24,40,.12);
+--font-anthropic-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-anthropic-serif:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--fx:'Inter',system-ui,sans-serif;
+--ph-frame:#f7f8fb;--ph-raised:#f4f6fb;--ph-sel:#eef2ff;--ph-line2:#dfe3ea;--ph-sand:#3355ff;--ph-sand-ink:#ffffff;--ph-sand-hover:#2a47e0;--ph-flag:#f59e0b;--ph-turf:#16a34a;--ph-serious:#ea580c}
+html[data-look=day] body{background:#ffffff;-webkit-font-smoothing:antialiased}
+html[data-look=day] h1,html[data-look=day] h2,html[data-look=day] .lab-find,html[data-look=day] .wb-title{letter-spacing:-.022em}
+html[data-look=day] .wb-num,html[data-look=day] .ph-sm-v,html[data-look=day] .ph-mv,html[data-look=day] .ph-fv{letter-spacing:-.02em}
+html[data-look=day] a{color:#2a47e0}
+html[data-look=day] .ph-rail{background:#f7f8fb;border-color:#e6e8ee}
+html[data-look=day] .ph-brand{color:#0b1220}
+html[data-look=day] .ph-brand small,html[data-look=day] .ph-ng{color:#5b6474}
+html[data-look=day] .ph-nav button{color:#344054}
+html[data-look=day] .ph-nav button .ic{color:#667085}
+html[data-look=day] .ph-nav button:hover{background:#eef1f6;color:#0b1220}
+html[data-look=day] .ph-nav button[aria-current=page]{background:#eef2ff;color:#2a47e0}
+html[data-look=day] .ph-nav button[aria-current=page] .ic{color:#3355ff}
+html[data-look=day] .ph-foot{border-color:#e6e8ee;color:#5b6474}
+html[data-look=day] .ph-who{color:#0b1220}
+html[data-look=day] .ph-bar{background:rgba(255,255,255,.92);border-color:#e6e8ee;-webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px)}
+html[data-look=day] .ph-trust .wb-chip{background:#ffffff}
+html[data-look=day] .wb-card{background:#ffffff;border-color:#e6e8ee;box-shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06)}
+html[data-look=day] .ph-pills select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%235b6474' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E")}
+html[data-look=day] select option{background:#ffffff;color:#0b1220}
+html[data-look=day] .wb-kpis .wb-good,html[data-look=day] .wb-good,html[data-look=day] .wb-okc{color:#15803d}
+html[data-look=day] .wb-kpis .wb-badc,html[data-look=day] .wb-badc{color:#dc2626}
+html[data-look=day] .ph-ask{background:#ffffff;border-color:#dfe3ea}
+html[data-look=day] .ph-ask:focus-within{border-color:#3355ff;box-shadow:0 0 0 3px rgba(51,85,255,.15)}
+html[data-look=day] .ph-ask input{color:#0b1220}
+html[data-look=day] .ph-answer{border-color:#dfe3ea;border-top-color:#3355ff}
+html[data-look=day] .wb-round-live{border-color:#f59e0b}
+html[data-look=day] .wb-sc.sc-o{background:#fff4dc;color:#9a6400}
+html[data-look=day] .wb-sc.sc-d{background:#ffe3e3;color:#b42323}
+html[data-look=day] .ph-more{color:#2a47e0}
+html[data-look=day] .wb-kpis .wb-card{background:#ffffff;border-color:#e6e8ee;color:#0b1220}
+html[data-look=day] .ph-purpose{color:#344054}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:16px}
@@ -855,3 +896,9 @@ html[data-sun=on] .ph-more{color:#1b2433}
 .ph-bagform input,.ph-bagform select{min-height:44px}
 .wb-gap-open{background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;cursor:pointer;text-align:left;text-decoration:underline dotted;text-underline-offset:3px}
 .wb-gap-open:hover{color:var(--accent)}
+html[data-look=day] .ph-scene{background:#eaf4ff}
+html[data-look=day] .ph-hero{text-shadow:0 1px 0 rgba(255,255,255,.55)}
+html[data-look=day] .ph-hl,html[data-look=day] .ph-hs,html[data-look=day] .ph-hv small{color:#344054}
+html[data-look=day] .ph-hv{color:#0b1220}
+/* What each screen answers, under its name (b85). */
+.ph-purpose{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--color-fg-muted)}

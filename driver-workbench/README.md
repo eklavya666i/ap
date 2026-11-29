@@ -64,6 +64,8 @@ On the import station, under **Golfer settings**:
 
 ## What the analysis shows
 
+**Look (Nov 29, b85):** white by default (`<html data-look="day">`): Inter type, white panels on a light grey frame, a vivid blue for actions and the selected screen, amber for the 260 line, a daytime range in the hero and the Driver lab. Sunlight mode in the Round journal still overrides it. Each screen opens with a plain line saying what it answers (`WB.viewPurpose`), above its computed headline. The design and workflow audit and its phases are in the project doc claude/design-audit-2026-11-29.md.
+
 - **Command center** (design package §3): the hero (the last two weeks' stock drives seen from the side, landing short of or past the 260 flag, with the median standard total), the figures row, what's happening, how it's moving and what needs to happen, then:
   - **Insights** (b49), checked on every import: what moved for real between the last two weeks with drives (a change of at least twice its standard error), the club speed trend over up to 8 weeks (Theil–Sen), the most common miss, and which tagged drills moved their number. Each carries the metric, the change, the shots behind it, how sure it is, the evidence and what to do.
   - **Next week's plan**: up to three drills from the prescriptions, each with why, the change to expect and the flight model's gain; drills from the coaches' latest lessons fill open places.

@@ -123,10 +123,28 @@
   };
   WB.viewHeadline = (v) => { const f = HEADS[v || WB.view()]; if (!f) return null; try { return f(); } catch (e) { return null; } };
 
+  /* What each screen answers, in plain words, above its computed headline (Eki, Nov 29: "I don't understand what's going
+     on on each of the screens"; b85). */
+  const PURPOSE = {
+    command: 'This week at a glance: how far from 260, what changed and what to work on.',
+    progress: 'Is she getting closer to 260? Each goal, week by week.',
+    driver: 'Why the driver goes as far as it does, and what would add yards.',
+    flight: 'Where the shots start and curve, and the most common miss.',
+    swing: 'What the club did at impact, worked out from the ball.',
+    bag: 'How far each club goes, and the gaps between clubs.',
+    partials: 'How far the half and three-quarter swings go with each wedge.',
+    drills: 'Which drills worked, and what to practice next.',
+    rounds: 'Notes from rounds, and what keeps costing strokes.',
+    coach: 'Each coach’s lessons, and what they keep saying.',
+    calib: 'Can the simulator’s numbers be trusted?',
+    data: 'Your imported sessions, and questions about any that look wrong.',
+  };
+  WB.viewPurpose = (v) => PURPOSE[v || WB.view()] || '';
   dash.draw('viewhead', (box) => {
     box.replaceChildren();
     const v = WB.view();
     if (!WB.golfer() || v === 'all') return;
+    if (PURPOSE[v]) box.append(el('p', 'ph-purpose', PURPOSE[v]));
     if (!HEADS[v]) { box.append(el('h1', 'ph-vh-sr', WB.viewName(v))); return; }
     const h = WB.viewHeadline(v);
     box.append(el('h1', 'ph-h', h ? h.title : WB.viewName(v)));

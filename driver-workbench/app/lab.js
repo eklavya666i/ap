@@ -155,6 +155,10 @@
     return pts;
   }
 
+  /* Day look (Nov 29): a daytime range on the white theme; the night range stays for the dark look. */
+  const DAY = () => document.documentElement.getAttribute('data-look') === 'day' && document.documentElement.getAttribute('data-sun') !== 'on';
+  const PAL = () => (DAY() ? {k: ['#a9d2ff', '#d7eaff', '#f2f8ff'], gb: ['#62b86a', '#3d8f4c'], g3: ['#66bd6e', '#52aa5e', '#3f9150'], tree: '#7d9f88', strip: '#ffffff', stripOp: '.06', lamps: false, cor: '#ffffff', corOp: ['.22', '.12'], haze: '#ffffff'}
+    : {k: ['#060a13', '#0f1b2e', '#2a3550'], k2: ['#060a13', '#0f1b2e', '#25324c'], gb: ['#163a2b', '#0a1812'], g3: ['#16422c', '#14532f', '#0c2a1b'], tree: '#070c12', strip: '#000', stripOp: '.1', lamps: true, cor: '#3fd083', corOp: ['.2', '.08'], haze: '#e9d8b4'});
   /* The night range: tracers over a mown range under floodlights, yardage boards, a painted corridor, ground shadows,
      the landing ellipse and (for the driver) the 260 flag. list: [{t: traj(), col, op, wd, title, act, hot}] */
   let SCN = 0;
@@ -175,17 +179,18 @@
     ky = Math.min(ky, kz * 2.2);
     const P = (x, y, z) => [cx + z * kz * sc(x), gy(x) - y * ky * sc(x)], pt = (x, y, z) => { const p = P(x, y, z); return p[0].toFixed(1) + ',' + p[1].toFixed(1); };
     const L2 = (a, b, at) => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" ${at}/>`;
-    let g = `<defs><linearGradient id="${u}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060a13"/><stop offset=".6" stop-color="#0f1b2e"/><stop offset="1" stop-color="#2a3550"/></linearGradient><linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#163a2b"/><stop offset="1" stop-color="#0a1812"/></linearGradient><radialGradient id="${u}l"><stop offset="0" stop-color="#e6f6ff" stop-opacity=".5"/><stop offset=".22" stop-color="#bfe6ff" stop-opacity=".12"/><stop offset="1" stop-color="#bfe6ff" stop-opacity="0"/></radialGradient><linearGradient id="${u}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d8b4" stop-opacity="0"/><stop offset=".75" stop-color="#e9d8b4" stop-opacity=".16"/><stop offset="1" stop-color="#e9d8b4" stop-opacity="0"/></linearGradient><linearGradient id="${u}e" gradientUnits="userSpaceOnUse" x1="0" y1="${hy}" x2="0" y2="${H}"><stop offset="0" stop-color="#f2e6cc" stop-opacity=".8"/><stop offset=".7" stop-color="#f2e6cc" stop-opacity=".28"/><stop offset="1" stop-color="#f2e6cc" stop-opacity="0"/></linearGradient></defs>`;
+    const C = PAL();
+    let g = `<defs><linearGradient id="${u}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.k[0]}"/><stop offset=".6" stop-color="${C.k[1]}"/><stop offset="1" stop-color="${C.k[2]}"/></linearGradient><linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.gb[0]}"/><stop offset="1" stop-color="${C.gb[1]}"/></linearGradient><radialGradient id="${u}l"><stop offset="0" stop-color="#e6f6ff" stop-opacity=".5"/><stop offset=".22" stop-color="#bfe6ff" stop-opacity=".12"/><stop offset="1" stop-color="#bfe6ff" stop-opacity="0"/></radialGradient><linearGradient id="${u}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.haze}" stop-opacity="0"/><stop offset=".75" stop-color="${C.haze}" stop-opacity=".16"/><stop offset="1" stop-color="${C.haze}" stop-opacity="0"/></linearGradient><linearGradient id="${u}e" gradientUnits="userSpaceOnUse" x1="0" y1="${hy}" x2="0" y2="${H}"><stop offset="0" stop-color="#f2e6cc" stop-opacity=".8"/><stop offset=".7" stop-color="#f2e6cc" stop-opacity=".28"/><stop offset="1" stop-color="#f2e6cc" stop-opacity="0"/></linearGradient></defs>`;
     g += `<rect width="${W}" height="${hy + 2}" fill="url(#${u}k)"/>`;
-    (narrow ? [W * 0.1, W * 0.9] : [W * 0.06, W * 0.94]).forEach((fx) => {
+    (C.lamps ? (narrow ? [W * 0.1, W * 0.9] : [W * 0.06, W * 0.94]) : []).forEach((fx) => {
       const ty = Math.max(10, hy * 0.28);
       g += `<circle cx="${fx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${(H * 0.42).toFixed(1)}" fill="url(#${u}l)"/><path d="M${(fx - 7).toFixed(1)} ${ty.toFixed(1)}L${(fx - W * 0.09).toFixed(1)} ${hy}L${(fx + W * 0.09).toFixed(1)} ${hy}L${(fx + 7).toFixed(1)} ${ty.toFixed(1)}Z" fill="#cfeaff" fill-opacity=".035"/><path d="M${fx.toFixed(1)} ${hy}V${ty.toFixed(1)}" stroke="#1d3138" stroke-width="2"/><rect x="${(fx - 10).toFixed(1)}" y="${(ty - 5).toFixed(1)}" width="20" height="6" rx="2" fill="#eef8ff"/>`;
     });
     let tl = `M0 ${hy + 2}`;
     for (let x = 0; x <= W + 8; x += 8) { const h = 9 + 5 * Math.sin(x / 41) + 3.5 * Math.sin(x / 13 + 1.3) + 3 * R(); tl += `L${x} ${(hy - h).toFixed(1)}`; }
-    g += `<path d="${tl}L${W + 8} ${hy + 2}Z" fill="#070c12"/><rect y="${hy - 28}" width="${W}" height="36" fill="url(#${u}h)"/><rect y="${hy}" width="${W}" height="${H - hy}" fill="url(#${u}g)"/>`;
+    g += `<path d="${tl}L${W + 8} ${hy + 2}Z" fill="${C.tree}"/><rect y="${hy - 28}" width="${W}" height="36" fill="url(#${u}h)"/><rect y="${hy}" width="${W}" height="${H - hy}" fill="url(#${u}g)"/>`;
     const band = Xf > 200 ? 10 : 5;
-    for (let x = 0; x < Xf; x += band * 2) g += `<rect x="0" y="${gy(x + band).toFixed(1)}" width="${W}" height="${(gy(x) - gy(x + band)).toFixed(1)}" fill="#000" fill-opacity=".11"/>`;
+    for (let x = 0; x < Xf; x += band * 2) g += `<rect x="0" y="${gy(x + band).toFixed(1)}" width="${W}" height="${(gy(x) - gy(x + band)).toFixed(1)}" fill="${C.strip}" fill-opacity="${C.lamps ? '.11' : C.stripOp}"/>`;
     [-120, -80, -40, 40, 80, 120].forEach((zz) => { g += `<path d="M${pt(0, 0, zz)}L${pt(Xf, 0, zz)}" stroke="#000" stroke-opacity=".08" stroke-width="${narrow ? 14 : 30}"/>`; });
     g += `<path d="M${pt(-2, 0, -cw)}L${pt(Xf, 0, -cw)}M${pt(-2, 0, cw)}L${pt(Xf, 0, cw)}" stroke="url(#${u}e)" stroke-width="1.6" stroke-dasharray="10 7" fill="none"/>`;
     const step = Xf > 220 ? 50 : Xf > 110 ? 25 : 10;
@@ -231,17 +236,18 @@
     const top = narrow ? Math.max(14, H * 0.08) : H * 0.36, ky = Math.max(0.5, Math.min((gy0 - cw * kz - top) / maxY, ppy * 2.8));
     const P = (x, y, z) => [x0 + x * ppy, gyx(x) + z * kz - y * ky], pt = (x, y, z) => { const q = P(x, y, z); return q[0].toFixed(1) + ',' + q[1].toFixed(1); };
     const L2 = (a, b, at) => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" ${at}/>`;
-    let g = `<defs><linearGradient id="${u}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060a13"/><stop offset=".7" stop-color="#0f1b2e"/><stop offset="1" stop-color="#25324c"/></linearGradient><linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16422c"/><stop offset=".45" stop-color="#14532f"/><stop offset="1" stop-color="#0c2a1b"/></linearGradient><radialGradient id="${u}l"><stop offset="0" stop-color="#fff6dc" stop-opacity=".55"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient><linearGradient id="${u}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd083" stop-opacity=".2"/><stop offset="1" stop-color="#3fd083" stop-opacity=".08"/></linearGradient></defs>`;
+    const C = PAL(), K = C.k2 || C.k;
+    let g = `<defs><linearGradient id="${u}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${K[0]}"/><stop offset=".7" stop-color="${K[1]}"/><stop offset="1" stop-color="${K[2]}"/></linearGradient><linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.g3[0]}"/><stop offset=".45" stop-color="${C.g3[1]}"/><stop offset="1" stop-color="${C.g3[2]}"/></linearGradient><radialGradient id="${u}l"><stop offset="0" stop-color="#fff6dc" stop-opacity=".55"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient><linearGradient id="${u}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.cor}" stop-opacity="${C.corOp[0]}"/><stop offset="1" stop-color="${C.cor}" stop-opacity="${C.corOp[1]}"/></linearGradient></defs>`;
     g += `<rect width="${W}" height="${hy + 2}" fill="url(#${u}k)"/>`;
-    (narrow ? [W * 0.86] : [W * 0.3, W * 0.88]).forEach((fx) => {
+    (C.lamps ? (narrow ? [W * 0.86] : [W * 0.3, W * 0.88]) : []).forEach((fx) => {
       const ty = Math.max(12, hy * 0.2);
       g += `<circle cx="${fx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${(H * (narrow ? 0.18 : 0.32)).toFixed(1)}" fill="url(#${u}l)" opacity="${narrow ? 0.6 : 1}"/><line x1="${fx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${fx.toFixed(1)}" y2="${hy}" stroke="#2c3a52" stroke-width="2"/><rect x="${(fx - 9).toFixed(1)}" y="${(ty - 3).toFixed(1)}" width="18" height="5" rx="2" fill="#fff6dc"/>`;
     });
     let tl = `M0 ${hy + 2}`;
     for (let x = 0; x <= W + 8; x += 8) { const h = 7 + 4 * Math.sin(x / 47) + 3 * Math.sin(x / 15 + 1.3) + 2.5 * R(); tl += `L${x} ${(hy - h).toFixed(1)}`; }
-    g += `<path d="${tl}L${W + 8} ${hy + 2}Z" fill="#070c12"/><rect y="${hy}" width="${W}" height="${H - hy}" fill="url(#${u}g)"/>`;
+    g += `<path d="${tl}L${W + 8} ${hy + 2}Z" fill="${C.tree}"/><rect y="${hy}" width="${W}" height="${H - hy}" fill="url(#${u}g)"/>`;
     const band = Xf > 200 ? 10 : 5;
-    for (let x = 0; x < Xf; x += band * 2) g += `<rect x="${(x0 + x * ppy).toFixed(1)}" y="${hy}" width="${(band * ppy).toFixed(1)}" height="${H - hy}" fill="#000" fill-opacity=".1"/>`;
+    for (let x = 0; x < Xf; x += band * 2) g += `<rect x="${(x0 + x * ppy).toFixed(1)}" y="${hy}" width="${(band * ppy).toFixed(1)}" height="${H - hy}" fill="${C.strip}" fill-opacity="${C.stripOp}"/>`;
     g += `<path d="M${pt(0, 0, -cw)}L${pt(Xf, 0, -cw)}L${pt(Xf, 0, cw)}L${pt(0, 0, cw)}Z" fill="url(#${u}f)"/>`;
     g += `<path d="M${pt(0, 0, -cw)}L${pt(Xf, 0, -cw)}M${pt(0, 0, cw)}L${pt(Xf, 0, cw)}" stroke="#f2ead8" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="9 7" fill="none"/>`;
     const step = Xf > 220 ? 50 : Xf > 110 ? 25 : 10;
