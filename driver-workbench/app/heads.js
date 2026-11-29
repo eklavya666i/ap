@@ -127,7 +127,7 @@
      on on each of the screens"; b85). */
   const PURPOSE = {
     command: 'This week at a glance: how far from 260, what changed and what to work on.',
-    progress: 'Is she getting closer to 260? Each goal, week by week.',
+    progress: 'Getting closer to 260? Each goal, week by week.',
     driver: 'Why the driver goes as far as it does, and what would add yards.',
     flight: 'Where the shots start and curve, and the most common miss.',
     swing: 'What the club did at impact, worked out from the ball.',
