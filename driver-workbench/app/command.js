@@ -92,3 +92,46 @@
     return svg;
   }
 })();
+
+/* Your week (b85, phase 2: "refine the workflow; I don't understand what each step is doing"). The weekly loop at the top
+   of Home, in four steps, each with what's done this program week and a button to the screen that does it. */
+(function () {
+  'use strict';
+  if (!window.WB || !window.dash) return;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  dash.draw('weekloop', (box) => {
+    box.replaceChildren();
+    const g = WB.golfer();
+    if (!g) return;
+    const wk = WB.programWeek(g.id, todayISO()), inWeek = (d) => Number.isInteger(wk) && WB.programWeek(g.id, d) === wk;
+    const ss = (WB.sessionsFor(g.id) || []).filter((s) => inWeek(s.date)), shots = ss.reduce((a, s) => a + s.arows.length, 0);
+    const rounds = (WB.roundsFor(g.id) || []).filter((r) => r.data && inWeek(r.data.date)), lessons = (typeof WB.lessonsFor === 'function' ? WB.lessonsFor(g.id) || [] : []).filter((l) => l.data && inWeek(l.data.date));
+    const plan = typeof WB.planOf === 'function' ? (() => { try { return WB.planOf(g) || []; } catch (e) { return []; } })() : [];
+    const head = typeof WB.viewHeadline === 'function' ? WB.viewHeadline('progress') : null;
+    const steps = [
+      {done: ss.length > 0, title: 'Import this week’s sessions', status: ss.length ? `${plural(ss.length, 'session')}, ${plural(shots, 'shot')} so far this week.` : 'Nothing yet this week. Drop the GSPro exports on the import station.', go: 'Open the import station', act: () => WB.setMode('ingest')},
+      {done: ss.length > 0, title: 'See what changed', status: head ? head.title + '.' : 'Week by week against 260.', go: 'Open Progress', act: () => WB.setView('progress')},
+      {done: plan.length > 0, title: 'Plan the practice', status: plan.length ? `${plural(plan.length, 'drill')} suggested for next week.` : 'Drills appear once there are sessions to learn from.', go: 'Open the Drill studio', act: () => WB.setView('drills')},
+      {done: rounds.length + lessons.length > 0, title: 'Log rounds and lessons', status: rounds.length + lessons.length ? `${plural(rounds.length, 'round')} and ${plural(lessons.length, 'lesson')} this week.` : 'Add notes after a round, or a coach’s lesson.', go: 'Open the Round journal', act: () => WB.setView('rounds')},
+    ];
+    const card = el('div', 'wb-card ph-loop');
+    card.append(el('h3', '', Number.isInteger(wk) && wk >= 1 ? `Your week: week ${wk} of ${g.name}’s program` : `Your week with ${g.name}`));
+    const ol = el('ol', 'ph-loop-steps');
+    steps.forEach((s, i) => {
+      const li = el('li', 'ph-step' + (s.done ? ' is-done' : ''));
+      const n = el('span', 'ph-step-n', s.done ? '✓' : String(i + 1));
+      n.setAttribute('aria-hidden', 'true');
+      const body = el('div', 'ph-step-b');
+      body.append(el('b', '', s.title), el('p', 'wb-sub', s.status));
+      const b = el('button', 'wb-btn wb-btn-sm', s.go);
+      b.type = 'button';
+      b.addEventListener('click', s.act);
+      li.append(n, body, b);
+      ol.append(li);
+    });
+    card.append(ol);
+    box.append(card);
+  });
+})();

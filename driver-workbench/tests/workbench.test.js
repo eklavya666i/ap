@@ -843,6 +843,14 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   w.WB.setGolfer('b'); w.WB.setView('command');
   await sleep(150);
   check(doc.querySelectorAll('[data-draw="askchips"] button').length === 10, 'the Command center lists the ten questions');
+  // Your week (b85 phase 2): the weekly loop on Home in four steps, each opening its screen.
+  const zLoop = doc.querySelector('[data-draw="weekloop"] .ph-loop'), zSteps = zLoop ? [...zLoop.querySelectorAll('.ph-step')] : [];
+  check(zSteps.length === 4 && ['Import this week’s sessions', 'See what changed', 'Plan the practice', 'Log rounds and lessons'].every((t, i) => zSteps[i].querySelector('b').textContent === t) && zSteps.every((li) => li.querySelector('button')), 'Home shows the week in four steps, each with a button');
+  [...zSteps[1].querySelectorAll('button')][0].click();
+  await sleep(150);
+  check(w.WB.view() === 'progress', 'See what changed opens Progress');
+  w.WB.setView('command');
+  await sleep(150);
   // Tables as stacked rows on phones: tables of 4 columns or more get column labels on every cell; narrower ones don't.
   w.WB.setView('bag');
   await sleep(250);
