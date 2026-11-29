@@ -781,6 +781,21 @@ html[data-sun=on] .wb-sc.sc-d{background:#ffe3e3;color:#b42323}
 .ph-audit-item:first-child{border-top:0}
 .ph-audit-item p{margin:0 0 4px}
 .ph-audit-s{font-weight:700}
+.ph-audit-lean{font-size:14px;padding:6px 10px;border-radius:8px;background:var(--ph-raised, rgba(127,127,127,.08));border-left:3px solid var(--color-border-line)}
+.ph-audit-lean.ph-lean-strong{border-left-color:var(--ph-sand, var(--accent))}
+.ph-audit-lean.ph-lean-lean{border-left-color:var(--color-fg-muted)}
+.ph-audit-ev{margin:6px 0 8px;font-size:14px}
+.ph-audit-ev summary{cursor:pointer;color:var(--color-fg-muted);display:flex;align-items:center;gap:6px;list-style:none}
+.ph-audit-ev summary::-webkit-details-marker{display:none}
+.ph-audit-ev summary::before{content:'▸';display:inline-block;width:1em;text-align:center}
+.ph-audit-ev[open] summary::before{content:'▾'}
+.ph-audit-ev[open] summary{margin-bottom:6px}
+.ph-audit-h{font-weight:700;margin:10px 0 4px}
+.ph-audit-day{margin:0 0 6px;padding-left:18px}
+.ph-audit-day li{margin:2px 0;line-height:1.45}
+.ph-audit-me{font-weight:700}
+.ph-audit-t{margin:4px 0 8px;font-size:13px}
+.ph-audit-t td,.ph-audit-t th{vertical-align:top}
 /* Phones: one compact bar (Ask and the data chips that need a check), filters in one sideways row, no breadcrumb or
    filter note, explanations clamped with More (design pass, Nov 28) */
 @media(max-width:600px){

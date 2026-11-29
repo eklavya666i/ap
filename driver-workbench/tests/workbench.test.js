@@ -716,6 +716,42 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   zUndo.querySelector('button').click();
   await sleep(400);
   check(!M.docs.has('golfers/a/fixes/zaud1') && (w.WB.sessionsFor('a') || []).some((x) => x.id === 'zaud1'), 'Undo puts the session back');
+  // The data behind each question (Nov 29): a session with no driver shows each club against both golfers' certain
+  // sessions and the day's other sessions. Its sand wedges fit Golfer B, but its 6 irons are faster than Golfer B has
+  // ever hit one, so the data points to Golfer A, and one tap answers every question the data points to.
+  const zRun = (club, base, n, launch, spin) => Array.from({length: n}, (_, i) => [club, null, +(base + (i % 6) * 0.9).toFixed(1), null, launch, 1, spin + i * 10, 2, Math.round(base * (club === 'SW' ? 1.2 : 1.45)), Math.round(base * 1.5), 1]);
+  const zDr4 = (b) => Array.from({length: 4}, (_, i) => ['DR', null, +(b + (i % 3) * 0.7).toFixed(1), null, 12, 1, 2400, 3, 200 + i, 225 + i, 2]);
+  await w.WB.save('golfers/a/sessions/zcerta', {schema: 2, week: 3, date: '2026-11-12', file: 'gspro-export11-12-26-19-40-10.csv', driver: 'DR', cols: zCols, shots_json: JSON.stringify(zDr4(129).concat(zRun('I6', 104, 24, 16, 5200), zRun('SW', 72, 12, 30, 8000))), fp: 'zcerta', src_fp: 'zcerta'});
+  await w.WB.save('golfers/b/sessions/zcertb', {schema: 2, week: 3, date: '2026-11-12', file: 'gspro-export11-12-26-17-05-00.csv', driver: 'DR', cols: zCols, shots_json: JSON.stringify(zDr4(100).concat(zRun('I6', 78, 24, 17, 5400), zRun('SW', 59, 12, 31, 8100))), fp: 'zcertb', src_fp: 'zcertb'});
+  await w.WB.save('golfers/b/sessions/zwho', {schema: 2, week: 3, date: '2026-11-12', file: 'gspro-export11-12-26-20-10-30.csv', driver: 'I6', cols: zCols, shots_json: JSON.stringify(zRun('I6', 103, 8, 16, 5300).concat(zRun('SW', 66, 10, 31, 8000))), fp: 'zwho', src_fp: 'zwho'});
+  // A session whose 6 irons rule Golfer B out but whose sand wedges fit her could hold both golfers: a lean, not an answer.
+  await w.WB.save('golfers/b/sessions/zmix', {schema: 2, week: 3, date: '2026-11-12', file: 'gspro-export11-12-26-20-40-00.csv', driver: 'I6', cols: zCols, shots_json: JSON.stringify(zRun('I6', 103, 8, 16, 5300).concat(zRun('SW', 58, 10, 31, 8000))), fp: 'zmix', src_fp: 'zmix'});
+  await sleep(400);
+  w.WB.setView('data');
+  await sleep(400);
+  const zWho = [...doc.querySelectorAll('[data-draw="audit"] .ph-audit-item')].find((li) => li.textContent.includes('gspro-export11-12-26-20-10-30') && li.textContent.includes('Who hit them?'));
+  const zLean = zWho && zWho.querySelector('.ph-audit-lean'), zEv = zWho && zWho.querySelector('details.ph-audit-ev');
+  const zRowI6 = zEv && [...zEv.querySelectorAll('table tbody tr')].find((tr) => tr.textContent.includes('6 iron'));
+  const zDay = zEv && [...zEv.querySelectorAll('.ph-audit-day li')].map((li) => li.textContent);
+  check(zLean && /Points to Golfer A/.test(zLean.textContent) && /6 iron’s top speed, 107 mph, is faster than Golfer B has hit a 6 iron \(fastest 83 mph\)/.test(zLean.textContent) && zLean.classList.contains('ph-lean-strong'),
+    'a question with no driver says where the data points: a 6-iron top speed faster than Golfer B has ever hit rules Golfer B out');
+  check(zRowI6 && /107 mph/.test(zRowI6.textContent) && /fastest 83/.test(zRowI6.textContent) && /Golfer A, not Golfer B/.test(zRowI6.textContent) && zDay && zDay.some((t) => /^5:05 pm · Golfer B · 4 drives at 100 mph · certain/.test(t)) && zDay.some((t) => /^7:40 pm · Golfer A · 4 drives at 129 mph · certain/.test(t)) && zDay.some((t) => /^8:10 pm · Golfer B .*this session/.test(t)) && /Thu, Nov 12, 2026, 8:10 pm/.test(zEv.textContent),
+    'Show the data lists each club against both golfers’ certain sessions and the day’s sessions by the file’s time');
+  const zMix = [...doc.querySelectorAll('[data-draw="audit"] .ph-audit-item')].find((li) => li.textContent.includes('gspro-export11-12-26-20-40-00'));
+  const zMixLean = zMix && zMix.querySelector('.ph-audit-lean');
+  check(zMixLean && zMixLean.classList.contains('ph-lean-lean') && /Leans Golfer A \(filed under Golfer B\)/.test(zMixLean.textContent) && /though the sand wedge speeds fit Golfer B’s \(both golfers in one session\?\)/.test(zMixLean.textContent),
+    'a session whose clubs point to different golfers only leans, and says it could hold both');
+  const zMainA = [...zWho.querySelectorAll('button')].find((b) => b.textContent === 'Golfer A');
+  const zBulk = [...doc.querySelectorAll('[data-draw="audit"] button')].find((b) => /^Answer the \d+ the data points to$/.test(b.textContent));
+  check(zMainA && zMainA.classList.contains('wb-btn-main') && zBulk, 'the golfer the data points to is the main choice, and one button answers every question the data points to');
+  zBulk.click();
+  await sleep(500);
+  const zWf = M.docs.get('golfers/b/fixes/zwho');
+  check(zWf && zWf.to === 'a' && zWf.golfer === 'a' && zWf.ok && zWf.ok.who && /^Data: the 6 iron/.test(zWf.why) && (w.WB.sessionsFor('a') || []).some((x) => x.id === 'zwho') && !M.docs.has('golfers/b/fixes/zmix'), 'answering by the data moves the session to Golfer A, with the reason kept in the fix, and leaves the session that only leans');
+  await w.WB.remove('golfers/b/sessions/zmix');
+  const zDataFixes = [...M.docs.keys()].filter((k) => /^golfers\/[^/]+\/fixes\//.test(k) && /^Data: /.test(String((M.docs.get(k) || {}).why || '')));
+  for (const p of zDataFixes.concat(['golfers/b/sessions/zwho', 'golfers/a/sessions/zcerta', 'golfers/b/sessions/zcertb'])) await w.WB.remove(p);
+  await sleep(300);
   // With ball speeds set in Golfer settings, the import sorts by ball speed: club speed that jumps (72–93 mph) on drives
   // that all leave at about 100 mph no longer splits one golfer's session in two.
   const zJ = [HDR].concat(Array.from({length: 16}, (_, i) => [i + 1, 'DR', 140, 160, (99 + (i % 3) * 0.8).toFixed(1), (72 + (i % 8) * 3).toFixed(1), 2100, 0, 0, 14, 2, 25, 0, 0, 0, 0].join(','))).join('\n');
