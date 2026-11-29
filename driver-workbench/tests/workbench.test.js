@@ -716,7 +716,7 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   zUndo.querySelector('button').click();
   await sleep(400);
   check(!M.docs.has('golfers/a/fixes/zaud1') && (w.WB.sessionsFor('a') || []).some((x) => x.id === 'zaud1'), 'Undo puts the session back');
-  // The data behind each question (Nov 29): a session with no driver shows each club against both golfers' certain
+  // The data behind each question (Nov 28): a session with no driver shows each club against both golfers' certain
   // sessions and the day's other sessions. Its sand wedges fit Golfer B, but its 6 irons are faster than Golfer B has
   // ever hit one, so the data points to Golfer A, and one tap answers every question the data points to.
   const zRun = (club, base, n, launch, spin) => Array.from({length: n}, (_, i) => [club, null, +(base + (i % 6) * 0.9).toFixed(1), null, launch, 1, spin + i * 10, 2, Math.round(base * (club === 'SW' ? 1.2 : 1.45)), Math.round(base * 1.5), 1]);

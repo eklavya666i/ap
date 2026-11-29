@@ -4,7 +4,7 @@
    sessions with no driver to tell the golfer by, and dates that differ from the GSPro file name. Clear cases are fixes
    to apply; unclear ones are questions. Answers are stored as fixes (golfers/{home}/fixes/{session}), which sit on top
    of the stored shots and can be undone. The owner's device keeps a short summary in audit/summary.
-   The data behind each finding (Eki, Nov 29: "give me more data to classify them"): when it was hit, the day's other
+   The data behind each finding (Eki, Nov 28: "give me more data to classify them"): when it was hit, the day's other
    sessions, each club's ball speed and carry against both golfers' certain sessions, and where that points. Golfers'
    club numbers come only from certain sessions (drives at that golfer's ball speed, or one Eki answered), so a session
    filed under the wrong golfer can't blur either golfer's numbers. */
