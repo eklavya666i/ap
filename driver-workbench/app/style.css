@@ -57,6 +57,7 @@ html[data-look=day] .wb-round-live{border-color:#f59e0b}
 html[data-look=day]:not([data-sun=on]) .ph-rtrack{background:#f1f3f7}
 html[data-look=day]:not([data-sun=on]) .ph-rflag{border-left-color:#f59e0b;color:#b45309}
 html[data-look=day]:not([data-sun=on]) .ph-rflag .ic{color:#f59e0b}
+html[data-look=day]:not([data-sun=on]) .lab-goal{fill:#b45309}
 html[data-look=day]:not([data-sun=on]) .ph-rseg.dash{background:rgba(51,85,255,.05);border-color:rgba(51,85,255,.5);color:#1b2433}
 html[data-look=day] .wb-sc.sc-o{background:#fff4dc;color:#9a6400}
 html[data-look=day] .wb-sc.sc-d{background:#ffe3e3;color:#b42323}

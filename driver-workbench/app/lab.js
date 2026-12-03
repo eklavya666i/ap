@@ -266,7 +266,7 @@
     if (ends.length >= 8) { const E = ellipse(ends.map((e) => e[1]), ends.map((e) => e[0])); g += `<path d="M${E.map((q) => pt(Math.max(0, q[1]), 0, q[0])).join('L')}Z" fill="#f2ead8" fill-opacity=".06" stroke="#f2ead8" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="4 4"/>`; }
     if (goal && Xf > goal + 2) {
       const a = P(goal, 0, -cw - 6), b = P(goal, 0, cw + 6), fb = P(goal, 0, 0), ft = P(goal, Math.max(6, maxY * 0.35), 0);
-      g += L2(a, b, 'stroke="#ffd23f" stroke-opacity=".3" stroke-width="7"') + L2(a, b, 'stroke="#ffd23f" stroke-width="2"') + L2(fb, ft, 'stroke="#ffd23f" stroke-width="2"') + `<path d="M${ft[0].toFixed(1)} ${ft[1].toFixed(1)}l14 5-14 5z" fill="#ffd23f"/><text x="${(ft[0] + 18).toFixed(1)}" y="${(ft[1] + 9).toFixed(1)}" font-size="13" font-weight="800" fill="#ffd23f">${goal}</text>`;
+      g += L2(a, b, 'stroke="#ffd23f" stroke-opacity=".3" stroke-width="7"') + L2(a, b, 'stroke="#ffd23f" stroke-width="2"') + L2(fb, ft, 'stroke="#ffd23f" stroke-width="2"') + `<path d="M${ft[0].toFixed(1)} ${ft[1].toFixed(1)}l14 5-14 5z" fill="#ffd23f"/><text x="${(ft[0] + 18).toFixed(1)}" y="${(ft[1] + 9).toFixed(1)}" font-size="13" font-weight="800" fill="${DAY() ? '#b45309' : '#ffd23f'}">${goal}</text>`;
     }
     let shd = '', tr = '';
     list.slice().sort((a, b) => (a.op || 0.9) - (b.op || 0.9)).forEach((x, k) => {

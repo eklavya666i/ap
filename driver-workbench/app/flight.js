@@ -69,7 +69,7 @@
     const sel = F.selSh.slice(-16), rest = F.sh.filter((s) => s.pat !== F.sel).slice(-24);
     const list = rest.map((s) => ({s, col: '#338ced', op: 0.3, wd: 1.5})).concat(sel.map((s) => ({s, col: '#e76624', op: 0.95, wd: 2.5}))).map((x) => ({t: X.traj(x.s), col: x.col, op: x.op, wd: x.wd, title: X.tipOf(x.s), act: x.s.sid + '|' + x.s.k})).filter((x) => x.t);
     X.fig(sc, 340, `${F.club.name}: ${X.PNAME[F.sel]} shots against the rest`, (W, H) => X.scene(W, H, list, {anim: true, goal: F.key === 'dr' ? 260 : null, half: F.cw}), 'lab-scene');
-    X.legend(sc, [['#e76624', X.PNAME[F.sel], 'ln'], ['#338ced', 'Other shots', 'ln']].concat(F.key === 'dr' ? [['#ffd23f', '260 yards', 'ln']] : []));
+    X.legend(sc, [['#e76624', X.PNAME[F.sel], 'ln'], ['#338ced', 'Other shots', 'ln']].concat(F.key === 'dr' ? [['var(--ph-flag)', '260 yards', 'ln']] : []));
 
     if (!X.moreIn(box, 'flight', ['Side view', 'Top view', 'Why it happens', 'Is it fading out?'])) return;
     const grid2 = X.el('div', 'lab-grid2');
