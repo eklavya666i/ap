@@ -167,7 +167,7 @@
     const tg = tagsAt(s, k);
     if (tg.length) card.append(el('p', 'wb-note', 'Tags: ' + tg.map(tagText).join('; ')));
     card.append(zonePick(g, s, k));
-    card.append(flight(o));
+    const views = el('div', 'wb-flviews'); views.append(flight(o), topView(o)); card.append(views);
     const src = el('div', 'wb-source');
     src.append(el('h4', '', 'Line in the GSPro file'));
     const line = el('pre', 'wb-line', s.has_raw ? 'Loading…' : 'Not kept: this session was saved before original files were kept. Dropping its file again attaches it.');
@@ -270,6 +270,31 @@
     })());
     const lines = await rawCache.get(key);
     return lines && typeof lines[k] === 'string' ? lines[k] : null;
+  }
+
+  /* Top view (b78): the start direction (HLA) and where the ball finished across the target line, from above with the
+     golfer on the left; right of the target line is down, as a right-handed golfer sees it. */
+  function topView(o) {
+    const wrap = el('div', 'wb-flight wb-top');
+    const carry = o.carry > 0 ? o.carry : null, total = o.total > 0 ? o.total : carry, off = typeof o.offline === 'number' ? o.offline : null;
+    if (!carry || off === null) { wrap.append(el('p', 'wb-note', 'No offline distance recorded, so no top view.')); return wrap; }
+    const hla = typeof o.hla === 'number' ? o.hla : null;
+    const W = 320, H = 120, pad = 14, far = Math.max(carry, total || 0) * 1.05;
+    const startOff = hla !== null ? Math.tan(hla * Math.PI / 180) * carry * 0.5 : off / 2;
+    const span = Math.max(Math.abs(off), Math.abs(startOff), 8) * 1.3;
+    const x = (v) => pad + (v / far) * (W - 2 * pad), y = (v) => H / 2 + (v / span) * (H / 2 - pad);
+    const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('role', 'img');
+    const side = (v) => (Math.abs(v) < 0.5 ? 'on line' : `${Math.abs(v).toFixed(1)} yd ${v > 0 ? 'right' : 'left'}`);
+    svg.setAttribute('aria-label', `From above: started ${hla === null ? 'on an unknown line' : Math.abs(hla) < 0.3 ? 'straight' : Math.abs(hla).toFixed(1) + '° ' + (hla > 0 ? 'right' : 'left')}, finished ${side(off)}`);
+    const path = (d, cls) => { const p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); p.setAttribute('class', cls); svg.append(p); };
+    const txt = (t, xx, yy, anchor) => { const n = document.createElementNS(ns, 'text'); n.setAttribute('x', xx); n.setAttribute('y', yy); n.setAttribute('class', 'lab-tick'); if (anchor) n.setAttribute('text-anchor', anchor); n.textContent = t; svg.append(n); };
+    path(`M${x(0)} ${y(0)} L${x(far)} ${y(0)}`, 'wb-fl-ground');
+    path(`M${x(0)} ${y(0)} Q${x(carry * 0.5)} ${y(startOff * 2 - off / 2)} ${x(carry)} ${y(off)}`, 'wb-fl-ball');
+    if (total > carry) path(`M${x(carry)} ${y(off)} L${x(total)} ${y(off)}`, 'wb-fl-roll');
+    txt('Left', W - pad, pad, 'end'); txt('Right', W - pad, H - 4, 'end');
+    wrap.append(svg, el('p', 'wb-note', `From above: ${hla === null ? 'start line not recorded' : 'started ' + (Math.abs(hla) < 0.3 ? 'straight' : Math.abs(hla).toFixed(1) + '° ' + (hla > 0 ? 'right' : 'left'))} · finished ${side(off)}`));
+    return wrap;
   }
 
   /* Side view of the flight: GSPro's carry, peak height and total when present, else the flight model's. */

@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var datasets = {}, calcs = {}, cache = {}, draws = {}, onDataFns = [];
-  var DEFAULTS = {basis: 'logged', smash_target: 1.47, aoa: 3.5, weeks: 8, gain: 0.3, temp: 70, turf: 'normal', bagspan: 'last4', range: 'all', cview: 'hit', corridor: 30, club: 'all'};
+  var DEFAULTS = {basis: 'logged', smash_target: 1.47, aoa: 3.5, weeks: 8, gain: 0.3, temp: 70, turf: 'normal', bagspan: 'last4', range: 'all', cview: 'hit', corridor: 30, club: 'all', stype: 'all'};
   var params = Object.assign({}, DEFAULTS);
   var store = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; };
   try {
@@ -24,12 +24,23 @@
     if (!isFinite(top)) return list;
     return list.filter(function (x) { return Number.isInteger(x.week) && x.week > top - n; });
   }
+  /* The filter row's session type (b78): drill runs are sessions with Drill Runner or drill tags; range sessions are the
+     rest. Course and game sessions join once their GSPro exports can be read (b09, b10). Only imported sessions. */
+  function isDrillRun(x) {
+    var t = x && x._doc && Array.isArray(x._doc.tags) ? x._doc.tags : [];
+    return t.some(function (y) { return y && (y.src === 'runner' || (typeof y.drill === 'string' && y.drill !== '')); });
+  }
+  function ofType(list) {
+    var t = params.stype;
+    if (!t || t === 'all' || !Array.isArray(list)) return list;
+    return list.filter(function (x) { return t === 'drill' ? isDrillRun(x) : !isDrillRun(x); });
+  }
   function golferData(id) {
     var g = selected && raw[selected];
     if (!g) return {status: 'ok', data: []};
     var v = g[id === 'imports_all' ? 'imports' : id];
     if (v === null || v === undefined) return {status: 'loading', data: null};
-    return {status: 'ok', data: id === 'imports_all' ? v : inRange(v)};
+    return {status: 'ok', data: id === 'imports_all' ? v : id === 'imports' ? ofType(inRange(v)) : inRange(v)};
   }
   function data(id) {
     if (id === 'typed' || id === 'imports' || id === 'imports_all') return golferData(id);
@@ -232,6 +243,7 @@
   WB.mode = function () { return mode === 'ingest' ? 'ingest' : 'analysis'; };
   WB.setMode = function (m, keep) { mode = m; if (keep !== false) store('wb-mode', m); applyMode(); clearCache(); render(); };
   WB.applyMode = applyMode;
+  WB.isDrillRun = isDrillRun;
   WB.more = function (v) { return !!more[v || view]; };
   WB.setMore = function (v, open) { more[v] = !!open; store('wb-more', JSON.stringify(more)); applyMode(); clearCache(); render(); };
   /* Opens the More detail fold that holds an element, for links and answers that point into it. */

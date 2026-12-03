@@ -495,6 +495,8 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   const fastSid = fastKey.split('/').pop();
   w.WB.openShot(fastSid, 5);
   await sleep(300);
+  const tvw = doc.querySelector('.wb-flviews .wb-top');
+  check(tvw && (tvw.querySelector('svg') || /No offline distance/.test(tvw.textContent)) && doc.querySelector('.wb-flviews .wb-flight:not(.wb-top)'), 'the shot inspector shows a top view beside the side view');
   const zbtn = (z) => doc.querySelector(`.wb-zonepick [data-zone="${z}"]`);
   zbtn('High toe').click();
   await sleep(300);
@@ -910,6 +912,17 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   const dsBox = doc.querySelector('[data-draw="datasrc"]');
   const dsSt = dsBox ? [...dsBox.querySelectorAll('tbody tr')].map((r) => r.children[1].textContent) : [];
   check(dsBox && dsBox.querySelectorAll('.ph-fig').length === 5 && dsSt.length === 8 && dsSt[0] === 'In use' && dsSt.filter((x) => x === 'Waiting').length === 3, 'Your data shows the pipeline figures and each data source as in use, ready or waiting');
+  // Session type (b78): drill runs are sessions with Drill Runner or drill tags; the filter applies to every view.
+  const stAllN = w.dash.data('imports').data.length;
+  w.dash.setParams({stype: 'drill'});
+  await sleep(150);
+  const stDrill = w.dash.data('imports').data;
+  w.dash.setParams({stype: 'range'});
+  await sleep(150);
+  const stRange = w.dash.data('imports').data;
+  w.dash.setParams({stype: 'all'});
+  await sleep(150);
+  check(stDrill.length + stRange.length === stAllN && stDrill.every((x) => w.WB.isDrillRun(x)) && !stRange.some((x) => w.WB.isDrillRun(x)) && doc.querySelector('select[data-param="stype"]'), 'the Sessions filter splits drill runs from range sessions');
   await w.WB.remove('golfers/b/sessions/zswing');
   w.WB.setMore('data', false);
   await sleep(150);

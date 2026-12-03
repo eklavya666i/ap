@@ -326,6 +326,7 @@ input:not([type=checkbox]):not([type=radio]),select{min-height:44px}
 .wb-fields-list dt{font-size:13px;color:var(--color-fg-muted)}
 .wb-fields-list dd{margin:0 0 4px;font-weight:600}
 .wb-flight svg{width:100%;max-width:520px;height:auto;display:block}
+.wb-flviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 .wb-fl-ground{stroke:var(--color-border-line);stroke-width:1.5;fill:none}
 .wb-fl-ball{stroke:var(--accent);stroke-width:2.5;fill:none}
 .wb-fl-roll{stroke:var(--accent);stroke-width:2;stroke-dasharray:4 4;fill:none}
