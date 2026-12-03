@@ -340,7 +340,7 @@
      Every view draws everything with no bar. The fold is the same per-view setting as the page-level bars. */
   function moreIn(box, view, names) {
     if (!window.WB || !WB.more || WB.view() === 'all') return true;
-    const open = WB.more(view), bar = el('div', 'ph-more ph-more-in'), b = el('button', 'ph-more-btn');
+    const open = WB.more(view), bar = el('div', 'ph-fold ph-fold-in'), b = el('button', 'ph-more-btn');
     b.type = 'button';
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
     b.append(el('span', 'ph-more-t', open ? 'Less detail' : 'More detail'), el('span', 'ph-more-l', (open ? 'Hide ' : '') + names.join(' · ')));

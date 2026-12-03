@@ -149,7 +149,7 @@
 <p class="wb-lede">Up to three drills from the latest data, each with why, the change to expect and what the flight model says it is worth.</p>
 <div data-draw="plan"></div>
 </section>
-<div class="ph-more" data-only="analysis" data-view="command" data-more-bar><button type="button" class="ph-more-btn" aria-expanded="false"><span class="ph-more-t">More detail</span><span class="ph-more-l"></span></button></div>
+<div class="ph-fold" data-only="analysis" data-view="command" data-more-bar><button type="button" class="ph-more-btn" aria-expanded="false"><span class="ph-more-t">More detail</span><span class="ph-more-l"></span></button></div>
 <section id="insights" data-only="analysis" data-view="command" data-more="Insights">
 <h2>Insights</h2>
 <p class="wb-lede">Checked on every import: what moved for real, the shots behind it, how sure it is and what to do about it.</p>
@@ -175,7 +175,7 @@
 </section>
 
 <section id="dashboard" data-only="analysis" data-view="driver">
-<p class="wb-msg wb-badc wb-trust-banner" data-draw="trustbanner" data-need="club"></p>
+<p class="wb-msg ph-note-info wb-trust-banner" data-draw="trustbanner" data-need="club"></p>
 <h2>Driver dashboard</h2>
 <p class="wb-note">Weekly averages for <b data-draw="gname">—</b> by program week. Shaded bars show the spread of shots around each average in imported weeks; green bands are launch and spin windows for this golfer’s club speed (<b data-draw="win" data-w="l_lo">—</b>–<b data-draw="win" data-w="l_hi">—</b>°, <b data-draw="win" data-w="s_lo">—</b>–<b data-draw="win" data-w="s_hi">—</b> rpm); the dashed line is the target smash. A hollow red point is a week whose numbers don’t add up.</p>
 <p class="wb-note" data-draw="alttext"></p>
@@ -216,7 +216,7 @@
 <p class="wb-note">Tap a club here or in the whole bag above.</p>
 <div data-draw="bagclub"></div>
 </section>
-<div class="ph-more" data-only="analysis" data-view="bag" data-more-bar><button type="button" class="ph-more-btn" aria-expanded="false"><span class="ph-more-t">More detail</span><span class="ph-more-l"></span></button></div>
+<div class="ph-fold" data-only="analysis" data-view="bag" data-more-bar><button type="button" class="ph-more-btn" aria-expanded="false"><span class="ph-more-t">More detail</span><span class="ph-more-l"></span></button></div>
 <section id="bagroll" data-only="analysis" data-view="bag" data-more="Roll and landing angle">
 <div data-draw="bagroll"></div>
 </section>
@@ -226,7 +226,7 @@
 </section>
 
 <section id="clubs" data-only="analysis" data-view="bag" data-more="Club by club">
-<p class="wb-msg wb-badc wb-trust-banner" data-draw="trustbanner" data-need="spin"></p>
+<p class="wb-msg ph-note-warn wb-trust-banner" data-draw="trustbanner" data-need="spin"></p>
 <h2>Club by club</h2>
 <p class="wb-note">Each club against windows set for <b data-draw="gname">—</b>’s own speed from the TrackMan LPGA Tour averages, using the same sessions as the whole bag above. <span data-draw="clubnote"></span></p>
 <details class="wb-details wb-ctgt-how"><summary>How the windows are set</summary><ul>
@@ -251,7 +251,7 @@
 </section>
 
 <section id="swing" data-only="analysis" data-view="swing">
-<p class="wb-msg wb-badc wb-trust-banner" data-draw="trustbanner" data-need="club"></p>
+<p class="wb-msg ph-note-info wb-trust-banner" data-draw="trustbanner" data-need="club"></p>
 <h2>Swing and strike</h2>
 <div class="lab" data-draw="swing"></div>
 </section>
@@ -360,7 +360,7 @@
 <div data-draw="drill"></div>
 </section>
 
-<div class="ph-more" data-only="analysis" data-view="driver" data-more-bar><button type="button" class="ph-more-btn" aria-expanded="false"><span class="ph-more-t">More detail</span><span class="ph-more-l"></span></button></div>
+<div class="ph-fold" data-only="analysis" data-view="driver" data-more-bar><button type="button" class="ph-more-btn" aria-expanded="false"><span class="ph-more-t">More detail</span><span class="ph-more-l"></span></button></div>
 <section id="consistency" data-only="analysis" data-view="driver" data-more="Consistency">
 <h2>Consistency from imported shots</h2>
 <p class="wb-note">Spread of <b data-draw="gname">—</b>’s driver shots in each imported week. Likely misreads and tops (a smash outside 1.00–1.56, launch outside −10° to 40°, or spin outside 500–8,000 rpm) are left out and counted. More than <b data-draw="const" data-c="left_warn">—</b> left out points to a setup problem with the monitor.</p>
@@ -397,7 +397,7 @@
 </section>
 
 <section id="realistic" data-only="analysis" data-view="driver" data-more="Realistic look">
-<p class="wb-msg wb-badc wb-trust-banner" data-draw="trustbanner" data-need="spin"></p>
+<p class="wb-msg ph-note-warn wb-trust-banner" data-draw="trustbanner" data-need="spin"></p>
 <h2>Realistic look at the latest week</h2>
 <p class="wb-note">Carry and total from a ball-flight model calibrated to TrackMan data, at the latest week’s club speed. Each step adds one fix to the one before it. Change the targets to see what each is worth.</p>
 <div class="wb-controls">
@@ -424,7 +424,7 @@
 </section>
 
 <section id="goals" data-only="analysis" data-view="progress">
-<p class="wb-msg wb-badc wb-trust-banner" data-draw="trustbanner" data-need="spin"></p>
+<p class="wb-msg ph-note-warn wb-trust-banner" data-draw="trustbanner" data-need="spin"></p>
 <h2>Goal tracker</h2>
 <div class="wb-cmd" data-draw="goals"></div>
 </section>
@@ -447,7 +447,7 @@
 <div data-draw="pgmiles"></div>
 </section>
 
-<div class="ph-more" data-only="analysis" data-view="progress" data-more-bar><button type="button" class="ph-more-btn" aria-expanded="false"><span class="ph-more-t">More detail</span><span class="ph-more-l"></span></button></div>
+<div class="ph-fold" data-only="analysis" data-view="progress" data-more-bar><button type="button" class="ph-more-btn" aria-expanded="false"><span class="ph-more-t">More detail</span><span class="ph-more-l"></span></button></div>
 <section id="outlook" data-only="analysis" data-view="progress" data-more="Speed outlook">
 <h2>Speed and ball-speed outlook</h2>
 <p class="wb-note">Logged weeks, then the weeks ahead at the speed gain set above. Each week’s gain is <b data-draw="const" data-c="decay">—</b> of the week before, since speed programs tend to jump first and then plateau. The band runs from <b data-draw="const" data-c="band_lo">—</b> to <b data-draw="const" data-c="band_hi">—</b> of that gain. Projected ball speed ramps the strike from the starting smash to the target.</p>
@@ -460,7 +460,7 @@
 <span data-draw="plstate"></span>
 </section>
 
-<div class="ph-more" data-only="analysis" data-view="drills" data-more-bar><button type="button" class="ph-more-btn" aria-expanded="false"><span class="ph-more-t">More detail</span><span class="ph-more-l"></span></button></div>
+<div class="ph-fold" data-only="analysis" data-view="drills" data-more-bar><button type="button" class="ph-more-btn" aria-expanded="false"><span class="ph-more-t">More detail</span><span class="ph-more-l"></span></button></div>
 <section id="topics" data-only="analysis" data-view="drills" data-more="Topics to cover">
 <h2>Topics to cover</h2>
 <p class="wb-note">In order of priority. Each status comes from <b data-draw="gname">—</b>’s latest week and the targets above.</p>
@@ -517,7 +517,7 @@
 
 </section>
 
-<div class="ph-more" data-only="analysis" data-view="data" data-more-bar><button type="button" class="ph-more-btn" aria-expanded="false"><span class="ph-more-t">More detail</span><span class="ph-more-l"></span></button></div>
+<div class="ph-fold" data-only="analysis" data-view="data" data-more-bar><button type="button" class="ph-more-btn" aria-expanded="false"><span class="ph-more-t">More detail</span><span class="ph-more-l"></span></button></div>
 <section id="week" data-only="analysis" data-view="data" data-more="Logged week check">
 <h2>Logged week check</h2>
 <p class="wb-lede" id="tk-load">Loading <b data-draw="gname">—</b>’s weeks…</p>
