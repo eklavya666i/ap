@@ -361,6 +361,16 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   const r2 = await w.WB.importNotes(nf);
   const pk = [...M.docs.keys()].find((k) => k.endsWith('/rounds/ptest1'));
   check(r1.ok && pk && M.docs.get(pk).from === 'phone' && M.docs.get(pk).course === 'Phone Course' && /already here/.test(r2.text) && !(await w.WB.importNotes({app: 'x'})).ok, 'imports notes from a phone once');
+  // Voice clips from the phone (b71): kept privately with the round as assets; anything that isn't audio is left out.
+  const rcaps = w.WB.roundCaps, keepAssets = rcaps.assets;
+  let asN = 0;
+  rcaps.assets = {upload: async (b) => ({id: 'clip' + (++asN) + '_' + (b && b.size)})};
+  const nfc = {app: 'driver-workbench-notes', format: 1, golfer: 'Golfer A', rounds: [{id: 'ptest2', date: '2026-11-27', kind: 'Practice round', course: 'Clip Course', clips: [{data: 'data:audio/mp4;base64,AAAAGGZ0eXBtcDQy', type: 'audio/mp4', secs: 12, at: '2026-11-27T10:00:00Z'}, {data: 'data:text/plain;base64,aGk=', secs: 3}]}]};
+  const rc1 = await w.WB.importNotes(nfc);
+  await sleep(200);
+  rcaps.assets = keepAssets;
+  const pk2 = [...M.docs.keys()].find((k) => k.endsWith('/rounds/ptest2')), d2 = pk2 ? M.docs.get(pk2) : null;
+  check(rc1.ok && /1 voice clip/.test(rc1.text) && d2 && Array.isArray(d2.clips) && d2.clips.length === 1 && /^clip1_12$/.test(d2.clips[0].asset) && d2.clips[0].secs === 12, 'voice clips from the phone are kept with the round');
 
   // What's working and what isn't: patterns across rounds with hole-by-hole scores.
   const PARS = [4, 4, 3, 5, 4, 4, 3, 4, 5, 4, 3, 4, 5, 4, 4, 3, 4, 5];

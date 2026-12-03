@@ -226,6 +226,13 @@
     drawHoles();
   });
 
+  /* A data: URL as a Blob, decoded here rather than fetched. */
+  const blobOf = (url) => {
+    const m = /^data:([^;,]+)[^,]*;base64,([\s\S]*)$/.exec(url);
+    if (!m) return null;
+    try { const bin = atob(m[2]), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], {type: m[1]}); } catch (e) { return null; }
+  };
+  WB.roundCaps = caps; // the capabilities the Round journal found, for tests and support
   /* Notes sent from a golfer's phone (the Golf notes app): a JSON file with rounds, added to the matching golfer's rounds. */
   async function importNotes(data) {
     if (!data || data.app !== 'driver-workbench-notes' || !Array.isArray(data.rounds)) return {ok: false, text: 'That file isn’t a Golf notes file.'};
@@ -233,12 +240,26 @@
     const g = WB.golfers().find((x) => x.name.toLowerCase() === name) || WB.golfer();
     if (!g) return {ok: false, text: 'Pick a golfer at the top first.'};
     const have = new Set((WB.roundsFor(g.id) || []).map((r) => r.id));
-    let added = 0, skipped = 0, photos = 0;
+    let added = 0, skipped = 0, photos = 0, nclips = 0;
     for (const n of data.rounds.slice(0, 200)) {
       if (!n || typeof n.id !== 'string' || !/^[A-Za-z0-9_-]{1,40}$/.test(n.id) || have.has(n.id)) { skipped++; continue; }
       let card = null;
       if (typeof n.photo === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(n.photo) && caps.assets) {
         try { const up = await caps.assets.upload(await (await fetch(n.photo)).blob()); card = {asset: up.id}; photos++; } catch (e) { card = null; }
+      }
+      /* Voice clips from the phone (b71): kept privately with the round as assets, played in the Round journal. */
+      const clips = [];
+      if (Array.isArray(n.clips) && caps.assets) {
+        for (const c of n.clips.slice(0, 5)) {
+          if (!c || typeof c.data !== 'string' || !/^data:audio\/[a-z0-9.+-]+(;[^,;]*)*;base64,/i.test(c.data)) continue;
+          try {
+            const blob = blobOf(c.data);
+            if (!blob || !blob.size) continue;
+            const up = await caps.assets.upload(blob);
+            clips.push({asset: up.id, secs: Number.isFinite(c.secs) ? Math.max(0, Math.min(60, Math.round(c.secs))) : null, at: typeof c.at === 'string' ? c.at.slice(0, 40) : ''});
+            nclips++;
+          } catch (e) { /* a clip that can't be kept is left out; the note still comes in */ }
+        }
       }
       const ratings = {};
       RATINGS.forEach(([k]) => { const v = intIn(n.ratings && n.ratings[k], 1, 5); if (v !== null) ratings[k] = v; });
@@ -247,9 +268,11 @@
         kind: KINDS.includes(n.kind) ? n.kind : KINDS[1], holes_played: n.holes_played === 9 ? 9 : 18, score: intIn(n.score, 18, 200), ratings,
         what: String(n.what || '').slice(0, 4000), work_on: String(n.work_on || '').slice(0, 2000), card, holes: Array.isArray(n.holes) ? cleanCard({holes: n.holes}).holes : [],
         created_at: typeof n.created_at === 'string' ? n.created_at.slice(0, 40) : now, updated_at: now, from: 'phone', by: String(data.golfer || '').slice(0, 30)};
+      if (clips.length) body.clips = clips;
       try { await WB.save('golfers/' + g.id + '/rounds/' + n.id, body); added++; have.add(n.id); } catch (e) { skipped++; }
     }
-    return {ok: true, text: `Added ${added} note${added === 1 ? '' : 's'} to ${g.name}'s rounds` + (photos ? ` with ${photos} photo${photos === 1 ? '' : 's'}` : '') + (skipped ? `; ${skipped} were already here or unreadable.` : '.')};
+    const extras = [photos ? `${photos} photo${photos === 1 ? '' : 's'}` : '', nclips ? `${nclips} voice clip${nclips === 1 ? '' : 's'}` : ''].filter(Boolean).join(' and ');
+    return {ok: true, text: `Added ${added} note${added === 1 ? '' : 's'} to ${g.name}'s rounds` + (extras ? ` with ${extras}` : '') + (skipped ? `; ${skipped} were already here or unreadable.` : '.')};
   }
   WB.importNotes = importNotes;
   const imp = $('round-import');
@@ -562,6 +585,18 @@
       const a = el('a'); a.href = '/_blob/' + d.card.asset; a.target = '_blank'; a.rel = 'noopener';
       const img = el('img', 'wb-round-thumb'); img.src = a.href; img.alt = 'Scorecard photo, ' + (d.date || ''); img.loading = 'lazy';
       a.append(img); li.append(a);
+    }
+    if (Array.isArray(d.clips) && d.clips.length) {
+      const cl = el('div', 'wb-round-clips');
+      d.clips.forEach((c, i) => {
+        if (!c || typeof c.asset !== 'string' || !/^[A-Za-z0-9_-]+$/.test(c.asset)) return;
+        const row = el('div', 'wb-round-clip'), au = el('audio');
+        au.controls = true; au.preload = 'none'; au.src = '/_blob/' + c.asset;
+        au.setAttribute('aria-label', `Voice clip ${i + 1} from the phone`);
+        row.append(el('span', 'wb-note', `Voice clip ${i + 1}${Number.isFinite(c.secs) && c.secs ? ` · ${c.secs} s` : ''}`), au);
+        cl.append(row);
+      });
+      if (cl.childNodes.length) li.append(cl);
     }
     const acts = el('div', 'wb-actions wb-write');
     const eb = el('button', 'wb-btn wb-btn-sm', 'Edit'); eb.type = 'button'; eb.addEventListener('click', () => edit(g.id, r));

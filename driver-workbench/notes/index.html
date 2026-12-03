@@ -34,6 +34,8 @@ button,.btn{font:inherit;font-size:16px;min-height:44px;padding:10px 16px;border
 .tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);margin-right:6px}
 .sent{color:var(--turf);border-color:var(--turf)}
 img.thumb{max-width:100%;max-height:220px;border-radius:8px;border:1px solid var(--line);margin-top:8px;display:block}
+.clip{align-items:center}.clip audio{max-width:100%;height:40px}
+#rec.on{background:#b91c1c;color:#fff;border-color:#b91c1c}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--flag);outline-offset:2px}
 [hidden]{display:none!important}
@@ -103,6 +105,8 @@ details.holes summary{font-weight:700;cursor:pointer;min-height:28px}
 <textarea id="workon" name="workon" maxlength="2000" placeholder="One or two things for practice"></textarea>
 <div class="row"><label class="btn" for="photo" id="photo-label">Add scorecard photo</label><input id="photo" type="file" accept="image/*" class="vh"><button type="button" id="photo-remove" hidden>Remove photo</button></div>
 <img class="thumb" id="thumb" alt="Scorecard photo" hidden>
+<div class="row" id="rec-row"><button type="button" id="rec">Record a voice clip</button><span class="muted" id="rec-msg" aria-live="polite"></span></div>
+<div id="clips"></div>
 <div class="row"><button type="submit" class="main" id="save">Save note</button><button type="button" id="cancel">Cancel</button><button type="button" id="delete" hidden>Delete</button></div>
 </form>
 
@@ -117,6 +121,7 @@ details.holes summary{font-weight:700;cursor:pointer;min-height:28px}
   const KINDS = ['Practice round', 'Tournament', 'Casual round', 'Range or lesson'];
   const RATE = ['driving', 'approach', 'short', 'putting', 'mental'];
   let db = null, notes = [], editing = null, photo = null, armed = false, golfer = '';
+  let clips = [], prevClips = [], rec = null, recTimer = null;
   /* Hole by hole, in the same shape as Pin High's hole notes. */
   const ISSUES = ['Tee shot', 'Approach', 'Short game', 'Putting', 'Penalty', 'Decision'], TEMPOS = ['Rushed', 'Smooth', 'Slow'], MOODS = ['Confident', 'Calm', 'Nervous', 'Frustrated', 'Tired'];
   let holes = [], hn = 1;
@@ -151,6 +156,7 @@ details.holes summary{font-weight:700;cursor:pointer;min-height:28px}
       const d = document.createElement('div'); d.className = 'note';
       const b = document.createElement('b'); b.textContent = [n.date, n.kind, n.course].filter(Boolean).join(' · ') + (n.score ? ' · ' + n.score : ''); d.append(b);
       const t = document.createElement('span'); t.className = 'tag' + (n.sent_at ? ' sent' : ''); t.textContent = n.sent_at ? 'Sent' : recordOnly(n) ? 'Round in progress · record only' : 'Not sent yet'; d.append(t);
+      if (Array.isArray(n.clips) && n.clips.length && !recordOnly(n)) { const c = document.createElement('span'); c.className = 'tag'; c.textContent = n.clips.length + (n.clips.length === 1 ? ' voice clip' : ' voice clips'); d.append(c); }
       const e = document.createElement('button'); e.type = 'button'; e.textContent = 'Open'; e.addEventListener('click', () => edit(n)); d.append(e);
       box.append(d);
     });
@@ -167,6 +173,7 @@ details.holes summary{font-weight:700;cursor:pointer;min-height:28px}
     const ro = recordOnly(n);
     f.what.value = n && !ro ? n.what || '' : ''; f.workon.value = n && !ro ? n.work_on || '' : '';
     holes = (n && Array.isArray(n.holes) ? n.holes : []).map((h) => (ro ? {hole: h.hole, par: h.par || null, score: h.score || null} : Object.assign({}, h)));
+    prevClips = n && Array.isArray(n.clips) ? n.clips : []; clips = ro ? [] : prevClips.slice(); stopRec(); showClips();
     hn = 1; $('ro-note').hidden = !ro; $('holes-box').open = false;
     $('delete').hidden = !n; $('delete').textContent = 'Delete';
     tbanner(); showPhoto(); fillHole(); show(true);
@@ -189,8 +196,60 @@ details.holes summary{font-weight:700;cursor:pointer;min-height:28px}
     } catch (e) { return file; }
   }
 
+  /* Voice clips (b71): recorded here, kept with the note on this phone, played back, and sent with Send to coach.
+     Up to 5 clips of up to 60 seconds each. A home-screen app can lose the mic after it is reopened: then close it
+     fully and open it again. The keyboard mic stays the dependable way to turn speech into text. */
+  const canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  const pickType = () => {
+    for (const t of ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg']) { try { if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) return t; } catch (e) { /* next */ } }
+    return '';
+  };
+  const clipUrls = [];
+  function showClips() {
+    const box = $('clips');
+    clipUrls.splice(0).forEach((u) => URL.revokeObjectURL(u));
+    box.textContent = '';
+    clips.forEach((c, i) => {
+      const row = document.createElement('div'); row.className = 'row clip';
+      const a = document.createElement('audio'); a.controls = true; a.preload = 'metadata';
+      try { const u = URL.createObjectURL(c.blob); clipUrls.push(u); a.src = u; } catch (e) { /* a clip that can't play stays listed */ }
+      const lab = document.createElement('span'); lab.className = 'muted'; lab.textContent = `Clip ${i + 1} · ${Math.max(1, Math.round(c.secs || 0))} s`;
+      const rm = document.createElement('button'); rm.type = 'button'; rm.textContent = 'Remove';
+      rm.addEventListener('click', () => { clips.splice(i, 1); showClips(); });
+      row.append(a, lab, rm); box.append(row);
+    });
+    const btn = $('rec');
+    btn.hidden = !canRec || (clips.length >= 5 && !rec);
+    if (!canRec) $('rec-msg').textContent = 'Recording isn’t available in this browser. The keyboard mic still turns speech into text.';
+    else if (clips.length >= 5 && !rec) $('rec-msg').textContent = 'Five clips is the most for one note.';
+  }
+  function stopRec() { if (rec && rec.state === 'recording') { try { rec.stop(); } catch (e) { /* already stopped */ } } }
+  async function startRec() {
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({audio: true}); }
+    catch (e) { $('rec-msg').textContent = 'The mic isn’t allowed. Allow it for this app in Settings, or close the app fully and open it again.'; return; }
+    const type = pickType(), chunks = [], t0 = Date.now();
+    try { rec = type ? new MediaRecorder(stream, {mimeType: type}) : new MediaRecorder(stream); }
+    catch (e) { stream.getTracks().forEach((t) => t.stop()); rec = null; $('rec-msg').textContent = 'Recording didn’t start. Close the app fully, open it again and try once more.'; return; }
+    rec.ondataavailable = (ev) => { if (ev.data && ev.data.size) chunks.push(ev.data); };
+    rec.onstop = () => {
+      stream.getTracks().forEach((t) => t.stop());
+      clearTimeout(recTimer); rec = null;
+      const blob = new Blob(chunks, {type: (chunks[0] && chunks[0].type) || type || 'audio/mp4'});
+      if (blob.size) clips.push({blob, type: blob.type, secs: Math.min(60, (Date.now() - t0) / 1000), at: new Date().toISOString()});
+      const btn = $('rec'); btn.textContent = 'Record a voice clip'; btn.classList.remove('on');
+      $('rec-msg').textContent = blob.size ? 'Clip added. Save the note to keep it.' : 'Nothing was recorded. Try again.';
+      showClips();
+    };
+    rec.start();
+    const btn = $('rec'); btn.textContent = 'Stop recording'; btn.classList.add('on');
+    $('rec-msg').textContent = 'Recording… up to 60 seconds.';
+    recTimer = setTimeout(stopRec, 60000);
+  }
+  $('rec').addEventListener('click', () => { if (rec && rec.state === 'recording') stopRec(); else startRec(); });
+
   $('new').addEventListener('click', () => edit(null));
-  $('cancel').addEventListener('click', () => { show(false); editing = null; });
+  $('cancel').addEventListener('click', () => { stopRec(); show(false); editing = null; });
   $('form').elements.kind.addEventListener('change', tbanner);
   $('photo').addEventListener('change', async (ev) => { const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (!f) return; photo = await shrink(f); showPhoto(); });
   $('photo-remove').addEventListener('click', () => { photo = null; showPhoto(); });
@@ -202,13 +261,14 @@ details.holes summary{font-weight:700;cursor:pointer;min-height:28px}
   });
   $('form').addEventListener('submit', async (ev) => {
     ev.preventDefault();
+    if (rec && rec.state === 'recording') { $('rec-msg').textContent = 'Stop the recording first, then save.'; return; }
     const f = $('form').elements, now = new Date().toISOString(), ratings = {};
     RATE.forEach((k) => { const v = int(f['r_' + k].value, 1, 5); if (v !== null) ratings[k] = v; });
     const ro = recordOnly(editing), hs = holes.filter(hasAny);
     const n = {id: editing ? editing.id : newId(), schema: 1, date: f.date.value || today(), kind: KINDS.includes(f.kind.value) ? f.kind.value : KINDS[0],
       course: f.course.value.trim().slice(0, 80), score: int(f.score.value, 18, 200), ratings,
       what: (ro ? join(editing.what, f.what.value) : f.what.value.trim()).slice(0, 4000),
-      work_on: (ro ? join(editing.work_on, f.workon.value) : f.workon.value.trim()).slice(0, 2000), complete: f.complete.checked, photo: photo || null,
+      work_on: (ro ? join(editing.work_on, f.workon.value) : f.workon.value.trim()).slice(0, 2000), complete: f.complete.checked, photo: photo || null, clips: ro ? prevClips.concat(clips) : clips,
       holes: ro ? mergeHoles(editing.holes || [], hs) : hs,
       created_at: editing ? editing.created_at : now, updated_at: now, sent_at: null};
     await tx('notes', 'readwrite', (s) => s.put(n));
@@ -281,7 +341,11 @@ details.holes summary{font-weight:700;cursor:pointer;min-height:28px}
     const ready = notes.filter((n) => !n.sent_at && (n.kind !== 'Tournament' || n.complete));
     if (!ready.length) { msg.textContent = 'Nothing new to send.'; return; }
     const rounds = [];
-    for (const n of ready) rounds.push(Object.assign({}, n, {photo: n.photo ? await dataUrl(n.photo) : null}));
+    for (const n of ready) {
+      const cl = [];
+      for (const c of (Array.isArray(n.clips) ? n.clips : [])) { const d = c && c.blob ? await dataUrl(c.blob) : null; if (d) cl.push({data: d, type: c.type || '', secs: Math.round(c.secs || 0), at: c.at || ''}); }
+      rounds.push(Object.assign({}, n, {photo: n.photo ? await dataUrl(n.photo) : null, clips: cl}));
+    }
     const body = JSON.stringify({app: 'driver-workbench-notes', format: 1, golfer: name, exported_at: new Date().toISOString(), rounds});
     const fname = `golf-notes-${(name || 'golfer').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${today()}.json`;
     const file = new File([body], fname, {type: 'application/json'});
