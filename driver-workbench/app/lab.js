@@ -8,12 +8,16 @@
   const fin = (v) => typeof v === 'number' && isFinite(v);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
-  const med = (a) => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  /* Sorted copy for medians and quantiles: plain numbers sort as a typed array, several times quicker on long lists (b52). */
+  const sortNum = (a) => { for (let i = 0; i < a.length; i++) { const v = a[i]; if (typeof v !== 'number' || v !== v) return a.slice().sort((x, y) => x - y); } return Float64Array.from(a).sort(); };
+  const med = (a) => { if (!a.length) return null; const s = sortNum(a), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   const sd = (a) => { if (a.length < 2) return null; const m = mean(a); return Math.sqrt(a.reduce((t, v) => t + (v - m) * (v - m), 0) / (a.length - 1)); };
-  const qt = (a, q) => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), i = (s.length - 1) * q, lo = Math.floor(i); return s[lo] + (s[Math.ceil(i)] - s[lo]) * (i - lo); };
+  const qt = (a, q) => { if (!a.length) return null; const s = sortNum(a), i = (s.length - 1) * q, lo = Math.floor(i); return s[lo] + (s[Math.ceil(i)] - s[lo]) * (i - lo); };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const sg = (v, d) => (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toFixed(d === undefined ? 1 : d);
-  const f0 = (v) => (fin(v) ? Math.round(v).toLocaleString('en-US') : '—');
+  /* One number formatter, made once (b52): toLocaleString builds a new one on every call. */
+  const NF0 = new Intl.NumberFormat('en-US', {maximumFractionDigits: 0});
+  const f0 = (v) => (fin(v) ? NF0.format(Math.round(v)) : '—');
   const f1 = (v) => (fin(v) ? (Math.round(v * 10) / 10).toFixed(1) : '—');
   const f2 = (v) => (fin(v) ? v.toFixed(2) : '—');
 
@@ -40,10 +44,19 @@
   const ZONE = /^(high|mid|low)[ -](heel|center|centre|toe)$/i;
   const zoneName = (t) => { const m = ZONE.exec(String(t).trim()); return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() + ' ' + m[2].toLowerCase().replace('centre', 'center') : null; };
   /* One record per stored shot of every club, with its tags, the misread check, and delivery measured or inferred. */
+  /* Records are kept per stored session and rebuilt only when the session or its tags change (b52): building 50,000
+     records again on every filter change was the slowest step on most screens. Sessions come from a cache keyed by the
+     stored document, so an unchanged session is the same object from one drawing to the next. */
+  const kept = typeof WeakMap === 'function' ? new WeakMap() : null;
   function shotsOf(imports) {
     const out = [];
     imports.forEach((s) => {
-      const ix = {}, tags = tagsOf(s);
+      const tags = tagsOf(s), sig = tags.length ? JSON.stringify(tags) : '';
+      const k0 = kept && kept.get(s);
+      if (k0 && k0.sig === sig) { for (let i = 0; i < k0.recs.length; i++) out.push(k0.recs[i]); return; }
+      const recs = [];
+      if (kept) kept.set(s, {sig, recs});
+      const ix = {};
       s.cols.forEach((c, k) => { ix[c] = k + 1; });
       s.arows.forEach((r, k) => {
         const info = typeof clubInfo === 'function' ? clubInfo(r[0]) : null;
@@ -62,7 +75,7 @@
         o.f2pE = o.axis !== null ? o.axis / dp.k : null;
         o.faceE = o.hla !== null && o.f2pE !== null ? o.hla + (1 - dp.w) * o.f2pE : null;
         o.pathE = o.faceE !== null ? o.faceE - o.f2pE : null;
-        out.push(o);
+        recs.push(o); out.push(o);
       });
     });
     return out;
@@ -94,8 +107,10 @@
     return {pts, land: [carry, off], end: [carry + roll * Math.cos(th), off + roll * Math.sin(th)], peak, carry, total: carry + roll};
   }
 
-  /* Figures drawn at real pixel size and redrawn when their box changes width. */
-  const RO = typeof ResizeObserver === 'function' ? new ResizeObserver((es) => es.forEach((e) => { const f = e.target.__draw; if (f) f(); })) : null;
+  /* Figures drawn at real pixel size and redrawn when their box changes width. Where the browser reports sizes, the
+     first drawing waits for that report too (b52): reading the width while a screen was still being built forced a
+     layout per figure, and the width often changed once the page was complete, so every figure was drawn twice. */
+  const RO = typeof ResizeObserver === 'function' ? new ResizeObserver((es) => es.forEach((e) => { const f = e.target.__draw; if (f) f(e.contentRect && e.contentRect.width); })) : null;
   function fig(box, h, label, draw, cls) {
     const holder = el('div', 'lab-fig' + (cls ? ' ' + cls : ''));
     holder.style.height = h + 'px';
@@ -103,15 +118,14 @@
     svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', label);
     holder.append(svg); box.append(holder);
     let lastW = -1;
-    holder.__draw = () => {
-      const W = Math.round(holder.clientWidth) || 640;
+    holder.__draw = (w) => {
+      const W = Math.round(typeof w === 'number' && w > 0 ? w : holder.clientWidth) || 640;
       if (W === lastW) return;
       lastW = W;
       svg.setAttribute('viewBox', `0 0 ${W} ${h}`); svg.setAttribute('width', W); svg.setAttribute('height', h);
       try { svg.innerHTML = draw(W, h); } catch (err) { console.error('lab figure', err); }
     };
-    holder.__draw();
-    if (RO) { RO.observe(holder); (box.__labFigs = box.__labFigs || []).push(holder); }
+    if (RO) { RO.observe(holder); (box.__labFigs = box.__labFigs || []).push(holder); } else holder.__draw();
     return svg;
   }
   function reset(box) { if (RO && box.__labFigs) box.__labFigs.forEach((h) => RO.unobserve(h)); box.__labFigs = []; box.replaceChildren(); }
@@ -334,6 +348,20 @@
     box.addEventListener('click', open);
     box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(e); } });
   }
+  /* Charts of single shots draw at most this many dots (b52): an even spread across the list, in order, so the shape
+     holds while the screen stays quick with tens of thousands of shots. Every number around the chart uses all shots. */
+  const THIN = 1000;
+  const thin = (a, max) => {
+    const n = a.length, m = max || THIN;
+    if (n <= m) return a;
+    const out = new Array(m);
+    for (let i = 0; i < m; i++) out[i] = a[Math.round((i * (n - 1)) / (m - 1))];
+    return out;
+  };
+  const thinNote = (box, shown, total, what) => { if (total > shown) box.append(el('p', 'wb-note', `The chart shows ${shown.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} ${what || 'shots'}, spread evenly; the numbers use all of them.`)); };
+  /* Lowest and highest of a long list without spreading it into arguments, which stops working past about 100,000. */
+  const lo = (a) => { let m = Infinity; for (let i = 0; i < a.length; i++) if (a[i] < m) m = a[i]; return m; };
+  const hi = (a) => { let m = -Infinity; for (let i = 0; i < a.length; i++) if (a[i] > m) m = a[i]; return m; };
   const tipOf = (s) => `${s.name}, ${s.date || 'week ' + WB.wk(s.week)}, shot ${s.n}: carry ${f0(s.carry)} yd, total ${f0(s.total)} yd, offline ${fin(s.offline) ? sg(s.offline, 0) : '—'} yd; ball ${f1(s.ball_speed)} mph, launch ${f1(s.launch)}°, spin ${f0(s.spin)} rpm; start ${fin(s.hla) ? sg(s.hla) : '—'}°, curve ${fin(s.axis) ? sg(s.axis) : '—'}°`;
 
   /* More detail inside a one-section screen (b85): a bar under the main cards. Returns whether to draw the rest;
@@ -349,5 +377,5 @@
     box.append(bar);
     return open;
   }
-  window.LAB = {ZONE, zoneName, fin, esc, mean, med, sd, qt, el, sg, f0, f1, f2, dplane, patternOf, PNAME, traj, fig, reset, axes, lp, dot, ellipse, scene, face, head, card, legend, chips, table, wireShots, tipOf, moreIn, state: {club: 'dr', pat: null, cell: null, scl: 'dr'}};
+  window.LAB = {ZONE, zoneName, fin, esc, mean, med, sd, qt, el, sg, f0, f1, f2, thin, thinNote, THIN, lo, hi, dplane, patternOf, PNAME, traj, fig, reset, axes, lp, dot, ellipse, scene, face, head, card, legend, chips, table, wireShots, tipOf, moreIn, state: {club: 'dr', pat: null, cell: null, scl: 'dr'}};
 })();

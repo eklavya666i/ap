@@ -108,13 +108,14 @@
     const sel = P.cells.find((x) => x.key + '|' + x.len === selKey) || null;
     const dc = X.card(grid, sel ? `${sel.name}, ${sel.len === 'Full' ? 'full' : sel.len} swing` : 'Pick a cell', sel && sel.n ? `${sel.n} shots: ${X.f1(sel.mean)} yd ± ${X.f1(sel.sd)}, roll ${X.f0(sel.roll)}%, spin ${X.f0(sel.spin)} rpm` : '', 'lab-c6');
     if (sel && sel.n) {
-      const pts = sel.sh.filter((s) => X.fin(s.carry)), weeks = [...new Set(pts.map((s) => s.week).filter(Number.isInteger))].sort((a, b) => a - b);
+      const ptsAll = sel.sh.filter((s) => X.fin(s.carry)), pts = X.thin(ptsAll), weeks = [...new Set(pts.map((s) => s.week).filter(Number.isInteger))].sort((a, b) => a - b);
       if (weeks.length) {
         X.fig(dc, 220, 'Carry of each shot by week', (W, H) => {
-          const ys = pts.map((s) => s.carry), m = {l: 44, r: 14, t: 28, b: 30}, w0 = weeks[0] - 0.5, w1 = weeks[weeks.length - 1] + 0.5, A = X.axes(W, H, m, [w0, w1], [Math.min(...ys) - 4, Math.max(...ys) + 4], {xl: 'Week', yl: 'Carry, yd', xf: (t) => (Number.isInteger(t) ? WB.wk(t) : '')});
+          const ys = pts.map((s) => s.carry), m = {l: 44, r: 14, t: 28, b: 30}, w0 = weeks[0] - 0.5, w1 = weeks[weeks.length - 1] + 0.5, A = X.axes(W, H, m, [w0, w1], [X.lo(ys) - 4, X.hi(ys) + 4], {xl: 'Week', yl: 'Carry, yd', xf: (t) => (Number.isInteger(t) ? WB.wk(t) : '')});
           return A.g + `<line x1="${m.l}" x2="${W - m.r}" y1="${A.sy(sel.mean).toFixed(1)}" y2="${A.sy(sel.mean).toFixed(1)}" stroke="var(--series-3)" stroke-width="1.5"/>` + pts.map((s, i) => X.dot(A.sx(s.week + ((i % 5) - 2) * 0.06), A.sy(s.carry), s.sug ? 'var(--series-2)' : 'var(--series-1)', X.tipOf(s) + (s.sug ? ' (length suggested from club speed)' : ''), s.sid + '|' + s.k, 4, 0.9)).join('');
         });
         X.legend(dc, [['var(--series-1)', 'Tagged', 'dt'], ['var(--series-2)', 'Suggested from club speed', 'dt'], ['var(--series-3)', 'Mean', 'ln']]);
+        X.thinNote(dc, pts.length, ptsAll.length);
       }
     }
 

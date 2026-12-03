@@ -360,7 +360,7 @@
   }
   const newest = (a, b) => String(b.date || '').localeCompare(String(a.date || '')) || ((b.ev && isNum(b.ev.t) ? b.ev.t : -1) - (a.ev && isNum(a.ev.t) ? a.ev.t : -1));
 
-  let memo = null, busy = false, lastSaved = 0, lastKey = '';
+  let memo = null, busy = false, lastSaved = 0, lastKey = '', lastN = -1;
   dash.draw('audit', (box) => {
     box.replaceChildren();
     const gs = WB.golfers();
@@ -455,8 +455,11 @@
     box.append(copy);
     /* A short summary for checks to read: the owner's device writes it when it changes, at most every 10 minutes. */
     const sk = JSON.stringify([R.counts, R.items.length]);
-    if (WB.canWrite === true && (sk !== lastKey || Date.now() - lastSaved > 6e5) && Date.now() - lastSaved > 6e4) {
-      lastKey = sk; lastSaved = Date.now();
+    /* A summary written before the sessions had loaded (none checked) is replaced as soon as there are some, without
+       waiting out the minute between saves. */
+    const early = lastN === 0 && R.counts.sessions > 0;
+    if (WB.canWrite === true && (sk !== lastKey || Date.now() - lastSaved > 6e5) && (Date.now() - lastSaved > 6e4 || early)) {
+      lastKey = sk; lastSaved = Date.now(); lastN = R.counts.sessions;
       const items = asks.concat(clear).slice(0, 150).map((f) => { const d = describe(f), v = f.ev; return {type: f.type, gid: f.gid, sid: f.sid, date: f.date, file: String(f.file || '').slice(0, 60), rec: !!f.rec, text: (d.ask + ' ' + d.text).slice(0, 260), lean: v && v.strength !== 'none' ? v.to : null, strength: v ? v.strength : null, why: v ? v.why.join('; ').slice(0, 200) : ''}; });
       WB.save('audit/summary', {schema: 1, at: R.at, anchors: R.anchors, counts: R.counts, open: R.items.length, items}).catch(() => {});
     }

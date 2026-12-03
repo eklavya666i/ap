@@ -13,7 +13,8 @@
   const median = (a) => { const s = a.filter(isNum).sort((x, y) => x - y), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null; };
   const mean = (a) => { const v = a.filter(isNum); return v.length ? v.reduce((t, x) => t + x, 0) / v.length : null; };
   const sd = (a) => { const v = a.filter(isNum); if (v.length < 2) return null; const m = mean(v); return Math.sqrt(v.reduce((t, x) => t + (x - m) * (x - m), 0) / (v.length - 1)); };
-  const day = (s) => { const d = /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? new Date(s + 'T12:00:00Z') : null; return d ? d.toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'}) : '—'; };
+  const DAYF = new Intl.DateTimeFormat('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
+  const day = (s) => { const d = /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? new Date(s + 'T12:00:00Z') : null; return d ? DAYF.format(d) : '—'; };
   /* What each row compares: label, field, decimals, unit, better ('up', 'down', 'spread' or null). */
   const ROWS = [['Club speed', 'club_speed', 1, 'mph', 'up'], ['Ball speed', 'ball_speed', 1, 'mph', 'up'], ['Smash', 'smash', 2, '', 'up'], ['Launch', 'launch', 1, '°', null],
     ['Spin', 'spin', 0, 'rpm', null], ['Carry', 'carry', 0, 'yd', 'up'], ['Total', 'total', 0, 'yd', 'up'], ['Offline', 'offline', 1, 'yd', null]];
@@ -88,7 +89,11 @@
     const club = el('select'); club.name = 'club';
     [...clubs.entries()].sort((a, b) => (a[0] === 'dr' ? -1 : b[0] === 'dr' ? 1 : 0)).forEach(([k, n]) => { const o = el('option', '', n); o.value = k; club.append(o); });
     f.append(field('Test', name), field('Club', club));
-    const sessFor = (key) => ims.filter((i) => all.some((s) => s.sid === i.id && s.key === key && s.used)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    /* Shots per session and club, counted in one pass (b52): the pickers used to scan every shot once per session. */
+    const cnt = new Map();
+    all.forEach((s) => { if (!s.used) return; let m = cnt.get(s.sid); if (!m) { m = {}; cnt.set(s.sid, m); } m[s.key] = (m[s.key] || 0) + 1; });
+    const nOf = (sid, key) => (cnt.get(sid) || {})[key] || 0;
+    const sessFor = (key) => ims.filter((i) => nOf(i.id, key) > 0).sort((a, b) => String(b.date).localeCompare(String(a.date)));
     const side = (tag) => {
       const box2 = el('fieldset', 'ph-eqside');
       box2.append(el('legend', '', `Setup ${tag}`));
@@ -105,7 +110,7 @@
       const list = sessFor(club.value);
       [A.ses, B.ses].forEach((sel, i) => {
         sel.replaceChildren();
-        list.forEach((s) => { const n = all.filter((x) => x.sid === s.id && x.key === club.value && x.used).length; const o = el('option', '', `${day(s.date)} · ${n} shots`); o.value = s.id; sel.append(o); });
+        list.forEach((s) => { const o = el('option', '', `${day(s.date)} · ${nOf(s.id, club.value)} shots`); o.value = s.id; sel.append(o); });
         sel.value = i === 0 && list[1] ? list[1].id : list[0] ? list[0].id : '';
       });
     };

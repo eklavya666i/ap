@@ -26,11 +26,15 @@
     const cs = avg('club_speed'), bs = avg('ball_speed'), la = avg('launch'), sp = avg('spin');
     if (![cs, bs, la, sp].every(isNum) || typeof BF !== 'object') return null;
     const std = {alt: 0, temp: 75, turf: 'normal'}, shot = WB.fitShot || BF.shot, aoa = Number(dash.params().aoa) || 0;
-    const now = shot(bs, la, sp, std).total, bs2 = Math.max(bs, cs * 1.48);
-    const strike = Math.max(0, shot(bs2, la, sp, std).total - now);
-    const b = BF.best(bs2, cs, aoa, std);
-    const launch = b ? Math.max(0, shot(bs2, b.launch, b.spin, std).total - now - strike) : 0;
-    return {strike, launch, speed: Math.max(0, gap - strike - launch)};
+    /* Kept by its inputs (b52): the best-launch search is slow and every redraw asked again. */
+    const r = WB.modelMemo(`levers|${[cs, bs, la, sp].map((v) => v.toFixed(2)).join(',')}|${aoa}`, () => {
+      const now = shot(bs, la, sp, std).total, bs2 = Math.max(bs, cs * 1.48);
+      const strike = Math.max(0, shot(bs2, la, sp, std).total - now);
+      const b = BF.best(bs2, cs, aoa, std);
+      const launch = b ? Math.max(0, shot(bs2, b.launch, b.spin, std).total - now - strike) : 0;
+      return {strike, launch};
+    });
+    return {strike: r.strike, launch: r.launch, speed: Math.max(0, gap - r.strike - r.launch)};
   }
   WB.levers = levers;
   function lastDate() {

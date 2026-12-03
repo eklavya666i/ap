@@ -10,31 +10,48 @@ const num = WB.num;
   dash.set('benchmarks', Array.isArray(rows) ? rows : []);
 })();
 
-/* Imported sessions grouped by week: driver shots combined, with per-shot points for the dashboard. */
+/* Imported sessions grouped by week: driver shots combined, with per-shot points for the dashboard.
+   Each week's numbers are kept while its sessions are unchanged (b52). Sessions come from a cache keyed by the stored
+   document, so the same session object means the same shots; a changed document is a new object with a new token. */
+const WEEK_KEPT = new Map(), SESS_TOK = new WeakMap();
+let sessTokN = 0;
+function sessTok(i) { let t = SESS_TOK.get(i); if (!t) { t = ++sessTokN; SESS_TOK.set(i, t); } return t; }
 function importWeeksOf(imports, target) {
   const groups = new Map();
   imports.forEach((i) => { if (Number.isInteger(i.week) && Math.abs(i.week) <= 260) { const g = groups.get(i.week) || []; g.push(i); groups.set(i.week, g); } });
-  const PT = ['carry', 'total', 'offline', 'hla', 'axis', 'face', 'path', 'f2p', 'attack', 'dyn_loft', 'peak', 'descent', 'launch', 'spin', 'club_speed', 'ball_speed'];
   return [...groups.entries()].map(([week, g]) => {
-    const cols = WB.COLS.filter((c) => g.some((i) => i.cols.includes(c)));
-    const rows = g.flatMap((i) => { const at = cols.map((c) => i.cols.indexOf(c)); return i.shots.map((r) => at.map((k) => (k < 0 ? null : r[k]))); });
-    const dates = [...new Set(g.map((i) => i.date).filter(Boolean))].sort();
-    if (!rows.length) return null;
-    const st = WB.shotStats(cols, rows, target);
-    const at = PT.map((c) => cols.indexOf(c));
-    const pts = rows.map((r, n) => { const o = {used: st.dots[n].used}; PT.forEach((c, j) => { const v = at[j] < 0 ? null : r[at[j]]; o[c] = typeof v === 'number' && isFinite(v) ? v : null; }); return o; });
-    const wa = g.reduce((a, i) => { const c = i._doc && i._doc.conditions; return c && typeof c.altitude_ft === 'number' ? [a[0] + c.altitude_ft * i.shots.length, a[1] + i.shots.length] : a; }, [0, 0]);
-    return Object.assign({week, date: dates[0] || '', files: g.map((i) => i.file), n_sessions: g.length, driver: g[0].driver, cols, pts, alt: wa[1] ? wa[0] / wa[1] : null}, st);
+    const key = week + '|' + target + '|' + g.map(sessTok).join(',');
+    if (WEEK_KEPT.has(key)) return WEEK_KEPT.get(key);
+    const res = importWeekOf(week, g, target);
+    if (WEEK_KEPT.size > 3000) WEEK_KEPT.clear();
+    WEEK_KEPT.set(key, res);
+    return res;
   }).filter(Boolean).sort((a, b) => a.week - b.week);
+}
+function importWeekOf(week, g, target) {
+  const PT = ['carry', 'total', 'offline', 'hla', 'axis', 'face', 'path', 'f2p', 'attack', 'dyn_loft', 'peak', 'descent', 'launch', 'spin', 'club_speed', 'ball_speed'];
+  const cols = WB.COLS.filter((c) => g.some((i) => i.cols.includes(c)));
+  const rows = g.flatMap((i) => { const at = cols.map((c) => i.cols.indexOf(c)); return i.shots.map((r) => at.map((k) => (k < 0 ? null : r[k]))); });
+  const dates = [...new Set(g.map((i) => i.date).filter(Boolean))].sort();
+  if (!rows.length) return null;
+  const st = WB.shotStats(cols, rows, target);
+  const at = PT.map((c) => cols.indexOf(c));
+  const pts = rows.map((r, n) => { const o = {used: st.dots[n].used}; PT.forEach((c, j) => { const v = at[j] < 0 ? null : r[at[j]]; o[c] = typeof v === 'number' && isFinite(v) ? v : null; }); return o; });
+  const wa = g.reduce((a, i) => { const c = i._doc && i._doc.conditions; return c && typeof c.altitude_ft === 'number' ? [a[0] + c.altitude_ft * i.shots.length, a[1] + i.shots.length] : a; }, [0, 0]);
+  return Object.assign({week, date: dates[0] || '', files: g.map((i) => i.file), n_sessions: g.length, driver: g[0].driver, cols, pts, alt: wa[1] ? wa[0] / wa[1] : null}, st);
 }
 dash.calc('csvweeks', {inputs: ['imports'], fn: (imports) => importWeeksOf(imports, Number(dash.params().smash_target))});
 
+const SROW_KEPT = new WeakMap();
 dash.calc('sessionrows', {
   inputs: ['imports_all'],
   fn: (imports) => {
     const target = Number(dash.params().smash_target);
     return imports.map((i) => {
-      const s = WB.shotStats(i.cols, i.shots, target);
+      /* Kept per session object and target (b52), like the weekly numbers above. */
+      const k0 = SROW_KEPT.get(i);
+      const s = k0 && k0.target === target ? k0.s : WB.shotStats(i.cols, i.shots, target);
+      if (!k0 || k0.target !== target) SROW_KEPT.set(i, {target, s});
       return {id: i.id, week: i.week, date: i.date, file: i.file, driver: i.driver, clubs: i.clubs, n_all: i.n_all, imported_at: i.imported_at, conditions: i._doc && i._doc.conditions ? WB.cleanConditions(i._doc.conditions) : null, n_used: s.n_used, n_left: s.n_left, club_speed: s.club_speed, ball_speed: s.ball_speed, smash: s.club_speed && s.ball_speed ? s.ball_speed / s.club_speed : null, launch: s.launch, spin: s.spin, carry: s.carry};
     }).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.imported_at || '').localeCompare(a.imported_at || ''));
   },
@@ -1216,7 +1233,18 @@ dash.draw('yardset', (el) => {
 })();
 
 /* ---------- Whole bag: every club from the saved sessions, with gapping ---------- */
+/* Club names are read once per label (b52): the same few labels come back for every one of tens of thousands of shots.
+   The answer depends on the label alone; callers only read it. */
+const CLUB_INFO_KEPT = new Map();
 function clubInfo(label) {
+  const key = String(label || '');
+  if (CLUB_INFO_KEPT.has(key)) return CLUB_INFO_KEPT.get(key);
+  const v = clubInfoOf(key);
+  if (CLUB_INFO_KEPT.size > 500) CLUB_INFO_KEPT.clear();
+  CLUB_INFO_KEPT.set(key, v);
+  return v;
+}
+function clubInfoOf(label) {
   const raw = String(label || '').trim(), c = raw.toLowerCase().replace(/[\s_-]+/g, '');
   if (/ \((removed|moved)\)$/.test(raw) || /^unknown/i.test(raw)) return null;
   let m;
@@ -1566,7 +1594,10 @@ function chartTable(el, title, cols, rows) {
       const hr = t.createTHead().insertRow();
       d.cols.forEach((c) => { const th = document.createElement('th'); th.textContent = c; th.scope = 'col'; hr.append(th); });
       const tbd = t.createTBody();
-      d.rows.forEach((r) => { const tr = tbd.insertRow(); r.forEach((v) => { tr.insertCell().textContent = v === null || v === undefined ? '' : String(v); }); });
+      /* A long table shows its first 2,000 rows (b52); Copy as CSV still has every row. */
+      const MAXR = 2000;
+      d.rows.slice(0, MAXR).forEach((r) => { const tr = tbd.insertRow(); r.forEach((v) => { tr.insertCell().textContent = v === null || v === undefined ? '' : String(v); }); });
+      if (d.rows.length > MAXR) cap.textContent = `${d.title} (first ${MAXR.toLocaleString('en-US')} of ${d.rows.length.toLocaleString('en-US')} rows; Copy as CSV has all)`;
       box.replaceChildren(t);
     };
     tb.addEventListener('click', () => { box.hidden = !box.hidden; tb.setAttribute('aria-expanded', String(!box.hidden)); tb.textContent = box.hidden ? 'Table' : 'Hide table'; render(); });

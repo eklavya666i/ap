@@ -62,12 +62,38 @@
   function drawEl(el) {
     var name = el.getAttribute('data-draw'), fn = draws[name];
     if (!fn) return;
+    if (el.classList) el.classList.remove('ph-stale');
     try { fn(el); } catch (err) { console.error('draw ' + name, err); }
   }
+  /* Every view draws a section only when it is near the screen (b52): drawing every section of every screen at once
+     took over a second with 50,000 shots. A section further away keeps its last drawing and is drawn again as it comes
+     within about a screen of view. Positions are all read before anything is drawn, so the page is laid out once. */
+  /* Parts that start hidden and are shown by another section's drawing (a table body under a summary, say) wait in
+     a list; once a later drawing shows them they are watched like the rest. */
+  var stale = new Set(), waiting = new Set();
+  var lazyIO = typeof IntersectionObserver === 'function' ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting || !stale.has(e.target)) return;
+      stale.delete(e.target); lazyIO.unobserve(e.target);
+      if (!hiddenUp(e.target)) drawEl(e.target);
+    });
+    waiting.forEach(function (el) { if (!hiddenUp(el)) { waiting.delete(el); stale.add(el); lazyIO.observe(el); } });
+  }, {rootMargin: '900px 0px'}) : null;
   function runDraws() {
-    var els = Array.prototype.slice.call(document.querySelectorAll('[data-draw]')), skipped = [];
-    els.forEach(function (el) { if (hiddenUp(el)) skipped.push(el); else drawEl(el); });
-    skipped.forEach(function (el) { if (!hiddenUp(el)) drawEl(el); });
+    var els = Array.prototype.slice.call(document.querySelectorAll('[data-draw]')), skipped = [], near = null;
+    if (lazyIO && window.WB && typeof WB.view === 'function' && WB.view() === 'all') {
+      var vh = window.innerHeight || 800;
+      near = new Set();
+      els.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.bottom >= -vh && r.top <= 2 * vh) near.add(el); });
+    }
+    var draw = function (el) {
+      if (near && !near.has(el)) { stale.add(el); if (el.classList && el.childNodes.length) el.classList.add('ph-stale'); lazyIO.observe(el); return; }
+      if (stale.has(el)) { stale.delete(el); lazyIO.unobserve(el); }
+      drawEl(el);
+    };
+    waiting.clear();
+    els.forEach(function (el) { if (hiddenUp(el)) skipped.push(el); else draw(el); });
+    skipped.forEach(function (el) { if (!hiddenUp(el)) draw(el); else if (near) waiting.add(el); });
   }
   var queued = false;
   function clearCache() { Object.keys(cache).forEach(function (k) { delete cache[k]; }); }
@@ -245,6 +271,18 @@
   WB.mode = function () { return mode === 'ingest' ? 'ingest' : 'analysis'; };
   WB.setMode = function (m, keep) { mode = m; if (keep !== false) store('wb-mode', m); applyMode(); clearCache(); render(); };
   WB.applyMode = applyMode;
+  /* Flight-model answers kept by their inputs and the model fit (b52): the fit changes only with the data, so a key
+     with the fit's numbers is safe across redraws. Cleared when it grows past 200 answers. */
+  var modelKept = new Map();
+  WB.modelMemo = function (key, fn) {
+    var f = data('modelfit'), fk = f && f.status === 'ok' && f.data ? [f.data.a, f.data.b, f.data.lo, f.data.hi].map(function (v) { return typeof v === 'number' ? v.toFixed(4) : ''; }).join(',') : 'raw';
+    var k = key + '|' + fk;
+    if (modelKept.has(k)) return modelKept.get(k);
+    var v = fn();
+    if (modelKept.size > 200) modelKept.clear();
+    modelKept.set(k, v);
+    return v;
+  };
   WB.isDrillRun = isDrillRun;
   WB.more = function (v) { return !!more[v || view]; };
   WB.setMore = function (v, open) { more[v] = !!open; store('wb-more', JSON.stringify(more)); applyMode(); clearCache(); render(); };

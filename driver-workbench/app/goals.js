@@ -41,9 +41,14 @@
       const eta = med !== null && med < GOAL && slope > 0.2 ? Math.ceil((GOAL - med) / slope) : null;
       /* Club speed that reaches 260 with the target smash and the best launch and spin for it (bisection on the model). */
       const smT = Number(p.smash_target) || 1.47, aoa = Number(p.aoa) || 0;
-      const totalAt = (cs) => { const b = BF.best(cs * smT, cs, aoa, std); return (WB.fitShot || BF.shot)(cs * smT, b ? b.launch : 12, b ? b.spin : 2500, std).total; };
-      let lo = 60, hi = 130;
-      for (let i = 0; i < 18; i++) { const mid = (lo + hi) / 2; if (totalAt(mid) < GOAL) lo = mid; else hi = mid; }
+      /* The search depends only on the smash target, attack angle and the model fit, so its answer is kept (b52):
+         every redraw used to repeat 18 best-launch searches. */
+      const hi = WB.modelMemo(`speedFor|${smT}|${aoa}`, () => {
+        const totalAt = (cs) => { const b = BF.best(cs * smT, cs, aoa, std); return (WB.fitShot || BF.shot)(cs * smT, b ? b.launch : 12, b ? b.spin : 2500, std).total; };
+        let lo = 60, h = 130;
+        for (let i = 0; i < 18; i++) { const mid = (lo + h) / 2; if (totalAt(mid) < GOAL) lo = mid; else h = mid; }
+        return h;
+      });
       return {median: med, prevMedian, prevN: prev2.length, n: last2.length, provisional: last2.length < MIN_N, gap: med === null ? null : GOAL - med, ls, lsN: last2.length, corridor, series, slope, eta, speedFor: hi, smT,
         weeks: weeks.map((w) => ({week: w.week, median: w.median, n: w.drives.length, ratio: w.ratio}))};
     },

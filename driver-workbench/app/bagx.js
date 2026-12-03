@@ -53,9 +53,10 @@
     const mx = pts.reduce((a, c) => a + c.descent, 0) / pts.length, my = pts.reduce((a, c) => a + c.share, 0) / pts.length;
     const sxx = pts.reduce((a, c) => a + (c.descent - mx) ** 2, 0), slope = sxx > 0 ? pts.reduce((a, c) => a + (c.descent - mx) * (c.share - my), 0) / sxx : null;
     if (isNum(slope) && slope < 0) card.append(X.el('p', 'ph-ins1', `Each 5° steeper landing cuts roll by about ${Math.abs(slope * 5).toFixed(0)} points of the total.`));
-    const shots = pts.flatMap((c) => c.shots.filter((s) => isNum(s.descent) && isNum(s.carry) && s.carry > 0 && isNum(s.total) && s.total >= s.carry).map((s) => [s.descent, ((s.total - s.carry) / s.total) * 100]));
+    const shotsAll = pts.flatMap((c) => c.shots.filter((s) => isNum(s.descent) && isNum(s.carry) && s.carry > 0 && isNum(s.total) && s.total >= s.carry).map((s) => [s.descent, ((s.total - s.carry) / s.total) * 100]));
+    const shots = X.thin(shotsAll);
     const xs = shots.map((p) => p[0]).concat(pts.map((c) => c.descent)), ys = shots.map((p) => p[1]).concat(pts.map((c) => c.share));
-    const x0 = Math.max(0, Math.min(...xs) - 2), x1 = Math.max(...xs) + 2, y1 = Math.max(10, Math.max(...ys) + 3);
+    const x0 = Math.max(0, X.lo(xs) - 2), x1 = X.hi(xs) + 2, y1 = Math.max(10, X.hi(ys) + 3);
     X.fig(card, 280, 'Median landing angle against roll share by club', (Wd, H) => {
       const A = X.axes(Wd, H, {l: 46, r: 16, t: 14, b: 34}, [x0, x1], [0, y1], {xf: (v) => Math.round(v) + '°', yf: (v) => Math.round(v) + '%'});
       let o = A.g;
@@ -68,6 +69,7 @@
       return o;
     });
     X.legend(card, [['var(--series-1)', 'Club median'], ['var(--color-fg-muted)', 'Single shots'], ['var(--accent)', 'Trend across clubs', 'ln']]);
+    X.thinNote(card, shots.length, shotsAll.length, 'single shots');
     if (typeof chartTable === 'function') chartTable(card.querySelector('svg'), 'Landing angle and roll by club', ['Club', 'Descent (°)', 'Roll share (%)', 'Roll (yd)', 'Shots'], pts.map((c) => [c.name, c.descent.toFixed(1), c.share.toFixed(1), r0(c.roll), c.nShare]));
   });
 
@@ -110,7 +112,7 @@
     } else left.append(X.el('p', 'wb-note', 'Needs two weeks with 3 shots or more.'));
     /* Dispersion: carry against offline. */
     right.append(X.el('p', 'ph-audit-h', 'Dispersion'));
-    const dp = c.shots.filter((s) => isNum(s.carry) && isNum(s.offline));
+    const dpAll = c.shots.filter((s) => isNum(s.carry) && isNum(s.offline)), dp = X.thin(dpAll);
     if (dp.length >= 3) {
       const ox = Math.max(10, ...dp.map((s) => Math.abs(s.offline))) * 1.1, cy0 = Math.min(...dp.map((s) => s.carry)) - 5, cy1 = Math.max(...dp.map((s) => s.carry)) + 5;
       X.fig(right, 200, `${c.name} carry against offline`, (Wd, H) => {
@@ -120,6 +122,7 @@
         return o;
       });
       if (typeof X.wireShots === 'function') X.wireShots(right);
+      X.thinNote(right, dp.length, dpAll.length);
     } else right.append(X.el('p', 'wb-note', 'Needs 3 shots with carry and offline.'));
     /* Roll if the fairways change: GSPro's own roll and total at today's firmness, moved by the flight model's change in roll
        at each firmness (the club's median ball speed, launch and spin, at the GSPro conditions' altitude). */

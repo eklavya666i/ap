@@ -1007,3 +1007,5 @@ html[data-look=day] .ph-note-warn{color:#92400e}
 .ph-fold-in{margin:18px 0 6px}
 .ph-more-l{min-width:0;color:var(--color-fg-muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:640px){.ph-more-btn{flex-direction:column;align-items:flex-start;gap:4px}.ph-more-l{white-space:normal}}
+/* Every view (b52): a section further down keeps its last drawing, dimmed, until it comes near the screen and is drawn again. */
+[data-draw].ph-stale{opacity:.4}

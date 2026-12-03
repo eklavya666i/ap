@@ -42,8 +42,8 @@
     if (!S.clubs.length) { X.head(box, 'Not enough shots to show the swing yet', 'Each club needs 6 full swings with a start direction and curve. Import range sessions from GSPro, or pick a longer date range.'); return; }
     const cn = S.club.name.toLowerCase(), est = S.cm ? '' : ', estimated from the ball';
     X.head(box, X.fin(S.ftpMed) ? `The face sits ${X.f1(Math.abs(S.ftpMed))}° ${S.ftpMed >= 0 ? 'open' : 'closed'} to the path on a typical ${cn}${est}` : `Delivery for the ${cn}`,
-      `${g.name}: path ${X.fin(S.pathMed) ? X.sg(S.pathMed) + '° (' + (S.pathMed >= 0 ? 'in to out' : 'out to in') + ')' : '—'} across ${S.sh.length} full swings. ${S.cm ? 'Measured club delivery.' : 'Face and path are estimated from start line and curve, ±1.5°, until the monitor sends club data.'}`);
-    X.chips(box, S.clubs.map((c) => [c.key, `${c.name} (${c.n})`]), S.key, (k) => { X.state.scl = k; dash.schedule(); }, 'Club');
+      `${g.name}: path ${X.fin(S.pathMed) ? X.sg(S.pathMed) + '° (' + (S.pathMed >= 0 ? 'in to out' : 'out to in') + ')' : '—'} across ${X.f0(S.sh.length)} full swings. ${S.cm ? 'Measured club delivery.' : 'Face and path are estimated from start line and curve, ±1.5°, until the monitor sends club data.'}`);
+    X.chips(box, S.clubs.map((c) => [c.key, `${c.name} (${X.f0(c.n)})`]), S.key, (k) => { X.state.scl = k; dash.schedule(); }, 'Club');
 
     const grid = X.el('div', 'lab-grid2');
     box.append(grid);
@@ -51,12 +51,14 @@
     const dc = X.card(grid, S.cm ? 'Club delivery: path and face' : 'Club delivery, inferred from ball flight', S.cm ? 'The diagonal is face square to path: above it the ball fades, below it draws.' : `Face ≈ start line + ${Math.round((1 - dp.w) * 100)}% of face-to-path; face-to-path ≈ curve ÷ ${dp.k}. Assumes centred contact, so read it as ±1.5°.`, 'lab-c6');
     if (S.pts.length) {
       const col = (q) => (q.s.axis < -3 ? 'var(--series-1)' : q.s.axis > 3 ? 'var(--series-2)' : 'var(--series-3)');
+      const pts = X.thin(S.pts);
       X.fig(dc, 300, 'Face against path', (W, H) => {
         const m = {l: 44, r: 14, t: 30, b: 30}, A = X.axes(W, H, m, [-9, 9], [-9, 9], {xl: 'Club path, ° (in to out +)' + (S.cm ? '' : ', inferred'), yl: 'Face to target, ° (open +)' + (S.cm ? '' : ', inferred'), xgrid: true, zero: true});
         const cl = (v) => Math.max(-9, Math.min(9, v));
-        return A.g + `<line x1="${A.sx(-9)}" y1="${A.sy(-9)}" x2="${A.sx(9)}" y2="${A.sy(9)}" class="lab-axis" stroke-dasharray="4 4"/><text x="${A.sx(-8.6)}" y="${A.sy(7.6)}" class="lab-tick">Face open to path: fades</text><text x="${A.sx(8.6)}" y="${A.sy(-7.6)}" text-anchor="end" class="lab-tick">Face closed to path: draws</text>` + S.pts.map((q) => X.dot(A.sx(cl(q.path)), A.sy(cl(q.face)), col(q), X.tipOf(q.s), q.s.sid + '|' + q.s.k, 3.5, 0.85)).join('');
+        return A.g + `<line x1="${A.sx(-9)}" y1="${A.sy(-9)}" x2="${A.sx(9)}" y2="${A.sy(9)}" class="lab-axis" stroke-dasharray="4 4"/><text x="${A.sx(-8.6)}" y="${A.sy(7.6)}" class="lab-tick">Face open to path: fades</text><text x="${A.sx(8.6)}" y="${A.sy(-7.6)}" text-anchor="end" class="lab-tick">Face closed to path: draws</text>` + pts.map((q) => X.dot(A.sx(cl(q.path)), A.sy(cl(q.face)), col(q), X.tipOf(q.s), q.s.sid + '|' + q.s.k, 3.5, 0.85)).join('');
       });
       X.legend(dc, [['var(--series-1)', 'Draw', 'dt'], ['var(--series-3)', 'No curve', 'dt'], ['var(--series-2)', 'Fade', 'dt']]);
+      X.thinNote(dc, pts.length, S.pts.length);
       if (typeof chartTable === 'function') chartTable(dc.querySelector('svg'), 'Club delivery', ['Date', 'Shot', 'Path (°)', 'Face (°)', 'Face to path (°)', 'Source'], S.pts.map((q) => [q.s.date, q.s.n, X.f1(q.path), X.f1(q.face), X.f1(q.ftp), S.cm ? 'Measured' : 'Inferred']));
     }
 
@@ -97,7 +99,7 @@
       X.table(sc, ['Strike', 'Shots', 'Smash', 'Curve (spin axis)', 'Start line', 'Launch', 'Spin (rpm)', 'Carry (yd)'], G.filter(([, a]) => a.length).map(([l, a]) => [l, String(a.length), fx(M(a, 'smash'), 2), sgx(M(a, 'axis')), sgx(M(a, 'hla')), X.fin(M(a, 'launch')) ? fx(M(a, 'launch'), 1) + '°' : '—', fx(M(a, 'spin'), 0), fx(M(a, 'carry'), 0)]), [1, 2, 3, 4, 5, 6, 7]);
     }
 
-    const ct = X.card(box, 'Delivery consistency', `Spread is one standard deviation across ${S.sh.length} shots; the change compares the first two weeks in range with the last two.${S.cm ? '' : ' Not measured by this export: attack angle, dynamic loft, spin loft and impact location.'}`);
+    const ct = X.card(box, 'Delivery consistency', `Spread is one standard deviation across ${X.f0(S.sh.length)} shots; the change compares the first two weeks in range with the last two.${S.cm ? '' : ' Not measured by this export: attack angle, dynamic loft, spin loft and impact location.'}`);
     const stc = {ok: ['Tight', 'wb-ok'], warn: ['Close', 'wb-warnc'], bad: ['Wide', 'wb-badc']};
     X.table(ct, ['Measure', 'Source', 'Median', 'Spread', 'Target spread', 'Spread, first → last 2 weeks', 'Status'], S.rows.filter((r) => r.med !== null).map((r) => {
       const d2 = r.u === '' ? 3 : r.k === 'Club speed' ? 1 : 1, fm = (v) => (X.fin(v) ? (r.u === '' ? v.toFixed(3).replace(/0$/, '') : v.toFixed(d2)) + r.u : '—');
@@ -109,20 +111,23 @@
     const grid2 = X.el('div', 'lab-grid2');
     box.append(grid2);
     const ls = X.card(grid2, 'Launch and spin, as measured', 'Both come straight from the ball. Spin waits on the spin check before it drives decisions.', 'lab-c6');
-    const lsp = S.sh.filter((s) => X.fin(s.launch) && X.fin(s.spin));
+    const lspAll = S.sh.filter((s) => X.fin(s.launch) && X.fin(s.spin)), lsp = X.thin(lspAll);
     if (lsp.length) {
       X.fig(ls, 260, 'Launch against spin', (W, H) => {
-        const m = {l: 54, r: 14, t: 30, b: 30}, la = lsp.map((s) => s.launch), sp = lsp.map((s) => s.spin), A = X.axes(W, H, m, [Math.floor(Math.min(...la)) - 1, Math.ceil(Math.max(...la)) + 1], [Math.floor(Math.min(...sp) / 500) * 500, Math.ceil(Math.max(...sp) / 500) * 500], {xl: 'Launch, °', yl: 'Spin, rpm', yf: (t) => Math.round(t).toLocaleString('en-US')});
+        const m = {l: 54, r: 14, t: 30, b: 30}, la = lsp.map((s) => s.launch), sp = lsp.map((s) => s.spin), A = X.axes(W, H, m, [Math.floor(X.lo(la)) - 1, Math.ceil(X.hi(la)) + 1], [Math.floor(X.lo(sp) / 500) * 500, Math.ceil(X.hi(sp) / 500) * 500], {xl: 'Launch, °', yl: 'Spin, rpm', yf: (t) => Math.round(t).toLocaleString('en-US')});
         return A.g + lsp.map((s) => X.dot(A.sx(s.launch), A.sy(s.spin), 'var(--series-1)', X.tipOf(s), s.sid + '|' + s.k, 3.5, 0.8)).join('');
       });
       X.legend(ls, [['var(--series-1)', 'Shots', 'dt']]);
+      X.thinNote(ls, lsp.length, lspAll.length);
     }
     const sc = X.card(grid2, 'Start line against curve', 'Measured shot shape; the box is straight: ±2° start and ±3° curve.', 'lab-c6');
+    const scSh = X.thin(S.sh);
     X.fig(sc, 260, 'Start line against curve', (W, H) => {
       const m = {l: 44, r: 14, t: 30, b: 30}, A = X.axes(W, H, m, [-10, 10], [-20, 20], {xl: 'Start line (HLA), ° (right +)', yl: 'Curve (spin axis), ° (fade +)', xgrid: true, zero: true}), cl = (v, a) => Math.max(-a, Math.min(a, v));
       const col = (s) => (s.axis < -3 ? 'var(--series-1)' : s.axis > 3 ? 'var(--series-2)' : 'var(--series-3)');
-      return A.g + `<rect x="${A.sx(-2)}" y="${A.sy(3)}" width="${A.sx(2) - A.sx(-2)}" height="${A.sy(-3) - A.sy(3)}" class="lab-box"/>` + S.sh.map((s) => X.dot(A.sx(cl(s.hla, 10)), A.sy(cl(s.axis, 20)), col(s), X.tipOf(s), s.sid + '|' + s.k, 3.5, 0.85)).join('');
+      return A.g + `<rect x="${A.sx(-2)}" y="${A.sy(3)}" width="${A.sx(2) - A.sx(-2)}" height="${A.sy(-3) - A.sy(3)}" class="lab-box"/>` + scSh.map((s) => X.dot(A.sx(cl(s.hla, 10)), A.sy(cl(s.axis, 20)), col(s), X.tipOf(s), s.sid + '|' + s.k, 3.5, 0.85)).join('');
     });
     X.legend(sc, [['var(--series-1)', 'Draw', 'dt'], ['var(--series-3)', 'No curve', 'dt'], ['var(--series-2)', 'Fade', 'dt']]);
+    X.thinNote(sc, scSh.length, S.sh.length);
   });
 })();

@@ -69,5 +69,19 @@
     }
     return {launch: top.L, spin: top.s};
   }
-  window.BF = {shot: shot, best: best, SPIN_PER_DEG: SPIN_PER_DEG};
+  /* The model is pure, so its answers are kept by their exact inputs (b52): screens ask the same questions on every
+     redraw, and one best-launch search flies about 250 balls. Callers get their own copy of each answer. */
+  var keptShot = new Map(), keptBest = new Map();
+  function ck(c) { return (c.alt || 0) + ',' + c.temp + ',' + (c.turf || '') + ',' + (c.wind || 0); }
+  function shotKept(bs, la, sp, c) {
+    var k = bs + '|' + la + '|' + sp + '|' + ck(c), v = keptShot.get(k);
+    if (!v) { v = shot(bs, la, sp, c); if (keptShot.size > 20000) keptShot.clear(); keptShot.set(k, v); }
+    return {carry: v.carry, roll: v.roll, total: v.total, apex: v.apex, land: v.land};
+  }
+  function bestKept(bs, cs, aoa, c) {
+    var k = bs + '|' + cs + '|' + aoa + '|' + ck(c), v = keptBest.get(k);
+    if (!v) { v = best(bs, cs, aoa, c); if (keptBest.size > 2000) keptBest.clear(); keptBest.set(k, v); }
+    return {launch: v.launch, spin: v.spin};
+  }
+  window.BF = {shot: shotKept, best: bestKept, SPIN_PER_DEG: SPIN_PER_DEG};
 })();

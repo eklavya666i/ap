@@ -1055,7 +1055,39 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   w.WB.setView('all');
   await sleep(120);
 
-  // Skipped rows are listed with their reason; the last import can be undone in one step.
+  // Speed with many shots (b52): flight-model answers kept by their inputs and handed out as copies, shot charts thinned
+  // to 1,000 dots with a note, long chart tables capped at 2,000 rows, and shot records reused while a session is unchanged.
+  const LB = w.LAB, th = LB.thin(Array.from({length: 5000}, (_, i) => i));
+  check(th.length === 1000 && th[0] === 0 && th[999] === 4999 && th.every((v, i) => i === 0 || v > th[i - 1]) && LB.thin([1, 2, 3]).length === 3 && LB.lo([3, -2, 5]) === -2 && LB.hi([3, -2, 5]) === 5 && LB.med([5, 1, 3, 2]) === 2.5 && LB.med([2, null, 1]) !== undefined, 'thins a long list evenly, in order, keeping both ends');
+  const cn0 = {alt: 0, temp: 75, turf: 'normal'}, bf1 = w.BF.best(140, 96, 3.5, cn0), bf2 = w.BF.best(140, 96, 3.5, cn0);
+  bf2.launch = -99;
+  const sh1 = w.BF.shot(140, 12, 2500, cn0);
+  sh1.total = -1;
+  check(bf1 !== bf2 && w.BF.best(140, 96, 3.5, cn0).launch === bf1.launch && w.BF.shot(140, 12, 2500, cn0).total > 200, 'keeps flight-model answers and hands out copies');
+  const bigCols = ['club', 'club_speed', 'ball_speed', 'launch', 'spin', 'carry', 'total', 'offline', 'hla', 'axis'];
+  const big = Array.from({length: 1500}, (_, i) => ['DR', 95 + (i % 7) * 0.3, 138 + (i % 11) * 0.4, 11 + (i % 5) * 0.3, 2500 + (i % 13) * 20, 215 + (i % 9), 238 + (i % 9), ((i % 15) - 7) * 1.5, ((i % 9) - 4) * 0.8, ((i % 13) - 6) * 1.2]);
+  await w.WB.save('golfers/b/sessions/zbig', {schema: 2, week: 5, date: '2026-11-27', file: 'gspro-export11-27-26-18-00-00.csv', driver: 'DR', cols: bigCols, shots_json: JSON.stringify(big)});
+  await sleep(400);
+  w.WB.setGolfer('b'); w.dash.setParams({range: 'all', stype: 'all'}); w.WB.setView('swing');
+  await sleep(300);
+  const rec1 = (w.dash.data('labshots').data || []).filter((x) => x.sid === 'zbig');
+  w.dash.render();
+  const rec2 = (w.dash.data('labshots').data || []).filter((x) => x.sid === 'zbig');
+  check(rec1.length === 1500 && rec2.length === 1500 && rec1[0] === rec2[0] && rec1[1499] === rec2[1499], 'reuses shot records while a session is unchanged');
+  const swb = doc.querySelector('[data-draw="swing"]'), swFigs = swb ? [...swb.querySelectorAll('.lab-fig svg')] : [];
+  const swDots = swFigs.map((v) => v.querySelectorAll('g.lab-dot').length), swMax = Math.max(0, ...swDots);
+  check(swDots.length >= 3 && swMax === 1000 && /The chart shows 1,000 of 1,5\d\d shots, spread evenly; the numbers use all of them\./.test(swb.textContent) && /across 1,?5\d\d full swings/.test(swb.textContent), 'draws at most 1,000 dots per shot chart and says so');
+  const tcard = doc.createElement('div'); tcard.className = 'wb-card';
+  const tfig = doc.createElement('div'); tcard.append(tfig); doc.body.append(tcard);
+  w.chartTable(tfig, 'Long table', ['A', 'B'], Array.from({length: 2500}, (_, i) => [i, i * 2]));
+  const ltBtn = [...tcard.querySelectorAll('.wb-tbar button')].find((b) => b.textContent === 'Table');
+  ltBtn.click();
+  const ttab = tcard.querySelector('table');
+  check(ttab && ttab.tBodies[0].rows.length === 2000 && /first 2,000 of 2,500 rows; Copy as CSV has all/.test(ttab.caption.textContent), 'shows the first 2,000 rows of a long chart table');
+  tcard.remove();
+  await w.WB.remove('golfers/b/sessions/zbig');
+  await sleep(300);
+
   w.WB.setMode('ingest');
   await sleep(150);
   P.start('auto', null, [file('fast_2026-11-10.csv', FILES['fast_2026-11-10.csv'] + '\nAverage,,,,\nnot a shot,,,\n')]);

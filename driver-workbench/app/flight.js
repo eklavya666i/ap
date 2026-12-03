@@ -41,7 +41,7 @@
     const cn = F.club.name.toLowerCase(), n = F.sh.length;
     X.head(box, F.top ? `${X.PNAME[F.top[0]]} is the most common ${cn} miss: ${Math.round(F.top[1] / n * 100)}% of shots` : `Every ${cn} shot starts and curves on line`,
       `${g.name}, ${n} full ${cn} swings in this date range. A shot is a miss when it starts more than 2° off line or curves more than 3°; directions are for a right-handed golfer.`);
-    X.chips(box, F.clubs.map((c) => [c.key, `${c.name} (${c.n})`]), F.key, (k) => { X.state.club = k; X.state.pat = null; dash.schedule(); }, 'Club');
+    X.chips(box, F.clubs.map((c) => [c.key, `${c.name} (${X.f0(c.n)})`]), F.key, (k) => { X.state.club = k; X.state.pat = null; dash.schedule(); }, 'Club');
 
     const grid = X.el('div', 'lab-grid2');
     box.append(grid);

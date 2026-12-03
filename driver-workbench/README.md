@@ -237,3 +237,15 @@ npm test
 ```
 
 `npm run samples` rewrites the synthetic files in `tests/sample-data/`.
+
+## Speed with a lot of history (b52, Dec 3)
+
+Target: any filter, golfer or screen change redraws in under 300 ms with 50,000 shots. Measured in Chrome on 50,410 generated shots (250 sessions of about 200 for one golfer), up to the painted frame: every screen now takes 12 to 140 ms (before: up to 1.9 s on Swing and strike, 1.3 s on This week, 2.1 s on Every view). What changed, none of it touching stored data:
+
+- **Answers kept by their inputs.** The ball-flight model (`model.js`) keeps each answer by its exact inputs, and the best-launch search behind the 260 tracker, the levers and the plan is no longer repeated on every redraw (`WB.modelMemo`, keyed with the model fit). Shot records (`labshots`), each week's numbers (`csvweeks`) and each session's numbers (`sessionrows`) are kept per stored session and rebuilt only when that session or its tags change. Club names are read once per label.
+- **Charts of single shots draw at most 1,000 dots**, an even spread across the list in order, with a note under the chart ("The chart shows 1,000 of 15,090 shots, spread evenly; the numbers use all of them"). Medians, spreads and every other number use all shots. A chart's table shows its first 2,000 rows; Copy as CSV has every row.
+- **Each figure is drawn once**, at its final width, when the browser reports its size, instead of once while the screen was being built and again after.
+- **Every view draws a section when it comes within about a screen of view.** Sections further down keep their last drawing, dimmed, until then.
+- Medians sort plain numbers as typed arrays; number and date formatters are made once.
+
+The suite runs in about 90 seconds now (was about 7 minutes).
