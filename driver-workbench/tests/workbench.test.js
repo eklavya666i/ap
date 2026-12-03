@@ -12,7 +12,7 @@ function d3File() {
   throw new Error('d3 not found: run npm install in tests/ first');
 }
 html = html.replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/d3\/[^"]+"><\/script>/, () => '<script>' + fs.readFileSync(d3File(), 'utf8') + '</script>');
-for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'progress.js', 'bagx.js', 'driver260.js', 'calibx.js', 'swingtag.js', 'datasrc.js', 'weekplan.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'insights.js', 'audit.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
+for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'progress.js', 'bagx.js', 'driver260.js', 'calibx.js', 'swingtag.js', 'datasrc.js', 'weekplan.js', 'eqtest.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'insights.js', 'audit.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
 html = html.replace('<link rel="stylesheet" href="style.css">', () => '<style>' + fs.readFileSync(path.join(APP, 'style.css'), 'utf8') + '</style>');
 
 // In-memory database with live listeners, shaped like the artifact db capability.
@@ -951,6 +951,28 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   const wpCard = doc.querySelector('[data-draw="plan"]');
   check(wpPre && wpDoc && wpDoc.items.length === 2 && wpDoc.items[0].drill === 'Speed ladder' && wpDoc.items[0].note === 'Max intent, full routine' && wpRun && wpCard && /Your plan/.test(wpCard.textContent) && /Note: Max intent, full routine/.test(wpCard.textContent) && /Start-line gate/.test(wpCard.textContent), 'the coach’s weekly plan is saved with its notes and leads This week and the Drill Runner');
   await w.WB.remove('golfers/b/plans/' + wpKey);
+  await sleep(150);
+  // Equipment tests (b11): two setups' shots side by side, with clear differences called out.
+  const eqCols = ['club', 'club_speed', 'ball_speed', 'launch', 'spin', 'carry', 'total', 'offline'];
+  const eqRows = [];
+  for (let q = 0; q < 8; q++) eqRows.push(['DR', 100 + (q % 3) * 0.4, 145 + (q % 3) * 0.5, 13 + (q % 2) * 0.3, 2500 + (q % 4) * 40, 229 + (q % 3), 248 + (q % 3), (q % 2 ? 4 : -4)]);
+  for (let q = 0; q < 8; q++) eqRows.push(['DR', 100 + (q % 3) * 0.4, 148 + (q % 3) * 0.5, 13.5 + (q % 2) * 0.3, 2300 + (q % 4) * 40, 239 + (q % 3), 258 + (q % 3), (q % 2 ? 3 : -3)]);
+  await w.WB.save('golfers/b/sessions/zeq', {schema: 2, week: 4, date: '2026-11-25', file: 'gspro-export11-25-26-17-30-00.csv', driver: 'DR', cols: eqCols, shots_json: JSON.stringify(eqRows)});
+  w.WB.setView('bag'); w.WB.setMore('bag', true);
+  await sleep(400);
+  const eqF = doc.querySelector('[data-draw="eqtest"] form');
+  eqF.elements.name.value = 'Loft test'; eqF.elements.club.value = 'dr'; eqF.elements.club.dispatchEvent(new w.Event('change'));
+  eqF.elements.labelA.value = '10.5°'; eqF.elements.sidA.value = 'zeq'; eqF.elements.fromA.value = '1'; eqF.elements.toA.value = '8';
+  eqF.elements.labelB.value = '9°'; eqF.elements.sidB.value = 'zeq'; eqF.elements.fromB.value = '9'; eqF.elements.toB.value = '16';
+  eqF.dispatchEvent(new w.Event('submit', {cancelable: true, bubbles: true}));
+  await sleep(400);
+  const eqKey = [...M.docs.keys()].find((k) => /^golfers\/b\/tests\//.test(k)), eqDoc = eqKey ? M.docs.get(eqKey) : null;
+  const eqCard = [...doc.querySelectorAll('[data-draw="eqtest"] .ph-eq')].find((c) => /Loft test/.test(c.textContent));
+  const eqCarry = eqCard ? [...eqCard.querySelectorAll('tbody tr')].find((r) => /^Carry \(yd\)/.test(r.children[0].textContent)) : null;
+  check(eqDoc && eqDoc.a.from === 1 && eqDoc.b.to === 16 && eqDoc.club === 'dr' && eqCarry && eqCarry.children[1].textContent === '230' && eqCarry.children[2].textContent === '240' && /\+10/.test(eqCarry.children[3].textContent) && /Clear/.test(eqCarry.children[4].textContent) && /Carry up 10 yd with B/.test(eqCard.textContent), 'an equipment test compares two setups side by side and calls out clear differences');
+  if (eqKey) await w.WB.remove(eqKey);
+  await w.WB.remove('golfers/b/sessions/zeq');
+  w.WB.setMore('bag', false);
   await sleep(150);
   await w.WB.remove('golfers/b/sessions/zswing');
   w.WB.setMore('data', false);

@@ -160,6 +160,7 @@
         fixes: Object.keys(g.fixes || {}).map(function (id) { return {id: id, data: g.fixes[id]}; }),
         bag: (g.bagv || []).map(function (x) { return {id: x.id, data: x.data}; }),
         plans: (g.plans || []).map(function (x) { return {id: x.id, data: x.data}; }),
+        tests: (g.tests || []).map(function (x) { return {id: x.id, data: x.data}; }),
       };
     });
     var bl = datasets.backlog && datasets.backlog.data;
@@ -286,6 +287,7 @@
   WB.lessonsFor = function (gid) { var g = raw[gid]; return g ? g.lessons : null; };
   WB.bagFor = function (gid) { var g = raw[gid]; return g ? g.bagv : null; };
   WB.plansFor = function (gid) { var g = raw[gid]; return g ? g.plans : null; };
+  WB.testsFor = function (gid) { var g = raw[gid]; return g ? g.tests : null; };
   /* The week a plan belongs to (b12): the golfer's program week when there is a start date, else the Monday's date. */
   WB.planKey = function (gid, iso) {
     var t = new Date(), d = /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? iso : new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -599,7 +601,7 @@
   };
   function subscribeGolfer(db, gid) {
     if (subs[gid]) return;
-    raw[gid] = {typed: null, imports: null, rounds: null, runs: null, lessons: null, fixes: null, sdocs: null, bagv: null, plans: null};
+    raw[gid] = {typed: null, imports: null, rounds: null, runs: null, lessons: null, fixes: null, sdocs: null, bagv: null, plans: null, tests: null};
     var rebuild = rebuildSessions;
     var fail = function (k, what) {
       return function () { raw[gid][k] = []; note('db-note', true, 'Some ' + what + ' couldn’t be loaded. Reopen the workbench to try again.'); schedule(); };
@@ -642,7 +644,12 @@
       raw[gid].plans = snap.docs.filter(function (d) { return d.exists; }).map(function (d) { return {id: d.id, data: d.data()}; });
       schedule();
     }, function () { raw[gid].plans = []; schedule(); });
-    subs[gid] = [u1, u2, u3, u4, u5, u6, u7, u8];
+    /* Equipment tests (b11): golfers/{id}/tests/{id}. */
+    var u9 = db.collection('golfers/' + gid + '/tests').onSnapshot(function (snap) {
+      raw[gid].tests = snap.docs.filter(function (d) { return d.exists; }).map(function (d) { return {id: d.id, data: d.data()}; });
+      schedule();
+    }, function () { raw[gid].tests = []; schedule(); });
+    subs[gid] = [u1, u2, u3, u4, u5, u6, u7, u8, u9];
   }
 
   async function boot() {

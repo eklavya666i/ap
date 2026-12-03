@@ -1410,6 +1410,8 @@ dash.draw('bagrows', (el) => {
       (Array.isArray(g.runs) ? g.runs : []).forEach((x) => { if (plain(x) && ID.test(String(x.id)) && plain(x.data) && Array.isArray(x.data.blocks) && !haveU.has(x.id)) jobs.push({path: `golfers/${gid}/runs/${x.id}`, data: x.data}); });
       const haveV = new Set((typeof WB.bagFor === 'function' ? WB.bagFor(gid) || [] : []).map((x) => x.id));
       (Array.isArray(g.bag) ? g.bag : []).forEach((x) => { if (plain(x) && ID.test(String(x.id)) && plain(x.data) && typeof x.data.date === 'string' && typeof x.data.change === 'string' && !haveV.has(x.id)) jobs.push({path: `golfers/${gid}/bag/${x.id}`, data: x.data}); });
+      const haveT = new Set((typeof WB.testsFor === 'function' ? WB.testsFor(gid) || [] : []).map((x) => x.id));
+      (Array.isArray(g.tests) ? g.tests : []).forEach((x) => { if (plain(x) && ID.test(String(x.id)) && plain(x.data) && plain(x.data.a) && plain(x.data.b) && !haveT.has(x.id)) jobs.push({path: `golfers/${gid}/tests/${x.id}`, data: x.data}); });
       const haveP = new Set((typeof WB.plansFor === 'function' ? WB.plansFor(gid) || [] : []).map((x) => x.id));
       (Array.isArray(g.plans) ? g.plans : []).forEach((x) => { if (plain(x) && ID.test(String(x.id)) && plain(x.data) && Array.isArray(x.data.items) && !haveP.has(x.id)) jobs.push({path: `golfers/${gid}/plans/${x.id}`, data: x.data}); });
       const haveL = new Set((WB.lessonsFor(gid) || []).map((x) => x.id));
