@@ -862,6 +862,20 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   w.WB.setView('all');
   await sleep(100);
   check(zHistShut && w.WB.more('progress') && !doc.getElementById('history').hidden && [...doc.querySelectorAll('[data-more-bar]')].every((b) => b.hidden) && !doc.getElementById('backlog').hidden, 'a link into a fold opens it, and Every view shows every card with no bars');
+  // Areas (b85): the rail shows six areas; Clubs, Practice and Data show their screens as tabs and reopen the last one.
+  const zRail = [...doc.querySelectorAll('.ph-nav button')].map((b) => b.textContent.trim());
+  w.WB.setView('bag');
+  await sleep(100);
+  const zTabs = doc.querySelector('[data-area-tabs="clubs"]');
+  const zBagOk = !!zTabs && !zTabs.hidden && doc.querySelector('[data-area-tabs="practice"]').hidden && zTabs.querySelector('[data-goto="bag"]').getAttribute('aria-current') === 'page' && doc.querySelector('.ph-nav [data-area="clubs"]').getAttribute('aria-current') === 'page';
+  w.WB.setView('command');
+  await sleep(100);
+  const zHomeOk = zTabs.hidden && !doc.querySelector('.ph-nav [data-area="clubs"]').hasAttribute('aria-current');
+  doc.querySelector('.ph-nav [data-area="clubs"]').click();
+  await sleep(100);
+  check(zRail.join('|') === 'This week|Progress|Clubs|Practice|Rounds|Data' && zBagOk && zHomeOk && w.WB.view() === 'bag' && !zTabs.hidden, 'the rail shows six areas, and Clubs shows its screens as tabs and reopens the last one');
+  w.WB.setView('all');
+  await sleep(100);
   // Your week (b85 phase 2): the weekly loop on Home in four steps, each opening its screen.
   const zLoop = doc.querySelector('[data-draw="weekloop"] .ph-loop'), zSteps = zLoop ? [...zLoop.querySelectorAll('.ph-step')] : [];
   check(zSteps.length === 4 && ['Import this week’s sessions', 'See what changed', 'Plan the practice', 'Log rounds and lessons'].every((t, i) => zSteps[i].querySelector('b').textContent === t) && zSteps.every((li) => li.querySelector('button')), 'Home shows the week in four steps, each with a button');

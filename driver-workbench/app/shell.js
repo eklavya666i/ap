@@ -9,7 +9,10 @@
   const chev = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'ic sm'); s.setAttribute('aria-hidden', 'true'); const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#i-chev'); s.append(u); return s; };
   WB.viewName = (v) => NAMES[v || WB.view()] || 'Pin High';
   /* On iPad and phone the rail is a sideways bar: keep the current view's tab in sight. */
-  const showTab = () => { const b = document.querySelector('.ph-nav [aria-current=page]'); if (b && b.scrollIntoView && window.matchMedia && window.matchMedia('(max-width: 1100px)').matches) b.scrollIntoView({block: 'nearest', inline: 'center'}); };
+  const showTab = () => {
+    if (!window.matchMedia || !window.matchMedia('(max-width: 1100px)').matches) return;
+    document.querySelectorAll('.ph-nav [aria-current=page], .ph-tabs:not([hidden]) [aria-current=page]').forEach((b) => { if (b.scrollIntoView) b.scrollIntoView({block: 'nearest', inline: 'center'}); });
+  };
 
   /* Sunlight mode (design package §1): paper and ink for phones used outdoors, in the Round journal and the Drill
      studio, where the Drill Runner is. On by itself on phones; the switch in the Round journal sets it on or off for this device. */
@@ -61,7 +64,7 @@
     }
   });
 
-  document.querySelectorAll('.ph-nav [data-goto]').forEach((b) => b.addEventListener('click', () => setTimeout(showTab, 30)));
+  document.querySelectorAll('.ph-nav [data-goto], .ph-nav [data-area], .ph-tabs [data-goto]').forEach((b) => b.addEventListener('click', () => setTimeout(showTab, 30)));
   setTimeout(showTab, 300);
 
   /* Tables as stacked rows on phones (backlog b66; design package §1 Shell). Every table of 4 columns or more gets

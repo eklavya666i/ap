@@ -184,12 +184,19 @@
      sit under a More detail bar, closed until opened and remembered per view on this device. Every view shows all. */
   var more = {};
   try { more = JSON.parse(store('wb-more') || '{}') || {}; } catch (e) { more = {}; }
+  /* Areas (b85, design audit): the rail shows This week, Progress, Clubs, Practice, Rounds and Data. An area with
+     more than one screen shows them as tabs above the screen, and its rail button opens the one used last. */
+  var AREAS = {clubs: ['driver', 'flight', 'swing', 'bag', 'partials'], practice: ['drills', 'coach'], data: ['data', 'calib']};
+  var AREA_OF = {};
+  Object.keys(AREAS).forEach(function (a) { AREAS[a].forEach(function (v) { AREA_OF[v] = a; }); });
+  var lastIn = {};
+  try { lastIn = JSON.parse(store('wb-area-last') || '{}') || {}; } catch (e) { lastIn = {}; }
   function applyMode() {
     var m = mode === 'ingest' ? 'ingest' : 'analysis';
     document.documentElement.setAttribute('data-mode', m);
     document.querySelectorAll('[data-only]').forEach(function (el) {
       var v = el.getAttribute('data-view');
-      el.hidden = el.getAttribute('data-only') !== m || (!!v && view !== 'all' && v !== view) || (el.hasAttribute('data-more') && view !== 'all' && !more[v]) || (el.hasAttribute('data-more-bar') && view === 'all');
+      el.hidden = el.getAttribute('data-only') !== m || (!!v && view !== 'all' && v !== view) || (el.hasAttribute('data-more') && view !== 'all' && !more[v]) || (el.hasAttribute('data-more-bar') && view === 'all') || (el.hasAttribute('data-area-tabs') && AREA_OF[view] !== el.getAttribute('data-area-tabs'));
     });
     document.querySelectorAll('[data-more-bar]').forEach(function (bar) {
       var v = bar.getAttribute('data-view'), open = !!more[v], btn = bar.querySelector('.ph-more-btn');
@@ -202,12 +209,26 @@
       btn.querySelector('.ph-more-l').textContent = open ? 'Hide ' + names : names;
     });
     document.querySelectorAll('[data-goto]').forEach(function (b) { if (b.getAttribute('data-goto') === view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    document.querySelectorAll('[data-area]').forEach(function (b) { if (AREA_OF[view] === b.getAttribute('data-area')) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   }
   /* The analysis views of the dashboards spec; "all" shows every section on one page. */
   var VIEWS = ['command', 'progress', 'driver', 'flight', 'swing', 'bag', 'partials', 'drills', 'rounds', 'coach', 'calib', 'data', 'all'];
   var view = VIEWS.indexOf(store('wb-view')) >= 0 ? store('wb-view') : 'command';
   WB.view = function () { return view; };
-  WB.setView = function (v) { if (VIEWS.indexOf(v) < 0) return; view = v; store('wb-view', v); applyMode(); clearCache(); render(); };
+  WB.setView = function (v) {
+    if (VIEWS.indexOf(v) < 0) return;
+    view = v; store('wb-view', v);
+    if (AREA_OF[v]) { lastIn[AREA_OF[v]] = v; store('wb-area-last', JSON.stringify(lastIn)); }
+    applyMode(); clearCache(); render();
+  };
+  WB.areaOf = function (v) { return AREA_OF[v || view] || null; };
+  WB.openArea = function (a) { if (!AREAS[a]) return; var v = lastIn[a]; WB.setView(AREAS[a].indexOf(v) >= 0 ? v : AREAS[a][0]); };
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-area]') : null;
+    if (!b) return;
+    WB.openArea(b.getAttribute('data-area'));
+    try { window.scrollTo({top: 0}); } catch (err) { /* not every browser scrolls */ }
+  });
   WB.mode = function () { return mode === 'ingest' ? 'ingest' : 'analysis'; };
   WB.setMode = function (m, keep) { mode = m; if (keep !== false) store('wb-mode', m); applyMode(); clearCache(); render(); };
   WB.applyMode = applyMode;
