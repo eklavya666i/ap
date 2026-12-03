@@ -885,6 +885,11 @@ html[data-sun=on] .ph-more{color:#1b2433}
 .ph-flagtx{fill:var(--ph-flag);font-size:12px;font-weight:700}
 html[data-look=day]:not([data-sun=on]) .ph-flagtx{fill:#b45309}
 .ph-wf-v{font-weight:700;fill:var(--color-fg)}
+.ph-sec-find{font-size:19px;font-weight:700;line-height:1.3;margin:2px 0 6px}
+.ph-health{margin:4px 0 14px;padding-left:20px;line-height:1.55}
+.ph-health li{margin:2px 0}
+.ph-health li.warn{color:#fcd34d}
+html[data-look=day] .ph-health li.warn{color:#92400e}
 .ph-figs.ph-drvfigs{margin-top:4px;grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:640px){.ph-figs.ph-drvfigs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ph-proj{stroke:var(--color-fg-muted);stroke-width:2;stroke-dasharray:5 5;fill:none}

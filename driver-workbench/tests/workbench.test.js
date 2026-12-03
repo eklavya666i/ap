@@ -12,7 +12,7 @@ function d3File() {
   throw new Error('d3 not found: run npm install in tests/ first');
 }
 html = html.replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/d3\/[^"]+"><\/script>/, () => '<script>' + fs.readFileSync(d3File(), 'utf8') + '</script>');
-for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'progress.js', 'bagx.js', 'driver260.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'insights.js', 'audit.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
+for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'progress.js', 'bagx.js', 'driver260.js', 'calibx.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'insights.js', 'audit.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
 html = html.replace('<link rel="stylesheet" href="style.css">', () => '<style>' + fs.readFileSync(path.join(APP, 'style.css'), 'utf8') + '</style>');
 
 // In-memory database with live listeners, shaped like the artifact db capability.
@@ -883,6 +883,11 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   check(dvFigs.join('|') === 'Carry|Roll|Total|Ball speed|Strike (smash)|Launch|Spin|Attack angle' && dv.querySelector('path.ph-med') && /Speed to 260/.test(dv.textContent) && /Where the 260 yards come from/.test(dv.textContent) && /Carry for the ball speed/.test(dv.textContent), 'the Driver screen shows the figures row, the speed to 260, where the yards come from and the carry check');
   const dvS = doc.querySelector('[data-draw="drvsess"] table');
   check(dvS && dvS.querySelectorAll('tbody tr').length > 0 && dvS.querySelector('tbody button.wb-crumb'), 'Driver sessions lists each session with a date that opens its shots');
+  // Simulator check (b35): the 7-iron drift watch and data health.
+  w.WB.setView('calib');
+  await sleep(300);
+  const dwBox = doc.querySelector('[data-draw="driftwatch"]'), dhBox = doc.querySelector('[data-draw="datahealth"]');
+  check(dwBox && /7-iron carry|drift watch needs 4 weeks/.test(dwBox.textContent) && dhBox && dhBox.querySelectorAll('ul.ph-health li').length >= 4 && dhBox.querySelectorAll('tbody tr').length >= 1 && /counted at sea level/.test(dhBox.textContent), 'Simulator check shows the 7-iron drift watch and data health');
   w.WB.setMore('driver', false); w.WB.setView('all');
   await sleep(100);
   // Your week (b85 phase 2): the weekly loop on Home in four steps, each opening its screen.
