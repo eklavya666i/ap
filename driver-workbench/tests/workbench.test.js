@@ -12,7 +12,7 @@ function d3File() {
   throw new Error('d3 not found: run npm install in tests/ first');
 }
 html = html.replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/d3\/[^"]+"><\/script>/, () => '<script>' + fs.readFileSync(d3File(), 'utf8') + '</script>');
-for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'progress.js', 'bagx.js', 'driver260.js', 'calibx.js', 'swingtag.js', 'datasrc.js', 'weekplan.js', 'eqtest.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'insights.js', 'audit.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
+for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'progress.js', 'bagx.js', 'driver260.js', 'calibx.js', 'swingtag.js', 'datasrc.js', 'weekplan.js', 'eqtest.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'insights.js', 'audit.js', 'ask.js', 'askfree.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
 html = html.replace('<link rel="stylesheet" href="style.css">', () => '<style>' + fs.readFileSync(path.join(APP, 'style.css'), 'utf8') + '</style>');
 
 // In-memory database with live listeners, shaped like the artifact db capability.
@@ -857,6 +857,49 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   openBtn().click();
   await sleep(200);
   check(w.WB.view() === 'calib' && !ansBox.firstChild, 'Open goes to the view and closes the answer');
+  // Ask in your own words (b80): a question the ten don't cover goes to Claude with the views' own numbers and a tool
+  // for any club week by week; the answer is checked, trimmed and set as text in the same card.
+  let askIn = null, askTool = null, askMode = 'ok';
+  const askAns = {title: 'The 7 iron is the steadiest club', lines: ['Its carry spread is the smallest in the bag.', 'x'.repeat(900)], table: {head: ['Club', 'Carry spread'], rows: [['7 iron', '4.1 yd'], ['Driver', '9.8 yd']]}, view: 'bag'};
+  const askSample = async () => ({text: ''});
+  askSample.json = async (input, opts) => {
+    askIn = {input, opts};
+    if (askMode === 'busy') throw Object.assign(new Error('busy'), {code: 'rate_limited'});
+    if (askMode === 'markup') return {title: '<img src=x onerror="alert(1)">', lines: ['<b>bold</b>'], view: 'hack'};
+    askTool = await opts.tools[0].execute({club: 'Driver'});
+    return askAns;
+  };
+  w.WB.askFree.useSample(askSample);
+  w.WB.setGolfer('b'); w.WB.setView('command');
+  await sleep(150);
+  await askIt('Which club is the most consistent?');
+  await sleep(150);
+  check(askIn && /\nDATA:\n/.test(askIn.input) && /QUESTION: Which club is the most consistent\?$/.test(askIn.input) && /"clubs":\[\{"club":"Driver"/.test(askIn.input) && /"question":"How far am I from 260\?"/.test(askIn.input) && /"goal_260":\{"typical_drive_total_yd":\d+/.test(askIn.input) && askIn.opts.tools[0].name === 'club_by_week', 'sends a new question to Claude with the views’ own numbers and a club tool');
+  check(askTool && askTool.club === 'Driver' && askTool.weeks.length >= 1 && typeof askTool.weeks[0].carry_yd === 'number', 'the club tool gives a club week by week');
+  const askPs = [...ansBox.querySelectorAll('.ph-ans-p')];
+  check(ansBox.querySelector('.ph-ans-h').textContent === 'The 7 iron is the steadiest club' && askPs.length === 2 && askPs[1].textContent.length === 420 && ansBox.querySelector('.ph-ans-t') && openBtn() && openBtn().textContent === 'Open Bag' && /Claude’s answer from Golfer B’s numbers/.test(ansBox.textContent) && [...ansBox.querySelectorAll('button')].some((b) => b.textContent === 'Ask again'), 'shows Claude’s answer in the card, trimmed, with the screen to open');
+  askMode = 'markup';
+  [...ansBox.querySelectorAll('button')].find((b) => b.textContent === 'Ask again').click();
+  await sleep(150);
+  check(askIn.opts.cache === false && ansBox.querySelector('.ph-ans-h').textContent.startsWith('<img') && !ansBox.querySelector('img, b') && !openBtn(), 'Claude’s words are shown as text, and an unknown screen is dropped');
+  askMode = 'busy';
+  await askIt('What should Golfer B eat before a round?');
+  await sleep(100);
+  check(/Too many questions just now/.test(ansBox.querySelector('.ph-ans-h').textContent) && ansBox.querySelectorAll('.ph-askchips.sm button').length === 10, 'says so when Claude is busy, and lists the ten');
+  askMode = 'ok';
+  await askIt('How far am I from 260?');
+  const askInstead = [...ansBox.querySelectorAll('button')].find((b) => b.textContent === 'Ask Claude instead');
+  check(askInstead && /260/.test(ansBox.querySelector('.ph-ans-h').textContent), 'the ten answer at once, with Claude one tap away');
+  askInstead.click();
+  await sleep(150);
+  check(/QUESTION: How far am I from 260\?$/.test(askIn.input) && ansBox.querySelector('.ph-ans-h').textContent === 'The 7 iron is the steadiest club', 'asks Claude the same question on request');
+  ansBox.querySelector('.ph-ans-x').click();
+  await sleep(100);
+  w.WB.askFree.useSample(null);
+  await askIt('what is the weather');
+  check(/questions I can answer/.test(ansBox.querySelector('.ph-ans-h').textContent), 'without Claude, a new question lists the ten as before');
+  ansBox.querySelector('.ph-ans-x').click();
+  await sleep(100);
   // More detail (b85): each view opens on its main cards; the rest wait under a bar that remembers itself per view.
   w.WB.setMore('command', false); w.WB.setGolfer('b'); w.WB.setView('command');
   await sleep(150);

@@ -30,7 +30,7 @@
 <div class="ph-brand ph-brand-bar" data-only="ingest" hidden><svg class="bm" viewBox="0 0 40 40" width="30" height="30" style="width:30px;height:30px" aria-hidden="true"><defs><linearGradient id="phbm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e7cc"/><stop offset="1" stop-color="#cdb486"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#phbm2)"/><path d="M6 31.2h28" stroke="#141b27" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/><path d="M8.5 30C11.5 12.5 21.5 9.5 25.6 27.4" fill="none" stroke="#141b27" stroke-width="3" stroke-linecap="round"/><circle cx="26.7" cy="28.3" r="2.9" fill="#ffffff" stroke="#141b27" stroke-width="1.6"/><path d="M31.6 31.2V13.6" stroke="#141b27" stroke-width="2" stroke-linecap="round"/><path d="M32.2 13.4l4.6 1.7-4.6 1.7z" fill="#141b27"/></svg><span class="ph-bt">Pin High<small>Import station</small></span></div>
 <form class="ph-ask" id="ask-form" role="search" data-only="analysis" autocomplete="off">
 <label class="ph-ask-l" for="ask-q"><svg class="ic" aria-hidden="true"><use href="#i-ask"/></svg><span class="ph-vh-sr">Ask Pin High</span></label>
-<input id="ask-q" name="q" type="search" list="ask-list" maxlength="200" placeholder="Ask: how far am I from 260?" enterkeyhint="search">
+<input id="ask-q" name="q" type="search" list="ask-list" maxlength="200" placeholder="Ask anything: how far am I from 260?" enterkeyhint="search">
 <datalist id="ask-list"></datalist>
 <button type="submit" class="ph-ask-go">Ask</button>
 </form>
@@ -758,6 +758,7 @@
 <script src="insights.js"></script>
 <script src="audit.js"></script>
 <script src="ask.js"></script>
+<script src="askfree.js"></script>
 <script src="shell.js"></script>
 <script>dash.start();</script>
 </body>

@@ -2,7 +2,8 @@
    views show. An answer is a card: the finding as a headline, one to three sentences with numbers, an optional small
    table, and a button that opens the view. Questions are matched by their words, so "how far does my 7 iron carry" or
    "when does Iva get to 260" work too; a golfer named in the question is picked. A question it doesn't know lists the
-   ten. Free-text answers come later. */
+   ten. A question the ten don't cover goes to Claude with the views' own numbers (askfree.js, b80); without Claude in
+   this view, the ten are listed. */
 (function () {
   'use strict';
   if (!window.WB || !window.dash) return;
@@ -76,6 +77,27 @@
   }
   WB.askParse = parse;
 
+  /* With Claude here, a typed question goes to the ten only when every word in it is one the ten use (question words,
+     their topics, clubs, swing lengths, measures and golfers' names); anything more ("over the season", "when it's
+     cold", "best drive") goes to Claude, which also sees the ten answers. A tapped question is always one of the ten. */
+  const KNOWN = new Set(('a an the is are am was were be been being do does did i me my mine we our us you your she her hers he him his they their ' +
+    'it its this that these those what whats how why when where which who will would can could should shall may might of in on at to for from with by ' +
+    'about and or so than then get gets getting going go goes has have had there s now still yet up just really please tell show give much many ' +
+    '260 goal reach reaching track weeks week date long compare golfers both versus vs side longer ahead better calibrated calibrate calibration trust trusted ' +
+    'accurate accuracy spin check misread misreads tournament tournaments competition competitions wrong course round rounds score scores scoring ' +
+    'roll rolls rolling change changed changes changing different difference differences new improve improved improving miss misses missing slice slicing ' +
+    'hook hooking push pushing pull pulling spray spraying curve curves curving offline straight fairway fairways practice practicing work drill drills ' +
+    'focus next far carry carries carrying yardage yardages distance distances gap gaps gapping hit hits hitting swing swings full half quarter three ' +
+    'quarters keeps keep happen happens happening off line left right our driver drive drives dr wood woods hybrid hybrids iron irons wedge wedges ' +
+    'pitching approach sand lob pw gw sw lw aw tee shot shots club clubs yards yard yds mph speed ball smash launch total degree degrees deg two four five ' +
+    'six seven eight nine 1 2 3 4 5 6 7 8 9 1/2 1/4 3/4 typical average usually normally').split(' '));
+  function plain(q) {
+    let t = norm(q);
+    WB.golfers().forEach((g) => { if (g.name) t = t.replace(new RegExp('(^|[^a-z0-9])' + esc(norm(g.name)) + "(?:'s)?(?=$|[^a-z0-9])", 'g'), '$1 '); });
+    return t.replace(/'s\b/g, '').split(/[\s-]+/).filter(Boolean).every((w) => KNOWN.has(w) || /^(4[4-9]|5\d|6[0-4])(°|deg)?$/.test(w));
+  }
+  WB.askPlain = plain;
+
   /* Club names for any key, also for clubs the golfer has no shots with yet. */
   function clubName(key) {
     const n = typeof WB.clubName === 'function' ? WB.clubName(key) : null;
@@ -135,14 +157,16 @@
       const val = (r, v) => (!isNum(v) ? '—' : r.share ? Math.round(v * 100) + '%' : fx(v, r.d) + unit(r));
       const chg = (r) => (r.share ? sgn(r.dv * 100, 0) + ' points' : (r.dv > 0 ? '+' : r.dv < 0 ? '−' : '±') + fx(Math.abs(r.dv), r.d) + unit(r));
       const rows = C.rows.filter((r) => isNum(r.a) && isNum(r.b));
-      const real = rows.filter((r) => r.real === true);
+      /* A change that rounds to nothing at the shown precision isn't headlined, even when it passes the noise test. */
+      const zero = (r) => (r.share ? Math.round(Math.abs(r.dv) * 100) === 0 : Number(Math.abs(r.dv).toFixed(r.d)) === 0);
+      const real = rows.filter((r) => r.real === true && !zero(r));
       const lines = [`Week ${WB.wk(C.b)} (${C.nB} shot${s_(C.nB)}) against week ${WB.wk(C.a)} (${C.nA} shot${s_(C.nA)}). A change is real when it is at least twice its standard error.`];
       const better = real.filter((r) => r.dir === 'better').map((r) => plain(r).toLowerCase()), worse = real.filter((r) => r.dir === 'worse').map((r) => plain(r).toLowerCase());
       if (better.length || worse.length) lines.push([better.length ? `Better: ${listOf(better)}.` : '', worse.length ? `Worse: ${listOf(worse)}.` : ''].filter(Boolean).join(' '));
       let title;
       if (real.length) { const r = real[0]; title = `${cap(nm)} ${plain(r).toLowerCase()} is ${r.dv > 0 ? 'up' : 'down'} ${chg(r).replace(/^[+−±]/, '')} this week` + (real.length > 1 ? `, with ${real.length - 1} more real change${s_(real.length - 1)}` : ''); }
       else title = `Nothing changed with the ${nm} beyond the shot-to-shot noise this week`;
-      return {title, lines, table: {head: ['Measure', 'Week ' + WB.wk(C.a), 'Week ' + WB.wk(C.b), 'Change'], rows: rows.map((r) => [r.label.replace(/\s*\([^)]*\)$/, ''), val(r, r.a), val(r, r.b), chg(r) + (r.real === true ? (r.dir === 'better' ? ' · better' : r.dir === 'worse' ? ' · worse' : ' · real') : '')]), num: [1, 2, 3]},
+      return {title, lines, table: {head: ['Measure', 'Week ' + WB.wk(C.a), 'Week ' + WB.wk(C.b), 'Change'], rows: rows.map((r) => [r.label.replace(/\s*\([^)]*\)$/, ''), val(r, r.a), val(r, r.b), chg(r) + (r.real === true && !zero(r) ? (r.dir === 'better' ? ' · better' : r.dir === 'worse' ? ' · worse' : ' · real') : '')]), num: [1, 2, 3]},
         view: 'progress', anchor: '#compare', prep: () => { const pc = WB.pickedClub(); dash.setParams({cmp_a: '', cmp_b: '', club: key === 'dr' && !pc ? 'all' : key}); }};
     },
     miss(p) {
@@ -289,30 +313,45 @@
   };
 
   /* The question being answered; the card is recomputed on every redraw, so it follows the golfer and the filters. */
-  const S = {q: null, sig: '', scroll: false};
+  const S = {q: null, sig: '', scroll: false, free: false};
+  const FREE = () => (WB.askFree && WB.askFree.ready() ? WB.askFree : null);
   function answerFor(q) {
-    const p = parse(q);
-    if (!p.intent) return {title: 'Here are the questions I can answer so far', lines: ['Tap one, or ask it in your own words. Any club works for the carry and roll questions, and naming a golfer picks them.'], list: true};
+    const p = parse(q), F = FREE();
+    if (S.free && WB.askFree) { const c = WB.askFree.card(q); if (c) return c; }
+    if (!p.intent) {
+      if (F) return {title: 'Ask Claude about this?', lines: ['It isn’t one of the ten questions below. Claude can answer it from the same numbers the screens show.'], free: 'idle', list: true};
+      return {title: 'Here are the questions I can answer so far', lines: ['Tap one, or ask it in your own words. Any club works for the carry and roll questions, and naming a golfer picks them.'], list: true};
+    }
     if (p.intent !== 'golfers' && !WB.golfer()) return none('Pick a golfer at the top first', '', null);
     try { return Object.assign({intent: p.intent}, A[p.intent](p)); } catch (e) { console.error('ask', e); return none('That answer couldn’t be worked out', 'Try another question, or open the view.', null); }
   }
-  function ask(text) {
+  function ask(text, fromList) {
     const q = String(text || '').trim().slice(0, 200);
     if (!q) return;
     const p = parse(q);
     if (p.intent !== 'golfers' && p.named.length === 1) { const cur = WB.golfer(); if (!cur || cur.id !== p.named[0].id) WB.setGolfer(p.named[0].id); }
     S.q = q; S.sig = ''; S.scroll = true;
+    if (WB.askFree) WB.askFree.stop();
+    S.free = !!FREE() && (!p.intent || (!fromList && !plain(q)));
     const inp = document.getElementById('ask-q');
     if (inp && inp.value !== q) inp.value = q;
+    if (S.free) WB.askFree.start(q);
     dash.redraw('askanswer');
+  }
+  /* The same question to Claude: from a card of the ten, or again with fresh numbers. */
+  function askClaude(again) {
+    if (!S.q || !FREE()) return;
+    S.free = true; S.sig = '';
+    WB.askFree.start(S.q, again);
   }
   WB.ask = ask;
   WB.askQuestions = QUESTIONS.slice();
-  function close() { S.q = null; S.sig = ''; dash.redraw('askanswer'); }
+  WB.askAnswers = A;
+  function close() { if (WB.askFree) WB.askFree.stop(); S.q = null; S.sig = ''; S.free = false; dash.redraw('askanswer'); }
 
   function chips(box, small) {
     const wrap = el('div', 'ph-askchips' + (small ? ' sm' : ''));
-    QUESTIONS.forEach((q) => { const b = el('button', 'wb-chipbtn', q); b.type = 'button'; b.addEventListener('click', () => ask(q)); wrap.append(b); });
+    QUESTIONS.forEach((q) => { const b = el('button', 'wb-chipbtn', q); b.type = 'button'; b.addEventListener('click', () => ask(q, true)); wrap.append(b); });
     box.append(wrap);
   }
 
@@ -320,7 +359,7 @@
     if (!S.q) { if (box.firstChild) box.replaceChildren(); S.sig = ''; return; }
     const a = answerFor(S.q), g = WB.golfer();
     const who = a.list || a.intent === 'golfers' || !g ? '' : g.name + ' · ';
-    const sig = JSON.stringify([S.q, who, a.title, a.lines, a.table, a.view, !!a.list]);
+    const sig = JSON.stringify([S.q, who, a.title, a.lines, a.table, a.view, !!a.list, a.free || '', a.note || '', !!FREE()]);
     if (sig === S.sig && box.firstChild) return;
     S.sig = sig;
     box.replaceChildren();
@@ -343,7 +382,20 @@
       a.table.rows.forEach((r) => { const tr = el('tr'); r.forEach((c, i) => tr.append(el(i === 0 ? 'th' : 'td', i === 0 ? 'wb-l' : num.has(i) ? '' : 'wb-wrap', String(c)))); tr.firstChild.scope = 'row'; tb.append(tr); });
       t.append(th, tb); wrap.append(t); box.append(wrap);
     }
+    if (a.note) box.append(el('p', 'wb-note ph-ans-note', a.note));
+    if (a.free === 'asking') box.classList.add('ph-ans-busy'); else box.classList.remove('ph-ans-busy');
     if (a.list) chips(box, true);
+    const F = FREE();
+    let crow = null;
+    if (F && !a.wait && a.free !== 'asking') {
+      const lbl = a.free === 'other' ? `Ask Claude about ${g ? g.name : 'this golfer'}` : a.free === 'idle' ? 'Ask Claude' : a.free ? 'Ask again' : 'Ask Claude instead';
+      const b = el('button', 'wb-btn wb-btn-sm ph-ans-claude', lbl);
+      b.type = 'button';
+      b.addEventListener('click', () => askClaude(a.free === 'done' || a.free === 'error'));
+      crow = el('div', 'wb-actions');
+      crow.append(b);
+      box.append(crow);
+    }
     if (a.view) {
       const acts = el('div', 'wb-actions'), go = el('button', 'wb-btn wb-btn-main', 'Open ' + (WB.viewName ? WB.viewName(a.view) : a.view));
       go.type = 'button';
@@ -355,8 +407,8 @@
         if (t && WB.reveal) WB.reveal(t);
         setTimeout(() => { const e = a.anchor ? document.querySelector(a.anchor) || t : document.getElementById('top'); if (e && e.scrollIntoView) e.scrollIntoView({block: 'start'}); }, 80);
       });
-      acts.append(go);
-      box.append(acts);
+      if (crow) crow.prepend(go);
+      else { acts.append(go); box.append(acts); }
     }
     if (S.scroll) {
       S.scroll = false;

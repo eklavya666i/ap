@@ -46,6 +46,7 @@
     const sel = X.state.hf && fams[X.state.hf] && fams[X.state.hf].length ? X.state.hf : off.length ? off[0].k : 'stock';
     return {n: hs.length, pk, dc, la, rows, off, sel, out: hs.length - fams.stock.length};
   }
+  WB.heightFamilies = heightFamilies;
 
   dash.calc('flight', {
     inputs: ['labshots'],

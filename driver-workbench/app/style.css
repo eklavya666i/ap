@@ -1011,3 +1011,8 @@ html[data-look=day] .ph-note-warn{color:#92400e}
 [data-draw].ph-stale{opacity:.4}
 /* Height families (b79): the family chips wrap inside the card instead of scrolling. */
 .ph-hfam .lab-chips{flex-wrap:wrap;overflow-x:visible}
+/* Ask in your own words (b80): the card while Claude reads the numbers. */
+.ph-ans-busy .ph-ans-h{opacity:.7}
+.ph-ans-busy .ph-ans-p{color:var(--color-fg-muted,#5b6472)}
+@media (prefers-reduced-motion:no-preference){.ph-ans-busy .ph-ans-h{animation:ph-ans-pulse 1.6s ease-in-out infinite}}
+@keyframes ph-ans-pulse{50%{opacity:.4}}
