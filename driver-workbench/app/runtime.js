@@ -274,6 +274,7 @@
   WB.bagFor = function (gid) { var g = raw[gid]; return g ? g.bagv : null; };
   var yardDoc = null;
   WB.statedYards = function () { return yardDoc && yardDoc.golfers && typeof yardDoc.golfers === 'object' ? yardDoc.golfers : null; };
+  WB.yardDoc = function () { return yardDoc; };
   WB.rawFor = function (gid) { var g = raw[gid]; return g ? {typed: g.typed, imports: g.imports} : null; };
   WB.golfer = function () { return golfers.filter(function (g) { return g.id === selected; })[0] || null; };
   WB.configLoaded = function () { return configLoaded; };

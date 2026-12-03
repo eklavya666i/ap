@@ -99,13 +99,14 @@
 <div class="wb-actions"><button type="button" id="csvpaste-go" class="wb-btn">Read pasted text</button></div>
 </details>
 
-<details class="wb-more wb-write" id="golfer-settings"><summary>Golfer settings: week 1 and typical speed</summary>
+<details class="wb-more wb-write" id="golfer-settings"><summary>Golfer settings: week 1, typical speed and yardages</summary>
 <form id="gsettings-form" class="wb-card">
 <p class="wb-note">Week numbers come from the date of each session, counted from the Monday of week 1; earlier sessions get week 0 or below. Sorting uses each golfer’s typical driver club speed, learned from their files unless you set it.</p>
 <div data-draw="gsettings"></div>
 <div class="wb-actions"><button type="submit" class="wb-btn wb-btn-main">Save settings</button><span class="wb-msg" id="gsettings-msg" hidden></span></div>
 </form>
 <form id="addgolfer" class="wb-inline"><label class="wb-visually-hidden" for="gname-in">New golfer’s name</label><input id="gname-in" name="gname" type="text" maxlength="30" placeholder="New golfer’s name" autocomplete="off"><button type="submit" class="wb-btn">Add golfer</button><span class="wb-msg wb-badc" id="addgolfer-msg" hidden></span></form>
+<form id="yards-form" class="wb-card ph-yards"><h3 class="ph-yards-h">Yardage ranges</h3><div data-draw="yardset"></div><div class="wb-actions"><button type="submit" class="wb-btn wb-btn-main">Save yardages</button><span class="wb-msg" id="yards-msg" hidden></span></div></form>
 </details>
 
 <details class="wb-more wb-write" id="cond-box"><summary>GSPro conditions</summary>

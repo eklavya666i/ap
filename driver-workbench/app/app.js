@@ -1140,6 +1140,81 @@ dash.draw('gsettings', (el) => {
   });
 })();
 
+/* Yardage ranges (b87): the ranges Eki gave for each club by voice on Nov 29 (config/yardages), shown and corrected
+   here for the golfer picked at the top. Ranges filled in from the spacing stay marked until he changes them. Saving
+   rewrites the whole document with every other golfer's ranges, the original note and any extra fields kept. */
+const YARD_CLUBS = [['dr', 'Driver (total)'], ['w3', '3 wood'], ['w5', '5 wood'], ['h3', '3 hybrid'], ['h4', '4 hybrid'], ['h5', '5 hybrid'], ['i3', '3 iron'], ['i4', '4 iron'], ['i5', '5 iron'], ['i6', '6 iron'], ['i7', '7 iron'], ['i8', '8 iron'], ['i9', '9 iron'], ['pw', 'Pitching wedge'], ['gw', 'Gap wedge'], ['sw', 'Sand wedge'], ['lw', 'Lob wedge']];
+const yNum = (v) => typeof v === 'number' && isFinite(v);
+/* "145–155", "under 85", "160+", with " total" for a range given as total distance. */
+function yardText(r) {
+  if (!r || (!yNum(r.lo) && !yNum(r.hi))) return '';
+  const t = yNum(r.lo) && yNum(r.hi) ? `${r.lo}–${r.hi}` : yNum(r.hi) ? `under ${r.hi}` : `${r.lo}+`;
+  return t + (r.of === 'total' ? ' total' : '');
+}
+dash.draw('yardset', (el) => {
+  const g = WB.golfer(), doc = typeof WB.yardDoc === 'function' ? WB.yardDoc() : null;
+  const mine = g && doc && doc.golfers && doc.golfers[g.id] ? doc.golfers[g.id] : {};
+  const key = (g ? g.id + ':' + g.name : '') + '#' + JSON.stringify(mine);
+  if (el.dataset.key === key && el.children.length) return;
+  el.dataset.key = key;
+  el.replaceChildren();
+  const p = document.createElement('p'); p.className = 'wb-sub';
+  if (!g) { p.textContent = 'Pick a golfer at the top.'; el.append(p); return; }
+  p.textContent = `${g.name}’s usual carry with each club, in yards; the driver as total distance. Leave a club blank if it isn’t in the bag. “Filled in” ranges were worked out from the spacing, so put in your own numbers. The data audit and Bag use these ranges.`;
+  const t = document.createElement('table'); t.className = 'wb-table ph-yards-t';
+  const hd = document.createElement('thead'); hd.innerHTML = '<tr><th scope="col">Club</th><th scope="col">From (yd)</th><th scope="col">To (yd)</th></tr>';
+  const tb = document.createElement('tbody');
+  YARD_CLUBS.forEach(([k, name]) => {
+    const r = mine[k] || {}, tr = document.createElement('tr'); tr.dataset.club = k;
+    const th = document.createElement('th'); th.scope = 'row';
+    const nm = document.createElement('span'); nm.className = 'ph-yards-club'; nm.textContent = name; th.append(nm);
+    if (r.est) { const c = document.createElement('span'); c.className = 'wb-chip ph-est'; c.textContent = 'filled in'; th.append(' ', c); }
+    const cell = (field, v, lab) => {
+      const td = document.createElement('td'), i = document.createElement('input');
+      i.type = 'number'; i.name = field; i.min = '5'; i.max = '400'; i.step = '1'; i.inputMode = 'numeric';
+      i.value = yNum(v) ? String(v) : ''; i.setAttribute('aria-label', `${name}: ${lab}`);
+      td.append(i); return td;
+    };
+    tr.append(th, cell('lo', r.lo, 'from, yards'), cell('hi', r.hi, 'to, yards'));
+    tb.append(tr);
+  });
+  t.append(hd, tb);
+  el.append(p, t);
+});
+(function () {
+  const form = document.getElementById('yards-form');
+  if (!form) return;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msgEl = document.getElementById('yards-msg'), g = WB.golfer();
+    const say = (text, cls) => { if (msgEl) { msgEl.textContent = text; msgEl.className = 'wb-msg ' + cls; msgEl.hidden = false; } };
+    if (!g) return;
+    const doc = (typeof WB.yardDoc === 'function' && WB.yardDoc()) || {schema: 1};
+    const old = (doc.golfers && doc.golfers[g.id]) || {}, next = {};
+    const num = (v) => { if (String(v).trim() === '') return null; const n = Number(v); return isFinite(n) && n >= 5 && n <= 400 ? Math.round(n) : NaN; };
+    let bad = '';
+    Object.keys(old).forEach((k) => { if (!YARD_CLUBS.some(([c]) => c === k)) next[k] = old[k]; });
+    form.querySelectorAll('tr[data-club]').forEach((tr) => {
+      const k = tr.dataset.club, name = tr.querySelector('.ph-yards-club').textContent, o = old[k] || {};
+      const lo = num(tr.querySelector('input[name=lo]').value), hi = num(tr.querySelector('input[name=hi]').value);
+      if (Number.isNaN(lo) || Number.isNaN(hi)) { bad = bad || `${name}: use yards between 5 and 400.`; return; }
+      if (lo === null && hi === null) return;
+      if (lo !== null && hi !== null && lo > hi) { bad = bad || `${name}: put the shorter distance first.`; return; }
+      const r = Object.assign({}, o);
+      delete r.lo; delete r.hi; delete r.est;
+      if (lo !== null) r.lo = lo;
+      if (hi !== null) r.hi = hi;
+      if (o.est && lo === (yNum(o.lo) ? o.lo : null) && hi === (yNum(o.hi) ? o.hi : null)) r.est = true;
+      if (k === 'dr' && !r.of) r.of = 'total';
+      next[k] = r;
+    });
+    if (bad) { say(bad, 'wb-badc'); return; }
+    const body = Object.assign({}, doc, {schema: doc.schema || 1, golfers: Object.assign({}, doc.golfers || {}, {[g.id]: next}), edited: new Date().toISOString()});
+    try { await WB.save('config/yardages', body); say('Saved.', 'wb-good'); }
+    catch (err) { say(WB.noDb ? 'Saving is off in this view.' : 'That wasn’t saved.', 'wb-badc'); }
+  });
+})();
+
 /* ---------- Whole bag: every club from the saved sessions, with gapping ---------- */
 function clubInfo(label) {
   const raw = String(label || '').trim(), c = raw.toLowerCase().replace(/[\s_-]+/g, '');
@@ -1219,8 +1294,11 @@ dash.draw('gapchart', (el) => {
   if (b.status !== 'ok' || !b.data.clubs.length) return;
   const clubs = b.data.clubs.filter((c) => c.carry !== null);
   if (!clubs.length) { el.textContent = 'These sessions have no carry data.'; return; }
-  chartTable(el, 'Carry by club', ['Club', 'Carry (yd)', 'Carry ±', 'Total (yd)', 'Shots'], clubs.map((c) => [c.name, rd(c.carry, 0), rd(c.carry_sd, 0), rd(c.total, 0), c.n_used]));
-  const max = Math.max(...clubs.map((c) => Math.max(c.total || 0, (c.carry || 0) + (c.carry_sd || 0)))) * 1.04;
+  /* The ranges Eki gave (b87): a dashed box on each club's track and a second line under its numbers. */
+  const YS = typeof WB.statedYards === 'function' ? WB.statedYards() : null, gid = WB.golfer() ? WB.golfer().id : null, said = (YS && gid && YS[gid]) || {};
+  const sv = (c) => { const r = said[c.key]; return r && (yNum(r.lo) || yNum(r.hi)) ? r : null; };
+  chartTable(el, 'Carry by club', ['Club', 'Carry (yd)', 'Carry ±', 'Total (yd)', 'Shots', 'You said (yd)'], clubs.map((c) => [c.name, rd(c.carry, 0), rd(c.carry_sd, 0), rd(c.total, 0), c.n_used, sv(c) ? (sv(c).est ? 'filled in ' : '') + yardText(sv(c)) : '']));
+  const max = Math.max(...clubs.map((c) => Math.max(c.total || 0, (c.carry || 0) + (c.carry_sd || 0), sv(c) ? (yNum(sv(c).hi) ? sv(c).hi : sv(c).lo) : 0))) * 1.04;
   const pct = (v) => Math.max(0, Math.min(100, (v / max) * 100)) + '%';
   clubs.forEach((c) => {
     const row = document.createElement('div'); row.className = 'wb-gap-row' + (c.n_used < 3 ? ' thin' : '');
@@ -1235,8 +1313,15 @@ dash.draw('gapchart', (el) => {
     if (c.total !== null && c.total > c.carry) { const t = document.createElement('i'); t.className = 'wb-gap-total'; t.style.left = pct(c.carry); t.style.width = `calc(${pct(c.total)} - ${pct(c.carry)})`; tr.append(t); }
     const bar = document.createElement('i'); bar.className = 'wb-gap-carry'; bar.style.width = pct(c.carry); tr.append(bar);
     if (c.carry_sd) { const w = document.createElement('i'); w.className = 'wb-gap-sd'; w.style.left = pct(c.carry - c.carry_sd); w.style.width = `calc(${pct(c.carry + c.carry_sd)} - ${pct(c.carry - c.carry_sd)})`; tr.append(w); }
+    const st = sv(c);
+    if (st) {
+      const lo = yNum(st.lo) ? st.lo : 0, hi = yNum(st.hi) ? st.hi : st.lo;
+      const box = document.createElement('i'); box.className = 'wb-gap-said' + (st.est ? ' est' : ''); box.title = (st.est ? 'Filled in: ' : 'You said: ') + yardText(st) + ' yards';
+      box.style.left = pct(lo); box.style.width = `calc(${pct(hi)} - ${pct(lo)})`; tr.append(box);
+    }
     const nums = document.createElement('div'); nums.className = 'wb-gap-nums';
     nums.textContent = `${Math.round(c.carry)}${c.carry_sd ? ' ±' + Math.round(c.carry_sd) : ''} · ${c.total === null ? '—' : Math.round(c.total)}`;
+    if (st) { const sl = document.createElement('small'); sl.className = 'wb-gap-saidt'; sl.textContent = (st.est ? 'filled in ' : 'you said ') + yardText(st); nums.append(sl); }
     row.append(nm, tr, nums);
     el.append(row);
     if (c.gap !== undefined) {
@@ -1245,6 +1330,7 @@ dash.draw('gapchart', (el) => {
       el.append(g);
     }
   });
+  if (clubs.some(sv)) { const n = document.createElement('p'); n.className = 'wb-note wb-gap-key'; n.textContent = 'Dashed box: the range you gave for that club (Import → Golfer settings). Bars are carry and total from GSPro.'; el.append(n); }
 });
 dash.draw('bagrows', (el) => {
   const b = dash.data('bag');

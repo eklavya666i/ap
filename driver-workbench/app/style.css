@@ -174,6 +174,14 @@ input:focus-visible,select:focus-visible,button:focus-visible,.wb-drop:focus-vis
 .wb-gap-total{background:var(--cds-chart-muted)}
 .wb-gap-sd{top:-3px!important;bottom:-3px!important;background:transparent;border:2px solid var(--accent);border-radius:6px!important;box-sizing:border-box}
 .wb-gap-nums{font-size:13px;color:var(--color-fg-muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wb-gap-said{top:-5px!important;bottom:-5px!important;background:transparent;color:var(--color-fg);opacity:.55;border:2px dashed currentColor;border-radius:6px!important;box-sizing:border-box;min-width:4px}
+.wb-gap-said.est{opacity:.3}
+.wb-gap-saidt{display:block;font-size:11.5px;line-height:1.3;color:var(--color-fg-muted)}
+.ph-yards{margin-top:14px}
+.ph-yards-h{margin:0 0 6px;font-size:16px}
+.ph-yards-t{max-width:560px}
+.ph-yards-t input{width:84px;max-width:100%}
+.ph-yards-t .ph-est{font-size:11px;margin-left:4px}
 .wb-gap-step{font-size:12px;color:var(--color-fg-muted);padding-left:calc(min(128px,30%) + 10px);margin:-1px 0 3px}
 .wb-gap-step.tight,.wb-gap-step.wide{color:var(--color-warn);font-weight:600}
 .wb-gap-step.overlap{color:var(--color-bad);font-weight:600}

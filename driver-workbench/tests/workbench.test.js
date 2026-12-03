@@ -921,6 +921,27 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   const bgRm = [...doc.querySelectorAll('[data-draw="bagver"] button')].find((b) => b.textContent === 'Remove');
   bgRm.click(); await sleep(30); bgRm.click(); await sleep(300);
   check(!M.docs.has(bgKey), 'a bag change can be removed');
+  // Yardage ranges (b87): Eki's ranges show in the Bag and can be corrected in Golfer settings.
+  await w.WB.save('config/yardages', {schema: 1, note: 'n', by: 'Eki', golfers: {a: {i6: {lo: 145, hi: 155}}, b: {pw: {lo: 100, hi: 110}, dr: {lo: 230, hi: 240, of: 'total'}, i5: {lo: 150, hi: 160, est: true}}}});
+  await sleep(250);
+  const ysPw = [...doc.querySelectorAll('[data-draw="gapchart"] .wb-gap-row')].find((r) => /Pitching wedge/.test(r.textContent));
+  check(ysPw && ysPw.querySelector('.wb-gap-said') && /you said 100–110/.test(ysPw.textContent) && /Dashed box/.test(doc.querySelector('[data-draw="gapchart"]').textContent), 'the Bag shows the yardage range Eki gave next to GSPro’s numbers');
+  w.WB.setMode('ingest');
+  await sleep(250);
+  const ysRow = (k) => doc.querySelector(`[data-draw="yardset"] tr[data-club="${k}"]`), ysIn = (k, f) => ysRow(k).querySelector(`input[name=${f}]`);
+  const ysShown = ysRow('pw') && ysIn('pw', 'lo').value === '100' && ysIn('pw', 'hi').value === '110' && /filled in/.test(ysRow('i5').textContent) && !/filled in/.test(ysRow('pw').textContent);
+  ysIn('pw', 'lo').value = '120'; ysIn('pw', 'hi').value = '112';
+  doc.getElementById('yards-form').dispatchEvent(new w.Event('submit', {cancelable: true, bubbles: true}));
+  await sleep(200);
+  const ysBad = /shorter distance first/.test(doc.getElementById('yards-msg').textContent) && M.docs.get('config/yardages').golfers.b.pw.hi === 110;
+  ysIn('pw', 'lo').value = '100'; ysIn('i5', 'lo').value = '152';
+  doc.getElementById('yards-form').dispatchEvent(new w.Event('submit', {cancelable: true, bubbles: true}));
+  await sleep(300);
+  const ysDoc = M.docs.get('config/yardages'), ysB = ysDoc.golfers.b;
+  check(ysShown && ysBad && ysB.pw.lo === 100 && ysB.pw.hi === 112 && ysB.i5.lo === 152 && !ysB.i5.est && ysB.dr.of === 'total' && ysDoc.golfers.a.i6.hi === 155 && ysDoc.note === 'n' && ysDoc.by === 'Eki' && ysDoc.edited, 'Golfer settings corrects a golfer’s yardages and keeps everything else');
+  w.WB.setMode('analysis');
+  await w.WB.remove('config/yardages');
+  await sleep(150);
   await w.WB.remove('golfers/b/sessions/zbag');
   w.dash.setParams({bagspan: bgSpan || 'last4', bagclub: null});
   await sleep(200);
