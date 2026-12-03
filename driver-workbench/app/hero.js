@@ -89,7 +89,7 @@
     }
     scene.append(hf);
     const inn = list.filter((x) => isNum(x.s.offline) && Math.abs(x.s.offline) <= t.half).length;
-    LAB.fig(scene, window.innerWidth < 600 ? 250 : 400, `The last ${list.length} stock drives on a night range`, (W, H) => LAB.scene(W, H, list.map((x) => ({
+    LAB.fig(scene, window.innerWidth < 600 ? 250 : 400, `The last ${list.length} normal drives on the range`, (W, H) => LAB.scene(W, H, list.map((x) => ({
       t: x.t, col: isNum(x.s.offline) && Math.abs(x.s.offline) <= t.half ? '#338ced' : '#e76624', op: 0.85, wd: 2.2,
       title: `${x.s.date || ''} · carry ${Math.round(x.s.carry)} · total ${isNum(x.s.total) ? Math.round(x.s.total) : '—'} · ${isNum(x.s.offline) ? Math.abs(Math.round(x.s.offline)) + (x.s.offline < 0 ? ' left' : ' right') : ''}`,
       act: x.s.sid + ':' + x.s.k,

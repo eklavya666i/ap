@@ -72,7 +72,7 @@
 
     const grid = X.el('div', 'lab-grid2');
     box.append(grid);
-    const ec = X.card(grid, 'Did the drills work?', 'Before against after, on stock shots outside the drill blocks. A change of 3% or less counts as no clear change.', 'lab-c7');
+    const ec = X.card(grid, 'Did the drills work?', 'Before against after, on normal shots (not the drill shots themselves). A change of 3% or less counts as no clear change.', 'lab-c7');
     if (!D.eff.length) ec.append(X.el('p', 'wb-note', 'No drill blocks are tagged in this date range. Run a plan in Drill Runner below, or tag shot ranges with a drill in Shots (Your data).'));
     D.eff.forEach((e) => {
       const it = X.el('div', 'lab-eff'), hd = X.el('div', 'lab-effh');
@@ -80,7 +80,7 @@
       if (e.verdict) hd.append(X.el('span', 'lab-st ' + (e.verdict === 'Worked' ? 'wb-okc' : e.verdict === 'Worse' ? 'wb-badc' : 'wb-warnc'), e.verdict));
       it.append(hd);
       if (!e.metric) it.append(X.el('p', 'wb-sub', `${e.n} shots tagged, weeks ${WB.wk(e.w0)}–${WB.wk(e.w1)}. This drill has no automatic check yet.`));
-      else if (e.few) it.append(X.el('p', 'wb-sub', `${e.metric}: needs 8 stock shots before and after (now ${e.nb} and ${e.na}).`));
+      else if (e.few) it.append(X.el('p', 'wb-sub', `${e.metric}: needs 8 normal shots before and after (now ${e.nb} and ${e.na}).`));
       else {
         const lo = Math.min(e.a, e.b), hi = Math.max(e.a, e.b), sp = (hi - lo) || Math.abs(e.a) * 0.05 || 1, d0 = lo - sp * 0.7, d1 = hi + sp * 0.7, P = (v) => ((v - d0) / (d1 - d0) * 100).toFixed(1) + '%';
         const row = X.el('div', 'lab-dumb'), trk = X.el('span', 'lab-dtrack'), bar = X.el('i', 'lab-dbar'), a = X.el('i', 'lab-da'), b = X.el('i', 'lab-db');

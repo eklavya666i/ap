@@ -64,7 +64,7 @@
       : m.kind === 'spread' ? `${m.k === 'hla' ? 'Start line' : 'Curve'} ${d < 0 ? 'tighter' : 'wider'}: spread ${fx(B.v, 1)}° against ${fx(A.v, 1)}° in ${wk}`
         : `${m.label} ${d > 0 ? 'up' : 'down'} ${fx(Math.abs(d), m.dp)}${m.unit} on ${wk}`;
     const what = m.kind === 'prop' ? `${B.k} of ${B.n} drives in week ${WB.wk(wb)} finished inside the corridor, against ${A.k} of ${A.n} in ${wk}`
-      : `${m.kind === 'spread' ? 'The spread (standard deviation)' : 'The average'} of ${B.n} stock drives in week ${WB.wk(wb)} against ${A.n} in ${wk}`;
+      : `${m.kind === 'spread' ? 'The spread (standard deviation)' : 'The average'} of ${B.n} normal drives in week ${WB.wk(wb)} against ${A.n} in ${wk}`;
     return {id: 'chg-' + m.k, kind: 'change', metric: m.label, from: A.v, to: B.v, change: d, good, z,
       figs: `${fx(A.v, m.dp)} → ${fx(B.v, m.dp)}${m.unit}`, shots: `${A.n} and ${B.n} drives`,
       confidence: z >= 3 && A.n >= 15 && B.n >= 15 ? 'High' : 'Medium', headline,
@@ -119,7 +119,7 @@
           figs: isNum(pb) ? `${Math.round(pb)}% → ${Math.round(pct)}% of drives` : `${Math.round(pct)}% of drives`, shots: `${named.length} drives`,
           confidence: named.length >= 25 ? 'High' : 'Medium',
           headline: `${name} is the most common miss: ${Math.round(pct)}% of drives in the last two weeks`,
-          evidence: `${top[1]} of ${named.length} stock drives finished outside the ${ctx.half * 2}-yard corridor as a ${name.toLowerCase()}${isNum(pb) ? `, against ${Math.round(pb)}% in the four weeks before` : ''}. A start beyond ±2° and a curve beyond ±3° name the pattern.`,
+          evidence: `${top[1]} of ${named.length} normal drives finished outside the ${ctx.half * 2}-yard corridor as a ${name.toLowerCase()}${isNum(pb) ? `, against ${Math.round(pb)}% in the four weeks before` : ''}. A start beyond ±2° and a curve beyond ±3° name the pattern.`,
           action: start !== 'straight' ? 'Start-line gate: 10 drives through a 2–3° gate of alignment sticks. Ball flight shows whether the face or the path leads.' : 'Stock shape window: 10 stock shapes, then 5 of the opposite shape. Ball flight shows why it curves.',
           view: 'flight', score: 3 + Math.min(pct / 10, 3)});
       }
@@ -167,7 +167,7 @@
     const d = dash.data('insights');
     if (d.status !== 'ok') { box.append(el('p', 'wb-note', d.status === 'loading' ? 'Loading…' : 'The insights couldn’t be worked out.')); return; }
     const I = d.data;
-    if (I.week === null) { box.append(el('p', 'wb-note', 'Insights start once a week has 5 or more stock drives (full swings outside drill blocks).')); return; }
+    if (I.week === null) { box.append(el('p', 'wb-note', 'Insights start once a week has 5 or more normal drives (full swings, not drill shots).')); return; }
     const all = ok('imports_all') || [];
     let lastAt = '';
     all.forEach((i) => { if (i.imported_at > lastAt) lastAt = i.imported_at; });
@@ -290,7 +290,7 @@
       if (bad) out.push({level: bad / wk.length > 0.2 ? 'warn' : 'info', text: `${bad} of ${wk.length} shots in week ${WB.wk(top)} look like misreads and stay out of the stats.`, view: 'data', btn: 'Open Shots'});
     }
     const hi = ims.filter((i) => { const c = i._doc && i._doc.conditions, alt = c && isNum(c.altitude_ft) ? c.altitude_ft : cd.altitude_ft; return isNum(alt) && alt > 500; });
-    if (hi.length) out.push({level: 'info', text: `${hi.length} of ${plural(ims.length, 'session')} were hit with GSPro set to altitude; their totals are restated at sea level for the 260 goal.`, view: 'calib', btn: 'Open Simulator check'});
+    if (hi.length) out.push({level: 'info', text: `${hi.length} of ${plural(ims.length, 'session')} were hit with GSPro set to altitude; their totals are counted at sea level for the 260 goal.`, view: 'calib', btn: 'Open Simulator check'});
     let lastW = null, lastDate = '';
     all.forEach((i) => { if (i._doc && i._doc.via === 'watch' && (!lastW || i.imported_at > lastW.imported_at)) lastW = i; if (i.date > lastDate) lastDate = i.date; });
     out.push(lastW ? {level: 'info', good: true, text: `Auto-import is on: the GSPro PC last brought in ${lastW.file || 'a file'} on ${new Date(lastW.imported_at).toLocaleString([], {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'})}. Live capture after each shot waits on the capture agent (b37).`, mode: 'ingest', btn: 'Open the import station'}

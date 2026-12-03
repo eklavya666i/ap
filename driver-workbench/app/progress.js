@@ -109,7 +109,7 @@
       return o;
     });
     X.legend(card, [['var(--series-1)', 'Median'], ['color-mix(in srgb, var(--series-3) 30%, transparent)', 'Middle half'], ['var(--ph-flag)', `${GOAL} yards`, 'ln'], ['var(--color-fg-muted)', 'Trend carried forward', 'ln']]);
-    if (typeof chartTable === 'function') chartTable(card.querySelector('svg'), 'Weekly driver total (restated)', ['Week', 'Drives', 'Median (yd)', '25th percentile', '75th percentile'], s.map((w) => [WB.wk(w.week), w.nTot, Math.round(w.med), isNum(w.p25) ? Math.round(w.p25) : '', isNum(w.p75) ? Math.round(w.p75) : '']));
+    if (typeof chartTable === 'function') chartTable(card.querySelector('svg'), 'Typical drive by week (at sea level)', ['Week', 'Drives', 'Median (yd)', '25th percentile', '75th percentile'], s.map((w) => [WB.wk(w.week), w.nTot, Math.round(w.med), isNum(w.p25) ? Math.round(w.p25) : '', isNum(w.p75) ? Math.round(w.p75) : '']));
   });
 
   /* Small multiples: each number by week against its target. */
