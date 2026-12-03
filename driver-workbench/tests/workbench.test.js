@@ -12,7 +12,7 @@ function d3File() {
   throw new Error('d3 not found: run npm install in tests/ first');
 }
 html = html.replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/d3\/[^"]+"><\/script>/, () => '<script>' + fs.readFileSync(d3File(), 'utf8') + '</script>');
-for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'progress.js', 'bagx.js', 'driver260.js', 'calibx.js', 'swingtag.js', 'datasrc.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'insights.js', 'audit.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
+for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'progress.js', 'bagx.js', 'driver260.js', 'calibx.js', 'swingtag.js', 'datasrc.js', 'weekplan.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'insights.js', 'audit.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
 html = html.replace('<link rel="stylesheet" href="style.css">', () => '<style>' + fs.readFileSync(path.join(APP, 'style.css'), 'utf8') + '</style>');
 
 // In-memory database with live listeners, shaped like the artifact db capability.
@@ -933,6 +933,25 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   w.dash.setParams({stype: 'all'});
   await sleep(150);
   check(stDrill.length + stRange.length === stAllN && stDrill.every((x) => w.WB.isDrillRun(x)) && !stRange.some((x) => w.WB.isDrillRun(x)) && doc.querySelector('select[data-param="stype"]'), 'the Sessions filter splits drill runs from range sessions');
+  // This week's plan (b12): the coach picks up to three drills with notes; This week and the Drill Runner use them.
+  w.WB.setGolfer('b'); w.WB.setView('drills');
+  await sleep(300);
+  const wpKey = w.WB.planKey('b').key, wpF = doc.querySelector('[data-draw="weekplan"] form');
+  const wpPre = !!wpF && wpF.querySelectorAll('select').length === 3 && !w.WB.weekPlan('b');
+  wpF.elements.drill0.value = 'Speed ladder'; wpF.elements.note0.value = 'Max intent, full routine';
+  wpF.elements.drill1.value = 'Start-line gate'; wpF.elements.note1.value = '';
+  wpF.elements.drill2.value = '';
+  wpF.dispatchEvent(new w.Event('submit', {cancelable: true, bubbles: true}));
+  await sleep(300);
+  const wpDoc = M.docs.get('golfers/b/plans/' + wpKey);
+  const chip0 = doc.querySelector('.ph-run-plans .wb-chipbtn');
+  const wpRun = chip0 ? /This week’s plan/.test(chip0.textContent) : !!doc.querySelector('.ph-run-block-name');
+  w.WB.setView('command');
+  await sleep(300);
+  const wpCard = doc.querySelector('[data-draw="plan"]');
+  check(wpPre && wpDoc && wpDoc.items.length === 2 && wpDoc.items[0].drill === 'Speed ladder' && wpDoc.items[0].note === 'Max intent, full routine' && wpRun && wpCard && /Your plan/.test(wpCard.textContent) && /Note: Max intent, full routine/.test(wpCard.textContent) && /Start-line gate/.test(wpCard.textContent), 'the coach’s weekly plan is saved with its notes and leads This week and the Drill Runner');
+  await w.WB.remove('golfers/b/plans/' + wpKey);
+  await sleep(150);
   await w.WB.remove('golfers/b/sessions/zswing');
   w.WB.setMore('data', false);
   await sleep(150);

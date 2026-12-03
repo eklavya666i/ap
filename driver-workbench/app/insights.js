@@ -209,12 +209,20 @@
   }
   /* The plan is worked out once per change of data: the flight model behind the gains is slow to call. */
   let planMemo = null;
-  function planOf(g) {
+  function planOf(g, suggestOnly) {
     const key = [g.id, ok('drills'), ok('goals'), ok('trust'), ok('labshots'), typeof WB.lessonsFor === 'function' ? WB.lessonsFor(g.id) : null, dash.params().corridor, dash.params().aoa];
-    if (planMemo && planMemo.key.length === key.length && planMemo.key.every((v, i) => v === key[i])) return planMemo.val;
-    const val = planOf0(g);
-    planMemo = {key, val};
-    return val;
+    let auto;
+    if (planMemo && planMemo.key.length === key.length && planMemo.key.every((v, i) => v === key[i])) auto = planMemo.val;
+    else { auto = planOf0(g); planMemo = {key, val: auto}; }
+    if (suggestOnly) return auto;
+    /* The coach's plan for this week (b12) wins over the suggestions, keeping their reasons and model gains where a
+       drill matches. */
+    const mine = typeof WB.weekPlan === 'function' ? WB.weekPlan(g.id) : null;
+    if (!mine || !mine.items.length) return auto;
+    return mine.items.slice(0, 3).map((x) => {
+      const a = auto.find((i) => i.name === x.drill) || {};
+      return {name: x.drill, why: a.why || '', expect: a.expect || '', gain: a.gain || '', note: x.note || '', from: 'you'};
+    });
   }
   function planOf0(g) {
     const dd = ok('drills'), rx = dd ? dd.rx || [] : [], goals = ok('goals'), tr = ok('trust');
@@ -251,8 +259,9 @@
     const ol = el('ol', 'ph-plan');
     items.forEach((it) => {
       const li = el('li', 'wb-card ph-plan-item'), hd = el('div', 'lab-effh');
-      hd.append(el('b', '', it.name), el('span', 'lab-st ' + (it.from === 'coach' ? '' : 'wb-okc'), it.from === 'coach' ? 'From the coach' : 'This week'));
+      hd.append(el('b', '', it.name), el('span', 'lab-st ' + (it.from === 'coach' ? '' : 'wb-okc'), it.from === 'coach' ? 'From the coach' : it.from === 'you' ? 'Your plan' : 'Suggested'));
       li.append(hd);
+      if (it.note) li.append(el('p', 'ph-plan-note', 'Note: ' + it.note));
       if (it.why) li.append(el('p', 'wb-sub', 'Why: ' + it.why));
       if (it.expect) li.append(el('p', '', 'Expected: ' + it.expect));
       if (it.gain) li.append(el('p', '', 'Model gain: ' + it.gain));

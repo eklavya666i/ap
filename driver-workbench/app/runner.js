@@ -80,11 +80,29 @@
     dash.redraw('runner');
   }
 
+  /* The week's plan set by the coach (b12) comes first: each drill as its usual blocks (10 balls when it has none). */
+  const WEEK = 'This week’s plan';
+  function plansFor(g) {
+    const wp = g && typeof WB.weekPlan === 'function' ? WB.weekPlan(g.id) : null;
+    if (!wp || !wp.items.length) return PLANS;
+    const blocks = [];
+    wp.items.forEach((x) => {
+      const p = PLANS.find(([, bs]) => bs.some((b) => b.drill === x.drill));
+      (p ? p[1] : [blk(x.drill, 'Full', 'Normal', '', 10)]).forEach((b) => blocks.push(Object.assign({}, b)));
+    });
+    return [[WEEK, blocks.slice(0, MAXB)]].concat(PLANS);
+  }
+  const noteFor = (g, drill) => { const wp = g && drill && typeof WB.weekPlan === 'function' ? WB.weekPlan(g.id) : null; const x = wp ? wp.items.find((i) => i.drill === drill) : null; return x && x.note ? x.note : ''; };
+
   function startForm(box, g) {
+    const pl = plansFor(g);
+    if (!draft.touched && pl[0][0] === WEEK && draft.plan !== WEEK) { draft.plan = WEEK; draft.blocks = pl[0][1].map((b) => Object.assign({}, b)); }
     const card = el('div', 'wb-card ph-run-start wb-write');
+    card.addEventListener('change', () => { draft.touched = true; });
+    card.addEventListener('input', () => { draft.touched = true; });
     card.append(el('h3', '', 'Start a run'));
     const chips = el('div', 'ph-run-plans');
-    PLANS.forEach(([name, blocks]) => { const c = btn(name, 'wb-chipbtn' + (draft.plan === name ? ' on' : ''), () => { draft.plan = name; draft.blocks = blocks.map((b) => Object.assign({}, b)); dash.redraw('runner'); }); c.setAttribute('aria-pressed', draft.plan === name ? 'true' : 'false'); chips.append(c); });
+    pl.forEach(([name, blocks]) => { const c = btn(name, 'wb-chipbtn' + (draft.plan === name ? ' on' : ''), () => { draft.plan = name; draft.touched = true; draft.blocks = blocks.map((b) => Object.assign({}, b)); dash.redraw('runner'); }); c.setAttribute('aria-pressed', draft.plan === name ? 'true' : 'false'); chips.append(c); });
     card.append(chips);
     const dl = el('label', 'ph-run-date', 'Date');
     const di = Object.assign(el('input'), {type: 'date', value: draft.date, name: 'run-date'});
@@ -130,6 +148,7 @@
     const card = el('div', 'wb-card ph-runner wb-write');
     const head = el('div', 'ph-run-head');
     head.append(el('div', 'ph-run-block-name', `Block ${b + 1} of ${d.blocks.length}: ${blockText(d.blocks[b])}`));
+    { const nt = noteFor(WB.golfer(), d.blocks[b] && d.blocks[b].drill); if (nt) head.append(el('div', 'ph-run-note', 'Coach’s note: ' + nt)); }
     head.append(el('div', 'ph-run-count', done ? `All ${N} shots logged` : `Shot ${k - before + 1} of ${d.blocks[b].n}` + (d.blocks.length > 1 ? ` · ${k + 1} of ${N} in the run` : '')));
     card.append(head);
     const rt = el('div', 'ph-rt');

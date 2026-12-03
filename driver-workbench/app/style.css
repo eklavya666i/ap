@@ -887,6 +887,14 @@ html[data-sun=on] .ph-more{color:#1b2433}
 html[data-look=day]:not([data-sun=on]) .ph-flagtx{fill:#b45309}
 .ph-wf-v{font-weight:700;fill:var(--color-fg)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* This week's plan (b12). */
+.ph-wplan-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;margin:0 0 12px}
+@media (max-width:640px){.ph-wplan-row{grid-template-columns:1fr}}
+.ph-wplan label{display:flex;flex-direction:column;gap:4px}
+.ph-wplan-n{font-size:13px;font-weight:600;color:var(--color-fg-muted)}
+.ph-wplan textarea{width:100%;box-sizing:border-box;font:inherit}
+.ph-plan-note{font-weight:600}
+.ph-run-note{font-size:15px;margin-top:4px;color:var(--color-fg)}
 /* Voice clips from the phone (b71). */
 .wb-round-clips{display:grid;gap:6px;margin:8px 0}
 .wb-round-clip{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
