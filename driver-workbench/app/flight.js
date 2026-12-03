@@ -5,6 +5,47 @@
   if (!window.WB || !window.dash || !window.LAB) return;
   const X = window.LAB, ST = ['pull', 'straight', 'push'], CV = ['draw', 'straight', 'fade'];
   const STN = {pull: 'Starts left', straight: 'On line', push: 'Starts right'}, CVN = {draw: 'Draw or hook', straight: 'No curve', fade: 'Fade or slice'};
+  /* Height families (b79). A shot flies too high when its peak is 20% over the club's typical peak in this range, or 5%
+     over with a descent 5° steeper; too low mirrors it (20% under, or 5% under and 5° flatter). Launch says why: a
+     too-high shot launched 5° or more above typical is a sky ball, otherwise a balloon (the spin lifted it); a too-low
+     shot launched 3° or more below typical is a low ball, otherwise a knuckle (too little spin to hold it up). The
+     flight model agrees: on a 140 mph drive, 1,300 rpm instead of 2,500 drops the peak from 23 to 16 yards and the
+     landing from 32° to 23°, while 4,000 rpm lifts it to 31 yards and 42°. */
+  const HF = ['stock', 'balloon', 'sky', 'low', 'knuckle'];
+  const HFN = {stock: 'Normal height', balloon: 'Balloon', sky: 'Sky ball', low: 'Low ball', knuckle: 'Knuckle'};
+  const HFC = {stock: 'var(--series-1)', balloon: 'var(--series-2)', sky: 'var(--ph-flag)', low: 'var(--series-3)', knuckle: '#8b5cf6'};
+  /* What each family usually means; the sky and balloon readings follow the family's own carry against normal. */
+  const HFW = {
+    stock: () => 'Peak height and landing within the normal window for this club.',
+    balloon: () => 'Climbs well above the normal height on a normal launch and lands steeply, so it rolls less: usually too much spin, and it gets worse into the wind.',
+    sky: (R, N) => (N && X.fin(R.carry) && X.fin(N.carry) && R.carry < N.carry - 10
+      ? 'Launched well above normal and flies high and short: a pop-up, usually a strike on the top edge of the face from a steep attack (with the driver, often teed too high).'
+      : 'Launched well above normal and climbs high but still carries: usually a strike high on the face or a strong upward attack. Fine in calm air, costly into the wind.'),
+    low: () => 'Launched well below normal and flies flat: loft taken off at impact (hands well forward, the ball back in the stance) or a strike low on the face.',
+    knuckle: () => 'A normal launch that doesn’t climb and lands flat: too little spin to hold its height, often a thin strike with an iron or a strike high on the face with the driver.',
+  };
+  const medOf = (a, k) => X.med(a.map((s) => s[k]).filter(X.fin));
+  function heightFamilies(sh) {
+    const hs = sh.filter((s) => X.fin(s.peak) && s.peak > 0 && X.fin(s.descent));
+    if (hs.length < 6) return {n: hs.length, rows: null};
+    const pk = medOf(hs, 'peak'), dc = medOf(hs, 'descent'), la = medOf(hs, 'launch');
+    const famOf = (s) => {
+      const r = s.peak / pk, dd = s.descent - dc, hasL = X.fin(s.launch) && X.fin(la);
+      if (r >= 1.2 || (r >= 1.05 && dd >= 5)) return hasL && s.launch >= la + 5 ? 'sky' : 'balloon';
+      if (r <= 0.8 || (r <= 0.95 && dd <= -5)) return hasL && s.launch > la - 3 ? 'knuckle' : 'low';
+      return 'stock';
+    };
+    const fams = {};
+    HF.forEach((k) => { fams[k] = []; });
+    hs.forEach((s) => fams[famOf(s)].push(s));
+    const rows = HF.map((k) => {
+      const a = fams[k];
+      return {k, n: a.length, share: a.length / hs.length * 100, peak: medOf(a, 'peak'), descent: medOf(a, 'descent'), launch: medOf(a, 'launch'), spin: medOf(a, 'spin'), carry: medOf(a, 'carry'), total: medOf(a, 'total'), sh: a};
+    });
+    const off = rows.filter((r) => r.k !== 'stock' && r.n).sort((a, b) => b.n - a.n);
+    const sel = X.state.hf && fams[X.state.hf] && fams[X.state.hf].length ? X.state.hf : off.length ? off[0].k : 'stock';
+    return {n: hs.length, pk, dc, la, rows, off, sel, out: hs.length - fams.stock.length};
+  }
 
   dash.calc('flight', {
     inputs: ['labshots'],
@@ -25,9 +66,49 @@
       const wk = weeks.map((w) => { const a = sh.filter((s) => s.week === w), o = a.filter((s) => s.offline !== null); return {w, n: a.length, share: a.filter((s) => s.pat === sel).length / a.length * 100, corr: o.length ? o.filter((s) => Math.abs(s.offline) <= cw).length / o.length * 100 : null}; });
       const M = (a, k) => X.med(a.map((s) => s[k]).filter(X.fin));
       const cmp = ['hla', 'axis', 'launch', 'spin', 'smash', 'peak', 'carry', 'faceE', 'pathE'].map((k) => ({k, good: M(inC, k), pat: M(selSh, k)}));
-      return {clubs, key, club, sh, cnt, miss, sel, inC, selSh, wk, cmp, cw, top: miss[0] || null};
+      return {clubs, key, club, sh, cnt, miss, sel, inC, selSh, wk, cmp, cw, top: miss[0] || null, hf: heightFamilies(sh)};
     },
   });
+
+  /* How high it flies (b79): the five height families, each family's median flight from the side against normal height,
+     and what the selected family usually means, with its launch, spin, peak and carry against normal. */
+  function drawHeights(box, F, g, cn) {
+    const H = F.hf, grid = X.el('div', 'lab-grid2');
+    box.append(grid);
+    const hc = X.card(grid, `How high the ${cn} flies`, H.rows ? `Each shot’s peak height and landing angle against the typical ${cn} in this range (peak ${X.f1(H.pk)} yd, landing ${X.f0(H.dc)}°). Launch says which way a shot went wrong.` : '', 'lab-c7 ph-hfam');
+    if (!H.rows) {
+      hc.append(X.el('p', 'wb-note', H.n ? `Needs 6 or more full swings with peak height and descent; ${H.n} in this range.` : 'Needs peak height and descent: GSPro’s Peak Height and Descent Angle columns. Sessions saved from exports without them can’t be sorted by height.'));
+      return;
+    }
+    const pct = (r) => Math.round(r.share);
+    X.chips(hc, H.rows.map((r) => [r.k, `${HFN[r.k]} ${pct(r)}% (${X.f0(r.n)})`]), H.sel, (k) => { X.state.hf = k; dash.schedule(); }, 'Height family');
+    const fl = H.rows.filter((r) => r.n && X.fin(r.carry)).map((r) => ({r, t: X.traj({carry: r.carry, total: r.total, launch: r.launch, peak: r.peak, descent: r.descent, hla: 0, offline: 0})})).filter((x) => x.t);
+    if (fl.length) {
+      const sel = H.sel;
+      X.fig(hc, 230, `Median flight of each height family of the ${cn}, from the side`, (W, Hh) => {
+        const m2 = {l: 44, r: 14, t: 24, b: 30}, xm = Math.max(...fl.map((f) => f.t.carry)) * 1.06, ym = Math.max(...fl.map((f) => f.t.peak)) * 1.2, A = X.axes(W, Hh, m2, [0, xm], [0, ym], {xl: 'Distance, yd', yl: 'Height, yd'});
+        const order = fl.slice().sort((a, b) => (a.r.k === sel) - (b.r.k === sel) || (a.r.k === 'stock') - (b.r.k === 'stock'));
+        return A.g + order.map((f) => {
+          const on = f.r.k === sel || f.r.k === 'stock';
+          return `<path d="${X.lp(f.t.pts.map((q) => [A.sx(q[0]), A.sy(q[1])]))}" fill="none" stroke="${HFC[f.r.k]}" stroke-width="${on ? 2.6 : 1.4}" stroke-opacity="${on ? 1 : 0.35}"${f.r.k === 'stock' ? '' : ' stroke-dasharray="' + (on ? '0' : '4 3') + '"'}><title>${X.esc(`${HFN[f.r.k]}: ${f.r.n} shots, peak ${X.f1(f.r.peak)} yd, landing ${X.f0(f.r.descent)}°, carry ${X.f0(f.r.carry)} yd`)}</title></path>`;
+        }).join('');
+      });
+      X.legend(hc, fl.map((f) => [HFC[f.r.k], HFN[f.r.k], 'ln']));
+      if (typeof chartTable === 'function') chartTable(hc.querySelector('svg'), `${F.club.name} height families`, ['Family', 'Shots', 'Share %', 'Peak (yd)', 'Landing (°)', 'Launch (°)', 'Spin (rpm)', 'Carry (yd)'], H.rows.map((r) => [HFN[r.k], r.n, pct(r), X.fin(r.peak) ? X.f1(r.peak) : '', X.fin(r.descent) ? X.f1(r.descent) : '', X.fin(r.launch) ? X.f1(r.launch) : '', X.fin(r.spin) ? Math.round(r.spin) : '', X.fin(r.carry) ? Math.round(r.carry) : '']));
+    }
+
+    const R = H.rows.find((r) => r.k === H.sel), N = H.rows.find((r) => r.k === 'stock');
+    const wc = X.card(grid, H.sel === 'stock' ? `${HFN.stock}: ${pct(R)}% of shots` : `${HFN[H.sel]}: ${X.f0(R.n)} ${R.n === 1 ? 'shot' : 'shots'}, ${pct(R)}%`, H.out ? `${X.f0(H.out)} of ${X.f0(H.n)} ${cn} shots flew outside the normal height window.` : `Every ${cn} shot flew within the normal height window.`, 'lab-c5');
+    wc.append(X.el('p', '', HFW[H.sel](R, N)));
+    if (H.sel !== 'stock' && N && N.n >= 3 && R.n) {
+      const U = [['launch', 'Launch', '°', 1], ['spin', 'Spin', ' rpm', 0], ['peak', 'Peak height', ' yd', 1], ['descent', 'Landing angle', '°', 0], ['carry', 'Carry', ' yd', 0], ['total', 'Total', ' yd', 0]];
+      const fm = (v, u) => (u[3] === 0 ? X.f0(v) : v.toFixed(u[3])) + u[2];
+      X.table(wc, ['Measure', HFN.stock, HFN[H.sel], 'Difference'], U.filter((u) => X.fin(N[u[0]]) && X.fin(R[u[0]])).map((u) => [u[1], fm(N[u[0]], u), fm(R[u[0]], u), (R[u[0]] - N[u[0]] > 0 ? '+' : R[u[0]] - N[u[0]] < 0 ? '−' : '±') + fm(Math.abs(R[u[0]] - N[u[0]]), u)]), [1, 2, 3]);
+      const t = dash.data('trust'), sp = t.status === 'ok' && t.data ? t.data.spin : null;
+      if ((H.sel === 'balloon' || H.sel === 'knuckle') && sp && sp !== 'ok') wc.append(X.el('p', 'wb-note', 'Spin readings wait on the spin check, so read the spin difference with care; peak height and landing angle come straight from the ball’s flight.'));
+    } else if (H.sel !== 'stock') wc.append(X.el('p', 'wb-note', 'Needs 3 or more shots at normal height to compare against.'));
+    else if (H.off.length) wc.append(X.el('p', 'wb-note', `Most common outside the window: ${H.off.map((r) => `${HFN[r.k].toLowerCase()} ${pct(r)}%`).join(', ')}. Tap a family to see what it usually means.`));
+  }
 
   dash.draw('flight', (box) => {
     X.reset(box);
@@ -41,7 +122,7 @@
     const cn = F.club.name.toLowerCase(), n = F.sh.length;
     X.head(box, F.top ? `${X.PNAME[F.top[0]]} is the most common ${cn} miss: ${Math.round(F.top[1] / n * 100)}% of shots` : `Every ${cn} shot starts and curves on line`,
       `${g.name}, ${n} full ${cn} swings in this date range. A shot is a miss when it starts more than 2° off line or curves more than 3°; directions are for a right-handed golfer.`);
-    X.chips(box, F.clubs.map((c) => [c.key, `${c.name} (${X.f0(c.n)})`]), F.key, (k) => { X.state.club = k; X.state.pat = null; dash.schedule(); }, 'Club');
+    X.chips(box, F.clubs.map((c) => [c.key, `${c.name} (${X.f0(c.n)})`]), F.key, (k) => { X.state.club = k; X.state.pat = null; X.state.hf = null; dash.schedule(); }, 'Club');
 
     const grid = X.el('div', 'lab-grid2');
     box.append(grid);
@@ -70,6 +151,8 @@
     const list = rest.map((s) => ({s, col: '#338ced', op: 0.3, wd: 1.5})).concat(sel.map((s) => ({s, col: '#e76624', op: 0.95, wd: 2.5}))).map((x) => ({t: X.traj(x.s), col: x.col, op: x.op, wd: x.wd, title: X.tipOf(x.s), act: x.s.sid + '|' + x.s.k})).filter((x) => x.t);
     X.fig(sc, 340, `${F.club.name}: ${X.PNAME[F.sel]} shots against the rest`, (W, H) => X.scene(W, H, list, {anim: true, goal: F.key === 'dr' ? 260 : null, half: F.cw}), 'lab-scene');
     X.legend(sc, [['#e76624', X.PNAME[F.sel], 'ln'], ['#338ced', 'Other shots', 'ln']].concat(F.key === 'dr' ? [['var(--ph-flag)', '260 yards', 'ln']] : []));
+
+    drawHeights(box, F, g, cn);
 
     if (!X.moreIn(box, 'flight', ['Side view', 'Top view', 'Why it happens', 'Is it fading out?'])) return;
     const grid2 = X.el('div', 'lab-grid2');

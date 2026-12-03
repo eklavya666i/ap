@@ -377,5 +377,5 @@
     box.append(bar);
     return open;
   }
-  window.LAB = {ZONE, zoneName, fin, esc, mean, med, sd, qt, el, sg, f0, f1, f2, thin, thinNote, THIN, lo, hi, dplane, patternOf, PNAME, traj, fig, reset, axes, lp, dot, ellipse, scene, face, head, card, legend, chips, table, wireShots, tipOf, moreIn, state: {club: 'dr', pat: null, cell: null, scl: 'dr'}};
+  window.LAB = {ZONE, zoneName, fin, esc, mean, med, sd, qt, el, sg, f0, f1, f2, thin, thinNote, THIN, lo, hi, dplane, patternOf, PNAME, traj, fig, reset, axes, lp, dot, ellipse, scene, face, head, card, legend, chips, table, wireShots, tipOf, moreIn, state: {club: 'dr', pat: null, cell: null, scl: 'dr', hf: null}};
 })();

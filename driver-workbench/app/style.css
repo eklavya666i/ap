@@ -1009,3 +1009,5 @@ html[data-look=day] .ph-note-warn{color:#92400e}
 @media (max-width:640px){.ph-more-btn{flex-direction:column;align-items:flex-start;gap:4px}.ph-more-l{white-space:normal}}
 /* Every view (b52): a section further down keeps its last drawing, dimmed, until it comes near the screen and is drawn again. */
 [data-draw].ph-stale{opacity:.4}
+/* Height families (b79): the family chips wrap inside the card instead of scrolling. */
+.ph-hfam .lab-chips{flex-wrap:wrap;overflow-x:visible}

@@ -1088,6 +1088,34 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   await w.WB.remove('golfers/b/sessions/zbig');
   await sleep(300);
 
+  // Ball flight height families (b79): peak height and landing against the club's typical shot; launch says why.
+  w.WB.setView('flight');
+  await sleep(250);
+  const hfNone = doc.querySelector('[data-draw="flight"] .ph-hfam');
+  check(hfNone && /Needs peak height and descent|Needs 6 or more full swings with peak height and descent/.test(hfNone.textContent), 'says height families need peak height and descent');
+  const hcols = ['club', 'club_speed', 'ball_speed', 'launch', 'hla', 'spin', 'axis', 'carry', 'total', 'offline', 'peak', 'descent'], hcn = {alt: 0, temp: 75, turf: 'normal'};
+  const hmk = (la, sp, i) => { const b = 130 + (i % 5) * 0.5, r = w.BF.shot(b, la, sp, hcn); return ['DR', +(b / 1.44).toFixed(1), b, la, ((i % 5) - 2) * 0.5, sp, ((i % 7) - 3) * 0.6, Math.round(r.carry), Math.round(r.total), ((i % 9) - 4) * 1.5, +r.apex.toFixed(1), +r.land.toFixed(1)]; };
+  const hrows = [].concat(
+    Array.from({length: 30}, (_, i) => hmk(12 + ((i % 5) - 2) * 0.2, 2500 + ((i % 7) - 3) * 40, i)),
+    Array.from({length: 6}, (_, i) => hmk(12.5, 4100 + i * 30, i)),
+    Array.from({length: 4}, (_, i) => hmk(19 + i * 0.3, 3400, i)),
+    Array.from({length: 4}, (_, i) => hmk(7 + i * 0.2, 2400, i)),
+    Array.from({length: 4}, (_, i) => hmk(12, 1250 + i * 20, i)));
+  await w.WB.save('golfers/b/sessions/zhf', {schema: 2, week: 5, date: '2026-11-28', file: 'gspro-export11-28-26-18-00-00.csv', driver: 'DR', cols: hcols, peak_unit: 'yd', shots_json: JSON.stringify(hrows)});
+  await sleep(400);
+  const HFd = w.dash.data('flight').data.hf, hfc = (k) => (HFd.rows.find((r) => r.k === k) || {}).n;
+  check(HFd.n === 48 && hfc('stock') === 30 && hfc('balloon') === 6 && hfc('sky') === 4 && hfc('low') === 4 && hfc('knuckle') === 4 && HFd.sel === 'balloon', 'sorts drives into normal height, balloon, sky, low and knuckle');
+  const hfCard = doc.querySelector('[data-draw="flight"] .ph-hfam'), hfWhy = hfCard && hfCard.nextElementSibling;
+  check(hfCard && hfCard.querySelectorAll('.lab-chip').length === 5 && /Balloon 13% \(6\)/.test(hfCard.textContent) && hfCard.querySelector('svg path') && hfWhy && /^Balloon: 6 shots, 13%/.test(hfWhy.textContent) && /too much spin/.test(hfWhy.textContent) && hfWhy.querySelector('table'), 'shows the height families with the most common one explained');
+  [...hfCard.querySelectorAll('.lab-chip')].find((b) => /^Knuckle/.test(b.textContent)).click();
+  await sleep(250);
+  const hfWhy2 = doc.querySelector('[data-draw="flight"] .ph-hfam').nextElementSibling;
+  check(/^Knuckle: 4 shots/.test(hfWhy2.textContent) && /too little spin/.test(hfWhy2.textContent) && /Spin[^]*−1,2\d\d rpm/.test(hfWhy2.textContent), 'a tap on a family explains it against normal height');
+  w.LAB.state.hf = null;
+  await w.WB.remove('golfers/b/sessions/zhf');
+  await sleep(300);
+
+  // Skipped rows are listed with their reason; the last import can be undone in one step.
   w.WB.setMode('ingest');
   await sleep(150);
   P.start('auto', null, [file('fast_2026-11-10.csv', FILES['fast_2026-11-10.csv'] + '\nAverage,,,,\nnot a shot,,,\n')]);
