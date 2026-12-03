@@ -75,6 +75,7 @@
     }, 'lab-face');
     fc.append(X.el('p', 'wb-note', S.zones.length ? `Large number: hits in the zone; small: their median smash. ${S.zones.length} hits logged.` : 'Needs data: face-spray zones. Log them by tap with the Drill Runner at the range, or in the shot inspector under Shots. Until then contact can’t be split from swing.'));
 
+    if (!X.moreIn(box, 'swing', (S.zones.length ? ['Strike against curve'] : []).concat(['Delivery consistency', 'Launch and spin', 'Start line against curve']))) return;
     /* Strike against curve (backlog b30): logged zones grouped heel to toe and high to low, with each group's medians.
        On woods the gear effect curves toe strikes left and heel strikes right. */
     if (S.zones.length) {

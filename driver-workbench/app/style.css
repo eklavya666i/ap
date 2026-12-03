@@ -930,5 +930,6 @@ html[data-look=day] .ph-hv{color:#0b1220}
 .ph-more-t{display:inline-flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
 .ph-more-t::before{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
 .ph-more-btn[aria-expanded=true] .ph-more-t::before{transform:translateY(2px) rotate(-135deg)}
+.ph-more-in{margin:18px 0 6px}
 .ph-more-l{min-width:0;color:var(--color-fg-muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:640px){.ph-more-btn{flex-direction:column;align-items:flex-start;gap:4px}.ph-more-l{white-space:normal}}

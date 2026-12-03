@@ -336,5 +336,18 @@
   }
   const tipOf = (s) => `${s.name}, ${s.date || 'week ' + WB.wk(s.week)}, shot ${s.n}: carry ${f0(s.carry)} yd, total ${f0(s.total)} yd, offline ${fin(s.offline) ? sg(s.offline, 0) : '—'} yd; ball ${f1(s.ball_speed)} mph, launch ${f1(s.launch)}°, spin ${f0(s.spin)} rpm; start ${fin(s.hla) ? sg(s.hla) : '—'}°, curve ${fin(s.axis) ? sg(s.axis) : '—'}°`;
 
-  window.LAB = {ZONE, zoneName, fin, esc, mean, med, sd, qt, el, sg, f0, f1, f2, dplane, patternOf, PNAME, traj, fig, reset, axes, lp, dot, ellipse, scene, face, head, card, legend, chips, table, wireShots, tipOf, state: {club: 'dr', pat: null, cell: null, scl: 'dr'}};
+  /* More detail inside a one-section screen (b85): a bar under the main cards. Returns whether to draw the rest;
+     Every view draws everything with no bar. The fold is the same per-view setting as the page-level bars. */
+  function moreIn(box, view, names) {
+    if (!window.WB || !WB.more || WB.view() === 'all') return true;
+    const open = WB.more(view), bar = el('div', 'ph-more ph-more-in'), b = el('button', 'ph-more-btn');
+    b.type = 'button';
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.append(el('span', 'ph-more-t', open ? 'Less detail' : 'More detail'), el('span', 'ph-more-l', (open ? 'Hide ' : '') + names.join(' · ')));
+    b.addEventListener('click', () => WB.setMore(view, !open));
+    bar.append(b);
+    box.append(bar);
+    return open;
+  }
+  window.LAB = {ZONE, zoneName, fin, esc, mean, med, sd, qt, el, sg, f0, f1, f2, dplane, patternOf, PNAME, traj, fig, reset, axes, lp, dot, ellipse, scene, face, head, card, legend, chips, table, wireShots, tipOf, moreIn, state: {club: 'dr', pat: null, cell: null, scl: 'dr'}};
 })();

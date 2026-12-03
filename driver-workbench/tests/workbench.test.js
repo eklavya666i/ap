@@ -505,8 +505,13 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   check(!M.docs.get(fastKey).tags.some((t) => t.from === 5 && t.to === 5 && /toe/i.test(t.target || '')) && M.docs.get(fastKey).tags.some((t) => t.src === 'runner') && !zbtn('High toe').classList.contains('on'), 'tapping the logged zone again clears it and keeps the other tags');
   const zoned = (w.dash.data('labshots').data || []).filter((x) => x.zone);
   w.LAB.state.scl = zoned.length ? zoned[0].key : 'dr';
-  w.WB.setView('swing');
+  w.WB.setMore('swing', false); w.WB.setView('swing');
   await sleep(300);
+  const swIn = doc.querySelector('[data-draw="swing"] .ph-more-in .ph-more-btn');
+  const swShut = !!swIn && /More detail/.test(swIn.textContent) && /Delivery consistency/.test(swIn.textContent) && ![...doc.querySelectorAll('[data-draw="swing"] h3')].some((h) => h.textContent === 'Delivery consistency');
+  swIn.click();
+  await sleep(300);
+  check(swShut && w.WB.more('swing') && [...doc.querySelectorAll('[data-draw="swing"] h3')].some((h) => h.textContent === 'Delivery consistency') && /Less detail/.test(doc.querySelector('[data-draw="swing"] .ph-more-in').textContent), 'Swing and strike folds its lower cards under More detail until opened');
   const swBox = doc.querySelector('[data-draw="swing"]'), scH = swBox && [...swBox.querySelectorAll('h3')].find((h) => h.textContent === 'Strike against curve');
   const scRows = scH ? [...scH.parentNode.querySelectorAll('tbody tr')].map((r) => r.cells[0].textContent) : [];
   check(zoned.length === 3 && scH && scRows.includes('Center') && scRows.includes('Toe') && scRows.includes('Low on the face'), 'Swing and strike groups the logged zones heel to toe and high to low');

@@ -71,6 +71,7 @@
     X.fig(sc, 340, `${F.club.name}: ${X.PNAME[F.sel]} shots against the rest`, (W, H) => X.scene(W, H, list, {anim: true, goal: F.key === 'dr' ? 260 : null, half: F.cw}), 'lab-scene');
     X.legend(sc, [['#e76624', X.PNAME[F.sel], 'ln'], ['#338ced', 'Other shots', 'ln']].concat(F.key === 'dr' ? [['#ffd23f', '260 yards', 'ln']] : []));
 
+    if (!X.moreIn(box, 'flight', ['Side view', 'Top view', 'Why it happens', 'Is it fading out?'])) return;
     const grid2 = X.el('div', 'lab-grid2');
     box.append(grid2);
     const side = X.card(grid2, 'Side view: height by pattern', 'Median flight of in-corridor shots against the selected pattern, through GSPro’s peak height and descent.', 'lab-c6');
