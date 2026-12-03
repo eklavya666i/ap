@@ -58,6 +58,8 @@ html[data-look=day]:not([data-sun=on]) .ph-rtrack{background:#f1f3f7}
 html[data-look=day]:not([data-sun=on]) .ph-rflag{border-left-color:#f59e0b;color:#b45309}
 html[data-look=day]:not([data-sun=on]) .ph-rflag .ic{color:#f59e0b}
 html[data-look=day]:not([data-sun=on]) .lab-goal{fill:#b45309}
+html[data-look=day]:not([data-sun=on]) .ph-fd.up{color:#15803d}
+html[data-look=day]:not([data-sun=on]) .ph-fd.dn{color:#b91c1c}
 html[data-look=day]:not([data-sun=on]) .ph-rseg.dash{background:rgba(51,85,255,.05);border-color:rgba(51,85,255,.5);color:#1b2433}
 html[data-look=day] .wb-sc.sc-o{background:#fff4dc;color:#9a6400}
 html[data-look=day] .wb-sc.sc-d{background:#ffe3e3;color:#b42323}
@@ -881,6 +883,10 @@ html[data-sun=on] .ph-more{color:#1b2433}
 .ph-goalt th.wb-l{white-space:normal}
 .ph-flagline{stroke:var(--ph-flag);stroke-width:1.5;stroke-dasharray:6 4}
 .ph-flagtx{fill:var(--ph-flag);font-size:12px;font-weight:700}
+html[data-look=day]:not([data-sun=on]) .ph-flagtx{fill:#b45309}
+.ph-wf-v{font-weight:700;fill:var(--color-fg)}
+.ph-figs.ph-drvfigs{margin-top:4px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:640px){.ph-figs.ph-drvfigs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ph-proj{stroke:var(--color-fg-muted);stroke-width:2;stroke-dasharray:5 5;fill:none}
 .ph-med{stroke:var(--series-1);stroke-width:2.2;fill:none}
 .ph-tline{stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 4}
