@@ -12,7 +12,7 @@ function d3File() {
   throw new Error('d3 not found: run npm install in tests/ first');
 }
 html = html.replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/d3\/[^"]+"><\/script>/, () => '<script>' + fs.readFileSync(d3File(), 'utf8') + '</script>');
-for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'progress.js', 'bagx.js', 'driver260.js', 'calibx.js', 'swingtag.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'insights.js', 'audit.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
+for (const f of ['model.js', 'runtime.js', 'app.js', 'import.js', 'watch.js', 'rounds.js', 'shots.js', 'command.js', 'goals.js', 'trust.js', 'calib.js', 'clubs.js', 'compare.js', 'lab.js', 'flight.js', 'swing.js', 'partials.js', 'progress.js', 'bagx.js', 'driver260.js', 'calibx.js', 'swingtag.js', 'datasrc.js', 'drills.js', 'patterns.js', 'heads.js', 'hero.js', 'runner.js', 'coach.js', 'coaching.js', 'insights.js', 'audit.js', 'ask.js', 'shell.js']) html = html.replace(`<script src="${f}"></script>`, () => '<script>' + fs.readFileSync(path.join(APP, f), 'utf8') + '</script>');
 html = html.replace('<link rel="stylesheet" href="style.css">', () => '<style>' + fs.readFileSync(path.join(APP, 'style.css'), 'utf8') + '</style>');
 
 // In-memory database with live listeners, shaped like the artifact db capability.
@@ -906,6 +906,10 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   await sleep(400);
   const stTags = (M.docs.get('golfers/b/sessions/zswing') || {}).tags || [];
   check(!!stChip && stSays.join('|') === 'Full · Sure|½ · Sure|¼ · Sure' && stBars === 13 && stTags.length === 3 && stTags.every((t) => t.src === 'speed') && stTags.map((t) => t.swing + ':' + t.from + '-' + t.to).join(',') === 'Full:0-5,½:6-9,¼:10-12', 'swing-length tagging confirms the sure blocks club speed says, as tags on the session');
+  // Sources and pipeline (b77): where the data comes from and what happened to it.
+  const dsBox = doc.querySelector('[data-draw="datasrc"]');
+  const dsSt = dsBox ? [...dsBox.querySelectorAll('tbody tr')].map((r) => r.children[1].textContent) : [];
+  check(dsBox && dsBox.querySelectorAll('.ph-fig').length === 5 && dsSt.length === 8 && dsSt[0] === 'In use' && dsSt.filter((x) => x === 'Waiting').length === 3, 'Your data shows the pipeline figures and each data source as in use, ready or waiting');
   await w.WB.remove('golfers/b/sessions/zswing');
   w.WB.setMore('data', false);
   await sleep(150);

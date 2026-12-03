@@ -886,6 +886,14 @@ html[data-sun=on] .ph-more{color:#1b2433}
 html[data-look=day]:not([data-sun=on]) .ph-flagtx{fill:#b45309}
 .ph-wf-v{font-weight:700;fill:var(--color-fg)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Sources and pipeline (b77). */
+.ph-src{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.ph-src-inuse{background:rgba(22,163,74,.12);color:#15803d}
+.ph-src-ready{background:rgba(51,85,255,.10);color:#2a47e0}
+.ph-src-waiting{background:rgba(245,158,11,.14);color:#92400e}
+.ph-figs.ph-pipe{grid-template-columns:repeat(5,minmax(0,1fr))}
+[data-draw="datasrc"] td{text-align:left}
+@media (max-width:640px){.ph-figs.ph-pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Swing-length tagging (b60). */
 .st-wrap{overflow-x:auto;margin:10px 0 4px;padding-bottom:4px}
 .st-strip rect.st-q{fill:#c7d2fe}.st-strip rect.st-h{fill:#818cf8}.st-strip rect.st-t{fill:#4f46e5}.st-strip rect.st-f{fill:#1e1b4b}
