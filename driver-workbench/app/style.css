@@ -885,6 +885,17 @@ html[data-sun=on] .ph-more{color:#1b2433}
 .ph-flagtx{fill:var(--ph-flag);font-size:12px;font-weight:700}
 html[data-look=day]:not([data-sun=on]) .ph-flagtx{fill:#b45309}
 .ph-wf-v{font-weight:700;fill:var(--color-fg)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Swing-length tagging (b60). */
+.st-wrap{overflow-x:auto;margin:10px 0 4px;padding-bottom:4px}
+.st-strip rect.st-q{fill:#c7d2fe}.st-strip rect.st-h{fill:#818cf8}.st-strip rect.st-t{fill:#4f46e5}.st-strip rect.st-f{fill:#1e1b4b}
+.st-strip rect.st-o{fill:color-mix(in srgb,var(--color-fg) 15%,transparent)}
+.st-strip rect.st-sug{opacity:.5}
+.st-blocks input{width:64px}
+.st-blocks th,.st-blocks td{text-align:left}
+.st-range{white-space:nowrap}
+.st-range span{margin:0 6px;color:var(--color-fg-muted)}
+td.st-high{color:#15803d;font-weight:600}td.st-medium{color:#92400e}td.st-low{color:var(--color-fg-muted)}
 .ph-sec-find{font-size:19px;font-weight:700;line-height:1.3;margin:2px 0 6px}
 .ph-health{margin:4px 0 14px;padding-left:20px;line-height:1.55}
 .ph-health li{margin:2px 0}

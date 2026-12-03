@@ -47,6 +47,17 @@
     X.head(box, w ? `The ${w.len === 'Full' ? 'full' : w.len} ${w.name.toLowerCase()} is the least reliable: ±${X.f1(w.sd)} yards of carry` : 'Not enough partial swings yet to compare',
       `${g.name}: ${P.n} wedge and short-iron shots; ${P.tagged} tagged with a swing length, ${P.n - P.tagged} suggested from club speed. ${P.holes.length ? P.holes.length + (P.holes.length === 1 ? ' hole' : ' holes') + ' over 10 yards in the yardage book. ' : ''}The target is 3 yards of spread in every cell.`);
 
+    if (P.n > P.tagged) {
+      const tb = X.el('button', 'wb-btn', 'Tag swing lengths'); tb.type = 'button';
+      tb.title = 'Confirm the swing lengths club speed suggests, in Your data';
+      tb.addEventListener('click', () => {
+        WB.setView('data');
+        const t = document.getElementById('swingtag');
+        if (t && WB.reveal) WB.reveal(t);
+        setTimeout(() => { const s = document.getElementById('swingtag'); if (s && s.scrollIntoView) s.scrollIntoView({block: 'start'}); }, 80);
+      });
+      box.append(tb);
+    }
     const cov = X.card(box, 'Distance coverage map', 'Each bar spans the mean ± one spread of carry; the white tick is the mean. Dashed bars are suggested from club speed, not tagged.');
     const max = Math.max(60, ...P.ok.map((c) => c.mean + c.sd)) * 1.05, rows = X.el('div', 'lab-cov');
     P.clubs.forEach((c) => {
