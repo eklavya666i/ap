@@ -442,7 +442,7 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   await sleep(100);
   const hero = doc.querySelector('[data-draw="hero"]'), rul = doc.querySelector('[data-draw="ruler"]');
   const nTr = hero.querySelectorAll('.lab-tracer').length;
-  check(nTr > 0 && nTr <= 40 && /Median standard total/.test(hero.textContent) && hero.querySelectorAll('.ph-fig').length === 5 && hero.querySelectorAll('.ph-spark').length === 5 && rul.querySelector('.ph-rseg.now') && rul.querySelector('.ph-rflag') && rul.querySelectorAll('.ph-rlegend li').length === 3, 'the Command center leads with the range scene, figures row and Path-to-260 ruler');
+  check(nTr > 0 && nTr <= 40 && /Typical drive/.test(hero.textContent) && hero.querySelectorAll('.ph-fig').length === 5 && hero.querySelectorAll('.ph-spark').length === 5 && rul.querySelector('.ph-rseg.now') && rul.querySelector('.ph-rflag') && rul.querySelectorAll('.ph-rlegend li').length === 3, 'the Command center leads with the range scene, figures row and Path-to-260 ruler');
   // Sunlight mode: the Round journal's switch turns the light screen on for this device; other views stay dark.
   w.WB.setView('rounds');
   await sleep(80);

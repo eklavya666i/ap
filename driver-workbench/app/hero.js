@@ -83,7 +83,7 @@
     if (goals && goals.median !== null) {
       const fv = el('div', 'ph-hv', String(Math.round(goals.median)));
       fv.append(el('small', '', 'yds'));
-      hf.append(el('div', 'ph-hl', 'Median standard total, last two weeks'), fv);
+      hf.append(el('div', 'ph-hl', 'Typical drive, last two weeks'), fv);
       const dv = isNum(goals.prevMedian) ? goals.median - goals.prevMedian : null;
       hf.append(el('div', 'ph-hs', `${goals.n} drive${goals.n === 1 ? '' : 's'}${goals.provisional ? ', provisional' : ''}` + (isNum(dv) ? ` · ${dv >= 0.5 ? '+' : dv <= -0.5 ? '−' : '±'}${Math.abs(Math.round(dv))} on the two weeks before` : '')));
     }
@@ -106,9 +106,9 @@
       figure('Long and straight', W.map((w) => (isNum(w.long) ? w.long * 100 : null)), (v) => String(Math.round(v)), '%', 0, 'up'),
       figure('Ball speed', W.map((w) => w.ball), (v) => v.toFixed(1), 'mph', 1, 'up'),
       figure('Club speed', W.map((w) => w.club), (v) => v.toFixed(1), 'mph', 1, 'up'),
-      figure('Smash', W.map((w) => w.smash), (v) => v.toFixed(2), '', 2, 'up'));
+      figure('Strike (smash)', W.map((w) => w.smash), (v) => v.toFixed(2), '', 2, 'up'));
     box.append(row);
-    box.append(el('p', 'wb-sub ph-figs-note', `This week against last week, from stock drives (full swings outside drill blocks). Long and straight: ${LONG} yards or more restated at sea level, inside the corridor. Lines: up to 8 weeks.`));
+    box.append(el('p', 'wb-sub ph-figs-note', `This week against last week, from normal full drives (not drill shots). Long and straight: ${LONG} yards or more at sea level, inside the corridor. Lines: up to 8 weeks.`));
   });
 
   /* The Path-to-260 ruler: now, then each lever's model yards, and the flag at 260. */
@@ -141,10 +141,10 @@
     box.append(track, scale);
     const ul = el('ul', 'ph-rlegend');
     const item = (cls, title, yards, text) => { const li = el('li'); li.append(el('i', 'ph-k ' + cls), el('b', '', `${title}: +${Math.round(yards)} yds`), ' ' + text); ul.append(li); };
-    item('strike', 'Strike', L.strike, 'Smash to 1.48 at the same club speed, same launch and spin.');
-    item('launch' + (spinPending ? ' dash' : ''), 'Launch and spin', L.launch, 'The flight model’s best window at that ball speed.' + (spinPending ? ' Dashed: estimated until the spin check passes.' : ''));
-    item('speed', 'Speed', L.speed, `The rest of the gap: about ${g.speedFor.toFixed(1)} mph of club speed at a ${g.smT.toFixed(2)} smash reaches ${GOAL}.`);
+    item('strike', 'Strike', L.strike, 'Hitting the middle of the face (a 1.48 smash) at today’s speed.');
+    item('launch' + (spinPending ? ' dash' : ''), 'Launch and spin', L.launch, 'The best launch angle and spin for today’s ball speed.' + (spinPending ? ' Dashed: a rough guess until the spin check passes.' : ''));
+    item('speed', 'Speed', L.speed, `The rest has to come from speed: about ${Math.round(g.speedFor)} mph of club speed with a solid strike reaches ${GOAL}.`);
     box.append(ul);
-    box.append(el('p', 'wb-sub', `Now is the median standard total of the last two weeks (${g.n} drives). Yards come from the flight model fitted to GSPro, at sea level and firmness 3.`));
+    box.append(el('p', 'wb-sub', `Now is a typical drive over the last two weeks (the middle of ${g.n}), counted at sea level on medium-firm fairways, with a flight model fitted to GSPro.`));
   });
 })();

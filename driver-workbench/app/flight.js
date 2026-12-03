@@ -37,10 +37,10 @@
     const d = dash.data('flight');
     if (d.status !== 'ok') { box.append(X.el('p', 'wb-note', d.status === 'loading' ? 'Loading shots…' : 'Ball flight couldn’t be worked out.')); return; }
     const F = d.data;
-    if (!F.clubs.length) { X.head(box, 'No club has 6 full swings with start line and curve in this date range', 'Import GSPro range sessions with HLA and spin axis, or widen the date range.'); return; }
+    if (!F.clubs.length) { X.head(box, 'Not enough shots to show the ball flight yet', 'Each club needs 6 full swings with a start direction and curve. Import range sessions from GSPro, or pick a longer date range.'); return; }
     const cn = F.club.name.toLowerCase(), n = F.sh.length;
     X.head(box, F.top ? `${X.PNAME[F.top[0]]} is the most common ${cn} miss: ${Math.round(F.top[1] / n * 100)}% of shots` : `Every ${cn} shot starts and curves on line`,
-      `${g.name}, ${n} full ${cn} swings in this date range. Start beyond ±2° and curve beyond ±3° (spin axis) count as a miss; directions assume a right-handed golfer.`);
+      `${g.name}, ${n} full ${cn} swings in this date range. A shot is a miss when it starts more than 2° off line or curves more than 3°; directions are for a right-handed golfer.`);
     X.chips(box, F.clubs.map((c) => [c.key, `${c.name} (${c.n})`]), F.key, (k) => { X.state.club = k; X.state.pat = null; dash.schedule(); }, 'Club');
 
     const grid = X.el('div', 'lab-grid2');

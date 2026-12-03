@@ -39,7 +39,7 @@
     const d = dash.data('swing');
     if (d.status !== 'ok') { box.append(X.el('p', 'wb-note', d.status === 'loading' ? 'Loading shots…' : 'Swing and strike couldn’t be worked out.')); return; }
     const S = d.data;
-    if (!S.clubs.length) { X.head(box, 'No club has 6 full swings with start line and curve in this date range', 'Import GSPro range sessions, or widen the date range.'); return; }
+    if (!S.clubs.length) { X.head(box, 'Not enough shots to show the swing yet', 'Each club needs 6 full swings with a start direction and curve. Import range sessions from GSPro, or pick a longer date range.'); return; }
     const cn = S.club.name.toLowerCase(), est = S.cm ? '' : ', estimated from the ball';
     X.head(box, X.fin(S.ftpMed) ? `The face sits ${X.f1(Math.abs(S.ftpMed))}° ${S.ftpMed >= 0 ? 'open' : 'closed'} to the path on a typical ${cn}${est}` : `Delivery for the ${cn}`,
       `${g.name}: path ${X.fin(S.pathMed) ? X.sg(S.pathMed) + '° (' + (S.pathMed >= 0 ? 'in to out' : 'out to in') + ')' : '—'} across ${S.sh.length} full swings. ${S.cm ? 'Measured club delivery.' : 'Face and path are estimated from start line and curve, ±1.5°, until the monitor sends club data.'}`);

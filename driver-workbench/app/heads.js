@@ -43,26 +43,26 @@
     command() {
       const q = ok('goals');
       if (!q || q.median === null) return null;
-      if (q.gap <= 0) return {title: `${Math.round(q.median)} yards: 260 is reached`, sub: `Median standard total from ${q.n} drives in the last two weeks, restated at sea level and firmness 3.`};
+      if (q.gap <= 0) return {title: `${Math.round(q.median)} yards: 260 is reached`, sub: `A typical drive over the last two weeks (the middle of ${q.n}), counted at sea level on medium-firm fairways.`};
       const L = levers(q.gap), NAME = {strike: 'strike', launch: 'launch and spin', speed: 'speed'};
       const top = L ? Object.keys(L).sort((a, b) => L[b] - L[a])[0] : null;
       const tr = ok('trust'), spinPending = tr && tr.spin !== 'ok';
       return {
         title: `${Math.round(q.gap)} yards to 260` + (top ? `, and ${NAME[top]} is most of the gap` : ''),
-        sub: `Median standard total ${Math.round(q.median)} yards from ${q.n} drives in the last two weeks${q.provisional ? ', provisional under 30 drives' : ''}.` +
-          (L ? ` Strike to a 1.48 smash: +${Math.round(L.strike)}; best launch and spin: +${Math.round(L.launch)}${spinPending ? ' (estimated until the spin check passes)' : ''}; speed: the other ${Math.round(L.speed)}.` : ''),
+        sub: `A typical drive goes ${Math.round(q.median)} yards (the middle of ${q.n} drives in the last two weeks${q.provisional ? '; it may move until there are 30' : ''}).` +
+          (L ? ` Of the gap, a better strike adds about ${Math.round(L.strike)}, better launch and spin about ${Math.round(L.launch)}${spinPending ? ' (a rough guess until the spin check passes)' : ''}, and speed the other ${Math.round(L.speed)}.` : ''),
       };
     },
     progress() {
       const q = ok('goals');
       if (!q || q.median === null) return null;
-      if (!isNum(q.slope)) return {title: `${Math.round(q.median)} yards now; the trend needs four weeks of 5 drives or more`, sub: 'Median standard total of the last two weeks. The trend is Theil–Sen on weekly medians.'};
+      if (!isNum(q.slope)) return {title: `${Math.round(q.median)} yards now; the trend needs four weeks with 5 or more drives`, sub: 'A typical drive over the last two weeks. The trend line starts after four weeks with at least 5 drives each.'};
       const s = q.series.slice(-8), span = s[s.length - 1][0] - s[0][0], ch = q.slope * span;
       const t1 = Math.abs(ch) < 0.5 ? `Level over ${span} weeks` : `${ch > 0 ? 'Up' : 'Down'} ${Math.abs(Math.round(ch))} yards in ${span} weeks`;
       let t2 = '260 is not on this trend yet';
       if (q.median >= GOAL) t2 = '260 is reached';
       else if (q.eta) { const ld = lastDate(); if (ld) { const d = new Date(ld + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + q.eta * 7); t2 = `260 arrives around ${day(d, d.getUTCFullYear() !== Number(ld.slice(0, 4)))} on this trend`; } else t2 = `260 is about ${q.eta} weeks away on this trend`; }
-      return {title: `${t1}; ${t2}`, sub: `Theil–Sen trend on weekly medians, weeks with 5 or more drives: ${q.slope >= 0 ? '+' : '−'}${Math.abs(q.slope).toFixed(1)} yards a week, restated at sea level and firmness 3.`};
+      return {title: `${t1}; ${t2}`, sub: `${q.slope >= 0 ? 'Gaining' : 'Losing'} about ${Math.abs(q.slope).toFixed(1)} yards a week: the trend through each week’s typical drive, counting weeks with 5 or more drives.`};
     },
     driver() {
       const q = ok('goals'), g = WB.golfer();
@@ -70,7 +70,7 @@
       const now = median(lastTwo().map((p) => p.ball_speed).filter(isNum));
       if (!isNum(now)) return null;
       return {title: `260 needs about ${Math.round(q.speedFor * q.smT)} mph of ball speed; ${g.name} is at ${Math.round(now)}`,
-        sub: `From the flight model at the best launch and spin, sea level and firmness 3: about ${q.speedFor.toFixed(1)} mph of club speed at a ${q.smT.toFixed(2)} smash. Now is the median ball speed of the last two weeks.`};
+        sub: `About ${Math.round(q.speedFor)} mph of club speed gets there with a solid strike (a ${q.smT.toFixed(2)} smash) and the best launch and spin. The ball speed now is the typical one over the last two weeks.`};
     },
     bag() {
       const b = ok('bag');

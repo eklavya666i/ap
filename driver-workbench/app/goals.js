@@ -62,7 +62,7 @@
     const a = el('div', 'wb-card wb-goal ph-goal');
     a.append(el('h3', '', `${g.name}: ${GOAL} yards`));
     a.append(el('p', 'wb-num', q.median === null ? '—' : Math.round(q.median) + ' yd'));
-    a.append(el('p', 'wb-note', `Median driver total over the last 2 weeks, restated at sea level and firmness 3: ${q.n} drives` + (q.provisional ? `, under the ${MIN_N} the goal needs, so treat it as provisional.` : '.')));
+    a.append(el('p', 'wb-note', `A typical drive over the last 2 weeks (the middle of ${q.n} drives, counted at sea level on medium-firm fairways)` + (q.provisional ? `; that’s fewer than the ${MIN_N} the goal needs, so it may still move.` : '.')));
     a.append(el('p', '', q.median !== null && q.median >= GOAL ? 'Goal reached.' : q.eta ? `At the current rate (${q.slope.toFixed(1)} yd a week), about ${q.eta} weeks to ${GOAL}.` : 'Not enough rising weeks yet to project a date.'));
     if (P && P.last) {
       const F = P.first, L = P.last, wr = (w) => (w[0] === w[1] ? `Week ${WB.wk(w[0])}` : `Weeks ${WB.wk(w[0])}–${WB.wk(w[1])}`);
@@ -99,7 +99,7 @@
       if (!isNum(L.rushed)) notes.push('Rushed tempo: needs tournament rounds marked complete, with tempo in the per-hole journal.');
       if (notes.length) a.append(el('p', 'wb-note', notes.join(' ')));
     }
-    a.append(el('p', 'wb-note', `Long and straight: ${q.ls} of ${q.lsN} drives in the last 2 weeks went ${LONG} yards or more (restated) and finished inside a ${q.corridor}-yard fairway. Change the fairway width in the filter row.`));
+    a.append(el('p', 'wb-note', `Long and straight: ${q.ls} of ${q.lsN} drives in the last 2 weeks went ${LONG} yards or more (at sea level) and finished inside a ${q.corridor}-yard fairway. Change the fairway width in the filter row.`));
     a.append(el('p', 'wb-note', `With a ${q.smT.toFixed(2)} smash and the best launch and spin, ${GOAL} needs about ${q.speedFor.toFixed(1)} mph of club speed.`));
     box.append(a);
   });

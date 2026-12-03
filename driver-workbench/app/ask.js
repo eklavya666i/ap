@@ -98,11 +98,11 @@
     far() {
       const q = ok('goals');
       if (!q) return wait();
-      if (q.median === null) return none('No counted drives in the last two weeks', 'The gap to 260 is measured on the median standard total of the last two weeks’ stock drives. Import a driver session to see it.', 'data');
+      if (q.median === null) return none('No counted drives in the last two weeks', 'The gap to 260 is measured on a typical drive over the last two weeks (normal full drives, not drill shots). Import a driver session to see it.', 'data');
       const h = WB.viewHeadline('command');
       const L = q.gap > 0 && typeof WB.levers === 'function' ? WB.levers(q.gap) : null;
       const tr = ok('trust'), spinPending = tr && tr.spin !== 'ok';
-      const lines = [`Median standard total ${r0(q.median)} yards from ${q.n} drive${s_(q.n)} in the last two weeks, restated at sea level and firmness 3${q.provisional ? '; provisional under 30 drives' : ''}.`];
+      const lines = [`A typical drive goes ${r0(q.median)} yards: the middle of ${q.n} drive${s_(q.n)} in the last two weeks, counted at sea level on medium-firm fairways${q.provisional ? '; it may move until there are 30' : ''}.`];
       let table = null;
       if (L) {
         const top = [['strike', L.strike], ['launch and spin', L.launch], ['speed', L.speed]].sort((a, b) => b[1] - a[1])[0];
@@ -116,8 +116,8 @@
       if (!q) return wait();
       if (q.median === null) return none('No counted drives yet', 'The trend needs weeks with 5 drives or more. Import driver sessions to see it.', 'data');
       const h = WB.viewHeadline('progress');
-      const lines = [`Now ${r0(q.median)} yards: the median standard total of ${q.n} drive${s_(q.n)} in the last two weeks.`];
-      if (isNum(q.slope)) lines.push(`The trend is ${sgn(q.slope, 1)} yards a week (Theil–Sen on weekly medians, weeks with 5 drives or more).`);
+      const lines = [`Now ${r0(q.median)} yards: a typical drive over the last two weeks (${q.n} drive${s_(q.n)}).`];
+      if (isNum(q.slope)) lines.push(`The trend is ${sgn(q.slope, 1)} yards a week, through each week’s typical drive (weeks with 5 or more drives).`);
       else lines.push(`The trend needs four weeks with 5 drives or more; there ${q.series.length === 1 ? 'is' : 'are'} ${q.series.length} so far.`);
       const rows = q.series.slice(-6).map(([w, m]) => ['Week ' + WB.wk(w), r0(m)]);
       return {title: h ? h.title : `${r0(q.median)} yards now`, lines, table: rows.length ? {head: ['Week', 'Median total (yd)'], rows, num: [1]} : null, view: 'progress'};

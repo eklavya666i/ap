@@ -92,12 +92,12 @@
     if (!P) return;
     X.reset(box);
     const s = P.weeks.filter((w) => w.nTot >= 5 && isNum(w.med));
-    const card = X.card(box, 'Weekly driver total', `Median and middle half of the restated totals, weeks with 5 or more drives. ${isNum(P.slope) ? `The dashed line carries the Theil–Sen trend (${P.slope >= 0 ? '+' : '−'}${Math.abs(P.slope).toFixed(1)} yards a week) forward${P.eta ? (P.eta <= 8 ? ` to 260 in about ${plural(P.eta, 'week')}` : ` for 8 weeks; at that rate 260 is about ${plural(P.eta, 'week')} away`) : ''}.` : 'The trend needs four weeks of 5 drives or more.'}`);
+    const card = X.card(box, 'Weekly driver total', `Each week’s typical drive (the dot) and the middle half of its drives (the band), for weeks with 5 or more drives. ${isNum(P.slope) ? `The dashed line carries the trend (${P.slope >= 0 ? '+' : '−'}${Math.abs(P.slope).toFixed(1)} yards a week) forward${P.eta ? (P.eta <= 8 ? ` to 260 in about ${plural(P.eta, 'week')}` : ` for 8 weeks; at that rate 260 is about ${plural(P.eta, 'week')} away`) : ''}.` : 'The trend line starts after four weeks with 5 or more drives.'}`);
     if (s.length < 2) { card.append(X.el('p', 'wb-note', 'Two weeks with 5 or more drives are needed for this chart.')); return; }
     /* The trend is drawn at most 8 weeks ahead, as in the speed outlook, so the logged weeks keep the room. */
     const last = s[s.length - 1], proj = isNum(P.slope) && P.slope > 0 && isNum(P.median) && P.median < GOAL ? Math.min(P.eta || 8, 8) : 0;
     const xEnd = last.week + proj, yLo = Math.min(...s.map((w) => (isNum(w.p25) ? w.p25 : w.med))) - 6, yHi = Math.max(GOAL, ...s.map((w) => (isNum(w.p75) ? w.p75 : w.med))) + 6;
-    X.fig(card, 270, `Median restated driver total by week against ${GOAL} yards`, (W, H) => {
+    X.fig(card, 270, `Typical drive by week against ${GOAL} yards`, (W, H) => {
       const A = X.axes(W, H, {l: 46, r: 16, t: 18, b: 30}, [s[0].week - 0.3, Math.max(xEnd, s[0].week + 1) + 0.3], [yLo, yHi], {xf: (v) => (Number.isInteger(v) ? 'Wk ' + WB.wk(v) : ''), yf: (v) => Math.round(v)});
       const band = s.filter((w) => isNum(w.p25) && isNum(w.p75));
       let o = A.g;
@@ -189,7 +189,7 @@
     const P = ready(box);
     if (!P) return;
     X.reset(box);
-    const M = P.miles, card = X.card(box, 'Milestones', 'Restated at sea level and firmness 3; weeks count with 5 or more drives.'), ul = X.el('ul', 'ph-miles');
+    const M = P.miles, card = X.card(box, 'Milestones', 'Counted at sea level on medium-firm fairways; a week counts with 5 or more drives.'), ul = X.el('ul', 'ph-miles');
     const item = (k, v, sub, act) => { const li = X.el('li'); li.append(X.el('span', 'ph-mk', k), X.el('b', 'ph-mv', v)); if (sub) li.append(X.el('span', 'wb-sub', sub)); if (act) li.append(act); ul.append(li); };
     if (M.longest) {
       const b = X.el('button', 'wb-btn wb-btn-sm', 'Open the shot');
