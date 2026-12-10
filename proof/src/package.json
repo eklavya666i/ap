@@ -1,0 +1,12 @@
+{
+  "name": "proof-src",
+  "private": true,
+  "description": "Builds PROOF, the confidence app.",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.2.5",
+    "@fontsource-variable/space-grotesk": "^5.2.5"
+  }
+}

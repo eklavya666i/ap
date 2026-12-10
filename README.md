@@ -12,6 +12,7 @@ Offline iPad apps. Each saves its own progress and works without a connection on
 | Algebra 2: Rational Expressions, Detailed | https://eklavya666i.github.io/ap/alg2-detailed/ |
 | Chemistry (SC300A/B, all 10 units) | https://eklavya666i.github.io/ap/chem/ |
 | English 10H (Honors Lit Analysis & Composition 2) | https://eklavya666i.github.io/ap/english10/ |
+| PROOF (confidence: launch, receipts, affirmations, event prep) | https://eklavya666i.github.io/ap/proof/ |
 | Driver Workbench (golf: GSPro driver and whole-bag analysis) | Runs in Claude, not on this site: [driver-workbench](driver-workbench/README.md) |
 
 **AP World History: Modern.** 954 AP-style questions across all nine units, with an explanation for every answer choice. It has 45 mock quizzes (5 per unit), topic drills, a mixed mock weighted like the exam, practice and timed exam modes, and saved progress.
@@ -82,6 +83,16 @@ Source and build scripts are in [chem/src](chem/src).
 
 Source and build scripts are in [english10/src](english10/src).
 
+**PROOF.** Confidence by doing, for up to four people on one iPhone or iPad. Each person keeps their own lines, events and receipts. It has:
+- Launch: name the thing you're avoiding and why you're stuck, then a countdown, "Stand up", and a two-minute start that becomes a receipt
+- Affirm: lines played on repeat (3, 5 or 10 times, or until you stop), read by the device's voice (Light mode, no setup) or in your own recorded voice (My voice), with optional pauses to say each one back
+- belief scores on every line, bridge lines for ones you don't believe yet, live numbers from your receipts, and a walk-up track of starred lines
+- Vault: every launch, rep and win as a receipt, "Show me my proof" for imposter moments, and an imperfection rep each week that compares what you feared with what happened
+- Ready: a countdown to a competition, test, interview or performance; practice, pressure and rehearsal reps; if–then plans; a game-day routine (worry dump, "I'm excited", walk-up track, cue word); and a debrief
+- XP and levels, "never miss twice" days, a worry time for parked thoughts, and Back up and Restore
+
+Voice recordings stay on the device and aren't part of a backup. Source and build scripts are in [proof/src](proof/src).
+
 **Driver Workbench.** Weekly GSPro range exports for two golfers. The Windows PC beside GSPro is the import station: each golfer's CSV files are dropped there, sorted by club speed and saved with their original lines. The iPad and the Mac show the analysis by player: driver trends, dispersion, strike checks, a realistic outlook and whole-bag gapping. Unlike the apps above, it runs as an installed Claude app, because its data lives in a private Claude database that both devices share; nothing is stored on this site. Code, tests and install steps are in [driver-workbench](driver-workbench/README.md).
 
 ## Put an app on an iPad
@@ -92,7 +103,7 @@ Source and build scripts are in [english10/src](english10/src).
 
 Each app gets its own icon. Progress is saved on each device, inside the app. Deleting the icon deletes that device's progress.
 
-If the Cyber, SAT, Rational Expressions, Topic 4, Detailed or English 10H link shows World History the first time on an iPad that already has World History installed, wait a few seconds and reload the page once.
+If the Cyber, SAT, Rational Expressions, Topic 4, Detailed, English 10H or PROOF link shows World History the first time on an iPad that already has World History installed, wait a few seconds and reload the page once.
 
 ## Updating
 
