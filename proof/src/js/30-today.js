@@ -18,6 +18,7 @@ function eventMini(e) {
   const d = daysTo(e), ph = phaseOf(d);
   return `<a class="card" href="#ready"><span class="row sp"><span class="lbl">Next event · ${esc(TYPES[e.type] || "Event")}</span><span class="pill">${d === 0 ? "TODAY" : "T−" + d}</span></span>
 <span><span class="ev-name">${esc(e.name)}</span><span class="sub" style="display:block">${esc(nice(e.date))}${e.time ? " · " + clock(e.time) : ""} · ${ph.label}</span></span>
+<span class="next">${esc(ph.next)}</span>
 <span class="bars">${bar("Practice reps", e.done.practice || 0, e.goals.practice)}${bar("Pressure reps", e.done.pressure || 0, e.goals.pressure)}</span></a>`;
 }
 function lineCard(l) {
@@ -31,11 +32,15 @@ function lineCard(l) {
 
 V.today = () => {
   const p = me(), ev = nextEvent(), line = todaysLine(), n = nmt(), due = dueParked(), owed = needsDebrief();
+  const focus = p.focus && dn(today()) - dn(p.focus.d) < 7 ? p.focus.t : "";
   return `${instNote()}
 <header class="top"><div><p class="lbl">${esc(dayLabel())}</p><h1>Today</h1></div>
 <button type="button" class="icon avatar" data-act="who" aria-label="${esc(p.name)}: switch person or open Settings">${esc(initial(p.name))}</button></header>
 ${due.length ? `<button type="button" class="card warm" data-act="worry"><span class="lbl f">Worry time</span><span>${plural(due.length, "parked thought")} waiting. Look at them now, then let them go or act on them.</span></button>` : ""}
 <a class="hero" href="#launch"><span class="row sp"><span class="lbl">Stuck? Overthinking?</span><span class="bolt">${svg("launch")}</span></span><span><span class="w">Launch</span><span class="hs">5-4-3-2-1 · stand up · 2 minutes. Nothing more.</span></span></a>
+<div class="tools" role="group" aria-label="Quick tools"><button type="button" class="tool" data-act="reset"><b>Reset</b><span>Messed up · 60 s</span></button><button type="button" class="tool" data-act="imposter"><b>Imposter check</b><span>90 s</span></button><button type="button" class="tool" data-act="park-new"><b>Park a thought</b><span>Till ${clock(p.set.worry)}</span></button></div>
+${focus ? `<div class="card"><p class="lbl">This week’s focus</p><p class="quote" style="font-size:17px">${esc(focus)}</p></div>` : ""}
+${reviewDue() ? `<button type="button" class="card hot" data-act="review"><span class="lbl v">Weekly review · 3 minutes</span><span>Look back at the week, give yourself credit, pick one focus. +${KINDS.review.xp} XP</span></button>` : ""}
 ${owed.length ? `<a class="card warm" href="#ready"><span class="lbl f">Debrief waiting</span><span>How did ${esc(owed[0].name)} go? Three wins, one thing to practice. +20 XP.</span></a>` : ""}
 ${ev ? eventMini(ev) : `<a class="card" href="#ready"><span class="lbl">Next event</span><span>Got a competition, test, interview or performance coming up? Add it and practice toward it.</span></a>`}
 ${line ? lineCard(line) : ""}

@@ -84,14 +84,17 @@ Source and build scripts are in [chem/src](chem/src).
 Source and build scripts are in [english10/src](english10/src).
 
 **PROOF.** Confidence by doing, for up to four people on one iPhone or iPad. Each person keeps their own lines, events and receipts. It has:
-- Launch: name the thing you're avoiding and why you're stuck, then a countdown, "Stand up", and a two-minute start that becomes a receipt
+- Launch: name the thing you're avoiding and why you're stuck, then a countdown, "Stand up", a two-minute start and an optional time box that ends in "Ship it" at your good-enough bar; every launch is a receipt, with an optional proof photo
+- quick tools: a 60-second mistake reset, a 90-second imposter check that ends in a move, and parking a looping thought until worry time
 - Affirm: lines played on repeat (3, 5 or 10 times, or until you stop), read by the device's voice (Light mode, no setup) or in your own recorded voice (My voice), with optional pauses to say each one back
-- belief scores on every line, bridge lines for ones you don't believe yet, live numbers from your receipts, and a walk-up track of starred lines
-- Vault: every launch, rep and win as a receipt, "Show me my proof" for imposter moments, and an imperfection rep each week that compares what you feared with what happened
-- Ready: a countdown to a competition, test, interview or performance; practice, pressure and rehearsal reps; if–then plans; a game-day routine (worry dump, "I'm excited", walk-up track, cue word); and a debrief
-- XP and levels, "never miss twice" days, a worry time for parked thoughts, and Back up and Restore
+- a belief score on every line, a line coach that rewrites lines into ones you can believe, live numbers from your receipts, and a walk-up track of chosen lines, your best-day message and your cue word
+- Vault: receipts with photos, "Show me my proof", how much you credit your own work, and a weekly imperfection rep (36 to choose from, or your own) that compares what you feared with what happened
+- a weekly review: the week's receipts, what you did that caused the best ones, and one focus for next week
+- Ready: a countdown to a competition, test, interview or performance, with prep for each phase: pressure-rep ideas, a voice-guided rehearsal, the night-before proof replay and pack list, and a game-day routine (worry dump, "I'm excited", walk-up track, routine and cue word), then a debrief; events go to your calendar with daily practice reminders
+- a PIN-locked, read-only coach view of everyone on the device, with a summary to send
+- XP and levels, "never miss twice" days, and Back up and Restore
 
-Voice recordings stay on the device and aren't part of a backup. Source and build scripts are in [proof/src](proof/src).
+Voice recordings and photos stay on the device and aren't part of a backup. Source and build scripts are in [proof/src](proof/src).
 
 **Driver Workbench.** Weekly GSPro range exports for two golfers. The Windows PC beside GSPro is the import station: each golfer's CSV files are dropped there, sorted by club speed and saved with their original lines. The iPad and the Mac show the analysis by player: driver trends, dispersion, strike checks, a realistic outlook and whole-bag gapping. Unlike the apps above, it runs as an installed Claude app, because its data lives in a private Claude database that both devices share; nothing is stored on this site. Code, tests and install steps are in [driver-workbench](driver-workbench/README.md).
 

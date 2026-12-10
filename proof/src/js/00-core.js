@@ -4,6 +4,7 @@ const ON_WEB = /^https?:$/.test(location.protocol);
 const STANDALONE = !!((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true);
 const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const FAST = !!window.__proofFast;                 // the checks set this: short timers
+const FRAMED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();   // Claude's preview: no files, share sheet or microphone
 const LS = "proof.v1";
 const MAX_PEOPLE = 4;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -40,7 +41,11 @@ const IC = {
   next: '<path d="M9 5l7 7-7 7"/>',
   gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M4.2 6l2.6 1.5M17.2 16.5l2.6 1.5M4.2 18l2.6-1.5M17.2 7.5 19.8 6"/>',
   check: '<path d="M5 12.5 10 17l9-10"/>',
-  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+  down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+  cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
 };
 const FILLED = {
   play: '<path d="M7 4.5v15l12-7.5z"/>',
@@ -56,8 +61,10 @@ const starIcon = on => `<svg width="20" height="20" viewBox="0 0 24 24" fill="${
 const KINDS = {
   launch: {label: "Launch", xp: 10}, practice: {label: "Practice rep", xp: 5}, pressure: {label: "Pressure rep", xp: 5},
   rehearse: {label: "Rehearsal", xp: 5}, win: {label: "Win", xp: 5}, feedback: {label: "Feedback", xp: 5},
-  imperfect: {label: "Imperfection rep", xp: 15}, debrief: {label: "Debrief", xp: 20}
+  imperfect: {label: "Imperfection rep", xp: 15}, debrief: {label: "Debrief", xp: 20},
+  check: {label: "Imposter check", xp: 5}, review: {label: "Weekly review", xp: 10}
 };
+const SHIP_XP = 5;                                  // a time box shipped at the good-enough bar earns a bonus
 const AFF_XP = 3, AFF_MAX = 3;                     // a played line earns 3 XP, up to 3 times a day
 const LEVEL_XP = 300;
 const levelOf = xp => Math.floor(xp / LEVEL_XP) + 1;
@@ -74,18 +81,20 @@ function newProfile(name) {
     id: uid(), name: String(name || "Me").trim().slice(0, 24) || "Me", created: today(), xp: 0, days: {}, receipts: [], aff: {d: "", n: 0},
     lines: STARTER.map(([t, b, star]) => ({id: uid(), t, b, star, clip: 0})),
     events: [], parked: [], imp: null, impLog: [], tip: {},
-    set: {mode: "light", reps: 5, sayBack: false, rate: 1, voice: null, worry: "18:30", cdVoice: true}
+    reviews: [], focus: null, credit: [], best: 0, walk: {order: [], best: true, cue: true},
+    routine: ["Two slow breaths, longer out than in", "Picture the first minute going well", "Say your cue word, then go"],
+    set: {mode: "light", reps: 5, sayBack: false, rate: 1, voice: null, worry: "18:30", cdVoice: true, review: 0, cue: "Smooth", impGroup: "all"}
   };
 }
 function fixProfile(p) {
   const b = newProfile(p.name);
-  for (const k of Object.keys(b)) if (p[k] === undefined || (p[k] === null && k !== "imp")) p[k] = b[k];
+  for (const k of Object.keys(b)) if (p[k] === undefined || (p[k] === null && k !== "imp" && k !== "focus")) p[k] = b[k];
   p.set = Object.assign(b.set, p.set || {});
   return p;
 }
 
 // ---------- Saved data (key proof.v1): every person on this device, each with their own everything
-const fresh = () => ({v: 1, upd: 0, active: null, order: [], P: {}, vskip: [], bk: null});
+const fresh = () => ({v: 1, upd: 0, active: null, order: [], P: {}, vskip: [], bk: null, pin: null});
 let D = fresh();
 function adopt(j) {
   if (!j || j.v !== 1 || typeof j.P !== "object") return false;

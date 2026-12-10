@@ -15,7 +15,12 @@ const DAY_STEPS = [
 let RD = {tab: null, ev: null};
 let dumpTick = 0;
 const daysTo = e => dn(e.date) - dn(today());
-const phaseOf = d => d > 3 ? {k: "build", label: "Build phase"} : d >= 1 ? {k: "sharpen", label: "Sharpen phase"} : d === 0 ? {k: "day", label: "Game day"} : {k: "after", label: "Done"};
+// Phases: build (4+ days out), sharpen (2–3), the night before (1), game day (0), then the debrief
+const phaseOf = d => d >= 4 ? {k: "build", label: "Build phase", next: "Next: a pressure rep that feels like the day"}
+  : d >= 2 ? {k: "sharpen", label: "Sharpen phase", next: "Next: a 2-minute guided rehearsal"}
+  : d === 1 ? {k: "night", label: "Night before", next: "Tonight: proof replay, pack list, worry dump"}
+  : d === 0 ? {k: "day", label: "Game day", next: "Game day: run your routine, then debrief"}
+  : {k: "after", label: "Done", next: "Debrief while it’s fresh"};
 const evKey = e => e.date + (e.time || "99:99");
 function upcoming() { return me().events.filter(e => daysTo(e) >= 0 && !e.debrief).sort((a, b) => evKey(a).localeCompare(evKey(b))); }
 function nextEvent() { return upcoming()[0] || null; }
@@ -29,17 +34,17 @@ function practiceTab(e) {
   }).join("");
   const its = e.ifthen || [];
   const plans = its.map((x, i) => `<li class="rc"><span class="b"><span class="meta"><span>IF</span></span><span>${esc(x.i)}</span><span class="meta"><span>THEN</span></span><span>${esc(x.t)}</span></span><button type="button" class="icon" data-act="it-del" data-id="${e.id}" data-i="${i}" aria-label="Delete this plan">${svg("x", 18)}</button></li>`).join("");
-  return `<div class="steps">${rows}</div><p class="note">Every rep you log is a receipt in your Vault.</p>
+  return `${prepCard(e)}<div class="steps">${rows}</div><p class="note">Every rep you log is a receipt in your Vault.</p>
 <section class="card" aria-label="If–then plans"><div class="row sp"><p class="lbl">If–then plans · ${its.length}/3</p>${its.length < 3 ? `<button type="button" class="link" data-act="it-new" data-id="${e.id}">Add a plan</button>` : ""}</div>
 ${plans ? `<ul class="rlist">${plans}</ul>` : `<p class="note">Decide now what you’ll do when it goes wrong. “If I start badly, then I reset and focus on the next one only.”</p>`}</section>`;
 }
 function dayTab(e) {
   const run = Rep.run, wu = !!(run && run.src === "walkup");
   return `<div class="steps">${DAY_STEPS.map(([k, t, body], i) => {
-    const on = !!e.day[k], extra = k === "routine" ? ` Cue word: “${esc(e.cue || "Smooth")}”.` : "";
+    const on = !!e.day[k], extra = k === "routine" ? ` ${plural(me().routine.length, "step")}, then “${esc(e.cue || "Smooth")}”.` : k === "walkup" && wu ? ` Playing: ${esc(repLabel(run))}.` : "";
     return `<button type="button" class="step" data-act="day" data-k="${k}" data-id="${e.id}" aria-pressed="${on}"><span class="n">${on ? svg("check", 16) : i + 1}</span><span class="tx"><b>${t}</b><span>${esc(body)}${extra}</span></span></button>`;
   }).join("")}</div>
-<button type="button" class="btn full" data-act="walkup">${svg(wu ? "pause" : "play", 18)} ${wu ? esc(repLabel(run)) : "Play my walk-up track"}</button>`;
+<div class="btns"><button type="button" class="btn ghost" data-act="rt-edit">Edit routine</button><button type="button" class="btn ghost" data-act="pack" data-id="${e.id}">Pack list${packCount(e)}</button></div>`;
 }
 function pastList() {
   const done = me().events.filter(e => e.debrief).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
@@ -57,8 +62,9 @@ V.ready = () => {
 <button type="button" class="btn full" data-act="ev-new">Add an event</button></div>` + pastList();
   const d = daysTo(e), ph = phaseOf(d), tab = RD.tab || (ph.k === "day" ? "day" : "practice");
   html += `<section class="card" aria-label="Event"><div class="row sp" style="align-items:flex-start"><div><p class="lbl">${esc(TYPES[e.type] || "Event")}</p><p class="ev-name" style="margin-top:4px">${esc(e.name)}</p><p class="sub">${esc(nice(e.date))}${e.time ? " · " + clock(e.time) : ""}</p></div><span class="tminus">${d === 0 ? "Today" : "T−" + d}</span></div>
-<div class="phase">${[["build", "Build"], ["sharpen", "Sharpen · T−3"], ["day", "Game day"]].map(([k, t]) => `<span class="${k === ph.k ? "on" : ""}"><i></i>${t}${k === ph.k ? " · now" : ""}</span>`).join("")}</div>
-<div class="row sp"><button type="button" class="link" data-act="ev-edit" data-id="${e.id}">Edit event</button>${list.length > 1 ? `<button type="button" class="link" data-act="ev-cycle" data-id="${e.id}">Next event ›</button>` : ""}</div></section>
+<div class="phase">${[["build", "Build"], ["sharpen", "Sharpen"], ["night", "Night before"], ["day", "Game day"]].map(([k, t]) => `<span class="${k === ph.k ? "on" : ""}"><i></i>${t}</span>`).join("")}</div>
+<p class="next">${esc(ph.next)}</p>
+<div class="row wrap"><button type="button" class="link" data-act="ev-edit" data-id="${e.id}">Edit</button><button type="button" class="link" data-act="pack" data-id="${e.id}">Pack list${packCount(e)}</button><button type="button" class="link" data-act="cal" data-id="${e.id}">${svg("cal", 18)} Calendar</button>${list.length > 1 ? `<button type="button" class="link" data-act="ev-cycle" data-id="${e.id}">Next event ›</button>` : ""}</div></section>
 <div class="seg" role="group" aria-label="View"><button type="button" data-act="rd-tab" data-t="practice" aria-pressed="${tab === "practice"}">Practice</button><button type="button" data-act="rd-tab" data-t="day" aria-pressed="${tab === "day"}">Game day</button></div>`;
   html += tab === "practice" ? practiceTab(e) : dayTab(e);
   return html + pastList();
@@ -75,9 +81,12 @@ ACT.rep = el => {
 };
 ACT.day = el => {
   const e = evById(el.dataset.id), k = el.dataset.k; if (!e) return;
-  if (k === "dump" && !e.day.dump) return dumpSheet(e);
   if (k === "debrief") { if (daysTo(e) > 0) return toast("Debrief after the event"); if (!e.debrief) return debriefSheet(e); return; }
-  e.day[k] = !e.day[k]; save(); render();
+  if (e.day[k]) { e.day[k] = false; save(); return render(); }
+  if (k === "dump") return dumpSheet(e);
+  if (k === "excited") return excitedSheet(e);
+  if (k === "routine") return routineRun(e);
+  if (k === "walkup") return ACT.walkup();
 };
 ACT["ev-skip"] = el => { const e = evById(el.dataset.id); if (e) { e.skip = true; save(); render(); } };
 ACT.debrief = el => { const e = evById(el.dataset.id); if (e) debriefSheet(e); };
@@ -105,7 +114,7 @@ ACT["ev-save"] = el => {
   const vals = {name: name.slice(0, 60), type: $("#ev-k").value, date, time: $("#ev-t").value || "", goals, cue: ($("#ev-c").value || "").trim().slice(0, 24) || "Smooth"};
   let e = el.dataset.id ? evById(el.dataset.id) : null;
   if (e) Object.assign(e, vals);
-  else { e = Object.assign({id: uid(), done: {practice: 0, pressure: 0, rehearse: 0}, ifthen: [], day: {}, debrief: null, skip: false}, vals); p.events.push(e); }
+  else { e = Object.assign({id: uid(), done: {practice: 0, pressure: 0, rehearse: 0}, ifthen: [], day: {}, pack: [], debrief: null, skip: false}, vals); p.events.push(e); }
   if (daysTo(e) < 0 && !e.debrief) toast("That date has passed: debrief it from Ready");
   RD.ev = e.id; RD.tab = null; save(); closeSheet(); render();
 };
@@ -148,4 +157,5 @@ ACT["db-save"] = el => {
   e.debrief = {wins, lesson, at: Date.now()}; e.day.debrief = true;
   addReceipt("debrief", lesson ? `${e.name}. Next to practice: ${lesson}` : e.name, {list: wins, ev: e.id});
   RD.ev = null; RD.tab = null; closeSheet(); render(); toast("Debrief saved · +20 XP");
+  if (Rec.ok() && !FRAMED && !me().best) setTimeout(() => bestSheet("Debrief saved. If today went well, record a message for the nervous you before the next one."), FAST ? 50 : 900);
 };

@@ -18,7 +18,11 @@ ${D.order.length > 1 ? `<button type="button" class="btn danger full" data-act="
 <section class="card"><p class="lbl">Habits</p>
 <label class="ck"><input type="checkbox" id="s-sayback"${s.sayBack ? " checked" : ""}> Pause after each rep so I can say it back</label>
 <label class="ck"><input type="checkbox" id="s-cd"${s.cdVoice ? " checked" : ""}> Say “Stand up” and the two-minute call out loud in Launch</label>
-<label class="f">Worry time: parked thoughts come back then<input type="time" id="s-worry" value="${esc(s.worry)}"></label></section>
+<label class="f">Worry time: parked thoughts come back then<input type="time" id="s-worry" value="${esc(s.worry)}"></label>
+<label class="f">Weekly review day<select id="s-review">${DAYS.map((d, i) => `<option value="${i}"${Number(s.review || 0) === i ? " selected" : ""}>${d}</option>`).join("")}</select></label>
+<label class="f">Cue word when no event has its own<input type="text" id="s-cue" maxlength="24" value="${esc(s.cue || "")}" autocomplete="off"></label></section>
+<section class="card"><p class="lbl">Coach view</p><p class="note">A PIN-locked, read-only summary of everyone on this device, for a parent or coach, with a summary you can send.</p>
+<a class="btn ghost full" href="#coach">${svg("lock", 18)} Open coach view</a></section>
 <section class="card"><p class="lbl">Back up</p><p class="note">Everything is saved on this device only. Back up now and then, and to move to a new device. Voice recordings stay on this device and aren’t in the backup.</p>
 <div class="btns"><button type="button" class="btn" data-act="backup">Back up</button><label class="btn ghost" for="rst">Restore<input type="file" id="rst" accept="application/json,.json,text/plain" class="sr"></label></div>
 ${D.bk ? `<p class="note">Last backup: ${esc(nice(D.bk))}.</p>` : ""}</section>

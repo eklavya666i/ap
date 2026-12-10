@@ -13,11 +13,11 @@ function render() {
   $("#tabs").innerHTML = `<div class="in">${TABS.map(([k, t]) => `<a href="#${k}"${k === r ? ' aria-current="page"' : ""}>${svg(k)}${t}</a>`).join("")}</div>`;
   if (r === "launch" && L.step === "timer" && !L.ended) runTimer();
   if (r === "affirm" || r === "today") Clips.warm(p).then(added => { if (added && me() === p) render(); }).catch(() => {});
+  if (r === "vault" || (r === "launch" && L.step === "done")) Photos.warm(p, VAULT.all ? p.receipts : p.receipts.slice(0, 40)).then(added => { if (added && me() === p) render(); }).catch(() => {});
 }
 Rep.sub(() => { if (["affirm", "today", "ready"].includes(route()) && me()) render(); });
 
 // ---------- Backup and restore through the share sheet (from the math apps)
-const FRAMED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();   // Claude's preview: no downloads or share sheet
 async function backup() {
   if (FRAMED) return toast("Back up from the app on your Home Screen. This preview can’t save files.");
   const k = today(), name = `proof-backup-${k}.json`, data = JSON.stringify(Object.assign({}, D, {bk: k}));
@@ -64,6 +64,10 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape" && sheetOpen()) return closeSheet();
   if (e.key === "Enter" && e.target.id === "w-name") return ACT["w-start"]();
   if (e.key === "Enter" && e.target.tagName === "INPUT" && /^(l-task|l-park|l-bar)$/.test(e.target.id)) e.target.blur();
+  if (e.key === "Enter" && e.target.id === "pin") return ACT["pin-open"]();
+  if (e.key === "Enter" && e.target.id === "pin-new") return ACT["pin-set"]();
+  if (e.key === "Enter" && e.target.id === "pk-t") { const b = $('[data-act="pack-add"]'); if (b) ACT["pack-add"](b); }
+  if (e.key === "Enter" && e.target.id === "pk-new") return ACT["park-save"]();
 });
 document.addEventListener("input", e => {
   const el = e.target, id = el.id, p = me();
@@ -72,6 +76,8 @@ document.addEventListener("input", e => {
   else if (id === "imp-f" && p) { p.imp.f = Number(el.value); $("#imp-fv").textContent = el.value; }
   else if (id === "imp-a" && p) { p.imp.a = Number(el.value); $("#imp-av").textContent = el.value; }
   else if (id === "v-rate" && p) { p.set.rate = Number(el.value); $("#v-rv").textContent = Number(el.value).toFixed(2) + "×"; }
+  else if (id === "wr-w") $("#wr-wv").textContent = el.value + "% you";
+  else if (id === "win-w") $("#win-wv").textContent = el.value + "% you";
 });
 document.addEventListener("change", e => {
   const el = e.target, id = el.id, p = me();
@@ -82,13 +88,20 @@ document.addEventListener("change", e => {
   if (id === "s-worry") { if (el.value) { p.set.worry = el.value; save(); } return; }
   if (id === "v-sel") { p.set.voice = el.value || null; if (el.value) Voice.retry(el.value); return save(); }
   if (id === "imp-f" || id === "imp-a" || id === "v-rate") return save();
+  if (id === "l-photo" && el.files && el.files[0]) { const r = p.receipts.find(x => x.id === L.rid); if (r) addPhoto(r, el.files[0]); return; }
+  if (id === "win-photo" && el.files && el.files[0]) { winPhoto = el.files[0]; const l = $("#win-pl"); if (l) l.textContent = "Photo ready"; return; }
+  if (el.classList.contains("pk")) { const ev = evById(el.dataset.id), it = ev && packOf(ev)[Number(el.dataset.i)]; if (it) { it.ok = el.checked; save(); render(); } return; }
+  if (id === "wk-best") { p.walk.best = el.checked; save(); return render(); }
+  if (id === "wk-cue") { p.walk.cue = el.checked; save(); return render(); }
+  if (id === "s-review") { p.set.review = Number(el.value); return save(); }
+  if (id === "s-cue") { p.set.cue = el.value.trim().slice(0, 24); return save(); }
 });
 window.addEventListener("hashchange", () => { closeSheet(); render(); window.scrollTo(0, 0); });
 render();
-window.PROOF = {get D() { return D; }, get L() { return L; }, get AFF() { return AFF; }, Rep, Voice, Clips, Rec};
+window.PROOF = {get D() { return D; }, get L() { return L; }, get AFF() { return AFF; }, Rep, Voice, Clips, Photos, Rec};
 
 // ---------- Offline copy. A new version takes over between screens, never mid-countdown or mid-recording.
-const canReload = () => !Rep.run && !inFlow() && !Rec.on && !sheetOpen();
+const canReload = () => !Rep.run && !inFlow() && !Rec.on && !sheetOpen() && !GR;
 if (PWA && ON_WEB && "serviceWorker" in navigator) {
   const had = !!navigator.serviceWorker.controller;
   let pending = false;

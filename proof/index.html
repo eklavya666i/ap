@@ -78,7 +78,7 @@ p{margin:0}
 .icon{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0}
 .icon.on{color:var(--volt);border-color:var(--volt)}
 .avatar{font:700 17px/1 var(--head);background:var(--card2)}
-.link{background:none;border:0;color:var(--volt);font-weight:500;font-size:14px;min-height:44px;min-width:44px;padding:0 6px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.link{background:none;border:0;color:var(--volt);font-weight:500;font-size:14px;min-height:44px;min-width:44px;padding:0 6px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:500}
 .chip[aria-pressed="true"]{background:var(--volt);border-color:var(--volt);color:var(--onvolt)}
@@ -173,13 +173,14 @@ label.ck input{width:22px;height:22px;accent-color:var(--volt);flex:none;margin:
 .cnt .tx .t{display:flex;justify-content:space-between;gap:8px}.cnt .tx b{font-size:15px;font-weight:650}
 .cnt .num{font:500 13px var(--mono)}.cnt .num.ok{color:var(--volt)}
 .cnt .plus{width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--volt);font:500 15px var(--mono);flex:none}
-.phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.phase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .phase span{display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--soft)}
 .phase span i{display:block;height:6px;border-radius:3px;background:var(--line)}
 .phase span.on{color:var(--ink)}.phase span.on i{background:var(--volt)}
 .tminus{font:700 30px/1 var(--head);background:var(--volt);color:var(--onvolt);border-radius:14px;padding:10px 12px;flex:none}
 .cmp{display:flex;flex-direction:column;gap:6px}
-.cmp .r{display:grid;grid-template-columns:90px 1fr 28px;align-items:center;gap:10px;font-size:12px;color:var(--soft)}
+.cmp .r{display:grid;grid-template-columns:64px 1fr 56px;align-items:center;gap:10px;font-size:12px;color:var(--soft)}
+.pair{display:flex;flex-direction:column;gap:3px}
 .cmp .r b{color:var(--ink);font-weight:500;text-align:right}
 .inst{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--card2);border-radius:16px;padding:12px 14px;font-size:14px}
 .inst .btn{flex:none;white-space:nowrap}
@@ -197,8 +198,28 @@ body.focus #toast{bottom:calc(24px + env(safe-area-inset-bottom))}
 #toast button{min-height:44px;min-width:64px;border:0;border-radius:10px;background:var(--bg);color:var(--volt);font-weight:650}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .empty{color:var(--soft);font-size:15px;line-height:1.5}
+.next{font-size:13px;color:var(--volt);line-height:1.4}
+.row.wrap{flex-wrap:wrap;gap:2px 6px}
+.stack{display:flex;flex-direction:column;gap:10px;width:100%}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tool{min-height:64px;padding:10px 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.tool b{font-size:14px;font-weight:650;line-height:1.2}.tool span{font-size:12px;color:var(--soft);line-height:1.3}
+.breath{display:flex;justify-content:center;align-items:center;height:190px}
+.circle{width:160px;height:160px;border-radius:50%;background:var(--volt);opacity:.85;transform:scale(.45);transition:transform 4s ease-in-out}
+.circle.in{transform:scale(1)}
+.bigline{font:500 24px/1.35 var(--head);min-height:132px}
+.cue{font:700 56px/1.05 var(--head);color:var(--volt);text-align:center;letter-spacing:-.02em;margin:12px 0}
+.prep{display:flex;align-items:center;gap:12px;padding:12px 0 0;border-top:1px solid var(--line)}
+.prep:first-child{border-top:0;padding-top:0}
+.prep .tx{flex:1;display:flex;flex-direction:column;gap:3px}.prep .tx b{font-size:15px;font-weight:650}.prep .tx span{font-size:13px;color:var(--soft);line-height:1.45}
+.thumb{flex:none;width:56px;height:56px;border-radius:10px;overflow:hidden;border:0;padding:0;background:var(--card2)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.proofimg{width:100%;max-height:60vh;object-fit:contain;border-radius:14px;background:var(--card2);display:block}
+.col{display:flex;flex:none}
+.plist.dark li{border-top-color:var(--line)}
+.icon:disabled{opacity:.3}
 @media (min-width:700px){main{padding-top:calc(28px + env(safe-area-inset-top))}h1{font-size:38px}}
-@media (prefers-reduced-motion:reduce){.recdot{animation:none}}
+@media (prefers-reduced-motion:reduce){.recdot{animation:none}.circle{transition:none}}
 </style>
 </head>
 <body>
@@ -214,6 +235,7 @@ const ON_WEB = /^https?:$/.test(location.protocol);
 const STANDALONE = !!((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true);
 const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const FAST = !!window.__proofFast;                 // the checks set this: short timers
+const FRAMED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();   // Claude's preview: no files, share sheet or microphone
 const LS = "proof.v1";
 const MAX_PEOPLE = 4;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -250,7 +272,11 @@ const IC = {
   next: '<path d="M9 5l7 7-7 7"/>',
   gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M4.2 6l2.6 1.5M17.2 16.5l2.6 1.5M4.2 18l2.6-1.5M17.2 7.5 19.8 6"/>',
   check: '<path d="M5 12.5 10 17l9-10"/>',
-  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+  down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+  cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
 };
 const FILLED = {
   play: '<path d="M7 4.5v15l12-7.5z"/>',
@@ -266,8 +292,10 @@ const starIcon = on => `<svg width="20" height="20" viewBox="0 0 24 24" fill="${
 const KINDS = {
   launch: {label: "Launch", xp: 10}, practice: {label: "Practice rep", xp: 5}, pressure: {label: "Pressure rep", xp: 5},
   rehearse: {label: "Rehearsal", xp: 5}, win: {label: "Win", xp: 5}, feedback: {label: "Feedback", xp: 5},
-  imperfect: {label: "Imperfection rep", xp: 15}, debrief: {label: "Debrief", xp: 20}
+  imperfect: {label: "Imperfection rep", xp: 15}, debrief: {label: "Debrief", xp: 20},
+  check: {label: "Imposter check", xp: 5}, review: {label: "Weekly review", xp: 10}
 };
+const SHIP_XP = 5;                                  // a time box shipped at the good-enough bar earns a bonus
 const AFF_XP = 3, AFF_MAX = 3;                     // a played line earns 3 XP, up to 3 times a day
 const LEVEL_XP = 300;
 const levelOf = xp => Math.floor(xp / LEVEL_XP) + 1;
@@ -284,18 +312,20 @@ function newProfile(name) {
     id: uid(), name: String(name || "Me").trim().slice(0, 24) || "Me", created: today(), xp: 0, days: {}, receipts: [], aff: {d: "", n: 0},
     lines: STARTER.map(([t, b, star]) => ({id: uid(), t, b, star, clip: 0})),
     events: [], parked: [], imp: null, impLog: [], tip: {},
-    set: {mode: "light", reps: 5, sayBack: false, rate: 1, voice: null, worry: "18:30", cdVoice: true}
+    reviews: [], focus: null, credit: [], best: 0, walk: {order: [], best: true, cue: true},
+    routine: ["Two slow breaths, longer out than in", "Picture the first minute going well", "Say your cue word, then go"],
+    set: {mode: "light", reps: 5, sayBack: false, rate: 1, voice: null, worry: "18:30", cdVoice: true, review: 0, cue: "Smooth", impGroup: "all"}
   };
 }
 function fixProfile(p) {
   const b = newProfile(p.name);
-  for (const k of Object.keys(b)) if (p[k] === undefined || (p[k] === null && k !== "imp")) p[k] = b[k];
+  for (const k of Object.keys(b)) if (p[k] === undefined || (p[k] === null && k !== "imp" && k !== "focus")) p[k] = b[k];
   p.set = Object.assign(b.set, p.set || {});
   return p;
 }
 
 // ---------- Saved data (key proof.v1): every person on this device, each with their own everything
-const fresh = () => ({v: 1, upd: 0, active: null, order: [], P: {}, vskip: [], bk: null});
+const fresh = () => ({v: 1, upd: 0, active: null, order: [], P: {}, vskip: [], bk: null, pin: null});
 let D = fresh();
 function adopt(j) {
   if (!j || j.v !== 1 || typeof j.P !== "object") return false;
@@ -499,55 +529,102 @@ const Voice = (() => {
 })();
 
 // ===== js/20-clips.js
-// ---------- My voice: recordings kept on this device (IndexedDB), the recorder, and the repeat loop for both modes
-const Clips = (() => {
+// ---------- On-device storage for media: voice recordings (My voice, best-day message) and proof photos (IndexedDB),
+// the recorder, and the repeat loop both affirmation modes share
+const IDB = (() => {
   let dbp = null;
-  const urls = new Map();                         // "profile:line" -> object URL, ready before a tap so playback can start inside it
   function db() {
     if (!dbp) dbp = new Promise((res, rej) => {
       if (!window.indexedDB) return rej(new Error("no IndexedDB"));
-      const r = indexedDB.open("proof-clips", 1);
-      r.onupgradeneeded = () => r.result.createObjectStore("clips");
+      const r = indexedDB.open("proof-clips", 2);
+      r.onupgradeneeded = () => {
+        const d = r.result;
+        if (!d.objectStoreNames.contains("clips")) d.createObjectStore("clips");
+        if (!d.objectStoreNames.contains("photos")) d.createObjectStore("photos");
+      };
       r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
     });
     return dbp;
   }
-  function tx(mode, fn) {
+  // Media is stored as bytes plus type: Safari has been unreliable with Blobs inside IndexedDB.
+  function tx(store, mode, fn) {
     return db().then(d => new Promise((res, rej) => {
-      const t = d.transaction("clips", mode), req = fn(t.objectStore("clips"));
+      const t = d.transaction(store, mode), req = fn(t.objectStore(store));
       t.oncomplete = () => res(req && req.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
     }));
   }
-  const key = (pid, lid) => pid + ":" + lid;
+  return {tx};
+})();
+function mediaStore(store, fallbackType) {
+  const urls = new Map();                         // "profile:item" -> object URL, ready before a tap so playback starts inside it
+  const key = (pid, id) => pid + ":" + id;
+  const keep = (k, buf, type) => { if (urls.has(k)) URL.revokeObjectURL(urls.get(k)); urls.set(k, URL.createObjectURL(new Blob([buf], {type}))); };
   return {
-    // Stored as bytes plus type: Safari has been unreliable with Blobs inside IndexedDB.
-    async put(pid, lid, blob) {
-      const buf = await blob.arrayBuffer();
-      await tx("readwrite", s => s.put({buf, type: blob.type || "audio/mp4"}, key(pid, lid)));
-      const k = key(pid, lid); if (urls.has(k)) URL.revokeObjectURL(urls.get(k));
-      urls.set(k, URL.createObjectURL(new Blob([buf], {type: blob.type || "audio/mp4"})));
+    async put(pid, id, blob) {
+      const buf = await blob.arrayBuffer(), type = blob.type || fallbackType;
+      await IDB.tx(store, "readwrite", s => s.put({buf, type}, key(pid, id)));
+      keep(key(pid, id), buf, type);
     },
-    async del(pid, lid) {
-      const k = key(pid, lid); if (urls.has(k)) { URL.revokeObjectURL(urls.get(k)); urls.delete(k); }
-      try { await tx("readwrite", s => s.delete(k)); } catch (e) {}
+    async del(pid, id) {
+      const k = key(pid, id); if (urls.has(k)) { URL.revokeObjectURL(urls.get(k)); urls.delete(k); }
+      try { await IDB.tx(store, "readwrite", s => s.delete(k)); } catch (e) {}
     },
-    url: (pid, lid) => urls.get(key(pid, lid)) || null,
-    // load every recording of this person into ready URLs; resolves to true if anything new arrived
-    async warm(p) {
-      let added = false;
-      for (const l of p.lines) {
-        if (!l.clip || urls.has(key(p.id, l.id))) continue;
+    url: (pid, id) => urls.get(key(pid, id)) || null,
+    // load these items into ready URLs; resolves to the ids that turned out to be missing (storage cleared), or null if storage failed
+    async load(pid, ids) {
+      const gone = [];
+      for (const id of ids) {
+        if (urls.has(key(pid, id))) continue;
         try {
-          const rec = await tx("readonly", s => s.get(key(p.id, l.id)));
-          if (rec && rec.buf) { urls.set(key(p.id, l.id), URL.createObjectURL(new Blob([rec.buf], {type: rec.type}))); added = true; }
-          else { l.clip = 0; added = true; }       // the recording is gone (storage cleared): show the Record button again
-        } catch (e) { break; }
+          const rec = await IDB.tx(store, "readonly", s => s.get(key(pid, id)));
+          if (rec && rec.buf) keep(key(pid, id), rec.buf, rec.type); else gone.push(id);
+        } catch (e) { return null; }
       }
-      if (added) save();
-      return added;
+      return gone;
     }
   };
-})();
+}
+const ClipStore = mediaStore("clips", "audio/mp4");
+const Clips = {
+  put: ClipStore.put, del: ClipStore.del, url: ClipStore.url,
+  // every recording of this person (lines, best-day message); true if anything changed
+  async warm(p) {
+    const ids = p.lines.filter(l => l.clip && !ClipStore.url(p.id, l.id)).map(l => l.id);
+    if (p.best && !ClipStore.url(p.id, "best")) ids.push("best");
+    if (!ids.length) return false;
+    const gone = await ClipStore.load(p.id, ids);
+    if (!gone) return false;
+    for (const id of gone) { if (id === "best") p.best = 0; else { const l = p.lines.find(x => x.id === id); if (l) l.clip = 0; } }
+    if (gone.length) save();
+    return true;
+  }
+};
+const PhotoStore = mediaStore("photos", "image/jpeg");
+const Photos = {
+  url: PhotoStore.url, del: PhotoStore.del,
+  // shrink to at most 1200 px on the long side, as JPEG, before keeping it
+  async put(pid, rid, file) {
+    let blob = file;
+    const src = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+      const k = Math.min(1, 1200 / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+      const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      blob = await new Promise(res => c.toBlob(b => res(b || file), "image/jpeg", 0.82));
+    } catch (e) {} finally { URL.revokeObjectURL(src); }
+    await PhotoStore.put(pid, rid, blob);
+  },
+  async warm(p, receipts) {
+    const ids = receipts.filter(r => r.ph && !PhotoStore.url(p.id, r.id)).map(r => r.id);
+    if (!ids.length) return false;
+    const gone = await PhotoStore.load(p.id, ids);
+    if (!gone) return false;
+    for (const id of gone) { const r = p.receipts.find(x => x.id === id); if (r) r.ph = 0; }
+    if (gone.length) save();
+    return true;
+  }
+};
 
 const Rec = (() => {
   let mr = null, stream = null, chunks = [], t0 = 0;
@@ -668,6 +745,7 @@ function eventMini(e) {
   const d = daysTo(e), ph = phaseOf(d);
   return `<a class="card" href="#ready"><span class="row sp"><span class="lbl">Next event · ${esc(TYPES[e.type] || "Event")}</span><span class="pill">${d === 0 ? "TODAY" : "T−" + d}</span></span>
 <span><span class="ev-name">${esc(e.name)}</span><span class="sub" style="display:block">${esc(nice(e.date))}${e.time ? " · " + clock(e.time) : ""} · ${ph.label}</span></span>
+<span class="next">${esc(ph.next)}</span>
 <span class="bars">${bar("Practice reps", e.done.practice || 0, e.goals.practice)}${bar("Pressure reps", e.done.pressure || 0, e.goals.pressure)}</span></a>`;
 }
 function lineCard(l) {
@@ -681,11 +759,15 @@ function lineCard(l) {
 
 V.today = () => {
   const p = me(), ev = nextEvent(), line = todaysLine(), n = nmt(), due = dueParked(), owed = needsDebrief();
+  const focus = p.focus && dn(today()) - dn(p.focus.d) < 7 ? p.focus.t : "";
   return `${instNote()}
 <header class="top"><div><p class="lbl">${esc(dayLabel())}</p><h1>Today</h1></div>
 <button type="button" class="icon avatar" data-act="who" aria-label="${esc(p.name)}: switch person or open Settings">${esc(initial(p.name))}</button></header>
 ${due.length ? `<button type="button" class="card warm" data-act="worry"><span class="lbl f">Worry time</span><span>${plural(due.length, "parked thought")} waiting. Look at them now, then let them go or act on them.</span></button>` : ""}
 <a class="hero" href="#launch"><span class="row sp"><span class="lbl">Stuck? Overthinking?</span><span class="bolt">${svg("launch")}</span></span><span><span class="w">Launch</span><span class="hs">5-4-3-2-1 · stand up · 2 minutes. Nothing more.</span></span></a>
+<div class="tools" role="group" aria-label="Quick tools"><button type="button" class="tool" data-act="reset"><b>Reset</b><span>Messed up · 60 s</span></button><button type="button" class="tool" data-act="imposter"><b>Imposter check</b><span>90 s</span></button><button type="button" class="tool" data-act="park-new"><b>Park a thought</b><span>Till ${clock(p.set.worry)}</span></button></div>
+${focus ? `<div class="card"><p class="lbl">This week’s focus</p><p class="quote" style="font-size:17px">${esc(focus)}</p></div>` : ""}
+${reviewDue() ? `<button type="button" class="card hot" data-act="review"><span class="lbl v">Weekly review · 3 minutes</span><span>Look back at the week, give yourself credit, pick one focus. +${KINDS.review.xp} XP</span></button>` : ""}
 ${owed.length ? `<a class="card warm" href="#ready"><span class="lbl f">Debrief waiting</span><span>How did ${esc(owed[0].name)} go? Three wins, one thing to practice. +20 XP.</span></a>` : ""}
 ${ev ? eventMini(ev) : `<a class="card" href="#ready"><span class="lbl">Next event</span><span>Got a competition, test, interview or performance coming up? Add it and practice toward it.</span></a>`}
 ${line ? lineCard(line) : ""}
@@ -751,8 +833,200 @@ ACT["park-launch"] = el => {
   if (location.hash !== "#launch") location.hash = "#launch"; else render();
 };
 
+// ===== js/35-tools.js
+// ---------- Quick tools: mistake reset (60 s), imposter check (90 s), weekly review, park a thought.
+// Every one ends in a move, never in more thinking.
+
+// ---------- Mistake reset: three slow breaths, name it, you're not alone, the next small move
+let RS = null, rsTick = 0;
+const BREATH_MS = FAST ? 60 : 4000;
+function resetDraw() {
+  const cleanup = () => { clearInterval(rsTick); RS = null; };
+  if (RS.step === 0) openSheet(`<h2 id="sheet-h">Reset · 60 seconds</h2><p class="note">Three slow breaths. Breathe out longer than in.</p>
+<div class="breath"><span class="circle" id="br-c"></span></div><p class="status" id="br-t" aria-live="polite" style="text-align:center">Breathe in…</p><p class="note" id="br-n" style="text-align:center">Breath 1 of 3</p>
+<div class="btns"><button type="button" class="btn ghost" data-act="close">Close</button><button type="button" class="btn" data-act="rs-next">Skip</button></div>`, null, cleanup);
+  else if (RS.step === 1) openSheet(`<h2 id="sheet-h">Name it</h2><p class="quote">That was a mistake, not a verdict.</p>
+<p style="color:var(--ink2)">Everyone who does hard things misses. Missing means you were in it. You’re in good company.</p>
+<button type="button" class="btn full" data-act="rs-next">Next</button>`, null, cleanup);
+  else openSheet(`<h2 id="sheet-h">The next small move</h2><label class="f">What’s the next thing you can do in two minutes?<input type="text" id="rs-move" maxlength="120" placeholder="e.g. Redo just the first question" autocomplete="off"></label>
+<div class="btns"><button type="button" class="btn ghost" data-act="rs-back">Back to it</button><button type="button" class="btn" data-act="rs-launch">Launch it</button></div>`, "#rs-move", cleanup);
+}
+function breathe() {
+  let half = 0;
+  clearInterval(rsTick);
+  rsTick = setInterval(() => {
+    half++;
+    const c = $("#br-c"), t = $("#br-t"), n = $("#br-n");
+    if (half >= 6) { clearInterval(rsTick); if (RS && RS.step === 0) { RS.step = 1; resetDraw(); } return; }
+    const inhale = half % 2 === 0;
+    if (c) c.classList.toggle("in", inhale);
+    if (t) t.textContent = inhale ? "Breathe in…" : "And out, slowly…";
+    if (n) n.textContent = `Breath ${Math.floor(half / 2) + 1} of 3`;
+  }, BREATH_MS);
+  requestAnimationFrame(() => { const c = $("#br-c"); if (c) c.classList.add("in"); });
+}
+ACT.reset = () => { RS = {step: 0}; resetDraw(); breathe(); };
+ACT["rs-next"] = () => { if (!RS) return; clearInterval(rsTick); RS.step++; resetDraw(); };
+ACT["rs-back"] = () => { const p = me(); markDay(); save(); closeSheet(); toast("Reset. Back to it."); render(); };
+ACT["rs-launch"] = () => {
+  const move = (($("#rs-move") || {}).value || "").trim(); markDay(); save(); closeSheet();
+  resetLaunch(); L.task = move; L.stall = "scared";
+  if (location.hash !== "#launch") location.hash = "#launch"; else render();
+};
+
+// ---------- Imposter check: catch the thought, name the trap, look at the receipts, a balanced line, then a move
+const TRAPS = [
+  ["luck", "Luck story", "“I just got lucky.”"],
+  ["discount", "Discounting", "“That doesn’t really count.”"],
+  ["mind", "Mind-reading", "“They think I’m not good enough.”"],
+  ["compare", "Comparing", "“Everyone else is better.”"],
+  ["allnone", "All-or-nothing", "“If it’s not perfect, it failed.”"]
+];
+const THOUGHTS = ["I just got lucky", "They’ll find out I’m not good enough", "Everyone else here is better", "I don’t belong here", "If it isn’t perfect, I failed"];
+const BALANCED = {
+  luck: ["Luck didn’t log {reps} practice reps. I did.", "Luck might open a door. My work is why I’m still in the room."],
+  discount: ["Small wins still count. I have {receipts} receipts.", "If a friend had done what I did, I’d call it real progress."],
+  mind: ["I can’t read minds. I can show up prepared.", "What they think is theirs. What I do next is mine."],
+  compare: ["I’m comparing my inside to their outside. My job is the next rep.", "I’m ahead of where I was. That’s the race I’m in."],
+  allnone: ["Good enough and shipped beats perfect and stuck.", "Mistakes are information, not a verdict."]
+};
+const EVIDENCE = {luck: ["practice", "pressure", "rehearse", "launch"], discount: ["win", "feedback", "debrief", "imperfect"], mind: ["feedback", "win", "debrief"],
+  compare: ["practice", "pressure", "rehearse", "launch", "review"], allnone: ["imperfect", "launch", "debrief"]};
+const IC_S = FAST ? 3 : 90;
+let IMC = null, icTick = 0;
+function icEvidence(trap) {
+  const p = me(), R = p.receipts, ks = EVIDENCE[trap] || [];
+  let list = R.filter(r => ks.includes(r.k)).slice(0, 4);
+  if (list.length < 2) list = list.concat(R.filter(r => !list.includes(r)).slice(0, 4 - list.length));
+  const reps = count(REPS), facts = [plural(R.length, "receipt"), reps ? plural(reps, "practice rep") : "", count("launch") ? plural(count("launch"), "launch", "launches") : ""].filter(Boolean).join(" · ");
+  const log = p.impLog, imp = trap === "allnone" && log.length ? `Across ${plural(log.length, "imperfection rep")}, you feared ${Math.round(log.reduce((s, x) => s + x.f, 0) / log.length)} on average. What happened averaged ${Math.round(log.reduce((s, x) => s + x.a, 0) / log.length)}.` : "";
+  return {list, facts, imp};
+}
+function icDraw() {
+  const p = me(), left = Math.max(0, IC_S - (Date.now() - IMC.t0) / 1000);
+  const bar = `<div class="track" aria-hidden="true"><i id="ic-bar" style="width:${Math.min(100, 100 * (1 - left / IC_S))}%"></i></div><p class="note" id="ic-left">${left > 0 ? `${Math.ceil(left)} s left. Thinking has a budget.` : "Time’s up. Pick your move."}</p>`;
+  let body;
+  if (IMC.step === 0) body = `<h2 id="sheet-h">What’s the thought?</h2><textarea id="ic-t" maxlength="200" placeholder="Write it the way it sounds in your head" style="min-height:90px">${esc(IMC.thought)}</textarea>
+<div class="chips">${THOUGHTS.map(t => `<button type="button" class="chip" data-act="ic-pick" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+<div class="btns"><button type="button" class="btn ghost" data-act="close">Close</button><button type="button" class="btn" data-act="ic-next">Next</button></div>`;
+  else if (IMC.step === 1) body = `<h2 id="sheet-h">Which trap is it?</h2><p class="quote">“${esc(IMC.thought)}”</p>
+<div class="steps">${TRAPS.map(([k, name, ex]) => `<button type="button" class="step" data-act="ic-trap" data-k="${k}" aria-pressed="${IMC.trap === k}"><span class="n">${IMC.trap === k ? svg("check", 16) : ""}</span><span class="tx"><b>${name}</b><span>${esc(ex)}</span></span></button>`).join("")}</div>
+<div class="btns"><button type="button" class="btn ghost" data-act="ic-prev">Back</button><button type="button" class="btn" data-act="ic-next"${IMC.trap ? "" : " disabled"}>Next</button></div>`;
+  else if (IMC.step === 2) {
+    const ev = icEvidence(IMC.trap);
+    body = `<h2 id="sheet-h">What the receipts say</h2><p class="quote">${esc(ev.facts || "No receipts yet")}.</p>${ev.imp ? `<p>${esc(ev.imp)}</p>` : ""}
+${ev.list.length ? `<ul class="plist dark">${ev.list.map(r => `<li>${esc(KINDS[r.k].label)}: ${esc(r.t)}</li>`).join("")}</ul>` : `<p class="note">No receipts yet. That’s not proof you can’t; it’s proof you haven’t started logging. One Launch fixes it.</p>`}
+<div class="btns"><button type="button" class="btn ghost" data-act="ic-prev">Back</button><button type="button" class="btn" data-act="ic-next">Next</button></div>`;
+  } else if (IMC.step === 3) {
+    const sug = BALANCED[IMC.trap] || BALANCED.allnone;
+    if (!IMC.line) IMC.line = sug[0];
+    body = `<h2 id="sheet-h">A balanced line</h2><p class="note">Not a pep talk. Something true you can believe.</p>
+${sug.map(s => `<button type="button" class="btn ghost sm wrap" data-act="ic-line" data-t="${esc(s)}">${esc(fill(s))}</button>`).join("")}
+<label class="f">Your line<textarea id="ic-l" maxlength="200" style="min-height:80px">${esc(IMC.line)}</textarea></label>
+<div class="btns"><button type="button" class="btn ghost" data-act="ic-prev">Back</button><button type="button" class="btn" data-act="ic-next">Next</button></div>`;
+  } else body = `<h2 id="sheet-h">Now move</h2><p class="quote">“${esc(fill(IMC.line))}”</p><p class="note">The check is done. Thinking more won’t help; doing will.</p>
+<button type="button" class="btn big" data-act="ic-launch">${svg("launch", 22)} Launch the next thing</button>
+<div class="btns"><button type="button" class="btn ghost" data-act="ic-save">Save it as a line</button><button type="button" class="btn ghost" data-act="ic-done">Done</button></div>`;
+  openSheet(bar + body, IMC.step === 0 ? "#ic-t" : null, () => { clearInterval(icTick); IMC = null; });
+}
+function icFinish() {
+  if (!IMC || IMC.saved) return; IMC.saved = true;
+  addReceipt("check", `${fill(IMC.line)} (instead of “${IMC.thought}”)`, {trap: IMC.trap});
+}
+ACT.imposter = () => {
+  IMC = {step: 0, t0: Date.now(), thought: "", trap: null, line: "", saved: false}; icDraw();
+  clearInterval(icTick);
+  icTick = setInterval(() => {
+    if (!IMC) return clearInterval(icTick);
+    const left = Math.max(0, IC_S - (Date.now() - IMC.t0) / 1000), b = $("#ic-bar"), t = $("#ic-left");
+    if (b) b.style.width = Math.min(100, 100 * (1 - left / IC_S)) + "%";
+    if (t) t.textContent = left > 0 ? `${Math.ceil(left)} s left. Thinking has a budget.` : "Time’s up. Pick your move.";
+  }, 500);
+};
+ACT["ic-pick"] = el => { const ta = $("#ic-t"); if (ta) ta.value = el.dataset.t; };
+ACT["ic-trap"] = el => { IMC.trap = el.dataset.k; icDraw(); };
+ACT["ic-line"] = el => { const ta = $("#ic-l"); if (ta) ta.value = el.dataset.t; IMC.line = el.dataset.t; };
+ACT["ic-prev"] = () => { if (IMC.step === 3) IMC.line = ($("#ic-l").value || "").trim(); IMC.step = Math.max(0, IMC.step - 1); icDraw(); };
+ACT["ic-next"] = () => {
+  if (IMC.step === 0) { IMC.thought = ($("#ic-t").value || "").replace(/\s+/g, " ").trim(); if (!IMC.thought) return toast("Write the thought first, or tap one"); }
+  if (IMC.step === 1 && !IMC.trap) return toast("Pick the closest trap");
+  if (IMC.step === 3) { IMC.line = ($("#ic-l").value || "").replace(/\s+/g, " ").trim(); if (!IMC.line) return toast("Write a line first"); }
+  IMC.step++; icDraw();
+};
+ACT["ic-launch"] = () => { icFinish(); closeSheet(); resetLaunch(); if (location.hash !== "#launch") location.hash = "#launch"; else render(); toast(`Check done. +${KINDS.check.xp} XP`); };
+ACT["ic-save"] = () => {
+  const p = me(), l = {id: uid(), t: IMC.line, b: 6, star: false, clip: 0};
+  icFinish(); p.lines.push(l); AFF.sel = l.id; save(); closeSheet(); render(); toast("Saved to your lines in Affirm");
+};
+ACT["ic-done"] = () => { icFinish(); closeSheet(); render(); toast(`Check done. +${KINDS.check.xp} XP`); };
+
+// ---------- Credit: how much of your success you put down to your own work (from wins and weekly reviews)
+function addCredit(w) { const p = me(); p.credit.unshift({d: today(), w: Math.max(0, Math.min(100, Math.round(w)))}); p.credit = p.credit.slice(0, 200); }
+function creditPct(q) {
+  const p = q || me(), from = addD(today(), -60), pts = p.credit.filter(c => c.d >= from);
+  return pts.length >= 3 ? Math.round(pts.reduce((s, c) => s + c.w, 0) / pts.length) : null;
+}
+
+// ---------- Weekly review: the week's receipts, what you did that caused the best ones, one focus for next week
+const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const weekReceipts = () => { const from = addD(today(), -6); return me().receipts.filter(r => r.d >= from && r.k !== "review"); };
+function reviewDue() {
+  const p = me(), last = (p.reviews[0] && p.reviews[0].d) || p.created, gap = dn(today()) - dn(last);
+  if (!weekReceipts().length || gap < 6) return false;
+  return new Date().getDay() === Number(p.set.review || 0) || gap >= 8;
+}
+let WR = null;
+function reviewDraw() {
+  const p = me(), R = weekReceipts();
+  let body;
+  if (WR.step === 0) {
+    const by = ks => R.filter(r => ks.includes(r.k)).length;
+    body = `<h2 id="sheet-h">Your week</h2><div class="tiles three"><div class="tile"><span class="lbl">Receipts</span><b>${R.length}</b></div><div class="tile"><span class="lbl">Days on</span><b>${activeDays()}<small>/7</small></b></div><div class="tile"><span class="lbl">Launches</span><b>${by(["launch"])}</b></div></div>
+<p class="note">${plural(by(REPS), "practice rep")} · ${plural(by(["win", "feedback"]), "win")} · ${plural(by(["imperfect"]), "imperfection rep")} · ${plural(by(["check"]), "imposter check")}</p>
+<div class="btns"><button type="button" class="btn ghost" data-act="close">Later</button><button type="button" class="btn" data-act="wr-next">Next</button></div>`;
+  } else if (WR.step === 1) body = `<h2 id="sheet-h">Pick up to 3 that mattered</h2><div class="steps">${R.slice(0, 15).map(r => `<button type="button" class="step" data-act="wr-pick" data-id="${r.id}" aria-pressed="${WR.picks.includes(r.id)}"><span class="n">${WR.picks.includes(r.id) ? svg("check", 16) : ""}</span><span class="tx"><b>${esc(KINDS[r.k].label)} · ${short(r.d)}</b><span>${esc(r.t)}</span></span></button>`).join("")}</div>
+<div class="btns"><button type="button" class="btn ghost" data-act="wr-prev">Back</button><button type="button" class="btn" data-act="wr-next"${WR.picks.length ? "" : " disabled"}>Next</button></div>`;
+  else if (WR.step < 2 + WR.picks.length) {
+    const i = WR.step - 2, r = p.receipts.find(x => x.id === WR.picks[i]) || {t: "", k: "win"}, w = WR.work[i] ?? 70;
+    body = `<h2 id="sheet-h">What did you do that made this happen?</h2><p class="note">${i + 1} of ${WR.picks.length}</p><p class="quote">${esc(r.t)}</p>
+<label class="f">What you did<input type="text" id="wr-why" maxlength="160" value="${esc(WR.why[i] || "")}" placeholder="e.g. I practiced the hard part first, three days running" autocomplete="off"></label>
+<label class="f"><span class="row sp"><span>Luck ← → your work</span><b id="wr-wv" class="mono-v">${w}% you</b></span><input type="range" id="wr-w" min="0" max="100" step="5" value="${w}" aria-label="How much was your work, percent"></label>
+<div class="btns"><button type="button" class="btn ghost" data-act="wr-prev">Back</button><button type="button" class="btn" data-act="wr-next">Next</button></div>`;
+  } else body = `<h2 id="sheet-h">One focus for next week</h2><label class="f">Just one<input type="text" id="wr-focus" maxlength="120" value="${esc(WR.focus)}" placeholder="e.g. One pressure rep every other day" autocomplete="off"></label>
+<div class="btns"><button type="button" class="btn ghost" data-act="wr-prev">Back</button><button type="button" class="btn" data-act="wr-save">Save · +${KINDS.review.xp} XP</button></div>`;
+  openSheet(body, WR.step >= 2 ? "input[type=text]" : null, () => { WR = null; });
+}
+function wrKeep() {
+  const i = WR.step - 2;
+  if (i >= 0 && i < WR.picks.length) { WR.why[i] = ($("#wr-why").value || "").trim(); WR.work[i] = Number($("#wr-w").value); }
+  if (WR.step === 2 + WR.picks.length) WR.focus = ($("#wr-focus").value || "").trim();
+}
+ACT.review = () => { WR = {step: 0, picks: [], why: [], work: [], focus: ""}; reviewDraw(); };
+ACT["wr-pick"] = el => { const id = el.dataset.id; WR.picks = WR.picks.includes(id) ? WR.picks.filter(x => x !== id) : WR.picks.concat(id).slice(-3); reviewDraw(); };
+ACT["wr-prev"] = () => { wrKeep(); WR.step = Math.max(0, WR.step - 1); reviewDraw(); };
+ACT["wr-next"] = () => { wrKeep(); WR.step++; reviewDraw(); };
+ACT["wr-save"] = () => {
+  wrKeep();
+  const p = me(), picks = WR.picks.map((id, i) => ({id, why: WR.why[i] || "", w: WR.work[i] ?? 70}));
+  picks.forEach(x => addCredit(x.w));
+  p.reviews.unshift({d: today(), picks, focus: WR.focus}); p.reviews = p.reviews.slice(0, 104);
+  if (WR.focus) p.focus = {d: today(), t: WR.focus};
+  addReceipt("review", WR.focus ? `Weekly review. Next week’s focus: ${WR.focus}` : "Weekly review", {list: picks.map(x => x.why).filter(Boolean)});
+  closeSheet(); render(); toast(`Week reviewed · +${KINDS.review.xp} XP`);
+};
+
+// ---------- Park a thought from anywhere
+ACT["park-new"] = () => openSheet(`<h2 id="sheet-h">Park a thought</h2><p class="note">Write the loop in one line. It comes back at ${clock(me().set.worry)}, not before. Then go do something.</p>
+<label class="f">The thought<input type="text" id="pk-new" maxlength="160" placeholder="e.g. What if I blank in the interview" autocomplete="off"></label>
+<div class="btns"><button type="button" class="btn ghost" data-act="close">Cancel</button><button type="button" class="btn" data-act="park-save">Park it</button></div>`, "#pk-new");
+ACT["park-save"] = () => {
+  const t = (($("#pk-new") || {}).value || "").trim(); if (!t) return toast("Write the thought first");
+  me().parked.push({id: uid(), t: t.slice(0, 160), at: Date.now()}); save(); closeSheet(); render(); toast(`Parked until ${clock(me().set.worry)}`);
+};
+
 // ===== js/40-launch.js
 // ---------- Launch: name it, say why you're stuck, count down, stand up, two minutes, then a receipt.
+// After the two minutes, an optional time box ends with "Ship it" at the good-enough bar (the perfectionism brake).
 // Times come from timestamps, so the countdown stays right if the screen locks or the app is switched away.
 const STALLS = [
   ["scared", "Scared", "Do the first two minutes badly on purpose. Messy counts."],
@@ -761,10 +1035,11 @@ const STALLS = [
   ["foggy", "Foggy", "Stand, stretch, then write down the next single verb. Do that verb."],
   ["loop", "Looping thought", "Park the thought below, then give this two minutes."]
 ];
-const COUNT_MS = FAST ? 40 : 1000, START_S = FAST ? 1.2 : 120, MORE_S = FAST ? 1 : 600;
+const COUNT_MS = FAST ? 40 : 1000, START_S = FAST ? 1.2 : 120, MIN_S = FAST ? 0.1 : 60;
+const BOXES = [10, 25, 45];
 const RING_C = 2 * Math.PI * 110;
 let L, lTick = 0, wake = null;
-function resetLaunch() { clearInterval(lTick); L = {step: "pick", task: "", stall: (L && L.stall) || "scared", park: "", bar: "", n: 5, t0: 0, total: START_S, ended: false, rid: null}; }
+function resetLaunch() { clearInterval(lTick); L = {step: "pick", task: "", stall: (L && L.stall) || "scared", park: "", bar: "", n: 5, t0: 0, total: START_S, ended: false, box: 0, ext: false, rid: null}; }
 resetLaunch();
 const inFlow = () => ["count", "up", "timer"].includes(L.step);
 const elapsed = () => (Date.now() - L.t0) / 1000;
@@ -773,6 +1048,16 @@ function screenOn() { try { if (navigator.wakeLock && !wake) navigator.wakeLock.
 function screenFree() { try { if (wake) wake.release(); } catch (e) {} wake = null; }
 const speakCue = t => { if (me().set.cdVoice) Voice.play([t]); };
 
+function timerEnd() {
+  if (!L.box) return `<div class="stack"><p style="font-size:17px">Two minutes done. You started.</p>
+<p class="note">Keep going inside a time box. When it ends, you ship at your good-enough bar.</p>
+<div class="chips" role="group" aria-label="Time box">${BOXES.map(m => `<button type="button" class="chip" data-act="l-box" data-m="${m}">${m} min</button>`).join("")}</div>
+<button type="button" class="btn ghost full" data-act="l-log">Log it now</button></div>`;
+  return `<div class="stack"><p style="font-size:17px">Time box done.${L.bar ? ` Good enough = ${esc(L.bar)}.` : ""} Ship it.</p>
+<button type="button" class="btn big" data-act="l-ship">Shipped it · +${SHIP_XP} bonus XP</button>
+<div class="btns">${L.ext ? "" : `<button type="button" class="btn ghost" data-act="l-ext">10 more, once</button>`}<button type="button" class="btn ghost${L.ext ? " full" : ""}" data-act="l-log">Log it</button></div></div>`;
+}
+
 V.launch = () => {
   if (L.step === "count") return `<div class="center"><p class="lbl">Launching</p><p class="big-n" id="cd" aria-live="assertive">${L.n}</p>
 <p style="font-size:17px;max-width:300px">${esc(L.task)}</p><button type="button" class="link" data-act="l-cancel">Cancel</button></div>`;
@@ -780,33 +1065,33 @@ V.launch = () => {
 <p style="font-size:17px;line-height:1.45;color:var(--ink2)">Feet on the floor. Walk to where the work is. Open it, pick it up, put it in front of you.</p>
 <button type="button" class="btn big" data-act="l-up">I’m up. Start ${mmss(START_S)}</button><button type="button" class="link" data-act="l-cancel" style="align-self:center">Cancel</button></div>`;
   if (L.step === "timer") {
-    const rem = remaining(), more = L.total > START_S + 0.5;
-    return `<div class="center"><p class="lbl">${more ? "Flow mode · keep going" : "Just two minutes"}</p>
+    const rem = remaining();
+    return `<div class="center"><p class="lbl">${L.box ? `Time box · ${L.box} min${L.bar ? " · good enough = " + esc(L.bar) : ""}` : "Just two minutes"}</p>
 <div class="ringw"><svg viewBox="0 0 260 260" width="260" height="260" aria-hidden="true"><circle cx="130" cy="130" r="110" fill="none" stroke="#22241d" stroke-width="14"/><circle id="ring" cx="130" cy="130" r="110" fill="none" stroke="#c8f24b" stroke-width="14" stroke-linecap="round" stroke-dasharray="${RING_C.toFixed(2)}" stroke-dashoffset="${(RING_C * (1 - rem / L.total)).toFixed(2)}" transform="rotate(-90 130 130)"/></svg>
 <div class="in"><p class="tm" id="tm" role="timer">${mmss(rem)}</p><p class="note">${esc(L.task)}</p></div></div>
-${L.ended ? `<div style="width:100%;display:flex;flex-direction:column;gap:12px"><p style="font-size:17px">${more ? "Time’s up. Nice run." : "Two minutes done. You started."}</p>
-<button type="button" class="btn big" data-act="l-more">Keep going · 10 more minutes</button><button type="button" class="btn ghost full" data-act="l-log">Log it</button></div>`
-      : `<button type="button" class="btn ghost" data-act="l-log">Stop and log it</button>`}</div>`;
+${L.ended ? timerEnd() : `<button type="button" class="btn ghost" data-act="l-log">Stop and log it</button>`}</div>`;
   }
   if (L.step === "done") {
     const p = me(), r = p.receipts.find(x => x.id === L.rid);
     if (!r) { resetLaunch(); return V.launch(); }
-    const st = STALLS.find(s => s[0] === r.stall), at = new Date(r.at);
-    return `<header><p class="lbl v">+${r.xp} XP · saved to your Vault</p><h1 style="font-size:40px">You started.</h1></header>
+    const st = STALLS.find(s => s[0] === r.stall), at = new Date(r.at), ph = r.ph && Photos.url(p.id, r.id);
+    return `<header><p class="lbl v">+${r.xp} XP · saved to your Vault</p><h1 style="font-size:40px">${r.shipped ? "Shipped." : "You started."}</h1></header>
 <div class="receipt"><div class="r"><span>RECEIPT</span><span>${short(r.d)} · ${clock(pad(at.getHours()) + ":" + pad(at.getMinutes()))}</span></div><hr>
 <div class="r"><span>STARTED</span><span>${esc(r.t)}</span></div><div class="r"><span>STUCK BECAUSE</span><span>${esc(st ? st[1] : "")}</span></div>
 <div class="r"><span>TIME IN</span><span>${r.mins} min</span></div><div class="r"><span>GOOD ENOUGH</span><span>${esc(r.bar || "not set")}</span></div>
+${r.shipped ? `<div class="r"><span>SHIPPED AT THE BAR</span><span>YES</span></div>` : ""}
 ${r.park ? `<div class="r"><span>PARKED TILL ${clock(p.set.worry)}</span><span>${esc(r.park)}</span></div>` : ""}<hr>
 <div class="r"><span>EARNED</span><span>+${r.xp} XP</span></div></div>
+${ph ? `<img class="proofimg" src="${ph}" alt="Proof photo for this receipt">` : `<label class="btn ghost full" for="l-photo">${svg("camera", 20)} Add a proof photo (optional)<input type="file" id="l-photo" accept="image/*" class="sr"></label>`}
 <div class="btns"><button type="button" class="btn ghost" data-act="l-again">Launch another</button><a class="btn" href="#today">Done</a></div>`;
   }
   const st = STALLS.find(s => s[0] === L.stall) || STALLS[0];
-  return `<header><h1>Launch</h1><p class="sub">Get up and do. Thinking comes later.</p></header>
+  return `<header class="top"><div><h1>Launch</h1><p class="sub">Get up and do. Thinking comes later.</p></div><button type="button" class="btn ghost sm" data-act="reset">Messed up? Reset</button></header>
 <label class="f">What are you putting off?<input type="text" id="l-task" value="${esc(L.task)}" placeholder="e.g. Practice test, section 2" maxlength="120" autocomplete="off" enterkeyhint="done"></label>
 <div class="f" role="group" aria-labelledby="l-why"><span id="l-why">Why are you stuck?</span><div class="chips">${STALLS.map(([id, label]) => `<button type="button" class="chip" data-act="l-stall" data-id="${id}" aria-pressed="${L.stall === id}">${label}</button>`).join("")}</div></div>
 <div class="card"><p class="lbl v">Starter move</p><p style="font-size:16px;line-height:1.45">${esc(st[2])}</p>
 ${L.stall === "loop" ? `<label class="f">Park the thought. It comes back at ${clock(me().set.worry)}, not before.<input type="text" id="l-park" value="${esc(L.park)}" placeholder="e.g. They’ll see I’m not good enough" maxlength="160" autocomplete="off" enterkeyhint="done"></label>` : ""}</div>
-<label class="f">Good enough = (optional)<input type="text" id="l-bar" value="${esc(L.bar)}" placeholder="e.g. one full section, no re-checking" maxlength="120" autocomplete="off" enterkeyhint="done"></label>
+<label class="f">Good enough = (optional, but it’s how you’ll know to ship)<input type="text" id="l-bar" value="${esc(L.bar)}" placeholder="e.g. one full section, no re-checking" maxlength="120" autocomplete="off" enterkeyhint="done"></label>
 <button type="button" class="btn big" data-act="l-go">${svg("launch", 22)} Launch</button>`;
 };
 
@@ -823,7 +1108,7 @@ ACT["l-go"] = () => {
   }, COUNT_MS);
 };
 ACT["l-cancel"] = () => { clearInterval(lTick); screenFree(); L.step = "pick"; render(); };
-ACT["l-up"] = () => { L.step = "timer"; L.t0 = Date.now(); L.total = START_S; L.ended = false; render(); runTimer(); };
+ACT["l-up"] = () => { L.step = "timer"; L.t0 = Date.now(); L.total = START_S; L.ended = false; L.box = 0; L.ext = false; render(); runTimer(); };
 function runTimer() { clearInterval(lTick); lTick = setInterval(tickTimer, FAST ? 40 : 250); }
 function tickTimer() {
   if (L.step !== "timer") { clearInterval(lTick); return; }
@@ -832,32 +1117,44 @@ function tickTimer() {
   if (ring) ring.setAttribute("stroke-dashoffset", (RING_C * (1 - rem / L.total)).toFixed(2));
   if (rem <= 0 && !L.ended) {
     L.ended = true; clearInterval(lTick);
-    speakCue(L.total > START_S + 0.5 ? "Time’s up. Nice run." : "Two minutes. You started.");
+    speakCue(L.box ? "Time box done. Ship it." : "Two minutes. You started.");
     render();
   }
 }
-ACT["l-more"] = () => { L.total = elapsed() + MORE_S; L.ended = false; render(); runTimer(); };
-ACT["l-log"] = () => {
+ACT["l-box"] = el => { L.box = Number(el.dataset.m); L.total = elapsed() + L.box * MIN_S; L.ended = false; render(); runTimer(); };
+ACT["l-ext"] = () => { L.ext = true; L.total = elapsed() + 10 * MIN_S; L.ended = false; render(); runTimer(); };
+function logLaunch(shipped) {
   clearInterval(lTick); screenFree();
   const mins = Math.max(1, Math.round(elapsed() / 60));
-  const r = addReceipt("launch", L.task, {stall: L.stall, bar: (L.bar || "").trim(), mins, park: L.stall === "loop" ? (L.park || "").trim().slice(0, 160) : ""});
+  const r = addReceipt("launch", L.task, {stall: L.stall, bar: (L.bar || "").trim(), mins, shipped: !!shipped, xp: KINDS.launch.xp + (shipped ? SHIP_XP : 0),
+    park: L.stall === "loop" ? (L.park || "").trim().slice(0, 160) : ""});
   L.rid = r.id; L.step = "done"; render();
-};
+}
+ACT["l-log"] = () => logLaunch(false);
+ACT["l-ship"] = () => logLaunch(true);
 ACT["l-again"] = () => { resetLaunch(); render(); };
+async function addPhoto(r, file) {
+  try { await Photos.put(me().id, r.id, file); r.ph = 1; save(); toast("Photo added to the receipt"); }
+  catch (e) { toast("Couldn’t keep that photo on this device"); }
+  render();
+}
 document.addEventListener("visibilitychange", () => { if (!document.hidden && L.step === "timer" && !L.ended) tickTimer(); });
 
 // ===== js/50-affirm.js
 // ---------- Affirm: lines you believe, played on repeat. Light mode = the device's voice, no setup.
 // My voice = your own recording of the line. Belief is scored, and low-belief lines get a bridge line instead,
-// because statements you don't believe can make you feel worse (Wood, Perunovic & Lee, 2009).
+// because statements you don't believe can make you feel worse (Wood, Perunovic & Lee, 2009). The line coach
+// rewrites a line into versions that are easier to believe; the walk-up track plays chosen lines, a best-day
+// message and the cue word before an event.
 let AFF = {sel: null, rec: false};
+let BD = {rec: false};
 let recTick = 0;
 const TOKENS = /\{(receipts|reps|launches)\}/;
 const lineById = id => me().lines.find(l => l.id === id);
 function selLine() { const p = me(); return lineById(AFF.sel) || p.lines[0] || null; }
 function repLabel(r) {
   if (r.phase === "turn") return "Your turn. Say it.";
-  if (r.items.length > 1) return `Line ${r.i + 1} of ${r.items.length}`;
+  if (r.items.length > 1) return `Part ${r.i + 1} of ${r.items.length}`;
   return r.reps ? `Rep ${r.n} of ${r.reps}` : `Rep ${r.n}`;
 }
 // What gets played: a line with a recording plays the recording in My voice mode; everything else is read aloud.
@@ -871,8 +1168,8 @@ function affXP() {
   if (p.aff.n < AFF_MAX) { p.aff.n++; addXP(AFF_XP); markDay(t); save(); toast(`Said and heard. +${AFF_XP} XP`); }
   else toast("Nice. You’ve had today’s affirmation XP.");
 }
-function playLines(lines, reps, src) {
-  Rep.start({items: itemsFor(lines), reps, sayBack: me().set.sayBack, src, onFinish: done => {
+function playLines(items, reps, src) {
+  Rep.start({items, reps, sayBack: me().set.sayBack, src, onFinish: done => {
     if (done >= 1) affXP();
     if (src === "walkup") { const e = nextEvent(); if (e && daysTo(e) === 0) { e.day.walkup = true; save(); } }
     render();
@@ -881,6 +1178,44 @@ function playLines(lines, reps, src) {
 function stopIfMine(src) {
   const r = Rep.run; if (!r || r.src !== src) return false;
   const done = r.done; Rep.stop(); if (done >= 1) affXP(); render(); return true;
+}
+
+// ---------- Walk-up track: starred lines in your order, then the best-day message, then the cue word
+function currentCue() { const e = nextEvent(); return (e && e.cue) || me().set.cue || ""; }
+function walkLines() {
+  const p = me(), order = p.walk.order || [], at = id => { const i = order.indexOf(id); return i < 0 ? 999 : i; };
+  return p.lines.filter(l => l.star).sort((a, b) => at(a.id) - at(b.id));
+}
+function walkItems() {
+  const p = me(), items = itemsFor(walkLines()), best = p.best && Clips.url(p.id, "best");
+  if (p.walk.best && best) items.push({text: "Best-day message", url: best});
+  if (p.walk.cue && currentCue()) items.push({text: `${currentCue()}.`});
+  return items;
+}
+function walkSeconds() {
+  const p = me(), words = walkLines().reduce((n, l) => n + fill(l.t).split(/\s+/).length, 0);
+  return Math.round(words / 2.4 + walkLines().length * 1 + (p.walk.best && p.best ? p.best : 0) + (p.walk.cue ? 2 : 0));
+}
+
+// ---------- Line coach: rewrites that are easier to believe, all on the device
+const ABSOLUTES = [[/\balways\b/gi, "usually"], [/\bnever\b/gi, "rarely"], [/\bperfect(ly)?\b/gi, "ready"], [/\bthe best\b/gi, "ready"],
+  [/\beveryone\b/gi, "most people"], [/\bnothing\b/gi, "little"], [/\b(completely|totally)\b/gi, "mostly"], [/\bcan[’']t\b/gi, "can’t yet"], [/\bwill win\b/gi, "will compete well"]];
+function coach(t) {
+  const raw = String(t || "").replace(/\s+/g, " ").trim(), out = [];
+  if (!raw) return ["I’m getting better at this every week.", "{name}, you’ve done hard things before.", "My job is the next rep, not the result."];
+  const core = raw.replace(/[.!?]+$/, "");
+  if (/\b(I|I’m|I'm|I’ve|I've|I’ll|I'll|my|me|myself)\b/.test(core)) {
+    const d = core.replace(/\bI am\b/g, "you are").replace(/\bI[’']m\b/g, "you’re").replace(/\bI[’']ve\b/g, "you’ve").replace(/\bI[’']ll\b/g, "you’ll")
+      .replace(/\bI\b/g, "you").replace(/\bmyself\b/g, "yourself").replace(/\b[Mm]y\b/g, "your").replace(/\bme\b/g, "you");
+    out.push(`{name}, ${d.charAt(0).toLowerCase()}${d.slice(1)}.`);
+  } else if (!/\{name\}/.test(core)) out.push(`{name}, ${core.charAt(0).toLowerCase()}${core.slice(1)}.`);
+  let soft = core; for (const [re, w] of ABSOLUTES) soft = soft.replace(re, w);
+  if (soft !== core) out.push(`${soft}.`);
+  const m = core.match(/^(?:I am|I[’']m)\s+(.+)$/i);
+  if (m) { const what = m[1].replace(/\b(always|completely|totally|really|so|very)\s+/gi, "").replace(/^the best\b/i, "better"); out.push(`I’m becoming ${what}, one rep at a time.`); }
+  else out.push("I’m getting better at this every week.");
+  if (!TOKENS.test(core)) out.push(`${core}. I’ve logged {receipts} receipts to back it up.`);
+  return [...new Set(out)].slice(0, 4);
 }
 
 function lineRow(x, sel) {
@@ -906,26 +1241,31 @@ ${voice && !mine ? `<div class="row" style="gap:4px"><button type="button" class
 V.affirm = () => {
   const p = me(), voice = p.set.mode === "voice", l = selLine(), run = Rep.run, wu = !!(run && run.src === "walkup");
   const suggest = p.receipts.length >= 10 && !p.lines.some(x => TOKENS.test(x.t)) && !p.tip.rcpt;
+  const best = p.best && Clips.url(p.id, "best");
   return `<header class="top"><div><h1>Affirm</h1><p class="sub">Pick a line. Play it. Repeat it.</p></div><button type="button" class="icon" data-act="line-new" aria-label="Add a line">${svg("plus", 20)}</button></header>
 <div class="seg" role="group" aria-label="Mode"><button type="button" data-act="mode" data-m="light" aria-pressed="${!voice}">Light · play only</button><button type="button" data-act="mode" data-m="voice" aria-pressed="${voice}">My voice</button></div>
 ${voice && !Rec.ok() ? `<p class="note">This browser can’t record. Open PROOF in Safari on iPhone or iPad to record. Light mode works everywhere.</p>` : ""}
 ${suggest ? `<div class="card hot"><p class="lbl v">You have ${p.receipts.length} receipts</p><p>Add a line that says so? The number updates itself as you add more.</p><div class="btns"><button type="button" class="btn ghost sm" data-act="tip-no">Not now</button><button type="button" class="btn sm" data-act="tip-rcpt">Add it</button></div></div>` : ""}
 <div class="lines" role="list">${p.lines.map(x => lineRow(x, l)).join("") || `<p class="empty">No lines yet. Tap + to write one.</p>`}</div>
 ${l ? player(l) : ""}
-${p.lines.some(x => x.star) ? `<button type="button" class="btn ghost full" data-act="walkup">${svg(wu ? "pause" : "play", 18)} ${wu ? esc(repLabel(run)) : "Play my walk-up track"}</button><p class="note">Your starred lines, once each. Play it before an event, earbuds in.</p>` : ""}`;
+<section class="card" aria-label="Walk-up track"><div class="row sp"><p class="lbl">Walk-up track${walkLines().length ? ` · about ${walkSeconds()} s` : ""}</p><button type="button" class="link" data-act="walk-edit">Edit</button></div>
+${walkLines().length ? `<p class="note">${plural(walkLines().length, "starred line")}${p.walk.best && best ? ", your best-day message" : ""}${p.walk.cue && currentCue() ? `, then “${esc(currentCue())}”` : ""}. Play it before an event, earbuds in.</p>
+<button type="button" class="btn full" data-act="walkup">${svg(wu ? "pause" : "play", 18)} ${wu ? esc(repLabel(run)) : "Play my walk-up track"}</button>` : `<p class="note">Star the lines you want before an event. They play once each, then your best-day message and cue word.</p>`}</section>
+<section class="card" aria-label="Best-day message"><div class="row sp"><p class="lbl">Best-day message</p>${best ? `<span class="pill dim">${mmss(p.best)}</span>` : ""}</div>
+<p class="note">${best ? "A message from you on a good day, for the nervous you before the next one." : "On a day that went well, record 20 seconds for your future nervous self: what it felt like, what you did right."}</p>
+<button type="button" class="btn ghost full" data-act="best">${best ? "Play, re-record or delete" : "Record a best-day message"}</button></section>`;
 };
 
 ACT.mode = el => { Rep.stop(); if (AFF.rec) { Rec.cancel(); AFF.rec = false; clearInterval(recTick); } me().set.mode = el.dataset.m; save(); render(); };
 ACT.reps = el => { me().set.reps = Number(el.dataset.n); save(); render(); };
 ACT["line-pick"] = el => { if (Rep.run && Rep.run.src === "affirm") Rep.stop(); AFF.sel = el.dataset.id; render(); };
 ACT["line-star"] = el => { const l = lineById(el.dataset.id); if (!l) return; l.star = !l.star; save(); render(); };
-ACT.play = () => { if (stopIfMine("affirm")) return; const l = selLine(); if (l) playLines([l], me().set.reps, "affirm"); };
-ACT["play-today"] = el => { if (stopIfMine("today")) return; const l = lineById(el.dataset.id); if (l) playLines([l], me().set.reps, "today"); };
+ACT.play = () => { if (stopIfMine("affirm")) return; const l = selLine(); if (l) playLines(itemsFor([l]), me().set.reps, "affirm"); };
+ACT["play-today"] = el => { if (stopIfMine("today")) return; const l = lineById(el.dataset.id); if (l) playLines(itemsFor([l]), me().set.reps, "today"); };
 ACT.walkup = () => {
   if (stopIfMine("walkup")) return;
-  const lines = me().lines.filter(l => l.star);
-  if (!lines.length) return toast("Star a line in Affirm to build your walk-up track");
-  playLines(lines, 1, "walkup");
+  if (!walkLines().length) return toast("Star a line in Affirm to build your walk-up track");
+  playLines(walkItems(), 1, "walkup");
 };
 ACT["tip-no"] = () => { me().tip.rcpt = 1; save(); render(); };
 ACT["tip-rcpt"] = () => {
@@ -933,7 +1273,66 @@ ACT["tip-rcpt"] = () => {
   p.lines.unshift(l); p.tip.rcpt = 1; AFF.sel = l.id; save(); render(); toast("Added to your lines and walk-up track");
 };
 
-// ---------- Recording (My voice)
+// ---------- Walk-up track editor
+function walkSheet() {
+  const p = me(), lines = walkLines(), best = p.best && Clips.url(p.id, "best"), cue = currentCue();
+  openSheet(`<h2 id="sheet-h">Walk-up track</h2><p class="note">Plays once, top to bottom, about ${walkSeconds()} seconds. Star more lines in Affirm to add them.</p>
+${lines.length ? `<ul class="rlist">${lines.map((l, i) => `<li class="rc"><span class="b"><span>${esc(fill(l.t))}</span></span><span class="col">
+<button type="button" class="icon" data-act="walk-up" data-id="${l.id}" aria-label="Move up"${i ? "" : " disabled"}>${svg("up", 18)}</button><button type="button" class="icon" data-act="walk-down" data-id="${l.id}" aria-label="Move down"${i < lines.length - 1 ? "" : " disabled"}>${svg("down", 18)}</button><button type="button" class="icon" data-act="walk-x" data-id="${l.id}" aria-label="Take out of the track">${svg("x", 18)}</button></span></li>`).join("")}</ul>` : `<p class="empty">No starred lines yet.</p>`}
+<label class="ck"><input type="checkbox" id="wk-best"${p.walk.best ? " checked" : ""}${best ? "" : " disabled"}> End with my best-day message${best ? ` (${mmss(p.best)})` : " (record one first)"}</label>
+<label class="ck"><input type="checkbox" id="wk-cue"${p.walk.cue ? " checked" : ""}> Finish with my cue word${cue ? `: “${esc(cue)}”` : ""}</label>
+<div class="btns"><button type="button" class="btn ghost" data-act="close">Done</button><button type="button" class="btn" data-act="walkup"${lines.length ? "" : " disabled"}>Play it</button></div>`);
+}
+ACT["walk-edit"] = () => walkSheet();
+function moveWalk(id, by) {
+  const p = me(), ids = walkLines().map(l => l.id), i = ids.indexOf(id), j = i + by;
+  if (i < 0 || j < 0 || j >= ids.length) return;
+  [ids[i], ids[j]] = [ids[j], ids[i]]; p.walk.order = ids; save(); walkSheet(); render();
+}
+ACT["walk-up"] = el => moveWalk(el.dataset.id, -1);
+ACT["walk-down"] = el => moveWalk(el.dataset.id, 1);
+ACT["walk-x"] = el => { const l = lineById(el.dataset.id); if (l) { l.star = false; save(); walkSheet(); render(); } };
+
+// ---------- Best-day message: recorded on a good day, played at the end of the walk-up track
+let bdTick = 0;
+function bestSheet(intro) {
+  const p = me(), best = p.best && Clips.url(p.id, "best"), run = Rep.run, on = !!(run && run.src === "best");
+  let body;
+  if (BD.rec) body = `<div class="player"><button type="button" class="round stop" data-act="best-stop" aria-label="Stop recording">${svg("stop", 22)}</button><div class="grow"><p class="status" aria-live="polite"><span class="recdot"></span><span id="bdt">0:00</span></p><p class="note">Up to 30 seconds. Tap the square to stop.</p></div></div>`;
+  else if (best) body = `<div class="player"><button type="button" class="round" data-act="best-play" aria-label="${on ? "Stop" : "Play"}">${svg(on ? "pause" : "play", 28)}</button><div class="grow"><p class="status">${on ? "Playing" : "Your message"}</p><p class="note">${mmss(p.best)} · plays at the end of your walk-up track</p></div></div>
+<div class="btns"><button type="button" class="btn ghost" data-act="best-start">Re-record</button><button type="button" class="btn danger" data-act="best-del">Delete</button></div>`;
+  else body = `<div class="player"><button type="button" class="round rec" data-act="best-start" aria-label="Record a best-day message">${svg("affirm", 26)}</button><p class="note grow" style="font-size:14px;color:var(--ink2)">What did today feel like? What did you do right? Say it to the you who’ll be nervous next time.</p></div>`;
+  openSheet(`<h2 id="sheet-h">Best-day message</h2>${intro ? `<p>${esc(intro)}</p>` : ""}${Rec.ok() ? body : `<p class="note">This browser can’t record. Open PROOF from your Home Screen on iPhone or iPad.</p>`}
+<button type="button" class="btn ghost full" data-act="close">Done</button>`, null, () => { if (BD.rec) { Rec.cancel(); BD.rec = false; } clearInterval(bdTick); if (Rep.run && Rep.run.src === "best") Rep.stop(); render(); });
+}
+ACT.best = () => bestSheet("");
+ACT["best-start"] = async () => {
+  if (!Rec.ok()) return toast("This browser can’t record. Use Safari on iPhone or iPad.");
+  Rep.stop();
+  try { await Rec.start(); }
+  catch (e) { return toast(e && e.name === "NotAllowedError" ? "The microphone is blocked. Allow it for PROOF, then try again." : "The microphone didn’t start here."); }
+  BD.rec = true; bestSheet("");
+  clearInterval(bdTick);
+  bdTick = setInterval(() => { const t = $("#bdt"); if (t) t.textContent = mmss(Rec.secs()); if (Rec.secs() >= 30) ACT["best-stop"](); }, 250);
+};
+ACT["best-stop"] = async () => {
+  clearInterval(bdTick); if (!BD.rec) return; BD.rec = false;
+  const res = await Rec.stop(), p = me();
+  if (!res || res.secs < 0.6) { bestSheet(""); return toast("That was too short. Try again."); }
+  try { await Clips.put(p.id, "best", res.blob); p.best = Math.max(1, Math.round(res.secs)); p.walk.best = true; save(); toast("Saved. It plays at the end of your walk-up track."); }
+  catch (e) { toast("Couldn’t save the recording on this device."); }
+  bestSheet("");
+};
+ACT["best-play"] = () => {
+  const p = me(), url = Clips.url(p.id, "best");
+  if (Rep.run && Rep.run.src === "best") { Rep.stop(); return bestSheet(""); }
+  if (!url) return;
+  Rep.start({items: [{text: "Best-day message", url}], reps: 1, sayBack: false, src: "best", onFinish: () => bestSheet("")});
+  bestSheet("");
+};
+ACT["best-del"] = async () => { const p = me(); await Clips.del(p.id, "best"); p.best = 0; save(); bestSheet(""); toast("Message deleted"); };
+
+// ---------- Recording a line (My voice)
 ACT["rec-start"] = async () => {
   if (!Rec.ok()) return toast("This browser can’t record. Use Safari on iPhone or iPad.");
   Rep.stop();
@@ -953,17 +1352,18 @@ ACT["rec-stop"] = async () => {
 };
 ACT["rec-del"] = async () => { const p = me(), l = selLine(); if (!l) return; await Clips.del(p.id, l.id); l.clip = 0; save(); render(); toast("Recording deleted"); };
 
-// ---------- Add or edit a line
-function lineSheet(l) {
-  const isNew = !l, t = l ? l.t : "", b = l ? l.b : 7, star = l ? !!l.star : false;
+// ---------- Add or edit a line, with the line coach
+function lineSheet(l, preset) {
+  const isNew = !l, t = l ? l.t : (preset || ""), b = l ? l.b : 7, star = l ? !!l.star : false;
   openSheet(`<h2 id="sheet-h">${isNew ? "New line" : "Edit line"}</h2>
 <label class="f">Your line<textarea id="ln-t" maxlength="200" placeholder="e.g. {name}, you belong in that room." style="min-height:96px">${esc(t)}</textarea></label>
 <div class="f"><span>Add your name or a live number</span><div class="chips"><button type="button" class="chip" data-act="tok" data-t="{name}">Name</button><button type="button" class="chip" data-act="tok" data-t="{receipts}">Receipts</button><button type="button" class="chip" data-act="tok" data-t="{reps}">Practice reps</button><button type="button" class="chip" data-act="tok" data-t="{launches}">Launches</button></div>
-<p class="note">Numbers update by themselves: “I’ve logged {reps} reps” reads as “I’ve logged ${count(REPS)} reps” today. Your name instead of “I” helps too.</p></div>
+<p class="note">Numbers update by themselves: “I’ve logged {reps} reps” reads as “I’ve logged ${count(REPS)} reps” today.</p></div>
 <label class="f"><span class="row sp"><span>How much do you believe it?</span><b id="ln-bv" class="mono-v">${b}/10</b></span><input type="range" id="ln-b" min="1" max="10" step="1" value="${b}"></label>
-<div id="ln-bridge" class="card" style="background:var(--bg)"${b >= 6 ? " hidden" : ""}><p style="font-size:14px;line-height:1.45">Hard to believe yet? Lines you don’t believe can backfire. Try a bridge line:</p>
-<button type="button" class="btn ghost sm wrap" data-act="bridge" data-t="I’m getting better at this every week.">“I’m getting better at this every week.”</button>
-<button type="button" class="btn ghost sm wrap" data-act="bridge" data-t="Every rep counts. I’ve logged {reps} so far.">“Every rep counts. I’ve logged {reps} so far.”</button></div>
+<div id="ln-bridge" class="card" style="background:var(--bg)"${b >= 6 ? " hidden" : ""}><p style="font-size:14px;line-height:1.45">Hard to believe yet? Lines you don’t believe can backfire. Let the coach rewrite it, or use a bridge line:</p>
+<button type="button" class="btn ghost sm wrap" data-act="bridge" data-t="I’m getting better at this every week.">“I’m getting better at this every week.”</button></div>
+<button type="button" class="btn ghost full" data-act="coach">Make it believable</button>
+<div id="ln-coach" class="stack" hidden></div>
 <label class="ck"><input type="checkbox" id="ln-star"${star ? " checked" : ""}> Put it in my walk-up track</label>
 <div class="btns"><button type="button" class="btn ghost" data-act="close">Cancel</button><button type="button" class="btn" data-act="line-save" data-id="${l ? l.id : ""}">Save</button></div>
 ${isNew ? "" : `<button type="button" class="btn danger full" data-act="line-del" data-id="${l.id}">Delete this line</button>`}`, "#ln-t");
@@ -979,6 +1379,11 @@ ACT.tok = el => {
 ACT.bridge = el => {
   const ta = $("#ln-t"), r = $("#ln-b"); if (ta) ta.value = el.dataset.t;
   if (r) { r.value = 7; $("#ln-bv").textContent = "7/10"; } $("#ln-bridge").hidden = true;
+};
+ACT.coach = () => {
+  const box = $("#ln-coach"); if (!box) return;
+  box.innerHTML = `<p class="note">Pick one to use it, then adjust the belief score.</p>` + coach($("#ln-t").value).map(s => `<button type="button" class="btn ghost sm wrap" data-act="bridge" data-t="${esc(s)}">${esc(fill(s))}</button>`).join("");
+  box.hidden = false;
 };
 ACT["line-save"] = el => {
   const t = ($("#ln-t").value || "").replace(/\s+/g, " ").trim(), b = Number($("#ln-b").value) || 7, star = $("#ln-star").checked, p = me();
@@ -998,28 +1403,40 @@ ACT["line-del"] = el => {
 };
 
 // ===== js/60-vault.js
-// ---------- Vault: receipts, "show me my proof" for imposter moments, and the imperfection rep of the week
+// ---------- Vault: receipts (with photos), "show me my proof" and the imposter check, the weekly review,
+// how much you credit your own work, and the imperfection rep of the week with its history
 let VAULT = {proof: false, picks: null, all: false};
-const IMP = [
-  "Send one message after a single read. No re-checking.",
-  "Answer a question in class or a meeting before you’re fully sure.",
-  "Hand in one piece of work without the final polish pass.",
-  "Start a task with a messy first draft, on purpose.",
-  "Ask a question you think might sound obvious.",
-  "Share something you made at 80%.",
-  "Do one practice rep and don’t redo it, whatever happens.",
-  "Say “I’m not sure yet” out loud instead of bluffing.",
-  "Make a decision in two minutes that you’d normally think over all day.",
-  "Show someone your work before it feels ready.",
-  "Leave one small thing imperfect and walk away from it.",
-  "Write a note or a post and don’t edit it."
+const V1_IMP = [                                   // v1's reps, so a rep started before the update keeps its words
+  "Send one message after a single read. No re-checking.", "Answer a question in class or a meeting before you’re fully sure.",
+  "Hand in one piece of work without the final polish pass.", "Start a task with a messy first draft, on purpose.",
+  "Ask a question you think might sound obvious.", "Share something you made at 80%.", "Do one practice rep and don’t redo it, whatever happens.",
+  "Say “I’m not sure yet” out loud instead of bluffing.", "Make a decision in two minutes that you’d normally think over all day.",
+  "Show someone your work before it feels ready.", "Leave one small thing imperfect and walk away from it.", "Write a note or a post and don’t edit it."
 ];
+const IMP_LIB = {
+  school: ["Answer a question in class before you’re fully sure.", "Hand in one assignment without the final polish pass.", "Ask a question you think might sound obvious.",
+    "Start an essay with a messy first paragraph, on purpose.", "Study for 25 minutes, then stop, even if it doesn’t feel finished.", "Share an answer with a classmate before checking it twice.",
+    "Raise your hand once in a class where you usually stay quiet.", "Hand in a practice test without reviewing every answer twice.", "Say “I’m not sure yet” out loud instead of bluffing."],
+  work: ["Send one message after a single read. No re-checking.", "Share a draft at 80% and ask for comments.", "Make a decision in two minutes that you’d normally think over all day.",
+    "Speak up in a meeting before you’ve polished the point.", "Leave one slide or page plain instead of perfect.", "Ask for help on something you’d normally struggle with alone.",
+    "Skip one extra check before you hit send.", "Give your honest first estimate without padding it.", "Show someone your work before it feels ready."],
+  sport: ["Do one practice rep and don’t redo it, whatever happens.", "Play one round or set for fun without keeping score.", "Try the shot or move you avoid, in front of someone.",
+    "End practice on a good-enough rep instead of a perfect one.", "Commit to your first choice on every rep for ten minutes.", "Play a practice game where mistakes cost nothing, and take risks.",
+    "Ask a coach or teammate for one honest piece of feedback.", "Start a drill without checking your form in a mirror or on video.", "Film one rep and watch it once, without replaying it."],
+  life: ["Write a note or a post and don’t edit it.", "Leave one small thing imperfect and walk away from it.", "Cook something new without checking the recipe halfway.",
+    "Wear the outfit without changing it twice.", "Send a birthday message without rewriting it.", "Make a phone call you’ve been putting off, unscripted.",
+    "Let someone else load the dishwasher their way.", "Take a photo and keep the first one.", "Say no to one thing without over-explaining."]
+};
+const IMP_GROUPS = [["all", "All"], ["school", "School"], ["work", "Work"], ["sport", "Sport"], ["life", "Everyday"]];
+const impList = g => g === "all" || !IMP_LIB[g] ? Object.values(IMP_LIB).flat() : IMP_LIB[g];
 const mondayOf = k => { const [y, m, d] = k.split("-").map(Number); return addD(k, -((new Date(y, m - 1, d).getDay() + 6) % 7)); };
 function impNow() {
   const p = me(), wk = mondayOf(today());
-  if (!p.imp || p.imp.wk !== wk) { p.imp = {wk, i: Math.floor(dn(wk) / 7) % IMP.length, stage: "predict", f: 60, a: 10}; save(); }
+  if (p.imp && p.imp.g === undefined && p.imp.wk === wk) { p.imp.custom = p.imp.custom || V1_IMP[p.imp.i % V1_IMP.length]; p.imp.g = "all"; }
+  if (!p.imp || p.imp.wk !== wk) { const g = p.set.impGroup || "all"; p.imp = {wk, g, i: Math.floor(dn(wk) / 7) % impList(g).length, custom: null, stage: "predict", f: 60, a: 10}; save(); }
   return p.imp;
 }
+const impText = imp => imp.custom || impList(imp.g)[imp.i % impList(imp.g).length];
 function evById(id) { return me().events.find(e => e.id === id); }
 
 function proofPanel() {
@@ -1037,31 +1454,37 @@ function proofPanel() {
   const facts = [plural(R.length, "receipt"), reps ? plural(reps, "practice rep") : "", launches ? plural(launches, "launch", "launches") : "", evs ? `${plural(evs, "event")} finished` : ""].filter(Boolean);
   return `<div class="card volt"><p class="lbl">Your receipts say otherwise</p><p class="quote">${esc(facts.join(". "))}. Nobody lucks into that.</p>
 <ul class="plist">${picks.map(r => `<li>${esc(KINDS[r.k].label)}: ${esc(r.t)}</li>`).join("")}</ul>
-<p style="font-size:14px">Feeling like a fraud is a feeling, not a fact.</p><a class="btn dark full" href="#launch">Now launch the next thing</a></div>`;
+<p style="font-size:14px">Feeling like a fraud is a feeling, not a fact.</p>
+<div class="btns"><button type="button" class="btn dark" data-act="imposter">90-second check</button><a class="btn dark" href="#launch">Launch next</a></div></div>`;
+}
+function impHistory(log) {
+  const rows = log.slice(0, 6);
+  if (!rows.length) return "";
+  const n = log.length, avg = k => Math.round(log.reduce((s, x) => s + x[k], 0) / n);
+  return `<div class="cmp">${rows.map(x => `<div class="r"><span>${short(x.wk)}</span><span class="pair"><span class="track grey"><i style="width:${x.f}%"></i></span><span class="track"><i style="width:${Math.max(2, x.a)}%"></i></span></span><b>${x.f}→${x.a}</b></div>`).join("")}</div>
+<p class="note">Grey is what you feared, green is what happened.${n > 1 ? ` Across ${n} reps: feared ${avg("f")} on average, happened ${avg("a")}.` : ""}</p>`;
 }
 function impCard() {
-  const p = me(), imp = impNow(), text = IMP[imp.i];
+  const p = me(), imp = impNow(), text = impText(imp);
   let body;
-  if (imp.stage === "predict") body = `<label class="f"><span class="row sp"><span>Before: how bad do you think it will go?</span><b id="imp-fv" class="mono-v">${imp.f}</b></span><input type="range" id="imp-f" min="0" max="100" step="5" value="${imp.f}" aria-label="How bad you think it will go, 0 to 100"></label>
-<div class="btns"><button type="button" class="btn ghost sm" data-act="imp-swap">Give me another</button><button type="button" class="btn sm" data-act="imp-did">I did it</button></div>`;
+  if (imp.stage === "predict") body = `<div class="chips" role="group" aria-label="Kind of rep">${IMP_GROUPS.map(([k, t]) => `<button type="button" class="chip" data-act="imp-g" data-g="${k}" aria-pressed="${!imp.custom && imp.g === k}">${t}</button>`).join("")}</div>
+<label class="f"><span class="row sp"><span>Before: how bad do you think it will go?</span><b id="imp-fv" class="mono-v">${imp.f}</b></span><input type="range" id="imp-f" min="0" max="100" step="5" value="${imp.f}" aria-label="How bad you think it will go, 0 to 100"></label>
+<div class="btns"><button type="button" class="btn ghost sm" data-act="imp-swap">Another</button><button type="button" class="btn ghost sm" data-act="imp-own">Write my own</button></div>
+<button type="button" class="btn sm full" data-act="imp-did">I did it</button>`;
   else if (imp.stage === "rate") body = `<label class="f"><span class="row sp"><span>After: how bad was it, really?</span><b id="imp-av" class="mono-v">${imp.a}</b></span><input type="range" id="imp-a" min="0" max="100" step="5" value="${imp.a}" aria-label="How bad it really was, 0 to 100"></label>
 <button type="button" class="btn sm full" data-act="imp-save">Save · +${KINDS.imperfect.xp} XP</button>`;
-  else {
-    const log = p.impLog, n = log.length, avg = k => Math.round(log.reduce((s, x) => s + x[k], 0) / n);
-    body = `<div class="cmp"><div class="r"><span>Feared</span><span class="track grey"><i style="width:${imp.f}%"></i></span><b>${imp.f}</b></div><div class="r"><span>What happened</span><span class="track"><i style="width:${Math.max(2, imp.a)}%"></i></span><b>${imp.a}</b></div></div>
-<p class="note">${n > 1 ? `Across ${n} reps you feared ${avg("f")} on average; what happened averaged ${avg("a")}. ` : ""}A new rep arrives Monday.</p>`;
-  }
-  return `<section class="card" aria-label="Imperfection rep"><p class="lbl">Imperfection rep · this week</p><p style="font-size:16px;line-height:1.45">${esc(text)}</p>${body}</section>`;
+  else body = `<p class="note">Done for this week. A new one arrives Monday.</p>`;
+  return `<section class="card" aria-label="Imperfection rep"><p class="lbl">Imperfection rep · this week</p><p style="font-size:16px;line-height:1.45">${esc(text)}</p>${body}${impHistory(p.impLog)}</section>`;
 }
 function receiptList() {
-  const R = me().receipts;
+  const p = me(), R = p.receipts;
   if (!R.length) return `<p class="month">Receipts</p><div class="card"><p class="empty">No receipts yet. A Launch makes one. So does a practice rep, a win, or an imperfection rep.</p><a class="btn full" href="#launch">Launch now</a></div>`;
   const shown = VAULT.all ? R : R.slice(0, 40);
   let out = "", m = "";
   for (const r of shown) {
-    const mk = r.d.slice(0, 7);
+    const mk = r.d.slice(0, 7), ph = r.ph && Photos.url(p.id, r.id);
     if (mk !== m) { if (m) out += "</ul>"; m = mk; out += `<p class="month">${MON[Number(mk.slice(5)) - 1]} ${mk.slice(0, 4)}</p><ul class="rlist">`; }
-    out += `<li class="rc"><span class="b"><span class="meta"><span>${short(r.d)} · ${esc(KINDS[r.k].label.toUpperCase())}</span><span class="v">+${r.xp} XP</span></span><span>${esc(r.t)}</span>${r.list && r.list.length ? `<ul>${r.list.map(w => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}</span>
+    out += `<li class="rc">${ph ? `<button type="button" class="thumb" data-act="photo" data-id="${r.id}" aria-label="See the photo"><img src="${ph}" alt=""></button>` : ""}<span class="b"><span class="meta"><span>${short(r.d)} · ${esc(KINDS[r.k].label.toUpperCase())}${r.shipped ? " · SHIPPED" : ""}</span><span class="v">+${r.xp} XP</span></span><span>${esc(r.t)}</span>${r.list && r.list.length ? `<ul>${r.list.map(w => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}</span>
 <button type="button" class="icon" data-act="r-del" data-id="${r.id}" aria-label="Delete this receipt">${svg("x", 18)}</button></li>`;
   }
   out += "</ul>";
@@ -1070,9 +1493,11 @@ function receiptList() {
 }
 
 V.vault = () => {
-  const p = me();
+  const p = me(), credit = creditPct();
   return `<header class="top"><div><h1>Vault</h1><p class="sub">Receipts beat feelings.</p></div><button type="button" class="icon" data-act="win-new" aria-label="Add a win">${svg("plus", 20)}</button></header>
 <div class="tiles three"><div class="tile"><span class="lbl">Receipts in ${MON[new Date().getMonth()]}</span><b>${monthCount()}</b></div><div class="tile"><span class="lbl">XP · Level ${levelOf(p.xp)}</span><b>${p.xp.toLocaleString("en-US")}</b></div><div class="tile"><span class="lbl">Days on · last 7</span><b>${activeDays()}<small>/7</small></b></div></div>
+${credit !== null ? `<p class="note">You credit your own work for ${credit}% of your wins (last 60 days).${credit < 50 ? " Imposter thinking hands the credit to luck. Look again at what you did." : ""}</p>` : ""}
+${reviewDue() ? `<button type="button" class="card hot" data-act="review"><span class="lbl v">Weekly review · 3 minutes</span><span>Look back at the week, give yourself credit, pick one focus. +${KINDS.review.xp} XP</span></button>` : ""}
 <button type="button" class="card hot proofbtn" data-act="proof" aria-expanded="${VAULT.proof}"><span>Feeling like a fraud? Show me my proof</span>${svg(VAULT.proof ? "x" : "next", 20)}</button>
 ${VAULT.proof ? proofPanel() : ""}
 ${impCard()}
@@ -1082,25 +1507,41 @@ ${impCard()}
 ACT.proof = () => { VAULT.proof = !VAULT.proof; VAULT.picks = null; render(); };
 ACT["r-all"] = () => { VAULT.all = true; render(); };
 ACT["r-del"] = el => {
-  const r = dropReceipt(el.dataset.id); if (!r) return;
+  const p = me(), r = dropReceipt(el.dataset.id); if (!r) return;
   const e = r.ev && evById(r.ev);
   if (e && REPS.includes(r.k)) { e.done[r.k] = Math.max(0, (e.done[r.k] || 0) - 1); save(); }
   VAULT.picks = null; render();
-  toast("Receipt deleted", () => { putBack(r); if (e && REPS.includes(r.k)) { e.done[r.k] = (e.done[r.k] || 0) + 1; save(); } render(); });
+  let undone = false;
+  toast("Receipt deleted", () => { undone = true; putBack(r); if (e && REPS.includes(r.k)) { e.done[r.k] = (e.done[r.k] || 0) + 1; save(); } render(); });
+  if (r.ph) setTimeout(() => { if (!undone) Photos.del(p.id, r.id); }, 6000);
 };
-ACT["imp-swap"] = () => { const imp = impNow(); imp.i = (imp.i + 1) % IMP.length; save(); render(); };
+ACT.photo = el => {
+  const url = Photos.url(me().id, el.dataset.id), r = me().receipts.find(x => x.id === el.dataset.id);
+  if (url) openSheet(`<h2 id="sheet-h">${esc(r ? KINDS[r.k].label + " · " + short(r.d) : "Photo")}</h2><img class="proofimg" src="${url}" alt="${esc(r ? r.t : "Proof photo")}"><button type="button" class="btn ghost full" data-act="close">Close</button>`);
+};
+ACT["imp-g"] = el => { const p = me(), imp = impNow(); p.set.impGroup = el.dataset.g; imp.g = el.dataset.g; imp.custom = null; imp.i = Math.floor(dn(imp.wk) / 7) % impList(imp.g).length; save(); render(); };
+ACT["imp-swap"] = () => { const imp = impNow(); imp.custom = null; imp.i = (imp.i + 1) % impList(imp.g).length; save(); render(); };
+ACT["imp-own"] = () => openSheet(`<h2 id="sheet-h">Your own imperfection rep</h2><p class="note">Something small you’d normally redo, polish or avoid. Do it once, imperfectly, on purpose.</p>
+<label class="f">This week I’ll…<input type="text" id="imp-t" maxlength="140" autocomplete="off" placeholder="e.g. post my drawing without fixing the hands"></label>
+<div class="btns"><button type="button" class="btn ghost" data-act="close">Cancel</button><button type="button" class="btn" data-act="imp-own-save">Use it</button></div>`, "#imp-t");
+ACT["imp-own-save"] = () => {
+  const t = (($("#imp-t") || {}).value || "").replace(/\s+/g, " ").trim(); if (!t) return toast("Write it first");
+  const imp = impNow(); imp.custom = t.charAt(0).toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? "" : "."); save(); closeSheet(); render();
+};
 ACT["imp-did"] = () => { impNow().stage = "rate"; save(); render(); };
 ACT["imp-save"] = () => {
-  const p = me(), imp = impNow(); imp.stage = "done";
-  p.impLog.unshift({wk: imp.wk, f: imp.f, a: imp.a});
-  addReceipt("imperfect", `${IMP[imp.i]} Feared ${imp.f}, actual ${imp.a}.`);
+  const p = me(), imp = impNow(), text = impText(imp); imp.stage = "done";
+  p.impLog.unshift({wk: imp.wk, f: imp.f, a: imp.a, t: text}); p.impLog = p.impLog.slice(0, 104);
+  addReceipt("imperfect", `${text} Feared ${imp.f}, actual ${imp.a}.`);
   render(); toast(`Done imperfectly. +${KINDS.imperfect.xp} XP`);
 };
-let winKind = "win";
+let winKind = "win", winPhoto = null;
 ACT["win-new"] = () => {
-  winKind = "win";
+  winKind = "win"; winPhoto = null;
   openSheet(`<h2 id="sheet-h">Add a receipt</h2><div class="seg" role="group" aria-label="Kind"><button type="button" data-act="win-kind" data-k="win" aria-pressed="true">Something I did</button><button type="button" data-act="win-kind" data-k="feedback" aria-pressed="false">Something said</button></div>
 <label class="f"><span id="win-l">What did you do? Small counts.</span><textarea id="win-t" maxlength="240" placeholder="e.g. Answered first in class without being sure" style="min-height:96px"></textarea></label>
+<label class="f"><span class="row sp"><span>Luck ← → your work</span><b id="win-wv" class="mono-v">70% you</b></span><input type="range" id="win-w" min="0" max="100" step="5" value="70" aria-label="How much was your work, percent"></label>
+<label class="btn ghost full" for="win-photo">${svg("camera", 20)} <span id="win-pl">Add a photo (optional)</span><input type="file" id="win-photo" accept="image/*" class="sr"></label>
 <div class="btns"><button type="button" class="btn ghost" data-act="close">Cancel</button><button type="button" class="btn" data-act="win-save">Save · +5 XP</button></div>`, "#win-t");
 };
 ACT["win-kind"] = el => {
@@ -1108,9 +1549,12 @@ ACT["win-kind"] = el => {
   $("#win-l").textContent = winKind === "win" ? "What did you do? Small counts." : "What did someone say about your work?";
   $("#win-t").placeholder = winKind === "win" ? "e.g. Answered first in class without being sure" : "e.g. Coach: “Your preparation showed.”";
 };
-ACT["win-save"] = () => {
+ACT["win-save"] = async () => {
   const t = ($("#win-t").value || "").replace(/\s+/g, " ").trim(); if (!t) return toast("Write it down first");
-  addReceipt(winKind, t); VAULT.picks = null; closeSheet(); render(); toast("Saved. +5 XP");
+  const w = Number($("#win-w").value), photo = winPhoto;
+  addCredit(w);
+  const r = addReceipt(winKind, t, {w}); VAULT.picks = null; closeSheet(); render(); toast("Saved. +5 XP");
+  if (photo) await addPhoto(r, photo);
 };
 
 // ===== js/70-ready.js
@@ -1131,7 +1575,12 @@ const DAY_STEPS = [
 let RD = {tab: null, ev: null};
 let dumpTick = 0;
 const daysTo = e => dn(e.date) - dn(today());
-const phaseOf = d => d > 3 ? {k: "build", label: "Build phase"} : d >= 1 ? {k: "sharpen", label: "Sharpen phase"} : d === 0 ? {k: "day", label: "Game day"} : {k: "after", label: "Done"};
+// Phases: build (4+ days out), sharpen (2–3), the night before (1), game day (0), then the debrief
+const phaseOf = d => d >= 4 ? {k: "build", label: "Build phase", next: "Next: a pressure rep that feels like the day"}
+  : d >= 2 ? {k: "sharpen", label: "Sharpen phase", next: "Next: a 2-minute guided rehearsal"}
+  : d === 1 ? {k: "night", label: "Night before", next: "Tonight: proof replay, pack list, worry dump"}
+  : d === 0 ? {k: "day", label: "Game day", next: "Game day: run your routine, then debrief"}
+  : {k: "after", label: "Done", next: "Debrief while it’s fresh"};
 const evKey = e => e.date + (e.time || "99:99");
 function upcoming() { return me().events.filter(e => daysTo(e) >= 0 && !e.debrief).sort((a, b) => evKey(a).localeCompare(evKey(b))); }
 function nextEvent() { return upcoming()[0] || null; }
@@ -1145,17 +1594,17 @@ function practiceTab(e) {
   }).join("");
   const its = e.ifthen || [];
   const plans = its.map((x, i) => `<li class="rc"><span class="b"><span class="meta"><span>IF</span></span><span>${esc(x.i)}</span><span class="meta"><span>THEN</span></span><span>${esc(x.t)}</span></span><button type="button" class="icon" data-act="it-del" data-id="${e.id}" data-i="${i}" aria-label="Delete this plan">${svg("x", 18)}</button></li>`).join("");
-  return `<div class="steps">${rows}</div><p class="note">Every rep you log is a receipt in your Vault.</p>
+  return `${prepCard(e)}<div class="steps">${rows}</div><p class="note">Every rep you log is a receipt in your Vault.</p>
 <section class="card" aria-label="If–then plans"><div class="row sp"><p class="lbl">If–then plans · ${its.length}/3</p>${its.length < 3 ? `<button type="button" class="link" data-act="it-new" data-id="${e.id}">Add a plan</button>` : ""}</div>
 ${plans ? `<ul class="rlist">${plans}</ul>` : `<p class="note">Decide now what you’ll do when it goes wrong. “If I start badly, then I reset and focus on the next one only.”</p>`}</section>`;
 }
 function dayTab(e) {
   const run = Rep.run, wu = !!(run && run.src === "walkup");
   return `<div class="steps">${DAY_STEPS.map(([k, t, body], i) => {
-    const on = !!e.day[k], extra = k === "routine" ? ` Cue word: “${esc(e.cue || "Smooth")}”.` : "";
+    const on = !!e.day[k], extra = k === "routine" ? ` ${plural(me().routine.length, "step")}, then “${esc(e.cue || "Smooth")}”.` : k === "walkup" && wu ? ` Playing: ${esc(repLabel(run))}.` : "";
     return `<button type="button" class="step" data-act="day" data-k="${k}" data-id="${e.id}" aria-pressed="${on}"><span class="n">${on ? svg("check", 16) : i + 1}</span><span class="tx"><b>${t}</b><span>${esc(body)}${extra}</span></span></button>`;
   }).join("")}</div>
-<button type="button" class="btn full" data-act="walkup">${svg(wu ? "pause" : "play", 18)} ${wu ? esc(repLabel(run)) : "Play my walk-up track"}</button>`;
+<div class="btns"><button type="button" class="btn ghost" data-act="rt-edit">Edit routine</button><button type="button" class="btn ghost" data-act="pack" data-id="${e.id}">Pack list${packCount(e)}</button></div>`;
 }
 function pastList() {
   const done = me().events.filter(e => e.debrief).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
@@ -1173,8 +1622,9 @@ V.ready = () => {
 <button type="button" class="btn full" data-act="ev-new">Add an event</button></div>` + pastList();
   const d = daysTo(e), ph = phaseOf(d), tab = RD.tab || (ph.k === "day" ? "day" : "practice");
   html += `<section class="card" aria-label="Event"><div class="row sp" style="align-items:flex-start"><div><p class="lbl">${esc(TYPES[e.type] || "Event")}</p><p class="ev-name" style="margin-top:4px">${esc(e.name)}</p><p class="sub">${esc(nice(e.date))}${e.time ? " · " + clock(e.time) : ""}</p></div><span class="tminus">${d === 0 ? "Today" : "T−" + d}</span></div>
-<div class="phase">${[["build", "Build"], ["sharpen", "Sharpen · T−3"], ["day", "Game day"]].map(([k, t]) => `<span class="${k === ph.k ? "on" : ""}"><i></i>${t}${k === ph.k ? " · now" : ""}</span>`).join("")}</div>
-<div class="row sp"><button type="button" class="link" data-act="ev-edit" data-id="${e.id}">Edit event</button>${list.length > 1 ? `<button type="button" class="link" data-act="ev-cycle" data-id="${e.id}">Next event ›</button>` : ""}</div></section>
+<div class="phase">${[["build", "Build"], ["sharpen", "Sharpen"], ["night", "Night before"], ["day", "Game day"]].map(([k, t]) => `<span class="${k === ph.k ? "on" : ""}"><i></i>${t}</span>`).join("")}</div>
+<p class="next">${esc(ph.next)}</p>
+<div class="row wrap"><button type="button" class="link" data-act="ev-edit" data-id="${e.id}">Edit</button><button type="button" class="link" data-act="pack" data-id="${e.id}">Pack list${packCount(e)}</button><button type="button" class="link" data-act="cal" data-id="${e.id}">${svg("cal", 18)} Calendar</button>${list.length > 1 ? `<button type="button" class="link" data-act="ev-cycle" data-id="${e.id}">Next event ›</button>` : ""}</div></section>
 <div class="seg" role="group" aria-label="View"><button type="button" data-act="rd-tab" data-t="practice" aria-pressed="${tab === "practice"}">Practice</button><button type="button" data-act="rd-tab" data-t="day" aria-pressed="${tab === "day"}">Game day</button></div>`;
   html += tab === "practice" ? practiceTab(e) : dayTab(e);
   return html + pastList();
@@ -1191,9 +1641,12 @@ ACT.rep = el => {
 };
 ACT.day = el => {
   const e = evById(el.dataset.id), k = el.dataset.k; if (!e) return;
-  if (k === "dump" && !e.day.dump) return dumpSheet(e);
   if (k === "debrief") { if (daysTo(e) > 0) return toast("Debrief after the event"); if (!e.debrief) return debriefSheet(e); return; }
-  e.day[k] = !e.day[k]; save(); render();
+  if (e.day[k]) { e.day[k] = false; save(); return render(); }
+  if (k === "dump") return dumpSheet(e);
+  if (k === "excited") return excitedSheet(e);
+  if (k === "routine") return routineRun(e);
+  if (k === "walkup") return ACT.walkup();
 };
 ACT["ev-skip"] = el => { const e = evById(el.dataset.id); if (e) { e.skip = true; save(); render(); } };
 ACT.debrief = el => { const e = evById(el.dataset.id); if (e) debriefSheet(e); };
@@ -1221,7 +1674,7 @@ ACT["ev-save"] = el => {
   const vals = {name: name.slice(0, 60), type: $("#ev-k").value, date, time: $("#ev-t").value || "", goals, cue: ($("#ev-c").value || "").trim().slice(0, 24) || "Smooth"};
   let e = el.dataset.id ? evById(el.dataset.id) : null;
   if (e) Object.assign(e, vals);
-  else { e = Object.assign({id: uid(), done: {practice: 0, pressure: 0, rehearse: 0}, ifthen: [], day: {}, debrief: null, skip: false}, vals); p.events.push(e); }
+  else { e = Object.assign({id: uid(), done: {practice: 0, pressure: 0, rehearse: 0}, ifthen: [], day: {}, pack: [], debrief: null, skip: false}, vals); p.events.push(e); }
   if (daysTo(e) < 0 && !e.debrief) toast("That date has passed: debrief it from Ready");
   RD.ev = e.id; RD.tab = null; save(); closeSheet(); render();
 };
@@ -1264,6 +1717,195 @@ ACT["db-save"] = el => {
   e.debrief = {wins, lesson, at: Date.now()}; e.day.debrief = true;
   addReceipt("debrief", lesson ? `${e.name}. Next to practice: ${lesson}` : e.name, {list: wins, ev: e.id});
   RD.ev = null; RD.tab = null; closeSheet(); render(); toast("Debrief saved · +20 XP");
+  if (Rec.ok() && !FRAMED && !me().best) setTimeout(() => bestSheet("Debrief saved. If today went well, record a message for the nervous you before the next one."), FAST ? 50 : 900);
+};
+
+// ===== js/75-prep.js
+// ---------- Event prep: today's prep by phase, guided rehearsal (imagery, PETTLEP), pack list, proof replay,
+// the pre-performance routine and cue word, "I'm excited", and Add to Calendar (.ics)
+const PRESSURE_IDEAS = {
+  competition: "Play a practice round for score, with a small consequence for a bad hole, set or game.",
+  test: "Do one timed section with no notes and your phone in another room.",
+  interview: "Answer three likely questions out loud to someone, timed, no notes.",
+  presentation: "Run it standing, out loud, with someone watching.",
+  performance: "Do a full run-through in your outfit, without stopping.",
+  other: "Do a full run-through under the real time limit, with someone watching."
+};
+const PACK_SUGGEST = {
+  competition: ["Gear and spares", "Water", "Snacks", "Layers for the weather", "Directions and start time"],
+  test: ["ID or admission ticket", "Pencils and an eraser", "Approved calculator", "Water", "A watch"],
+  interview: ["Copies of your resume", "Questions to ask them", "Directions and parking", "Water", "Phone charged, on silent"],
+  presentation: ["Slides on two devices", "Clicker and charger", "Notes", "Water", "Adapter for the screen"],
+  performance: ["Outfit", "Instrument or script", "Music or notes", "Water", "Warm-up plan"],
+  other: ["Water", "Snacks", "Directions", "Phone charged"]
+};
+const TOOL_WORD = {competition: "your gear", test: "your pencil", interview: "your folder", presentation: "the clicker", performance: "your instrument or script", other: "what you’ll hold"};
+const packOf = e => (e.pack = e.pack || []);
+const packCount = e => { const pk = packOf(e); return pk.length ? ` ${pk.filter(x => x.ok).length}/${pk.length}` : ""; };
+
+function prepCard(e) {
+  const ph = phaseOf(daysTo(e)), its = (e.ifthen || []).length, pk = packOf(e);
+  const row = (title, sub, act, label) => `<div class="prep"><span class="tx"><b>${title}</b><span>${sub}</span></span>${act ? `<button type="button" class="btn sm" data-act="${act}" data-id="${e.id}">${label}</button>` : ""}</div>`;
+  let rows = "";
+  if (ph.k === "build") rows = row("One pressure rep", esc(PRESSURE_IDEAS[e.type] || PRESSURE_IDEAS.other) + " Log it below.", "", "");
+  else if (ph.k === "sharpen") rows = row("Guided rehearsal", "Two minutes, eyes closed, voice-guided. Counts as a rehearsal rep.", "rehearse-go", "Start")
+    + row("Read your if–then plans", its ? `${plural(its, "plan")} below. Read each one out loud.` : "None yet. Add one below.", "", "")
+    + row("Lighter practice", "Fewer, better reps now. You’re sharpening, not building.", "", "");
+  else if (ph.k === "night") rows = row("Proof replay", "Look back at what you’ve done to get here.", "replay", "Open")
+    + row("Pack list", pk.length ? `${pk.filter(x => x.ok).length} of ${pk.length} packed.` : "Nothing on it yet.", "pack", "Open")
+    + row("Worry dump", "Ten minutes tonight, or in the morning. Nothing is kept.", "dump-go", "Start")
+    + row("Guided rehearsal", "One last calm run-through.", "rehearse-go", "Start");
+  else return "";
+  return `<section class="card" aria-label="Today’s prep"><p class="lbl v">Today’s prep · ${esc(ph.label)}</p><div class="steps">${rows}</div></section>`;
+}
+ACT["dump-go"] = el => { const e = evById(el.dataset.id); if (e) dumpSheet(e); };
+
+// ---------- Guided rehearsal: the day rehearsed in the mind's eye, read aloud with pauses (PETTLEP imagery)
+let GR = null;
+function grScript(e) {
+  const cue = (e && e.cue) || me().set.cue || "Smooth", tool = TOOL_WORD[(e && e.type) || "other"];
+  return [
+    ["Get comfortable. Close your eyes. Breathe in slowly, and let it go.", 6],
+    [`It’s ${e ? "the day of " + e.name : "the big day"}. See the place: the light, the space, the people around you.`, 8],
+    [`Feel what you’re wearing, your feet on the ground, ${tool} in your hands.`, 8],
+    ["Hear the sounds around you. Your heart is beating faster. That’s energy. You’re excited.", 8],
+    ["Run your routine, step by step, at real speed.", 12],
+    ["Now begin. See yourself start calmly and well.", 10],
+    [`Something goes wrong. Notice it. Run your reset. Say your cue word: ${cue}. Back to the next one.`, 10],
+    ["See yourself finishing, steady. Notice how it feels to have done it.", 8],
+    ["Open your eyes. You’ve rehearsed it. It’s familiar now.", 1]
+  ];
+}
+function grDraw() {
+  const s = GR.script, i = Math.min(GR.i, s.length - 1);
+  openSheet(`<h2 id="sheet-h">Guided rehearsal</h2><p class="note">Step ${i + 1} of ${s.length}${Voice.ok ? " · read aloud" : ""}</p>
+<div class="track" aria-hidden="true"><i style="width:${Math.round(100 * i / (s.length - 1))}%"></i></div>
+<p class="bigline" aria-live="polite">${esc(s[i][0])}</p>
+<div class="btns"><button type="button" class="btn ghost" data-act="close">Stop</button><button type="button" class="btn" data-act="gr-next">${i < s.length - 1 ? "Next" : "Finish"}</button></div>`, null, () => { if (GR) { clearTimeout(GR.t); GR.tok++; Voice.stop(); GR = null; } });
+}
+function grStep() {
+  if (!GR) return;
+  const my = GR.tok, [text, pause] = GR.script[GR.i], wait = () => { if (!GR || my !== GR.tok) return; GR.t = setTimeout(() => grAdvance(my), FAST ? 30 : pause * 1000); };
+  grDraw();
+  if (!Voice.ok || !Voice.play([text], k => { if (k === -3 || k === -2) wait(); }, wait)) GR.t = setTimeout(() => grAdvance(my), FAST ? 40 : Math.max(3000, text.length * 70) + pause * 1000);
+}
+function grAdvance(my) {
+  if (!GR || my !== GR.tok) return;
+  GR.i++;
+  if (GR.i >= GR.script.length) return grFinish();
+  GR.tok++; grStep();
+}
+function grFinish() {
+  const e = GR && GR.e && evById(GR.e);
+  GR.tok++; Voice.stop(); GR = null; closeSheet();
+  if (e) { e.done.rehearse = (e.done.rehearse || 0) + 1; addReceipt("rehearse", `Guided rehearsal for ${e.name}`, {ev: e.id}); }
+  else addReceipt("rehearse", "Guided rehearsal");
+  render(); toast(`Rehearsed · +${KINDS.rehearse.xp} XP`);
+}
+ACT["rehearse-go"] = el => { const e = el && el.dataset.id ? evById(el.dataset.id) : nextEvent(); Rep.stop(); GR = {i: 0, tok: 1, t: 0, e: e ? e.id : null, script: grScript(e)}; grStep(); };
+ACT["gr-next"] = () => { if (!GR) return; clearTimeout(GR.t); Voice.stop(); GR.i++; if (GR.i >= GR.script.length) return grFinish(); GR.tok++; grStep(); };
+
+// ---------- Pack list
+function packSheet(e) {
+  const pk = packOf(e);
+  openSheet(`<h2 id="sheet-h">Pack list · ${esc(e.name)}</h2>
+${pk.length ? `<div class="steps">${pk.map((x, i) => `<div class="cnt"><label class="ck grow"><input type="checkbox" class="pk" data-id="${e.id}" data-i="${i}"${x.ok ? " checked" : ""}> ${esc(x.t)}</label><button type="button" class="icon" data-act="pack-x" data-id="${e.id}" data-i="${i}" aria-label="Remove ${esc(x.t)}">${svg("x", 18)}</button></div>`).join("")}</div>`
+    : `<p class="empty">Nothing on the list yet.</p><button type="button" class="btn ghost full" data-act="pack-suggest" data-id="${e.id}">Start with suggestions for ${esc((TYPES[e.type] || "this event").toLowerCase())}</button>`}
+<div class="row"><input type="text" id="pk-t" maxlength="60" placeholder="Add an item" autocomplete="off" aria-label="New item"><button type="button" class="btn sm" data-act="pack-add" data-id="${e.id}">Add</button></div>
+<button type="button" class="btn ghost full" data-act="close">Done</button>`);
+}
+ACT.pack = el => { const e = evById(el.dataset.id); if (e) packSheet(e); };
+ACT["pack-suggest"] = el => { const e = evById(el.dataset.id); packOf(e).push(...(PACK_SUGGEST[e.type] || PACK_SUGGEST.other).map(t => ({t, ok: false}))); save(); packSheet(e); render(); };
+ACT["pack-add"] = el => { const e = evById(el.dataset.id), t = (($("#pk-t") || {}).value || "").trim(); if (!t) return; packOf(e).push({t: t.slice(0, 60), ok: false}); save(); packSheet(e); render(); setTimeout(() => { const i = $("#pk-t"); if (i) i.focus(); }, 60); };
+ACT["pack-x"] = el => { const e = evById(el.dataset.id); packOf(e).splice(Number(el.dataset.i), 1); save(); packSheet(e); render(); };
+
+// ---------- Proof replay: the night before, what you've done to get here
+ACT.replay = el => {
+  const e = evById(el.dataset.id), R = me().receipts, mine = R.filter(r => r.ev === e.id), by = k => mine.filter(r => r.k === k).length;
+  openSheet(`<h2 id="sheet-h">Proof replay</h2><p class="quote">For ${esc(e.name)}: ${plural(by("practice"), "practice rep")}, ${plural(by("pressure"), "pressure rep")}, ${plural(by("rehearse"), "rehearsal")}.</p>
+<p>And ${plural(R.length, "receipt")} in total. You didn’t get here by luck.</p>
+${R.length ? `<ul class="plist dark">${R.filter(r => ["pressure", "win", "feedback", "debrief", "launch"].includes(r.k)).slice(0, 5).map(r => `<li>${esc(KINDS[r.k].label)}: ${esc(r.t)}</li>`).join("")}</ul>` : ""}
+<button type="button" class="btn full" data-act="walkup">${svg("play", 18)} Play my walk-up track</button><button type="button" class="btn ghost full" data-act="close">Done</button>`);
+};
+
+// ---------- Routine and cue word: the same steps every time, then the cue word
+let RR = null;
+function routineDraw() {
+  const steps = me().routine, cue = (RR.e && evById(RR.e) && evById(RR.e).cue) || me().set.cue || "Smooth";
+  if (RR.i < steps.length) openSheet(`<h2 id="sheet-h">Your routine</h2><p class="note">Step ${RR.i + 1} of ${steps.length}</p><p class="bigline">${esc(steps[RR.i])}</p>
+<div class="btns"><button type="button" class="btn ghost" data-act="close">Stop</button><button type="button" class="btn" data-act="rr-next">Next</button></div>`, null, () => { RR = null; });
+  else openSheet(`<h2 id="sheet-h">Cue word</h2><p class="cue">${esc(cue)}</p><p class="note" style="text-align:center">Say it. Then go.</p><button type="button" class="btn big" data-act="rr-done">Go</button>`, null, () => { RR = null; });
+}
+function routineRun(e) { RR = {i: 0, e: e ? e.id : null}; routineDraw(); }
+ACT["rr-next"] = () => { if (!RR) return; RR.i++; if (RR.i === me().routine.length) { const e = RR.e && evById(RR.e), cue = (e && e.cue) || me().set.cue; if (cue && me().set.cdVoice) Voice.play([cue + "."]); } routineDraw(); };
+ACT["rr-done"] = () => { const e = RR && RR.e && evById(RR.e); if (e && daysTo(e) === 0) { e.day.routine = true; } markDay(); save(); closeSheet(); render(); toast("Go."); };
+ACT["rt-edit"] = () => {
+  const steps = me().routine;
+  openSheet(`<h2 id="sheet-h">Edit routine</h2><p class="note">The same few steps before every start, in practice and on the day. Up to six.</p>
+${[0, 1, 2, 3, 4, 5].map(i => `<label class="f">Step ${i + 1}<input type="text" id="rt-${i}" maxlength="80" value="${esc(steps[i] || "")}" autocomplete="off"></label>`).join("")}
+<div class="btns"><button type="button" class="btn ghost" data-act="close">Cancel</button><button type="button" class="btn" data-act="rt-save">Save</button></div>`, "#rt-0");
+};
+ACT["rt-save"] = () => {
+  const steps = [0, 1, 2, 3, 4, 5].map(i => (($("#rt-" + i) || {}).value || "").trim()).filter(Boolean);
+  if (!steps.length) return toast("Keep at least one step");
+  me().routine = steps; save(); closeSheet(); render(); toast("Routine saved");
+};
+
+// ---------- "I'm excited": nerves named as energy (Brooks, 2014)
+function excitedSheet(e) {
+  openSheet(`<h2 id="sheet-h">Say “I’m excited”</h2><p>Your heart’s racing. That’s your body getting ready. It feels the same as excitement, so call it that.</p>
+<p class="cue" style="font-size:40px">“I’m excited.”</p><p class="note" style="text-align:center">Say it out loud. Not “calm down”. Excited.</p>
+<div class="btns"><button type="button" class="btn ghost" data-act="ex-hear">${svg("play", 18)} Hear it</button><button type="button" class="btn" data-act="ex-done" data-id="${e.id}">I said it</button></div>`);
+}
+ACT["ex-hear"] = () => { if (!Voice.play(["I’m excited."])) toast("No speech voice on this device"); };
+ACT["ex-done"] = el => { const e = evById(el.dataset.id); if (e) { e.day.excited = true; save(); } closeSheet(); render(); };
+
+// ---------- Add to Calendar: the event, a daily practice reminder until it, and worry time, as one .ics file
+const icsEsc = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+const icsDay = k => k.replace(/-/g, "");
+const icsAt = (k, hm) => `${icsDay(k)}T${hm.replace(":", "")}00`;
+function icsFold(line) { const out = []; let s = line; while (s.length > 72) { out.push(s.slice(0, 72)); s = " " + s.slice(72); } out.push(s); return out.join("\r\n"); }
+function buildIcs(e, o) {
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, ""), L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//PROOF//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+  const ev = (id, props) => L.push("BEGIN:VEVENT", `UID:${id}@proof`, `DTSTAMP:${stamp}`, ...props, "END:VEVENT");
+  if (o.event) ev(`${e.id}-event`, [...(e.time ? [`DTSTART:${icsAt(e.date, e.time)}`, "DURATION:PT2H"] : [`DTSTART;VALUE=DATE:${icsDay(e.date)}`, `DTEND;VALUE=DATE:${icsDay(addD(e.date, 1))}`]),
+    `SUMMARY:${icsEsc(e.name)}`, `DESCRIPTION:${icsEsc("Game day. Open PROOF for your routine and walk-up track.")}`,
+    "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", `DESCRIPTION:${icsEsc("Tomorrow: " + e.name)}`, "END:VALARM"]);
+  if (o.practice && daysTo(e) > 0) ev(`${e.id}-practice`, [`DTSTART:${icsAt(today(), o.ptime)}`, "DURATION:PT30M", `RRULE:FREQ=DAILY;UNTIL=${icsDay(addD(e.date, -1))}T235959`,
+    `SUMMARY:${icsEsc("PROOF practice · " + e.name)}`, `DESCRIPTION:${icsEsc("Do a rep, then log it in PROOF.")}`, "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:Practice", "END:VALARM"]);
+  if (o.worry) ev(`${me().id}-worry`, [`DTSTART:${icsAt(today(), me().set.worry)}`, "DURATION:PT15M", "RRULE:FREQ=DAILY", "SUMMARY:PROOF worry time",
+    `DESCRIPTION:${icsEsc("Look at your parked thoughts, then let them go or act on them.")}`]);
+  L.push("END:VCALENDAR");
+  return L.map(icsFold).join("\r\n") + "\r\n";
+}
+function calSheet(e) {
+  openSheet(`<h2 id="sheet-h">Add to Calendar</h2><p class="note">One file with the events you pick. Your calendar app adds them.</p>
+<label class="ck"><input type="checkbox" id="cal-ev" checked> ${esc(e.name)}, ${esc(nice(e.date))}${e.time ? " " + clock(e.time) : ""}, with a reminder the day before</label>
+${daysTo(e) > 0 ? `<label class="ck"><input type="checkbox" id="cal-pr" checked> A daily practice reminder until then</label><label class="f">Practice time<input type="time" id="cal-pt" value="17:00"></label>` : ""}
+<label class="ck"><input type="checkbox" id="cal-wo"> Daily worry time at ${clock(me().set.worry)}</label>
+<button type="button" class="btn full" data-act="cal-open" data-id="${e.id}">${svg("cal", 18)} Add to Calendar</button>
+<button type="button" class="btn ghost full" data-act="cal-share" data-id="${e.id}">Share the file instead</button>
+<p class="note">If your phone saves the file instead of opening Calendar, open it from Files and tap Add All.</p>`);
+}
+function calText(el) {
+  const e = evById(el.dataset.id), o = {event: $("#cal-ev").checked, practice: !!($("#cal-pr") && $("#cal-pr").checked), ptime: ($("#cal-pt") && $("#cal-pt").value) || "17:00", worry: $("#cal-wo").checked};
+  if (!o.event && !o.practice && !o.worry) { toast("Pick at least one"); return null; }
+  return {e, text: buildIcs(e, o), name: `proof-${e.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "event"}.ics`};
+}
+ACT.cal = el => { const e = evById(el.dataset.id); if (e) calSheet(e); };
+ACT["cal-open"] = el => {
+  if (FRAMED) return toast("Add to Calendar works in the app on your Home Screen.");
+  const c = calText(el); if (!c) return;
+  const url = URL.createObjectURL(new Blob([c.text], {type: "text/calendar"})), a = document.createElement("a");
+  a.href = url; if (IOS) a.target = "_blank"; else a.download = c.name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+};
+ACT["cal-share"] = async el => {
+  if (FRAMED) return toast("Sharing works in the app on your Home Screen.");
+  const c = calText(el); if (!c) return;
+  const f = new File([c.text], c.name, {type: "text/calendar"});
+  if (navigator.share && navigator.canShare && navigator.canShare({files: [f]})) { try { await navigator.share({files: [f]}); } catch (e) {} return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = c.name; document.body.appendChild(a); a.click(); a.remove();
 };
 
 // ===== js/80-settings.js
@@ -1287,7 +1929,11 @@ ${D.order.length > 1 ? `<button type="button" class="btn danger full" data-act="
 <section class="card"><p class="lbl">Habits</p>
 <label class="ck"><input type="checkbox" id="s-sayback"${s.sayBack ? " checked" : ""}> Pause after each rep so I can say it back</label>
 <label class="ck"><input type="checkbox" id="s-cd"${s.cdVoice ? " checked" : ""}> Say “Stand up” and the two-minute call out loud in Launch</label>
-<label class="f">Worry time: parked thoughts come back then<input type="time" id="s-worry" value="${esc(s.worry)}"></label></section>
+<label class="f">Worry time: parked thoughts come back then<input type="time" id="s-worry" value="${esc(s.worry)}"></label>
+<label class="f">Weekly review day<select id="s-review">${DAYS.map((d, i) => `<option value="${i}"${Number(s.review || 0) === i ? " selected" : ""}>${d}</option>`).join("")}</select></label>
+<label class="f">Cue word when no event has its own<input type="text" id="s-cue" maxlength="24" value="${esc(s.cue || "")}" autocomplete="off"></label></section>
+<section class="card"><p class="lbl">Coach view</p><p class="note">A PIN-locked, read-only summary of everyone on this device, for a parent or coach, with a summary you can send.</p>
+<a class="btn ghost full" href="#coach">${svg("lock", 18)} Open coach view</a></section>
 <section class="card"><p class="lbl">Back up</p><p class="note">Everything is saved on this device only. Back up now and then, and to move to a new device. Voice recordings stay on this device and aren’t in the backup.</p>
 <div class="btns"><button type="button" class="btn" data-act="backup">Back up</button><label class="btn ghost" for="rst">Restore<input type="file" id="rst" accept="application/json,.json,text/plain" class="sr"></label></div>
 ${D.bk ? `<p class="note">Last backup: ${esc(nice(D.bk))}.</p>` : ""}</section>
@@ -1308,6 +1954,70 @@ ACT["w-start"] = () => {
   addPerson(n); if (location.hash !== "#today") location.hash = "#today"; else render();
 };
 
+// ===== js/85-coach.js
+// ---------- Coach view: a PIN-locked, read-only summary of everyone on this device, plus a summary to send.
+// The PIN is a light lock (like the math apps' parent page), not encryption.
+let coachOpen = false;
+const pinHash = s => { let h = 2166136261; for (const c of "proof|" + s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); };
+function stats(q) {
+  const t = today(), wk = addD(t, -6), mo = t.slice(0, 7), R = q.receipts, W = R.filter(r => r.d >= wk);
+  const by = (list, ks) => list.filter(r => ks.includes(r.k)).length;
+  const days = [...Array(7)].map((_, i) => !!q.days[addD(t, i - 6)]);
+  const up = q.events.filter(e => dn(e.date) >= dn(t) && !e.debrief).sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")))[0] || null;
+  const last = q.events.filter(e => e.debrief).sort((a, b) => b.date.localeCompare(a.date))[0] || null;
+  const log = q.impLog, avg = k => log.length ? Math.round(log.reduce((s, x) => s + x[k], 0) / log.length) : null;
+  return {week: W.length, month: R.filter(r => r.d.slice(0, 7) === mo).length, launches: by(W, ["launch"]), reps: by(W, REPS), wins: by(W, ["win", "feedback"]),
+    checks: by(W, ["check"]), days, on: days.filter(Boolean).length, up, last, feared: avg("f"), happened: avg("a"), imps: log.length, credit: creditPct(q),
+    focus: q.focus && dn(t) - dn(q.focus.d) < 7 ? q.focus.t : ""};
+}
+function summaryText() {
+  const lines = [`PROOF summary · ${nice(today())}`];
+  for (const id of D.order) {
+    const q = D.P[id], s = stats(q);
+    lines.push("", `${q.name} · level ${levelOf(q.xp)}, ${q.xp.toLocaleString("en-US")} XP`,
+      `Last 7 days: ${s.on} of 7 days on · ${plural(s.week, "receipt")} (${plural(s.launches, "launch", "launches")}, ${plural(s.reps, "practice rep")}, ${plural(s.wins, "win")})`);
+    if (s.up) lines.push(`Next: ${s.up.name}, ${nice(s.up.date)} (${dn(s.up.date) - dn(today()) === 0 ? "today" : "in " + plural(dn(s.up.date) - dn(today()), "day")}) · practice ${s.up.done.practice || 0}/${s.up.goals.practice} · pressure ${s.up.done.pressure || 0}/${s.up.goals.pressure} · rehearsal ${s.up.done.rehearse || 0}/${s.up.goals.rehearse}`);
+    if (s.last) lines.push(`Last debrief, ${s.last.name}: ${s.last.debrief.wins.join("; ")}${s.last.debrief.lesson ? `. Next to practice: ${s.last.debrief.lesson}` : ""}`);
+    if (s.imps) lines.push(`Imperfection reps: ${s.imps}, feared ${s.feared} on average, what happened ${s.happened}`);
+    if (s.credit !== null) lines.push(`Credits own work for ${s.credit}% of wins`);
+    if (s.focus) lines.push(`This week’s focus: ${s.focus}`);
+  }
+  return lines.join("\n");
+}
+V.coach = () => {
+  const head = `<header class="row"><a class="icon" href="#setup" aria-label="Back to Settings">${svg("back", 20)}</a><h1>Coach view</h1></header>`;
+  if (!D.pin) return head + `<section class="card"><p>Choose a 4-digit PIN. The coach view shows a read-only summary of everyone on this device.</p>
+<label class="f">New PIN<input type="password" id="pin-new" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></label>
+<button type="button" class="btn full" data-act="pin-set">Save PIN</button><p class="note">A light lock so the summary isn’t the first thing anyone sees. It doesn’t encrypt anything.</p></section>`;
+  if (!coachOpen) return head + `<section class="card"><label class="f">PIN<input type="password" id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></label>
+<button type="button" class="btn full" data-act="pin-open">Open</button></section>`;
+  const cards = D.order.map(id => {
+    const q = D.P[id], s = stats(q);
+    return `<section class="card"><div class="row sp"><h2>${esc(q.name)}</h2><span class="pill dim">Level ${levelOf(q.xp)}</span></div>
+<div class="nmt"><span class="dots" aria-hidden="true">${s.days.map((on, i) => `<i class="${on ? "on" : ""}${i === 6 ? " t" : ""}"></i>`).join("")}</span><span>${s.on} of the last 7 days</span></div>
+<div class="tiles three"><div class="tile"><span class="lbl">Receipts this week</span><b>${s.week}</b></div><div class="tile"><span class="lbl">Launches</span><b>${s.launches}</b></div><div class="tile"><span class="lbl">Practice reps</span><b>${s.reps}</b></div></div>
+${s.up ? `<p><b>Next:</b> ${esc(s.up.name)}, ${esc(nice(s.up.date))}</p><span class="bars">${bar("Practice", s.up.done.practice || 0, s.up.goals.practice)}${bar("Pressure", s.up.done.pressure || 0, s.up.goals.pressure)}${bar("Rehearsal", s.up.done.rehearse || 0, s.up.goals.rehearse)}</span>` : `<p class="note">No event coming up.</p>`}
+${s.last ? `<p><b>Last debrief, ${esc(s.last.name)}:</b> ${esc(s.last.debrief.wins.join("; "))}${s.last.debrief.lesson ? `. <b>Next:</b> ${esc(s.last.debrief.lesson)}` : ""}</p>` : ""}
+${s.imps ? `<p class="note">Imperfection reps: ${s.imps}. Feared ${s.feared} on average; what happened averaged ${s.happened}.</p>` : ""}
+${s.credit !== null ? `<p class="note">Credits their own work for ${s.credit}% of wins.</p>` : ""}
+${s.focus ? `<p class="note">This week’s focus: ${esc(s.focus)}</p>` : ""}</section>`;
+  }).join("");
+  return head + `<p class="note">Read-only. Nothing here can be changed.</p>${cards}
+<button type="button" class="btn full" data-act="coach-share">Send a summary</button>
+<div class="btns"><button type="button" class="btn ghost" data-act="pin-lock">${svg("lock", 18)} Lock</button><button type="button" class="btn ghost" data-act="pin-change">Change PIN</button></div>`;
+};
+ACT["pin-set"] = () => { const v = (($("#pin-new") || {}).value || "").trim(); if (!/^\d{4}$/.test(v)) return toast("Use 4 digits"); D.pin = pinHash(v); save(); coachOpen = true; render(); };
+ACT["pin-open"] = () => { const v = (($("#pin") || {}).value || "").trim(); if (pinHash(v) === D.pin) { coachOpen = true; render(); } else { toast("Wrong PIN"); const i = $("#pin"); if (i) { i.value = ""; i.focus(); } } };
+ACT["pin-lock"] = () => { coachOpen = false; render(); };
+ACT["pin-change"] = () => { D.pin = null; save(); render(); };
+ACT["coach-share"] = async () => {
+  const text = summaryText();
+  if (!FRAMED && navigator.share) { try { await navigator.share({title: "PROOF summary", text}); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(text); toast("Summary copied. Paste it into a message."); }
+  catch (e) { openSheet(`<h2 id="sheet-h">Summary</h2><p class="note">Select it and copy.</p><textarea readonly style="min-height:240px">${esc(text)}</textarea><button type="button" class="btn ghost full" data-act="close">Close</button>`); }
+};
+window.addEventListener("hashchange", () => { if (!/coach/.test(location.hash)) coachOpen = false; });
+
 // ===== js/90-boot.js
 // ---------- Router, events, backup and restore, offline copy
 const TABS = [["today", "Today"], ["launch", "Launch"], ["affirm", "Affirm"], ["vault", "Vault"], ["ready", "Ready"]];
@@ -1324,11 +2034,11 @@ function render() {
   $("#tabs").innerHTML = `<div class="in">${TABS.map(([k, t]) => `<a href="#${k}"${k === r ? ' aria-current="page"' : ""}>${svg(k)}${t}</a>`).join("")}</div>`;
   if (r === "launch" && L.step === "timer" && !L.ended) runTimer();
   if (r === "affirm" || r === "today") Clips.warm(p).then(added => { if (added && me() === p) render(); }).catch(() => {});
+  if (r === "vault" || (r === "launch" && L.step === "done")) Photos.warm(p, VAULT.all ? p.receipts : p.receipts.slice(0, 40)).then(added => { if (added && me() === p) render(); }).catch(() => {});
 }
 Rep.sub(() => { if (["affirm", "today", "ready"].includes(route()) && me()) render(); });
 
 // ---------- Backup and restore through the share sheet (from the math apps)
-const FRAMED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();   // Claude's preview: no downloads or share sheet
 async function backup() {
   if (FRAMED) return toast("Back up from the app on your Home Screen. This preview can’t save files.");
   const k = today(), name = `proof-backup-${k}.json`, data = JSON.stringify(Object.assign({}, D, {bk: k}));
@@ -1375,6 +2085,10 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape" && sheetOpen()) return closeSheet();
   if (e.key === "Enter" && e.target.id === "w-name") return ACT["w-start"]();
   if (e.key === "Enter" && e.target.tagName === "INPUT" && /^(l-task|l-park|l-bar)$/.test(e.target.id)) e.target.blur();
+  if (e.key === "Enter" && e.target.id === "pin") return ACT["pin-open"]();
+  if (e.key === "Enter" && e.target.id === "pin-new") return ACT["pin-set"]();
+  if (e.key === "Enter" && e.target.id === "pk-t") { const b = $('[data-act="pack-add"]'); if (b) ACT["pack-add"](b); }
+  if (e.key === "Enter" && e.target.id === "pk-new") return ACT["park-save"]();
 });
 document.addEventListener("input", e => {
   const el = e.target, id = el.id, p = me();
@@ -1383,6 +2097,8 @@ document.addEventListener("input", e => {
   else if (id === "imp-f" && p) { p.imp.f = Number(el.value); $("#imp-fv").textContent = el.value; }
   else if (id === "imp-a" && p) { p.imp.a = Number(el.value); $("#imp-av").textContent = el.value; }
   else if (id === "v-rate" && p) { p.set.rate = Number(el.value); $("#v-rv").textContent = Number(el.value).toFixed(2) + "×"; }
+  else if (id === "wr-w") $("#wr-wv").textContent = el.value + "% you";
+  else if (id === "win-w") $("#win-wv").textContent = el.value + "% you";
 });
 document.addEventListener("change", e => {
   const el = e.target, id = el.id, p = me();
@@ -1393,13 +2109,20 @@ document.addEventListener("change", e => {
   if (id === "s-worry") { if (el.value) { p.set.worry = el.value; save(); } return; }
   if (id === "v-sel") { p.set.voice = el.value || null; if (el.value) Voice.retry(el.value); return save(); }
   if (id === "imp-f" || id === "imp-a" || id === "v-rate") return save();
+  if (id === "l-photo" && el.files && el.files[0]) { const r = p.receipts.find(x => x.id === L.rid); if (r) addPhoto(r, el.files[0]); return; }
+  if (id === "win-photo" && el.files && el.files[0]) { winPhoto = el.files[0]; const l = $("#win-pl"); if (l) l.textContent = "Photo ready"; return; }
+  if (el.classList.contains("pk")) { const ev = evById(el.dataset.id), it = ev && packOf(ev)[Number(el.dataset.i)]; if (it) { it.ok = el.checked; save(); render(); } return; }
+  if (id === "wk-best") { p.walk.best = el.checked; save(); return render(); }
+  if (id === "wk-cue") { p.walk.cue = el.checked; save(); return render(); }
+  if (id === "s-review") { p.set.review = Number(el.value); return save(); }
+  if (id === "s-cue") { p.set.cue = el.value.trim().slice(0, 24); return save(); }
 });
 window.addEventListener("hashchange", () => { closeSheet(); render(); window.scrollTo(0, 0); });
 render();
-window.PROOF = {get D() { return D; }, get L() { return L; }, get AFF() { return AFF; }, Rep, Voice, Clips, Rec};
+window.PROOF = {get D() { return D; }, get L() { return L; }, get AFF() { return AFF; }, Rep, Voice, Clips, Photos, Rec};
 
 // ---------- Offline copy. A new version takes over between screens, never mid-countdown or mid-recording.
-const canReload = () => !Rep.run && !inFlow() && !Rec.on && !sheetOpen();
+const canReload = () => !Rep.run && !inFlow() && !Rec.on && !sheetOpen() && !GR;
 if (PWA && ON_WEB && "serviceWorker" in navigator) {
   const had = !!navigator.serviceWorker.controller;
   let pending = false;
