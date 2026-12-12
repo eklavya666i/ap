@@ -6,6 +6,7 @@ Offline iPad apps. Each saves its own progress and works without a connection on
 |---|---|
 | AP World History: Modern | https://eklavya666i.github.io/ap/ |
 | AP Cybersecurity | https://eklavya666i.github.io/ap/cyber/ |
+| AP Business with Personal Finance (Unit 2 ready) | https://eklavya666i.github.io/ap/business/ |
 | SAT Daily | https://eklavya666i.github.io/ap/sat/ |
 | Algebra 2: Rational Expressions (4.3–4.5) | https://eklavya666i.github.io/ap/alg2-rational/ |
 | Algebra 2: Topic 4 Prep (Rational Functions) | https://eklavya666i.github.io/ap/alg2-topic4/ |
@@ -33,6 +34,15 @@ Offline iPad apps. Each saves its own progress and works without a connection on
 - the iPad's best installed Apple voice (Premium, then Enhanced), a voice picker, and three speeds. Narration highlights each sentence as it is spoken
 
 Listening progress is saved separately from practice progress.
+
+**AP Business with Personal Finance.** Built from the College Board's Fall 2026 Course and Exam Description. Unit 2 (Marketing) is ready; Units 1, 3 and 4 follow as class content arrives. It has:
+- 4 practice sets, each with 24 multiple-choice questions (three scenario sets of four questions with charts and tables, plus 12 single questions across all seven topics) and one free-response question in the format of the exam's FRQ 3, Business Concept Application
+- 96 questions in all, with an explanation for every answer choice
+- practice mode (check each answer) and a timed test at AP pace: 28 minutes for 24 questions, then about 13 minutes for the FRQ
+- FRQ self-scoring part by part, with a checklist, answers that earn and miss the point, a sample response, and a Share to Claude option for a second opinion
+- 7 topic lessons with a Listen button, an FRQ 3 guide, a mixed set, missed-question practice, topic drills and the exam format
+
+Source and build scripts are in [business/src](business/src).
 
 **SAT Daily.** Two questions from each of the eight SAT skill areas every day: 16 questions, about 30 minutes. Every answer choice has an explanation. It has 901 Reading and Writing questions, about four months of new ones, and the math is generated fresh every day. Missed questions come back as retries. It tracks a streak calendar and accuracy by area. Back up progress and Restore move progress between devices. Source and build scripts are in [sat/src](sat/src).
 
@@ -114,7 +124,7 @@ Voice recordings and photos stay on the device and aren't part of a backup. Sour
 
 Each app gets its own icon. Progress is saved on each device, inside the app. Deleting the icon deletes that device's progress.
 
-If the Cyber, SAT, Rational Expressions, Topic 4, Detailed, English 10H or PROOF link shows World History the first time on an iPad that already has World History installed, wait a few seconds and reload the page once.
+If the Cyber, Business, SAT, Rational Expressions, Topic 4, Detailed, English 10H or PROOF link shows World History the first time on an iPad that already has World History installed, wait a few seconds and reload the page once.
 
 ## Updating
 

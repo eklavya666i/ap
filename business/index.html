@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="AP Business with Personal Finance practice. Unit 2 (Marketing): lessons, four 24-question practice sets with scenario sets, and FRQ 3 (Business Concept Application) practice with scoring guides. Works offline.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AP Business">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>AP Business with Personal Finance</title>
+<style>
+/* VOICE   everyday study tool: calm, exam-serious, built for fingers on an iPad (same family as AP World and AP Cyber)
+   IDEA    an AP exam booklet: a scenario with its figures beside the question, a bubble answer sheet
+   COLOUR  paper white and ink black; one accent per unit; green and crimson only for marking; chart hues validated for colour blindness
+   TYPE    New York / Georgia serif for scenarios, stems and lessons; San Francisco for controls
+   LAYOUT  iPad landscape: scenario beside question with a fixed answer bar; portrait and phone: scenario above question */
+:root{--bg:#ffffff;--paper:#f7f5ef;--ink:#15171b;--mute:#5c6067;--line:#e2dfd6;--focus:#08656e;--mid:#9a5a05;--ok:#13763a;--okbg:#e5f4ea;--bad:#b3261e;--badbg:#fbe9e7;--sel:#15171b;--selbg:#efeee8;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--grid:#e6e3da;
+--serif:ui-serif,"New York","Iowan Old Style",Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
+.u1{--uc:#7a3f91;--us:#f3e9f7}.u2{--uc:#08656e;--us:#e0f1f2}.u3{--uc:#9a5a05;--us:#fbefdc}.u4{--uc:#2a58a8;--us:#e6edfa}.u5{--uc:#a3305a;--us:#fbe8ef}
+@media (prefers-color-scheme:dark){
+:root{--bg:#111315;--paper:#1a1d20;--ink:#ecebe5;--mute:#a3a7ac;--line:#2d3136;--focus:#4fc5ce;--mid:#e7a64b;--ok:#5bd48f;--okbg:#11301f;--bad:#ff8379;--badbg:#3b1715;--sel:#ecebe5;--selbg:#24282c;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--grid:#2d3136;color-scheme:dark}
+.u1{--uc:#d1a3e6;--us:#2a1d31}.u2{--uc:#4fc5ce;--us:#0f292c}.u3{--uc:#e7a64b;--us:#2c2213}.u4{--uc:#8fb0f0;--us:#16213a}.u5{--uc:#f08bb0;--us:#341823}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);overflow-x:hidden}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h1,h2,h3{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.mute{color:var(--mute)}
+.lnk{min-height:44px;padding:0 6px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border:1.5px solid var(--ink);border-radius:999px;font-weight:600;background:var(--bg);white-space:nowrap;text-align:center;color:var(--ink);text-decoration:none}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.35}
+.btn.on{background:var(--selbg)}
+.btn.sm{min-height:44px;padding:0 14px;font-size:15px}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.wide{width:100%}
+.btn.okb{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.btn.badb{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.home{padding-top:max(28px,env(safe-area-inset-top));padding-bottom:max(40px,env(safe-area-inset-bottom))}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+.kick{font-size:14px;font-weight:700;color:var(--uc);letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font:700 clamp(32px,4.8vw,50px)/1.04 var(--serif);letter-spacing:-.02em;margin-top:6px}
+.hero p{margin:10px 0 0;max-width:62ch;color:var(--mute)}
+.stats{display:flex;gap:26px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font:700 32px/1 var(--serif);white-space:nowrap}
+.stats span{font-size:14px;color:var(--mute);margin-top:6px}
+.inst{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:18px;padding:14px 16px;border-radius:14px;border:1.5px dashed var(--mute);background:var(--paper)}
+.inst div{flex:1 1 320px;display:flex;flex-direction:column}
+.inst span{color:var(--mute);font-size:15px}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;padding:14px 16px;border-radius:14px;background:var(--selbg)}
+.resume div{flex:1 1 260px;display:flex;flex-direction:column}
+.resume span{color:var(--mute);font-size:15px}
+.sech{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:700 15px/1.2 var(--sans);color:var(--mute);margin:30px 0 0}
+.sech button{font-size:15px}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}
+.scard{display:flex;flex-direction:column;gap:6px;width:100%;min-height:168px;padding:16px 18px;border-radius:16px;background:var(--paper);border-top:6px solid var(--uc)}
+.scard .k{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--uc);letter-spacing:.04em;text-transform:uppercase}
+.scard .k span+span{color:var(--mute);letter-spacing:0;text-transform:none;font-weight:600}
+.scard .nm{font:700 21px/1.2 var(--serif);letter-spacing:-.01em}
+.scard .m{font-size:15px;color:var(--mute);line-height:1.4}
+.scard .p{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.scard .p span{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--bg);color:var(--mute)}
+.scard .p span.g{color:var(--ok);background:var(--okbg)}
+.scard.mixed{border-top-style:dashed}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.tile{display:flex;flex-direction:column;gap:2px;width:100%;padding:12px 14px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);border-top:4px solid var(--uc);min-height:104px}
+.tile b{font-size:13px;color:var(--uc);font-weight:700}
+.tile span{font:700 17px/1.2 var(--serif)}
+.tile em{font-style:normal;font-size:13px;color:var(--mute);margin-top:auto;padding-top:6px}
+.tile em.g{color:var(--ok);font-weight:700}
+.mix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.big{display:block;width:100%;padding:16px 20px;border-radius:16px;border:2px solid var(--ink);min-height:86px;background:var(--bg)}
+.big b{display:block;font:700 21px/1.2 var(--serif)}
+.big span{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.big:disabled{opacity:.45}
+.ugrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px}
+.ucard{display:flex;flex-direction:column;gap:4px;width:100%;min-height:150px;padding:14px 14px;border-radius:14px;background:var(--paper);border-top:5px solid var(--uc)}
+.ucard .k{font-size:12px;font-weight:700;color:var(--uc);letter-spacing:.04em;text-transform:uppercase}
+.ucard .nm{font:700 17px/1.2 var(--serif)}
+.ucard .m{font-size:13px;color:var(--mute);margin-top:auto}
+.ucard .st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;align-self:flex-start;background:var(--bg);color:var(--mute)}
+.ucard .st.g{background:var(--okbg);color:var(--ok)}
+.hist{margin-top:8px}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto 72px;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hrow span:nth-child(2){color:var(--mute)}
+.hrow b{text-align:right;font-variant-numeric:tabular-nums}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:28px;color:var(--mute);font-size:14px}
+.foot .links{display:flex;flex-wrap:wrap;gap:4px 10px}
+.fine{margin:6px 0 0;color:var(--mute);font-size:13px;max-width:80ch}
+/* pages */
+.upage{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(48px,env(safe-area-inset-bottom))}
+.uptop{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px}
+.uhero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;padding:4px 0 18px;border-bottom:2px solid var(--ink)}
+.uhero .k{font-size:14px;font-weight:700;color:var(--uc);letter-spacing:.04em;text-transform:uppercase}
+.uhero h1{font:700 clamp(30px,4.4vw,46px)/1.05 var(--serif);letter-spacing:-.02em;margin-top:6px}
+.uhero p{margin:8px 0 0;color:var(--mute);max-width:64ch}
+.ucols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:start}
+.sec h3{font-size:15px;margin:22px 0 10px;color:var(--mute)}
+.ilist{margin:0;padding:0;list-style:none}
+.ilist li{padding:10px 0;border-bottom:1px solid var(--line)}
+.ilist li b{display:block}
+.ilist li span{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--us);color:var(--uc)}
+.modes{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:12px 0}
+.mode{position:relative;width:100%;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px 14px 50px;min-height:78px}
+.mode::before{content:"";position:absolute;left:16px;top:17px;width:20px;height:20px;border-radius:50%;border:2px solid var(--ink)}
+.mode.on{border-color:var(--ink);background:var(--selbg)}
+.mode.on::before{background:var(--ink);box-shadow:inset 0 0 0 3px var(--selbg)}
+.mode b{display:block;font-size:18px}
+.mode span{display:block;color:var(--mute);font-size:15px;line-height:1.35}
+.sw{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;font-size:15px;width:100%}
+.knob{width:48px;height:28px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.knob::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:transform .2s}
+.sw.on .knob{background:var(--ok)}
+.sw.on .knob::after{transform:translateX(20px)}
+/* question screen */
+.qbar{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:env(safe-area-inset-top)}
+.qbar-in{display:flex;align-items:center;gap:12px;min-height:60px}
+.qt{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.qt b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qt span{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:16px;padding:6px 12px;border-radius:999px;background:var(--selbg);white-space:nowrap}
+.clock.warn{background:var(--badbg);color:var(--bad)}
+.prog{height:4px;background:var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--uc,var(--ink));transition:width .25s}
+.qwrap{padding-top:22px;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.qwrap.has-stim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.qwrap:not(.has-stim) .qcard{max-width:800px;margin:0 auto}
+.stim{background:var(--paper);border-radius:14px;border:1px solid var(--line)}
+.has-stim>.stim{position:sticky;top:84px}
+.stim summary{list-style:none;display:flex;flex-direction:column;gap:2px;padding:14px 18px;cursor:pointer;min-height:44px}
+.stim summary::-webkit-details-marker{display:none}
+.stim summary span{font-size:13px;font-weight:700;color:var(--mute)}
+.stim summary b{font:700 18px/1.3 var(--serif)}
+.stim:not([open]) summary::after{content:"Tap to show the scenario";font-size:14px;color:var(--mute)}
+.sb{padding:0 18px 16px;font:17px/1.6 var(--serif)}
+.has-stim>.stim .sb{max-height:calc(100vh - 230px);overflow:auto;-webkit-overflow-scrolling:touch}
+.sb p{margin:0 0 12px}
+.scroll{overflow-x:auto;margin:0 0 6px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font:15px/1.4 var(--sans)}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-weight:700;border-bottom:2px solid var(--ink)}
+tbody th{font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 10px;font-size:14px;color:var(--mute);font-weight:600}
+.tag{padding:3px 10px;border-radius:999px;background:var(--us);color:var(--uc);font-weight:700}
+.pf{padding:3px 10px;border-radius:999px;border:1.5px solid var(--mid);color:var(--mid);font-weight:700}
+.stem{font:600 21px/1.42 var(--serif);margin:0 0 16px}
+.tostim{display:none}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;min-height:62px;background:var(--bg);transition:border-color .15s,background-color .15s}
+.bub{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none}
+.otx{display:flex;flex-direction:column;gap:6px;padding-top:6px}
+.opt.sel{border-color:var(--ink);background:var(--selbg)}
+.opt.sel .bub{background:var(--sel);color:var(--bg)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .bub,.ro.ok .bub{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.bad .bub,.ro.bad .bub{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.opt.dim .ot{color:var(--mute)}
+.mk{font-style:normal;font-size:13px;font-weight:700}
+.ok .mk{color:var(--ok)}
+.bad .mk{color:var(--bad)}
+.why{font-size:15px;line-height:1.45}
+.verdict{margin:0 0 14px;padding:12px 16px;border-radius:12px;font-size:16px;font-weight:600}
+.v-ok{background:var(--okbg);color:var(--ok)}
+.v-bad{background:var(--badbg);color:var(--bad)}
+.qfoot{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.qfoot-in{display:flex;gap:10px;align-items:center}
+.sp{flex:1}
+/* figures */
+.fig{margin:16px 0 18px}
+.fig figcaption{font:700 15px/1.35 var(--sans);margin:0 0 8px;color:var(--ink)}
+.fig svg{display:block;height:auto;max-width:100%;overflow:visible}
+.fig text{font-family:var(--sans);font-size:13px;fill:var(--mute)}
+.fig .gr{stroke:var(--grid);stroke-width:1}
+.fig .base{stroke:var(--mute);stroke-width:1.25}
+.fig .vl{fill:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.fig .in{fill:#15171b;font-weight:700;font-size:12px;font-variant-numeric:tabular-nums}
+.fig .at{font-size:12px;font-weight:600}
+.fig .b,.fig .sl{stroke:var(--paper);stroke-width:2}
+.fig .s1{fill:var(--s1)}.fig .s2{fill:var(--s2)}.fig .s3{fill:var(--s3)}.fig .s4{fill:var(--s4)}.fig .s5{fill:var(--s5)}
+.fig .ln{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.fig .ln.c1{stroke:var(--s1)}.fig .ln.c2{stroke:var(--s2)}.fig .ln.c3{stroke:var(--s3)}.fig .ln.c4{stroke:var(--s4)}
+.fig .dot{stroke:var(--paper);stroke-width:2}
+.lg{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font:14px/1.35 var(--sans)}
+.lg li{display:flex;align-items:center;gap:7px}
+.lg i{width:12px;height:12px;border-radius:3px;flex:none}
+.lg .s1{background:var(--s1)}.lg .s2{background:var(--s2)}.lg .s3{background:var(--s3)}.lg .s4{background:var(--s4)}.lg .s5{background:var(--s5)}
+.pie{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.pie .lg{flex-direction:column;gap:7px;font-size:15px;min-width:200px}
+.pie .lg b{margin-left:auto;padding-left:14px;font-variant-numeric:tabular-nums}
+.fnote{font:14px/1.45 var(--sans);color:var(--mute);margin:6px 0 0}
+.dtab{margin-top:4px;font:14px/1.4 var(--sans)}
+.dtab summary{cursor:pointer;color:var(--mute);font-weight:600;min-height:36px;display:flex;align-items:center;justify-content:flex-start;text-align:left;width:max-content;max-width:100%}
+/* free response */
+.part{margin:0 0 20px}
+.plab{display:block;font:600 19px/1.45 var(--serif);margin:0 0 8px}
+textarea{display:block;width:100%;min-height:128px;font:17px/1.5 var(--sans);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical}
+textarea:focus{border-color:var(--ink);outline:none}
+.wc{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:2px}
+.hint{background:var(--us);border-radius:10px;padding:10px 12px;font-size:15px;margin:6px 0 0}
+.fsh h1{font:700 clamp(28px,4vw,40px)/1.1 var(--serif);letter-spacing:-.01em}
+.fsh p{margin:8px 0 0;max-width:70ch}
+.rub{border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0;background:var(--bg)}
+.rub h2{font:600 19px/1.4 var(--serif);margin:0 0 12px}
+.mine{background:var(--paper);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.mine span{display:block;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.mine p{margin:6px 0 0;font:17px/1.55 var(--serif)}
+.need{font-size:16px;margin:0 0 10px}
+.chks{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.chks>b{font-size:15px}
+.chk{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);min-height:46px;font-size:16px}
+.chk i{width:24px;height:24px;border-radius:6px;border:2px solid var(--ink);display:block}
+.chk.on{border-color:var(--ok)}
+.chk.on i{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 3px var(--bg)}
+.ex{border-radius:12px;padding:6px 14px;margin:8px 0;background:var(--paper)}
+.ex summary{font-weight:700;cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:16px}
+.ex.ok{border-left:5px solid var(--ok)}
+.ex.bad{border-left:5px solid var(--bad)}
+.ex ul{margin:4px 0 8px;padding-left:20px}
+.ex li{margin:0 0 10px;font:16px/1.5 var(--serif)}
+.ex q{display:block;font-style:italic}
+.ex li span{display:block;color:var(--mute);font:15px/1.45 var(--sans);margin-top:2px}
+.pts{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.pts>span{font-weight:700;margin-right:4px}
+.sample{border:1.5px solid var(--ink);border-radius:14px;padding:6px 16px;margin:16px 0}
+.sample summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.sample p{font:17px/1.6 var(--serif);margin:0 0 12px}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0;background:var(--paper)}
+.card h2{font:700 20px/1.25 var(--serif);margin:0 0 6px}
+.card p{margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+pre.msg{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:340px;overflow:auto}
+/* results */
+.res{padding-top:24px;padding-bottom:max(60px,env(safe-area-inset-bottom))}
+.score{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:start;padding-bottom:22px;border-bottom:2px solid var(--ink)}
+.tot b{display:block;font:700 clamp(64px,10vw,96px)/1 var(--serif);letter-spacing:-.03em;white-space:nowrap}
+.tot small{font-size:.38em;color:var(--mute)}
+.tot span{display:block;font-size:18px;color:var(--mute);margin-top:6px}
+.tot .frqs{display:inline-block;margin-top:14px;font-size:17px;font-weight:700;color:var(--ink);padding:6px 14px;border-radius:999px;background:var(--selbg)}
+.bars h3{font-size:15px;color:var(--mute);margin:0 0 4px}
+.bars .brow+h3{margin-top:14px}
+.brow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 56px;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px}
+.bar i.hi{background:var(--ok)}
+.bar i.md{background:var(--mid)}
+.bar i.lo{background:var(--bad)}
+.rv{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.review{margin-top:22px}
+.rv-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.rv-h h2{font:700 24px/1.2 var(--serif)}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{padding:0 16px;min-height:44px;font-weight:600}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.ri{border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--bg)}
+.ri.bad{border-left:6px solid var(--bad)}
+.ri.ok{border-left:6px solid var(--ok)}
+.ri>summary{list-style:none;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 10px;padding:14px 16px;cursor:pointer}
+.ri>summary::-webkit-details-marker{display:none}
+.rn{font-weight:700;color:var(--mute);grid-row:span 2;font-variant-numeric:tabular-nums}
+.rs{font:600 17px/1.4 var(--serif)}
+.rt{font-size:14px;font-weight:700;color:var(--mute)}
+.ri.bad .rt{color:var(--bad)}
+.ri.ok .rt{color:var(--ok)}
+.ri-b{padding:0 16px 16px}
+.ri-b .stim{margin-bottom:12px}
+.ro{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.ro p{margin:0}
+.ro .ot{font-weight:600}
+.ro .bub{width:32px;height:32px;font-size:14px}
+.ro .why{margin-top:4px}
+/* lessons */
+.lwrap{max-width:900px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.hook{border-left:5px solid var(--uc);background:var(--us);padding:16px 18px;border-radius:0 14px 14px 0;font:19px/1.55 var(--serif);margin:20px 0 6px}
+.lsec{margin-top:28px}
+.lsec h2{font:700 23px/1.25 var(--serif);margin:0 0 10px}
+.lsec p,.lsec li{font:18px/1.62 var(--serif)}
+.lsec p{margin:0 0 14px}
+.lsec ol,.lsec ul{margin:0;padding-left:24px}
+.lsec li{margin:0 0 10px}
+.lsec table{font-size:16px}
+[data-l]{transition:background-color .2s,box-shadow .2s;border-radius:6px}
+.speaking{background:var(--selbg);box-shadow:0 0 0 8px var(--selbg)}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.terms details{border:1.5px solid var(--line);border-radius:12px;padding:6px 14px;background:var(--paper)}
+.terms summary{font-weight:700;cursor:pointer;min-height:40px;display:flex;align-items:center}
+.terms details p{font:16px/1.45 var(--sans);margin:2px 0 8px}
+.traps li::marker{color:var(--bad)}
+.lnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:32px;padding-top:18px;border-top:1px solid var(--line)}
+.lbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.lbar-in{display:flex;gap:10px;align-items:center;max-width:900px}
+.vname{font-size:14px;color:var(--mute);line-height:1.3}
+.tlist{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.trow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-radius:14px;background:var(--paper);border:1.5px solid var(--line)}
+.trow>b{font:700 20px/1 var(--serif);color:var(--uc)}
+.trow div{display:flex;flex-direction:column}
+.trow div strong{font:700 18px/1.25 var(--serif)}
+.trow div span{font-size:14px;color:var(--mute)}
+.trow .row{flex-wrap:nowrap}
+/* guide, exam, progress */
+.facts{margin:12px 0;display:grid;gap:0}
+.facts div{display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-weight:700}
+.facts dd{margin:0}
+.gpart{margin-top:22px}
+.gpart h3{font:700 20px/1.25 var(--serif);margin:0 0 6px}
+.gpart .gp{font:italic 17px/1.5 var(--serif);margin:0 0 8px;padding-left:12px;border-left:3px solid var(--uc)}
+.gpart ul{margin:6px 0 0;padding-left:22px}
+.gpart li{margin:0 0 6px}
+.gwrap{max-width:900px}
+.tbl{margin:12px 0}
+.vsel{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select{font:16px var(--sans);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;max-width:100%}
+/* sheet */
+.scrim{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.42);z-index:20}
+.sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(680px,100%);max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;z-index:21;background:var(--bg);border-radius:20px 20px 0 0;padding:18px 20px calc(22px + env(safe-area-inset-bottom))}
+.sh-h{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sh-h b{font:700 22px/1.2 var(--serif)}
+.sheet p{margin:10px 0}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin:14px 0 12px}
+.cell{position:relative;height:48px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.cell.done{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cell.cok{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.cell.cbad{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.cell.cur{box-shadow:0 0 0 3px var(--focus)}
+.cell.fl::after{content:"";position:absolute;top:-3px;right:-3px;width:14px;height:14px;border-radius:50%;background:var(--mid);border:2px solid var(--bg)}
+.key{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 14px}
+.sh-btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.ucard:active,.tile:active,.scard:active,.big:active,.opt:active,.mode:active,.chk:active{transform:scale(.985)}
+@media (max-width:1100px){.ugrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.tostim{display:inline-flex;align-items:center;margin:0 0 4px -6px;font-size:15px;white-space:normal;text-align:left}.qwrap.has-stim{display:block}.has-stim>.stim{position:static;margin-bottom:18px}.has-stim>.stim .sb{max-height:none}.ucols{grid-template-columns:minmax(0,1fr);gap:0}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.hero,.uhero,.score{grid-template-columns:minmax(0,1fr)}.sgrid,.mix{grid-template-columns:minmax(0,1fr)}.ugrid,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.stem{font-size:19px}.btn{padding:0 16px}.trow{grid-template-columns:40px minmax(0,1fr)}.trow .row{grid-column:1/-1}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media (max-width:430px){.stats{gap:18px}.qfoot-in .btn{padding:0 12px}.qfoot-in{gap:8px}.hrow{grid-template-columns:minmax(0,1fr) 64px}.hrow span:nth-child(2){display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="u2">
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px;font:16px/1.5 -apple-system,system-ui,sans-serif">This app needs scripts, which file previews in Files, Mail and Messages switch off. On iPad, open its web link in Safari and add it to your Home Screen.</p></noscript>
+<script src="bank.js"></script>
+<script>
+(function () {
+'use strict';
+const B = window.BANK;
+const app = document.getElementById('app');
+if (!B || !B.qs) { app.innerHTML = '<p style="padding:24px">The question bank did not load. Check the connection and reload.</p>'; return; }
+
+const KEY = 'apbiz-v1';
+const QI = {}, FI = {};
+B.qs.forEach(q => { QI[q.id] = q; });
+B.frqs.forEach(f => { FI[f.id] = f; });
+const SETS = B.sets[2] || [];
+const TOPICS = B.units[2].topics;
+const TKEYS = Object.keys(TOPICS);
+const MCQ_SEC = 70;          // AP pace: 70 minutes for 60 multiple-choice questions
+const FRQ_SEC = 13 * 60;     // CED: suggested 12-13 minutes for FRQ 3
+const L4 = 'ABCD';
+const PARTS = ['A', 'B', 'C'];
+
+/* ---------------- saved progress ---------------- */
+function blank() { return {v: 1, res: {}, sets: {}, frq: {}, hist: [], read: {}, session: null, voice: {uri: '', rate: 1, skip: []}, timer: true, mode: 'practice', hideInstall: false}; }
+function load() {
+  try {
+    const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (o && o.v === 1) { const b = blank(); Object.keys(b).forEach(k => { if (o[k] == null) o[k] = b[k]; }); return o; }
+  } catch (e) {}
+  return blank();
+}
+let st = load();
+function validSession(s) { return !!(s && Array.isArray(s.ids) && s.ids.every(id => QI[id]) && (!s.frq || FI[s.frq]) && s.phase && s.phase !== 'done'); }
+let S = validSession(st.session) ? st.session : null;
+let R = null;               // the session just finished, for the results screen
+function save() { st.session = S && S.phase !== 'done' ? S : null; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+
+/* ---------------- helpers ---------------- */
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+const fmt = sec => { sec = Math.max(0, Math.round(sec)); const m = Math.floor(sec / 60), s = sec % 60; return m + ':' + (s < 10 ? '0' : '') + s; };
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+const plural = (n, w, ws) => n + ' ' + (n === 1 ? w : (ws || w + 's'));
+const words = t => (String(t || '').trim().match(/\S+/g) || []).length;
+function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2800); }
+const topicName = t => TOPICS[t] || t;
+const skillName = k => k + ' ' + (B.skills[k] || '');
+const dateStr = ts => new Date(ts).toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+const setOf = n => SETS.find(s => s.n === n);
+const missedIds = () => B.qs.filter(q => st.res[q.id] === 0).map(q => q.id);
+const topicIds = t => B.qs.filter(q => q.t === t).map(q => q.id);
+function topicStat(t) { let r = 0, n = 0; B.qs.forEach(q => { if (q.t === t && st.res[q.id] != null) { n++; r += st.res[q.id]; } }); return {r, n, all: topicIds(t).length}; }
+const standalone = () => !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
+
+/* ---------------- figures: drawn at the width they are shown, so labels stay readable on every screen ---------------- */
+function figWidth(ctx) {
+  const vw = Math.min(window.innerWidth || 800, 1240), inner = vw - 40;
+  const w = ctx === 'side' && vw > 900 ? (inner - 32) / 2 - 38 : Math.min(680, inner - 38);
+  return Math.max(260, Math.floor(w));
+}
+function fmtV(v, f) {
+  if (v == null) return '—';
+  switch (f) {
+    case '$': return '$' + (v % 1 ? v.toFixed(2) : v.toLocaleString('en-US'));
+    case '$b': return '$' + v + 'B';
+    case '%': return (v % 1 ? v.toFixed(1) : v) + '%';
+    case '%1': return v.toFixed(1) + '%';
+    default: return v.toLocaleString('en-US');
+  }
+}
+function fmtTick(v, f) {
+  if (f === '$') return '$' + (v % 1 ? v.toFixed(2) : v.toLocaleString('en-US'));
+  if (f === '$b') return v === 0 ? '$0' : '$' + v + 'B';
+  if (f === '%' || f === '%1') return (v % 1 ? v.toFixed(1) : v) + '%';
+  return v.toLocaleString('en-US');
+}
+function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
+function yScale(max, lo, hi) {
+  lo = lo || 0;
+  const step = niceStep((hi != null ? (hi - lo) / 5 : (max - lo) / 4.5) || 1);
+  const top = hi != null ? hi : Math.ceil(max / step - 1e-9) * step;
+  const t = []; for (let v = lo; v <= top + 1e-9; v += step) t.push(+v.toFixed(6));
+  return {lo, top, t};
+}
+function wrapT(t, max) { const w = String(t).split(' '), out = []; let l = ''; w.forEach(x => { if (l && (l + ' ' + x).length > max) { out.push(l); l = x; } else l = l ? l + ' ' + x : x; }); if (l) out.push(l); return out; }
+const r1 = v => Math.round(v * 10) / 10;
+function barPath(x, yTop, w, yBase, r) {
+  const h = yBase - yTop; if (h <= 0.5) return '';
+  r = Math.min(r, w / 2, h);
+  return 'M' + r1(x) + ',' + r1(yBase) + 'V' + r1(yTop + r) + 'Q' + r1(x) + ',' + r1(yTop) + ' ' + r1(x + r) + ',' + r1(yTop) + 'H' + r1(x + w - r) + 'Q' + r1(x + w) + ',' + r1(yTop) + ' ' + r1(x + w) + ',' + r1(yTop + r) + 'V' + r1(yBase) + 'Z';
+}
+function legend(ser) { return ser.length < 2 ? '' : '<ul class="lg">' + ser.map((s, k) => '<li><i class="s' + (k + 1) + '"></i>' + esc(s.name) + '</li>').join('') + '</ul>'; }
+function frame(f, W, cats, pw0) {
+  // shared layout for bar and line charts: margins sized to the labels
+  const gw = pw0 / Math.max(1, cats.length);
+  const per = Math.max(6, Math.floor(gw / 7.4));
+  const lines = Math.max(1, ...cats.map(c => wrapT(c, per).length));
+  return {gw, per, lines};
+}
+function axisSVG(W, H, ml, mr, mt, ph, Y, y, f) {
+  let s = '';
+  Y.t.forEach(v => { s += '<line class="gr" x1="' + ml + '" x2="' + (W - mr) + '" y1="' + r1(y(v)) + '" y2="' + r1(y(v)) + '"/><text x="' + (ml - 8) + '" y="' + r1(y(v) + 4) + '" text-anchor="end">' + esc(fmtTick(v, f.fmt)) + '</text>'; });
+  if (f.ylab) s += '<text class="at" transform="translate(13 ' + r1(mt + ph / 2) + ') rotate(-90)" text-anchor="middle">' + esc(f.ylab) + '</text>';
+  return s;
+}
+function barSVG(f, W, stacked) {
+  const cats = f.cats, ser = f.series;
+  const ml = f.ylab ? 62 : 46, mr = 8, mt = 22;
+  const L = frame(f, W, cats, W - ml - mr);
+  const mb = 14 + L.lines * 16 + (f.xlab ? 24 : 4);
+  const H = Math.round(Math.min(360, Math.max(250, W * 0.6)));
+  const pw = W - ml - mr, ph = H - mt - mb;
+  const tot = cats.map((c, i) => ser.reduce((a, x) => a + (x.vals[i] || 0), 0));
+  const all = stacked ? tot : [].concat.apply([], ser.map(x => x.vals)).filter(v => v != null);
+  const Y = yScale(Math.max.apply(null, all), 0);
+  const y = v => mt + ph - (v - Y.lo) / (Y.top - Y.lo) * ph;
+  let s = axisSVG(W, H, ml, mr, mt, ph, Y, y, f);
+  if (stacked) {
+    const bw = Math.min(76, L.gw * 0.58);
+    cats.forEach((c, i) => {
+      const x = ml + L.gw * i + (L.gw - bw) / 2;
+      let acc = 0; const lastK = ser.reduce((m, se, k) => (se.vals[i] ? k : m), -1);
+      ser.forEach((se, k) => {
+        const v = se.vals[i] || 0; if (!v) return;
+        const y0 = y(acc), y1 = y(acc + v); acc += v;
+        s += '<path class="b s' + (k + 1) + '" d="' + barPath(x, y1, bw, y0, k === lastK ? 4 : 0) + '"><title>' + esc(c + ', ' + se.name + ': ' + fmtV(v, f.fmt)) + '</title></path>';
+        if (y0 - y1 >= 19 && bw >= 30) s += '<text class="in" x="' + r1(x + bw / 2) + '" y="' + r1((y0 + y1) / 2 + 4) + '" text-anchor="middle">' + esc(fmtV(v, f.fmt)) + '</text>';
+      });
+      if (f.totals) s += '<text class="vl" x="' + r1(x + bw / 2) + '" y="' + r1(y(acc) - 7) + '" text-anchor="middle">' + esc(fmtV(acc, f.fmt)) + '</text>';
+    });
+  } else {
+    const ns = ser.length, inner = L.gw * (ns > 1 ? 0.8 : 0.58);
+    const bw = Math.min(68, (inner - (ns - 1) * 3) / ns), gwid = bw * ns + (ns - 1) * 3;
+    cats.forEach((c, i) => {
+      const x0 = ml + L.gw * i + (L.gw - gwid) / 2;
+      ser.forEach((se, k) => {
+        const v = se.vals[i]; if (v == null) return;
+        const x = x0 + k * (bw + 3);
+        s += '<path class="b s' + (k + 1) + '" d="' + barPath(x, y(v), bw, y(0), 4) + '"><title>' + esc(c + (ns > 1 ? ', ' + se.name : '') + ': ' + fmtV(v, f.fmt)) + '</title></path>';
+        s += '<text class="vl" x="' + r1(x + bw / 2) + '" y="' + r1(y(v) - 7) + '" text-anchor="middle">' + esc(fmtV(v, f.fmt)) + '</text>';
+      });
+    });
+  }
+  s += '<line class="base" x1="' + ml + '" x2="' + (W - mr) + '" y1="' + r1(y(0)) + '" y2="' + r1(y(0)) + '"/>';
+  cats.forEach((c, i) => { wrapT(c, L.per).forEach((ln, j) => { s += '<text x="' + r1(ml + L.gw * i + L.gw / 2) + '" y="' + r1(mt + ph + 20 + j * 16) + '" text-anchor="middle">' + esc(ln) + '</text>'; }); });
+  if (f.xlab) s += '<text class="at" x="' + r1(ml + pw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(f.xlab) + '</text>';
+  return legend(ser) + '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="' + esc(f.title) + '">' + s + '</svg>';
+}
+function lineSVG(f, W) {
+  const cats = f.cats, ser = f.series;
+  const ml = f.ylab ? 62 : 46, mr = 14, mt = 22;
+  const n = cats.length, inset = 18;
+  const pw0 = W - ml - mr, slot = (pw0 - 2 * inset) / Math.max(1, n - 1);
+  const every = slot < 38 ? 2 : 1;
+  const per = Math.max(5, Math.floor(slot * every / 7.4));
+  const lines = Math.max(1, ...cats.map(c => wrapT(c, per).length));
+  const mb = 14 + lines * 16 + (f.xlab ? 24 : 4);
+  const H = Math.round(Math.min(360, Math.max(250, W * 0.6)));
+  const pw = pw0, ph = H - mt - mb;
+  const all = [].concat.apply([], ser.map(x => x.vals)).filter(v => v != null);
+  const Y = yScale(Math.max.apply(null, all), f.ymin || 0, f.ymax);
+  const y = v => mt + ph - (v - Y.lo) / (Y.top - Y.lo) * ph;
+  const x = i => ml + inset + (n === 1 ? (pw - 2 * inset) / 2 : slot * i);
+  let s = axisSVG(W, H, ml, mr, mt, ph, Y, y, f);
+  s += '<line class="base" x1="' + ml + '" x2="' + (W - mr) + '" y1="' + r1(y(Y.lo)) + '" y2="' + r1(y(Y.lo)) + '"/>';
+  ser.forEach((se, k) => {
+    let d = '', pen = false;
+    se.vals.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + r1(x(i)) + ',' + r1(y(v)); pen = true; });
+    s += '<path class="ln c' + (k + 1) + '" d="' + d + '"/>';
+  });
+  ser.forEach((se, k) => {
+    se.vals.forEach((v, i) => {
+      if (v == null) return;
+      s += '<circle class="dot s' + (k + 1) + '" cx="' + r1(x(i)) + '" cy="' + r1(y(v)) + '" r="4.5"><title>' + esc(cats[i] + ', ' + se.name + ': ' + fmtV(v, f.fmt)) + '</title></circle>';
+      if (ser.length <= 2) {
+        const other = ser.length === 2 ? ser[1 - k].vals[i] : null;
+        const above = other == null || v >= other;
+        s += '<text class="vl" x="' + r1(x(i)) + '" y="' + r1(above ? y(v) - 10 : y(v) + 20) + '" text-anchor="middle">' + esc(fmtV(v, f.fmt)) + '</text>';
+      }
+    });
+  });
+  cats.forEach((c, i) => { if (i % every) return; wrapT(c, per).forEach((ln, j) => { s += '<text x="' + r1(x(i)) + '" y="' + r1(mt + ph + 20 + j * 16) + '" text-anchor="middle">' + esc(ln) + '</text>'; }); });
+  if (f.xlab) s += '<text class="at" x="' + r1(ml + pw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(f.xlab) + '</text>';
+  return legend(ser) + '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="' + esc(f.title) + '">' + s + '</svg>';
+}
+function pieSVG(f, W) {
+  const size = Math.round(Math.min(240, Math.max(170, W * 0.46)));
+  const r = size / 2 - 3, c = size / 2;
+  const tot = f.data.reduce((a, d) => a + d[1], 0);
+  let a0 = -Math.PI / 2, s = '';
+  f.data.forEach((d, k) => {
+    const a1 = a0 + 2 * Math.PI * d[1] / tot, big = a1 - a0 > Math.PI ? 1 : 0;
+    s += '<path class="sl s' + (k + 1) + '" d="M' + c + ',' + c + 'L' + r1(c + r * Math.cos(a0)) + ',' + r1(c + r * Math.sin(a0)) + 'A' + r + ',' + r + ' 0 ' + big + ' 1 ' + r1(c + r * Math.cos(a1)) + ',' + r1(c + r * Math.sin(a1)) + 'Z"><title>' + esc(d[0] + ': ' + fmtV(d[1], f.fmt)) + '</title></path>';
+    if (d[1] / tot >= 0.08) { const am = (a0 + a1) / 2; s += '<text class="in" x="' + r1(c + r * 0.64 * Math.cos(am)) + '" y="' + r1(c + r * 0.64 * Math.sin(am) + 4) + '" text-anchor="middle">' + esc(fmtV(d[1], f.fmt)) + '</text>'; }
+    a0 = a1;
+  });
+  return '<div class="pie"><svg viewBox="0 0 ' + size + ' ' + size + '" width="' + size + '" role="img" aria-label="' + esc(f.title) + '">' + s + '</svg><ul class="lg">' + f.data.map((d, k) => '<li><i class="s' + (k + 1) + '"></i>' + esc(d[0]) + '<b>' + esc(fmtV(d[1], f.fmt)) + '</b></li>').join('') + '</ul></div>';
+}
+const isNum = v => /^[\s$\d.,%()+\-−—B]+$/.test(String(v)) && /\d|—/.test(String(v));
+function tableHTML(cols, rows) {
+  const numCol = cols.map((c, j) => j > 0 && rows.every(r => isNum(r[j])));
+  return '<div class="scroll"><table><thead><tr>' + cols.map((c, j) => '<th' + (numCol[j] ? ' class="n"' : '') + ' scope="col">' + esc(c) + '</th>').join('') + '</tr></thead><tbody>'
+    + rows.map(r => '<tr>' + r.map((c, j) => j === 0 ? '<th scope="row">' + esc(c) + '</th>' : '<td' + (numCol[j] ? ' class="n"' : '') + '>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+}
+function dataTable(f) {
+  let cols, rows;
+  if (f.type === 'pie') { cols = ['', 'Value']; rows = f.data.map(d => [d[0], fmtV(d[1], f.fmt)]); }
+  else {
+    cols = [f.xlab || ''].concat(f.series.map(s => s.name));
+    rows = f.cats.map((c, i) => [c].concat(f.series.map(s => fmtV(s.vals[i], f.fmt))));
+    if (f.totals) { cols.push('Total'); rows.forEach((r, i) => r.push(fmtV(f.series.reduce((a, s) => a + (s.vals[i] || 0), 0), f.fmt))); }
+  }
+  return '<details class="dtab"><summary>Show the numbers as a table</summary>' + tableHTML(cols, rows) + '</details>';
+}
+function figHTML(f, ctx) {
+  const W = figWidth(ctx);
+  let body;
+  if (f.type === 'table') body = tableHTML(f.cols, f.rows);
+  else if (f.type === 'pie') body = pieSVG(f, W);
+  else if (f.type === 'line') body = lineSVG(f, W) + dataTable(f);
+  else body = barSVG(f, W, f.type === 'sbar') + dataTable(f);
+  return '<figure class="fig"><figcaption>' + esc(f.title) + '</figcaption>' + body + (f.note ? '<p class="fnote">' + esc(f.note) + '</p>' : '') + '</figure>';
+}
+function figText(f) {   // the same data in words, for the message to Claude
+  if (f.type === 'table') return f.title + '\n' + [f.cols.join(' | ')].concat(f.rows.map(r => r.join(' | '))).join('\n');
+  if (f.type === 'pie') return f.title + ': ' + f.data.map(d => d[0] + ' ' + fmtV(d[1], f.fmt)).join('; ');
+  return f.title + '\n' + f.series.map(s => s.name + ': ' + f.cats.map((c, i) => c + ' ' + fmtV(s.vals[i], f.fmt)).join('; ')).join('\n');
+}
+function stimHTML(s, label, open, ctx) {
+  return '<details class="stim" data-k="' + esc(s.title) + '"' + (open ? ' open' : '') + '><summary><span>' + esc(label) + '</span><b>' + esc(s.title) + '</b></summary><div class="sb">'
+    + s.text.map(p => '<p>' + esc(p) + '</p>').join('') + (s.figs || []).map(f => figHTML(f, ctx)).join('') + '</div></details>';
+}
+
+/* ---------------- voice: Apple's best installed voice, with the fixes Safari on iPad needs (same engine as AP Cyber Listen & Learn) ---------------- */
+const SAY = [
+  [/\bB2B\b/g, 'B to B'], [/\bB2C\b/g, 'B to C'], [/\bMVPs\b/g, 'M V Ps'], [/\bMVP\b/g, 'M V P'], [/\bFRQs?\b/g, 'F R Q'], [/\bAP\b/g, 'A P'], [/\bCED\b/g, 'C E D'],
+  [/\bPR\b/g, 'P R'], [/\bA\/B\b/g, 'A B'], [/\bU\.S\./g, 'U S'], [/\bR&D\b/g, 'R and D'], [/\bKPIs?\b/g, 'K P I'], [/\bPESTEL\b/g, 'pestel'], [/\bSWOT\b/g, 'swot'],
+  [/\be\.g\.,?/g, 'for example,'], [/\bi\.e\.,?/g, 'that is,'], [/\bvs\.?/g, 'versus'], [/→/g, ' to '], [/≈/g, ' about '], [/×/g, ' times '], [/÷/g, ' divided by '],
+  [/ − /g, ' minus '], [/ = /g, ' equals '], [/&/g, ' and '], [/%/g, ' percent'], [/(\d)–(\d)/g, '$1 to $2'], [/\s[—–]\s/g, ', '], [/[“”"]/g, '']
+];
+function spoken(s) { let t = String(s).replace(/<[^>]+>/g, ''); SAY.forEach(r => { t = t.replace(r[0], r[1]); }); return t.replace(/\s+/g, ' ').trim(); }
+const Voice = (() => {
+  const ok = typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined';
+  const START_MS = 3500;
+  let list = [], queue = [], at = 0, playing = false, onStep = null, onDone = null, token = 0;
+  const tried = [];
+  let unlocked = false, lastCancel = 0;
+  const bad = new Set(st.voice.skip || []);
+  const NOVELTY = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|pipe organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|princess|deranged|hysterical|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+  const NATURAL = /samantha|alex|ava|allison|susan|tom|evan|nathan|zoe|joelle|noelle|nicky|aaron|google us english/i;
+  const quality = v => { const id = v.name + ' ' + v.voiceURI; return /premium/i.test(id) ? 3 : /enhanced/i.test(id) ? 2 : 1; };
+  const score = v => quality(v) * 100 + (/^en[-_]US/i.test(v.lang) ? 20 : 0) + (NATURAL.test(v.name) ? 5 : 0);
+  const ranked = () => list.filter(v => !NOVELTY.test(v.name)).sort((a, b) => score(b) - score(a));
+  const load = () => (list = ok ? speechSynthesis.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)) : []);
+  if (ok) { load(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', () => { load(); if (view === 'progress') render(); }); }
+  function playback() { try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {} }
+  function unlock() { if (unlocked || !ok) return; unlocked = true; playback(); try { const u = new SpeechSynthesisUtterance(''); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }
+  if (ok) ['touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, unlock, {capture: true, passive: true}));
+  function chosen() {
+    if (!list.length) load();
+    const uri = st.voice.uri;
+    if (uri && !bad.has(uri)) { const v = list.find(v => v.voiceURI === uri); if (v) return v; }
+    return ranked().find(v => !bad.has(v.voiceURI)) || null;
+  }
+  const keepSkips = () => { st.voice.skip = Array.from(bad); save(); };
+  function chunks(text) {
+    const out = [];
+    (String(text).match(/[^.!?]+[.!?]*/g) || []).forEach(s => {
+      let t = s.trim();
+      while (t.length > 180) { const i = t.lastIndexOf(',', 180); if (i < 40) break; out.push(t.slice(0, i + 1)); t = t.slice(i + 1).trim(); }
+      if (t) out.push(t);
+    });
+    return out;
+  }
+  function sayAt(i, my, plain) {
+    if (!playing || my !== token) return;
+    if (i >= queue.length) { playing = false; queue = []; const d = onDone; onDone = null; if (onStep) onStep(-1); if (d) d(); return; }
+    const gap = Date.now() - lastCancel;
+    if (gap < 150) { setTimeout(() => sayAt(i, my, plain), 160 - gap); return; }
+    at = i;
+    const v = plain === true ? null : chosen(), u = new SpeechSynthesisUtterance(queue[i].said), t0 = Date.now();
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+    u.rate = st.voice.rate || 1;
+    let started = false, over = false, quiet = 0;
+    const live = () => !over && playing && at === i && my === token;
+    const begin = () => { if (started) return; started = true; if (tried.length) { keepSkips(); tried.length = 0; } };
+    const finish = () => { if (!live()) return; over = true; clearInterval(watch); tried.length = 0; setTimeout(() => sayAt(i + 1, my, plain === true), 0); };
+    const fail = () => {
+      if (!live()) return; over = true; clearInterval(watch);
+      speechSynthesis.cancel(); lastCancel = Date.now();
+      if (v) { bad.add(v.voiceURI); tried.push(v.voiceURI); const nv = tried.length < 2 ? chosen() : null; return sayAt(i, my, nv ? 'fallback' : true); }
+      tried.forEach(x => bad.delete(x)); tried.length = 0;
+      playing = false; if (onStep) onStep(-3);
+    };
+    u.onstart = begin;
+    u.onend = () => { if (!started && Date.now() - t0 < Math.min(1500, 25 * u.text.length)) return fail(); begin(); finish(); };
+    u.onerror = e => { const why = (e && e.error) || 'error'; if (started && (why === 'interrupted' || why === 'canceled')) finish(); else fail(); };
+    if (onStep) onStep(queue[i].line);
+    speechSynthesis.speak(u);
+    const watch = setInterval(() => {
+      if (!live()) { clearInterval(watch); return; }
+      if (!started && speechSynthesis.speaking) begin();
+      if (!started) { const t = Date.now() - t0; if (t > START_MS || (t > 1500 && !speechSynthesis.speaking && !speechSynthesis.pending)) fail(); return; }
+      quiet = !speechSynthesis.speaking && !speechSynthesis.pending ? quiet + 1 : 0;
+      if (quiet >= 3) finish();
+    }, 400);
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) { halt(); if (onStep) onStep(-2); } });
+  function halt() { const was = playing; playing = false; token++; if (was) { speechSynthesis.cancel(); lastCancel = Date.now(); } }
+  return {
+    ok, quality, chosen, voices: () => (load(), ranked()),
+    play(lines, cb, done) {
+      if (!ok) { if (done) setTimeout(done, 0); return false; }
+      unlock(); playback(); halt();
+      queue = []; lines.forEach((l, line) => chunks(spoken(l)).forEach(said => queue.push({said, line})));
+      onStep = cb || null; onDone = done || null; playing = true; sayAt(0, token); return true;
+    },
+    stop() { halt(); queue = []; onDone = null; },
+    get playing() { return playing; }
+  };
+})();
+function voiceLabel() {
+  if (!Voice.ok) return 'This browser has no speech voice';
+  const v = Voice.chosen();
+  if (!v) return 'Voice: the device default';
+  const q = Voice.quality(v);
+  return 'Voice: ' + v.name.replace(/\s*\((Enhanced|Premium)\)/i, '') + (q === 3 ? ' (Premium)' : q === 2 ? ' (Enhanced)' : '');
+}
+
+/* ---------------- views and navigation ---------------- */
+let view = 'home', V = {}, sheet = null;
+function go(v, p) { Voice.stop(); view = v; V = p || {}; sheet = null; render(); window.scrollTo(0, 0); }
+function render() {
+  if ((view === 'q' || view === 'frq' || view === 'fscore') && !S) view = 'home';
+  if (view === 'result' && !R) view = 'home';
+  const fn = VIEWS[view] || home;
+  // keep the scenario panel's own scroll position when the next question uses the same scenario
+  const old = app.querySelector('.has-stim>.stim'), keep = old ? {k: old.dataset.k, top: old.querySelector('.sb').scrollTop} : null;
+  app.innerHTML = fn() + sheetHTML();
+  if (keep && keep.top) { const now = app.querySelector('.has-stim>.stim'); if (now && now.dataset.k === keep.k) now.querySelector('.sb').scrollTop = keep.top; }
+  lastW = window.innerWidth;
+}
+function topBar(act, label, right) { return '<div class="uptop"><button class="lnk" data-act="' + act + '">‹ ' + esc(label) + '</button>' + (right || '') + '</div>'; }
+
+/* ---------------- timing ---------------- */
+let tickH = null, tLast = 0, saveN = 0;
+function runClock(on) {
+  clearInterval(tickH); tickH = null;
+  if (!on) return;
+  tLast = Date.now();
+  tickH = setInterval(() => {
+    const now = Date.now(); let d = (now - tLast) / 1000; tLast = now;
+    if (d > 5) d = 1;               // the iPad slept or the app was closed: that time doesn't count
+    if (!S) { runClock(false); return; }
+    if (view === 'q' && S.phase === 'mcq') {
+      S.used += d;
+      if (S.mode === 'test' && S.used >= S.limit) { S.used = S.limit; submitMCQ(true); return; }
+    } else if (view === 'frq' && S.phase === 'frq') S.fused += d;
+    else return;
+    updClock();
+    if (++saveN % 5 === 0) save();
+  }, 1000);
+}
+function clockInfo() {
+  if (!S) return null;
+  if (view === 'q') {
+    if (S.mode === 'test') { const left = S.limit - S.used; return {text: fmt(left) + ' left', warn: left <= 300}; }
+    return st.timer ? {text: fmt(S.used), warn: false} : null;
+  }
+  if (view === 'frq') {
+    const left = S.flimit - S.fused;
+    return left > 0 ? {text: fmt(left) + ' left', warn: left <= 120} : {text: 'Time’s up +' + fmt(-left), warn: true};
+  }
+  return null;
+}
+function updClock() { const c = document.getElementById('clock'); const t = clockInfo(); if (c && t) { c.textContent = t.text; c.classList.toggle('warn', t.warn); } }
+
+/* ---------------- sessions ---------------- */
+function newSession(o) {
+  return Object.assign({kind: 'set', title: '', mode: 'practice', ids: [], i: 0, ans: {}, chk: {}, flag: {}, used: 0, limit: 0, phase: 'mcq', frq: null,
+    ftxt: {A: '', B: '', C: ''}, fused: 0, flimit: FRQ_SEC, fself: {}, fchk: {}, hint: {}, closed: false, started: Date.now()}, o);
+}
+function begin(sess) { S = sess; save(); go(S.phase === 'frq' ? 'frq' : 'q'); runClock(true); }
+function startSet(n, mode) { const set = setOf(n); begin(newSession({kind: 'set', set: n, title: set.title, mode, ids: set.ids.slice(), limit: set.ids.length * MCQ_SEC, frq: set.frq})); }
+function startMixed(mode) { const ids = mixedIds(); begin(newSession({kind: 'mixed', title: 'Mixed set', mode, ids, limit: ids.length * MCQ_SEC, frq: pickFrq()})); }
+function startDrill(title, ids) { if (!ids.length) { toast('Nothing to practice here yet.'); return; } begin(newSession({kind: 'drill', title, mode: 'practice', ids})); }
+function startFrq(id) { begin(newSession({kind: 'frq', title: 'FRQ practice', mode: 'practice', phase: 'frq', frq: id})); }
+function resume() { if (!S) return; go(S.phase === 'frq' ? 'frq' : S.phase === 'score' ? 'fscore' : 'q'); runClock(S.phase !== 'score'); }
+function mixedIds() {
+  const groups = {}, singles = [];
+  B.qs.forEach(q => { if (q.st) (groups[q.st] = groups[q.st] || []).push(q.id); else singles.push(q.id); });
+  const gk = shuffle(Object.keys(groups)).slice(0, 3), covered = {};
+  gk.forEach(k => groups[k].forEach(id => { covered[QI[id].t] = 1; }));
+  const pool = shuffle(singles), picked = [];
+  shuffle(TKEYS).forEach(t => { if (covered[t]) return; const j = pool.findIndex(id => QI[id].t === t); if (j >= 0) { picked.push(pool[j]); pool.splice(j, 1); covered[t] = 1; } });
+  while (picked.length < 12 && pool.length) picked.push(pool.shift());
+  const p = shuffle(picked);
+  return [].concat(groups[gk[0]], p.slice(0, 4), groups[gk[1]], p.slice(4, 8), groups[gk[2]], p.slice(8, 12));
+}
+function pickFrq() { const n = id => (st.frq[id] && st.frq[id].n) || 0; const all = shuffle(B.frqs.map(f => f.id)); all.sort((a, b) => n(a) - n(b)); return all[0]; }
+function answered() { return S.ids.filter(id => S.mode === 'practice' ? S.chk[id] : S.ans[id] != null).length; }
+function pick(k) { const id = S.ids[S.i]; if (S.mode === 'practice' && S.chk[id]) return; S.ans[id] = k; save(); render(); }
+function check() { const id = S.ids[S.i]; if (S.ans[id] == null || S.chk[id]) return; S.chk[id] = true; st.res[id] = S.ans[id] === QI[id].a ? 1 : 0; save(); render(); }
+function nav(d) { const n = S.i + d; if (n < 0 || n >= S.ids.length) return; const was = QI[S.ids[S.i]].st; S.i = n; save(); render(); scrollQ(was); }
+function scrollQ(was) {
+  // one-column layouts (phone, iPad portrait): staying in the same scenario jumps straight to the new question
+  const q = QI[S.ids[S.i]], c = app.querySelector('.qcard');
+  if (window.innerWidth <= 900 && q.st && q.st === was && c) window.scrollTo(0, Math.max(0, c.getBoundingClientRect().top + window.scrollY - 78));
+  else window.scrollTo(0, 0);
+}
+function next() {
+  if (S.i < S.ids.length - 1) { nav(1); return; }
+  if (S.mode === 'practice' && S.ids.every(id => S.chk[id])) { submitMCQ(false); return; }
+  sheet = S.mode === 'test' ? 'submit' : 'finish'; render();
+}
+function submitMCQ(timeUp) {
+  let score = 0;
+  S.ids.forEach(id => { const a = S.ans[id]; if (a == null) return; const ok = a === QI[id].a; if (ok) score++; if (!S.chk[id]) st.res[id] = ok ? 1 : 0; });
+  S.mcq = {score, n: S.ids.length, used: Math.round(S.used), limit: S.limit, timeUp: !!timeUp};
+  sheet = null;
+  if (S.frq) { S.phase = 'frq'; save(); go('frq'); runClock(true); if (timeUp) toast('Time’s up. Multiple choice submitted. Now the free-response question.'); }
+  else finishAll();
+}
+function finishAll() {
+  runClock(false);
+  S.phase = 'done'; S.ended = Date.now();
+  const fs = S.frq ? PARTS.reduce((a, p) => a + (S.fself[p] === 1 ? 1 : 0), 0) : null;
+  S.fpts = fs;
+  if (S.frq) { const rec = st.frq[S.frq] || {}; rec.txt = S.ftxt; rec.self = S.fself; rec.last = fs; rec.best = Math.max(rec.best || 0, fs); rec.at = Date.now(); rec.n = (rec.n || 0) + 1; st.frq[S.frq] = rec; }
+  if (S.kind === 'set' && S.mcq) {
+    const r = st.sets[S.set] || {};
+    r.last = S.mcq.score; r.best = Math.max(r.best || 0, S.mcq.score); r.n = S.mcq.n; r.at = Date.now(); r.mode = S.mode; r.tries = (r.tries || 0) + 1;
+    if (fs != null) { r.frq = fs; r.frqBest = Math.max(r.frqBest || 0, fs); }
+    st.sets[S.set] = r;
+  }
+  st.hist.unshift({t: S.title, k: S.kind, m: S.mode, s: S.mcq ? S.mcq.score : null, n: S.mcq ? S.mcq.n : 0, f: fs, at: Date.now()});
+  st.hist = st.hist.slice(0, 40);
+  R = S; S = null; save();
+  go('result', {filter: R.mcq && R.mcq.score < R.mcq.n ? 'miss' : 'all'});
+}
+
+/* ---------------- home ---------------- */
+function home() {
+  const nm = missedIds().length;
+  let h = '<main class="wrap home">';
+  h += '<header class="hero"><div><div class="kick">AP Business with Personal Finance</div><h1>Unit 2: Marketing</h1><p>Lessons for all seven topics, four practice sets of 24 multiple-choice questions with scenario sets, and a free-response question in the format of the exam’s FRQ 3 (Business Concept Application) in every set.</p></div>'
+    + '<div class="stats"><div><b>' + B.qs.length + '</b><span>questions</span></div><div><b>' + SETS.length + '</b><span>practice sets</span></div><div><b>' + B.frqs.length + '</b><span>FRQs</span></div></div></header>';
+  if (S) {
+    const where = S.phase === 'mcq' ? 'Question ' + (S.i + 1) + ' of ' + S.ids.length : S.phase === 'frq' ? 'Free-response question' : 'Scoring the free-response question';
+    h += '<div class="resume"><div><b>Pick up where you left off: ' + esc(S.title) + '</b><span>' + where + (S.mode === 'test' ? ' · Timed test' : ' · Practice') + '</span></div><button class="lnk" data-act="discardask">Discard</button><button class="btn pri" data-act="resume">Resume</button></div>';
+  }
+  if (!standalone() && !st.hideInstall) h += '<div class="inst"><div><b>Use it offline on the iPad</b><span>In Safari, tap Share, then Add to Home Screen. After the first visit, everything works without the internet.</span></div><button class="lnk" data-act="hideinst">Got it</button></div>';
+  h += '<h2 class="sech"><span>Practice sets · 24 multiple choice + 1 FRQ each</span></h2><div class="sgrid">';
+  SETS.forEach(set => {
+    const r = st.sets[set.n] || {}, f = FI[set.frq], fr = st.frq[set.frq];
+    h += '<button class="scard" data-act="intro" data-n="' + set.n + '"><span class="k"><span>Practice set ' + set.n + '</span><span>' + (r.best != null ? 'Best ' + r.best + '/' + r.n : 'New') + '</span></span>'
+      + '<span class="nm">' + esc(set.scen.join(' · ')) + '</span><span class="m">Scenario sets above, plus 12 single questions. FRQ: ' + esc(f.title) + (/[.?!]$/.test(f.title) ? '' : '.') + '</span>'
+      + '<span class="p">' + (r.tries ? '<span>' + plural(r.tries, 'try', 'tries') + '</span>' : '<span>Not started</span>') + (r.best != null && r.best / r.n >= 0.8 ? '<span class="g">80%+</span>' : '') + (fr && fr.best != null ? '<span>FRQ best ' + fr.best + '/3</span>' : '') + '</span></button>';
+  });
+  h += '</div><div class="mix"><button class="big" data-act="mixed"><b>Mixed set</b><span>A fresh mix of 24 from all four sets, with three scenario sets, plus the FRQ you have practiced least.</span></button>'
+    + '<button class="big" data-act="missed"' + (nm ? '' : ' disabled') + '><b>Missed questions' + (nm ? ' (' + nm + ')' : '') + '</b><span>' + (nm ? 'Try again every question you got wrong. Right answers leave the list.' : 'Questions you get wrong will collect here.') + '</span></button></div>';
+  h += '<h2 class="sech"><span>Learn Unit 2</span><button class="lnk" data-act="learn">All lessons</button></h2><div class="tiles">';
+  TKEYS.forEach(t => { const s = topicStat(t); h += '<button class="tile" data-act="lesson" data-t="' + t + '"><b>Topic ' + t + '</b><span>' + esc(topicName(t)) + '</span><em' + (s.n && s.r / s.n >= 0.8 ? ' class="g"' : '') + '>' + (s.n ? pct(s.r, s.n) + '% right on ' + s.n + ' of ' + s.all : (st.read[t] ? 'Lesson read' : s.all + ' questions')) + '</em></button>'; });
+  h += '<button class="tile" data-act="guide"><b>Free response</b><span>How FRQ 3 is scored</span><em>Guide and 4 practice FRQs</em></button></div>';
+  h += '<h2 class="sech"><span>The whole course</span><button class="lnk" data-act="exam">Exam format</button></h2><div class="ugrid">';
+  Object.keys(B.units).forEach(u => {
+    const U = B.units[u], n = Object.keys(U.topics).length;
+    h += '<button class="ucard u' + u + '" data-act="unit" data-u="' + u + '"><span class="k">Unit ' + u + '</span><span class="nm">' + esc(U.name) + '</span><span class="st' + (U.ready ? ' g' : '') + '">' + (U.ready ? 'Ready' : 'Coming next') + '</span><span class="m">' + plural(n, 'topic') + ' · ' + esc(U.weight) + (U.w ? ' of the exam' : '') + '</span></button>';
+  });
+  h += '</div>';
+  if (st.hist.length) {
+    h += '<h2 class="sech"><span>Recent</span><button class="lnk" data-act="progress">Progress</button></h2><div class="hist">';
+    st.hist.slice(0, 5).forEach(x => { h += '<div class="hrow"><span>' + esc(x.t) + (x.m === 'test' ? ' · timed' : '') + '</span><span>' + dateStr(x.at) + '</span><b>' + (x.s != null ? x.s + '/' + x.n : '') + (x.f != null ? (x.s != null ? ' · ' : '') + 'FRQ ' + x.f + '/3' : '') + '</b></div>'; });
+    h += '</div>';
+  }
+  h += '<div class="foot"><span>Built from the College Board’s Fall 2026 Course and Exam Description. Practice questions are original, not released exam questions.</span><span class="links"><button class="lnk" data-act="exam">Exam format</button><button class="lnk" data-act="progress">Progress and settings</button></span></div>';
+  h += '<p class="fine">Version ' + esc(B.meta.version) + '</p></main>';
+  return h;
+}
+
+/* ---------------- set intro ---------------- */
+function intro() {
+  const mixed = V.kind === 'mixed', set = mixed ? null : setOf(V.n);
+  if (!mixed && !set) return home();
+  const f = set ? FI[set.frq] : null, r = set ? st.sets[set.n] : null;
+  let h = '<main class="wrap upage">' + topBar('home', 'Home');
+  h += '<div class="uhero"><div><div class="k">Unit 2 · Marketing</div><h1>' + (mixed ? 'Mixed set' : esc(set.title)) + '</h1><p>' + (mixed ? 'Twenty-four questions drawn from all four sets: three scenario sets of four questions and twelve single questions that cover every topic. Then the FRQ you have practiced least.' : 'Twenty-four multiple-choice questions, the same mix as an AP exam section: three scenario sets of four questions, mixed in with single questions across all seven topics. Then one free-response question in the FRQ 3 format.') + '</p></div>'
+    + (r && r.best != null ? '<div class="stats"><div><b>' + r.best + '/' + r.n + '</b><span>best</span></div>' + (r.frqBest != null ? '<div><b>' + r.frqBest + '/3</b><span>FRQ best</span></div>' : '') + '</div>' : '') + '</div>';
+  h += '<div class="ucols"><section class="sec"><h3>What’s in it</h3><ul class="ilist">';
+  if (set) {
+    const qs = set.ids.map(id => QI[id]), by = {};
+    qs.forEach(q => { by[q.t] = (by[q.t] || 0) + 1; });
+    h += '<li><b>Scenario sets</b><span>' + esc(set.scen.join(', ')) + ' (4 questions each, with figures and tables)</span></li>';
+    h += '<li><b>Single questions</b><span>12 questions, including ' + qs.filter(q => q.pf && !q.st).length + ' personal finance questions</span></li>';
+    h += '<li><b>Free response: FRQ 3, Business Concept Application</b><span>' + esc(f.title) + ' · research method: ' + esc(f.method) + ' · 3 points</span></li>';
+    h += '</ul><h3>Topics covered</h3><div class="chips">' + TKEYS.map(t => '<span class="chip">' + t + ' ' + esc(topicName(t)) + ' ×' + (by[t] || 0) + '</span>').join('') + '</div>';
+  } else {
+    h += '<li><b>New every time</b><span>The questions and their order change each time you start a mixed set.</span></li><li><b>Free response</b><span>The FRQ 3 practice question you have done the fewest times.</span></li></ul>';
+  }
+  h += '</section><section class="sec"><h3>How do you want to work?</h3><div class="modes">'
+    + '<button class="mode' + (st.mode === 'practice' ? ' on' : '') + '" data-act="mode" data-m="practice" role="radio" aria-checked="' + (st.mode === 'practice') + '"><b>Practice</b><span>Check each answer as you go and see why every choice is right or wrong. Hints on the FRQ.</span></button>'
+    + '<button class="mode' + (st.mode === 'test' ? ' on' : '') + '" data-act="mode" data-m="test" role="radio" aria-checked="' + (st.mode === 'test') + '"><b>Timed test</b><span>AP pace: 28 minutes for the 24 questions, submitted automatically at 0:00. Then about 13 minutes for the FRQ. Explanations at the end.</span></button></div>';
+  if (st.mode === 'practice') h += '<button class="sw' + (st.timer ? ' on' : '') + '" data-act="timer" role="switch" aria-checked="' + st.timer + '"><span class="knob"></span>Show a stopwatch while I practice</button>';
+  h += '<div class="sh-btns"><button class="btn pri wide" data-act="start">Start ' + (st.mode === 'test' ? 'the timed test' : 'practicing') + '</button>' + (set ? '<button class="btn wide" data-act="frqonly" data-id="' + set.frq + '">Only the free-response question</button>' : '') + '</div>';
+  h += '<p class="fine">Calculator: the AP exam allows a four-function calculator. Have one ready for price, profit and cost questions.</p></section></div></main>';
+  return h;
+}
+
+/* ---------------- question screen ---------------- */
+function groupLabel(id) {
+  const q = QI[id], pos = []; S.ids.forEach((x, i) => { if (QI[x].st === q.st) pos.push(i + 1); });
+  return pos.length > 1 ? 'Questions ' + pos[0] + '–' + pos[pos.length - 1] + ' refer to this scenario' : 'Scenario';
+}
+function markWhy(q, k, a) {
+  const tag = k === q.a ? '<em class="mk">Correct answer.</em> ' : k === a ? '<em class="mk">Your answer.</em> ' : '';
+  return tag + esc(String(q.r[k]).replace(/^(Correct|Incorrect)\.\s*/, ''));
+}
+function qbar(title, sub, right) {
+  const ci = clockInfo();
+  return '<div class="qbar"><div class="wrap qbar-in"><button class="lnk" data-act="exit">‹ Exit</button><div class="qt"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></div>'
+    + (ci ? '<span id="clock" class="clock' + (ci.warn ? ' warn' : '') + '">' + esc(ci.text) + '</span>' : '') + (right || '') + '</div>';
+}
+function qView() {
+  const id = S.ids[S.i], q = QI[id], n = S.ids.length, a = S.ans[id];
+  const stim = q.st ? B.stims[q.st] : null, checked = S.mode === 'practice' && !!S.chk[id];
+  let h = qbar(S.title, 'Question ' + (S.i + 1) + ' of ' + n + (S.mode === 'test' ? ' · Timed test' : ' · Practice'), '<button class="btn sm" data-act="navsheet" aria-label="All questions">' + answered() + '/' + n + '</button>')
+    + '<div class="prog"><i style="width:' + pct(S.i + 1, n) + '%"></i></div></div>';
+  h += '<main class="wrap qwrap' + (stim ? ' has-stim' : '') + '">';
+  if (stim) h += stimHTML(stim, groupLabel(id), !S.closed, 'side');
+  h += '<div class="qcard">';
+  if (stim) h += '<button class="lnk tostim" data-act="tostim">↑ Back to the ' + esc(stim.title) + ' scenario</button>';
+  if (S.mode === 'practice') h += '<div class="meta"><span class="tag">' + q.t + ' ' + esc(topicName(q.t)) + '</span><span>' + esc(skillName(q.k)) + '</span>' + (q.pf ? '<span class="pf">Personal finance</span>' : '') + '</div>';
+  h += '<p class="stem">' + esc(q.q) + '</p>';
+  if (checked) h += '<p class="verdict ' + (a === q.a ? 'v-ok">Correct.' : 'v-bad">Not quite. The answer is ' + L4[q.a] + '.') + '</p>';
+  h += '<div class="opts" role="radiogroup" aria-label="Answer choices">';
+  q.c.forEach((c, k) => {
+    let cls = 'opt';
+    if (checked) cls += k === q.a ? ' ok' : k === a ? ' bad' : ' dim'; else if (a === k) cls += ' sel';
+    h += '<button class="' + cls + '" data-act="pick" data-k="' + k + '" role="radio" aria-checked="' + (a === k) + '"' + (checked ? ' disabled' : '') + '><span class="bub">' + L4[k] + '</span><span class="otx"><span class="ot">' + esc(c) + '</span>' + (checked ? '<span class="why">' + markWhy(q, k, a) + '</span>' : '') + '</span></button>';
+  });
+  h += '</div></div></main>';
+  const last = S.i === n - 1;
+  h += '<div class="qfoot"><div class="wrap qfoot-in"><button class="btn" data-act="prev"' + (S.i === 0 ? ' disabled' : '') + '>‹ Back</button><button class="btn' + (S.flag[id] ? ' on' : '') + '" data-act="flag" aria-pressed="' + !!S.flag[id] + '">' + (S.flag[id] ? 'Flagged' : 'Flag') + '</button><span class="sp"></span>';
+  if (S.mode === 'practice' && !checked) h += '<button class="btn pri" data-act="check"' + (a == null ? ' disabled' : '') + '>Check</button>';
+  else h += '<button class="btn pri" data-act="next">' + (last ? (S.mode === 'test' ? 'Review and submit' : S.frq ? 'Go to the FRQ ›' : 'Finish') : 'Next ›') + '</button>';
+  h += '</div></div>';
+  return h;
+}
+
+/* ---------------- free-response screen ---------------- */
+function frqView() {
+  const f = FI[S.frq];
+  let h = qbar(S.kind === 'frq' ? 'FRQ practice' : S.title, 'Free response · FRQ 3: Business Concept Application') + '</div>';
+  h += '<main class="wrap qwrap has-stim">' + stimHTML({title: f.title, text: f.scenario, figs: f.figs}, 'Scenario', !S.closed, 'side') + '<div class="qcard">';
+  h += '<div class="meta"><span class="tag">FRQ 3 · Business Concept Application</span><span>3 points · about 13 minutes</span></div><p class="stem">Respond to parts A, B, and C.</p>';
+  f.parts.forEach(p => {
+    const t = S.ftxt[p.id] || '';
+    h += '<div class="part"><label class="plab" for="t' + p.id + '"><b>(' + p.id + ')</b> ' + esc(p.prompt) + '</label><textarea id="t' + p.id + '" data-part="' + p.id + '" rows="4" autocapitalize="sentences" spellcheck="true" placeholder="Type your answer to part ' + p.id + '">' + esc(t) + '</textarea>'
+      + '<div class="wc"><span id="wc' + p.id + '">' + plural(words(t), 'word') + '</span>' + (S.mode === 'practice' ? '<button class="lnk" data-act="fhint" data-p="' + p.id + '">' + (S.hint[p.id] ? 'Hide the hint' : 'Hint') + '</button>' : '') + '</div>'
+      + (S.mode === 'practice' && S.hint[p.id] ? '<p class="hint">' + esc(p.need) + '</p>' : '') + '</div>';
+  });
+  h += '<p class="fine">Writing on paper instead? Write your answers, then tap Score my answer and compare them with the scoring guide.</p></div></main>';
+  h += '<div class="qfoot"><div class="wrap qfoot-in">' + (S.mode === 'practice' ? '<button class="btn" data-act="guide">How it’s scored</button>' : '') + '<span class="sp"></span><button class="btn pri" data-act="fscore">Score my answer ›</button></div></div>';
+  return h;
+}
+function fscoreView() {
+  const f = FI[S.frq];
+  let h = '<div class="qbar"><div class="wrap qbar-in"><button class="lnk" data-act="fback">‹ Back to writing</button><div class="qt"><b>' + esc(S.kind === 'frq' ? 'FRQ practice' : S.title) + '</b><span>Score your free response</span></div></div></div>';
+  h += '<main class="wrap res">';
+  h += '<div class="fsh"><h1>Score your answer</h1><p class="mute">Each part is worth 1 point. Read your answer, tick what it does, compare it with the examples, then decide honestly whether it earns the point. AP readers give the point for a correct, complete answer, even a short one.</p></div>';
+  h += '<div style="margin-top:16px">' + stimHTML({title: f.title, text: f.scenario, figs: f.figs}, 'Scenario', false, 'full') + '</div>';
+  f.parts.forEach(p => {
+    const mine = (S.ftxt[p.id] || '').trim(), chk = S.fchk[p.id] || [], v = S.fself[p.id];
+    h += '<section class="rub"><h2><b>(' + p.id + ')</b> ' + esc(p.prompt) + '</h2>';
+    h += '<div class="mine"><span>Your answer</span>' + (mine ? '<p>' + esc(mine).replace(/\n/g, '<br>') + '</p>' : '<p class="mute">No typed answer. Use the one on your paper.</p>') + '</div>';
+    h += '<p class="need"><b>To earn the point:</b> ' + esc(p.need) + '</p>';
+    h += '<div class="chks"><b>Check your answer</b>' + p.check.map((c, i) => '<button class="chk' + (chk[i] ? ' on' : '') + '" data-act="fchk" data-p="' + p.id + '" data-i="' + i + '" role="checkbox" aria-checked="' + !!chk[i] + '"><i></i><span>' + esc(c) + '</span></button>').join('') + '</div>';
+    h += '<details class="ex ok"><summary>Answers that earn the point (' + p.earn.length + ')</summary><ul>' + p.earn.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul></details>';
+    h += '<details class="ex bad"><summary>Answers that don’t earn it (' + p.miss.length + ')</summary><ul>' + p.miss.map(m => '<li><q>' + esc(m[0]) + '</q><span>' + esc(m[1]) + '</span></li>').join('') + '</ul></details>';
+    h += '<div class="pts"><span>Part ' + p.id + '</span><button class="btn' + (v === 1 ? ' okb' : '') + '" data-act="fpt" data-p="' + p.id + '" data-v="1" aria-pressed="' + (v === 1) + '">Earns the point</button><button class="btn' + (v === 0 ? ' badb' : '') + '" data-act="fpt" data-p="' + p.id + '" data-v="0" aria-pressed="' + (v === 0) + '">Not yet</button></div></section>';
+  });
+  h += '<details class="sample"><summary>Sample response that earns all 3 points</summary>' + f.sample.map(s => '<p>' + esc(s) + '</p>').join('') + '</details>';
+  const typed = PARTS.some(p => (S.ftxt[p] || '').trim());
+  h += '<div class="card"><h2>Want a second opinion?</h2><p>Share your answer, the scenario and this scoring guide with Claude. It will score each part and ask you questions, without rewriting your answer.</p><div class="row"><button class="btn" data-act="cshare"' + (typed ? '' : ' disabled') + '>Share to Claude</button><button class="btn" data-act="ccopy"' + (typed ? '' : ' disabled') + '>Copy message</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>' + (typed ? '' : '<p class="fine">Type your answer first to use this.</p>') + '<p class="fine">On the iPad, Share opens the share sheet: pick the Claude app. Needs the internet.</p></div>';
+  const all = PARTS.every(p => S.fself[p] != null), tot = PARTS.reduce((a, p) => a + (S.fself[p] === 1 ? 1 : 0), 0);
+  h += '<div class="actions"><button class="btn pri" data-act="ffinish"' + (all ? '' : ' disabled') + '>' + (all ? 'Save my score: ' + tot + ' of 3' : 'Score all three parts to finish') + '</button></div></main>';
+  return h;
+}
+function claudeMsg() {
+  const f = FI[S.frq];
+  return 'I\'m a high school student preparing for the AP Business with Personal Finance exam. Please score my practice answer to a free-response question the way an AP reader would.\n\n'
+    + 'How to give feedback:\n- Score each part (A, B and C) as 1 point or 0 points using the scoring guide below, and explain each score in one or two sentences.\n- If a part does not earn the point, name the one thing that is missing.\n- Do not rewrite my answer or write a model answer for me. Ask me a question that helps me fix it myself.\n\n'
+    + 'Question 3: Business Concept Application (3 points)\n\nScenario: ' + f.title + '\n' + f.scenario.join('\n') + '\n\n' + f.figs.map(figText).join('\n\n') + '\n\n'
+    + f.parts.map(p => '(' + p.id + ') ' + p.prompt).join('\n') + '\n\nScoring guide:\n'
+    + f.parts.map(p => '(' + p.id + ') ' + p.need + ' Examples that earn the point: ' + p.earn.slice(0, 3).map(e => '"' + e + '"').join(' ') + ' Examples that do not: ' + p.miss.map(m => '"' + m[0] + '" (' + m[1] + ')').join(' ')).join('\n')
+    + '\n\nMy answers:\n' + PARTS.map(p => '(' + p + ') ' + ((S.ftxt[p] || '').trim() || '(no answer)')).join('\n');
+}
+function copyText(t, msg) {
+  const done = () => toast(msg);
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, () => fallbackCopy(t, done));
+  else fallbackCopy(t, done);
+}
+function fallbackCopy(t, done) { const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('Copy did not work here. Select the text and copy it.'); } ta.remove(); }
+
+/* ---------------- results ---------------- */
+function barRow(label, r, n) { const p = pct(r, n); return '<div class="brow"><span>' + esc(label) + '</span><span class="bar"><i class="' + (p >= 80 ? 'hi' : p >= 60 ? 'md' : 'lo') + '" style="width:' + p + '%"></i></span><span class="rv">' + r + '/' + n + '</span></div>'; }
+function resultView() {
+  const X = R, M = X.mcq;
+  let h = '<main class="wrap res">' + topBar('home', 'Home');
+  h += '<div class="score"><div class="tot">';
+  if (M) h += '<b>' + M.score + '<small> / ' + M.n + '</small></b><span>' + pct(M.score, M.n) + '% · ' + esc(X.title) + (X.mode === 'test' ? ' · timed' : '') + '</span>' + (X.mode === 'test' ? '<span>' + (M.timeUp ? 'Time ran out. Unanswered questions count as wrong.' : 'Used ' + fmt(M.used) + ' of ' + fmt(M.limit)) + '</span>' : '');
+  else h += '<b>' + X.fpts + '<small> / 3</small></b><span>FRQ 3 · ' + esc(FI[X.frq].title) + '</span>';
+  if (M && X.fpts != null) h += '<span class="frqs">FRQ 3: ' + X.fpts + ' of 3 points</span>';
+  h += '</div><div class="bars">';
+  if (M) {
+    const qs = X.ids.map(id => QI[id]), tp = {}, sk = {};
+    qs.forEach(q => { const ok = X.ans[q.id] === q.a ? 1 : 0; (tp[q.t] = tp[q.t] || [0, 0]); tp[q.t][0] += ok; tp[q.t][1]++; (sk[q.s] = sk[q.s] || [0, 0]); sk[q.s][0] += ok; sk[q.s][1]++; });
+    h += '<h3>By topic</h3>' + TKEYS.filter(t => tp[t]).map(t => barRow(t + ' ' + topicName(t), tp[t][0], tp[t][1])).join('');
+    h += '<h3>By skill category</h3>' + Object.keys(sk).sort().map(s => barRow(B.cats[s], sk[s][0], sk[s][1])).join('');
+  } else if (X.frq) {
+    h += '<h3>Your parts</h3>' + PARTS.map(p => barRow('Part ' + p, X.fself[p] === 1 ? 1 : 0, 1)).join('');
+  }
+  h += '</div></div>';
+  const wrong = M ? X.ids.filter(id => X.ans[id] !== QI[id].a) : [];
+  h += '<div class="actions">' + (wrong.length ? '<button class="btn pri" data-act="retrywrong">Practice ' + (wrong.length === 1 ? 'the one' : 'the ' + wrong.length) + ' I missed</button>' : '') + (X.kind === 'set' ? '<button class="btn" data-act="intro" data-n="' + X.set + '">Try this set again</button>' : '') + (X.frq ? '<button class="btn" data-act="frqonly" data-id="' + X.frq + '">Rewrite the FRQ</button>' : '') + '<button class="btn" data-act="home">Home</button></div>';
+  if (M) {
+    const weak = TKEYS.map(t => { const q = X.ids.filter(id => QI[id].t === t); return {t, n: q.length, w: q.filter(id => X.ans[id] !== QI[id].a).length}; }).filter(x => x.w).sort((a, b) => b.w / b.n - a.w / a.n)[0];
+    if (weak) h += '<p class="fine">Most missed: Topic ' + weak.t + ' (' + esc(topicName(weak.t)) + '). <button class="lnk" data-act="lesson" data-t="' + weak.t + '">Review the lesson</button></p>';
+    const f = V.filter === 'miss' && wrong.length ? 'miss' : 'all';
+    h += '<section class="review"><div class="rv-h"><h2>Review</h2><div class="seg" role="tablist"><button class="' + (f === 'miss' ? 'on' : '') + '" data-act="filter" data-f="miss"' + (wrong.length ? '' : ' disabled') + '>Missed (' + wrong.length + ')</button><button class="' + (f === 'all' ? 'on' : '') + '" data-act="filter" data-f="all">All ' + M.n + '</button></div></div>';
+    X.ids.forEach((id, i) => {
+      const q = QI[id], a = X.ans[id], ok = a === q.a;
+      if (f === 'miss' && ok) return;
+      h += '<details class="ri ' + (ok ? 'ok' : 'bad') + '"><summary><span class="rn">' + (i + 1) + '</span><span class="rs">' + esc(q.q) + '</span><span class="rt">' + (a == null ? 'Not answered · answer ' + L4[q.a] : ok ? 'Correct · ' + L4[q.a] : 'You chose ' + L4[a] + ' · answer ' + L4[q.a]) + ' · ' + q.t + ' ' + esc(topicName(q.t)) + '</span></summary><div class="ri-b">'
+        + (q.st ? stimHTML(B.stims[q.st], 'Scenario', false, 'full') : '') + q.c.map((c, k) => '<div class="ro' + (k === q.a ? ' ok' : k === a ? ' bad' : '') + '"><span class="bub">' + L4[k] + '</span><div><p class="ot">' + esc(c) + '</p><p class="why">' + markWhy(q, k, a) + '</p></div></div>').join('') + '</div></details>';
+    });
+    h += '</section>';
+  }
+  if (X.frq) {
+    const fr = FI[X.frq];
+    h += '<section class="review"><div class="rv-h"><h2>Your free response</h2></div>' + fr.parts.map(p => '<div class="rub"><h2><b>(' + p.id + ')</b> ' + esc(p.prompt) + '</h2><div class="mine"><span>Your answer · ' + (X.fself[p.id] === 1 ? 'earned the point' : 'not yet') + '</span>' + ((X.ftxt[p.id] || '').trim() ? '<p>' + esc(X.ftxt[p.id].trim()).replace(/\n/g, '<br>') + '</p>' : '<p class="mute">No typed answer.</p>') + '</div><p class="need"><b>To earn the point:</b> ' + esc(p.need) + '</p></div>').join('') + '</section>';
+  }
+  h += '</main>';
+  return h;
+}
+
+/* ---------------- lessons ---------------- */
+let LINES = [], lsAt = 0, lessonT = null;
+function learn() {
+  let h = '<main class="wrap upage gwrap">' + topBar('home', 'Home');
+  h += '<div class="uhero"><div><div class="k">Unit 2 · ' + esc(B.units[2].period) + ' · ' + esc(B.units[2].weight) + ' of the exam</div><h1>Marketing</h1><p>How businesses find out what customers want, then decide on product, price, place and promotion. Each lesson follows the CED’s required content and ends with the traps the exam sets. Tap Listen to hear it.</p></div></div>';
+  h += '<div class="tlist">';
+  TKEYS.forEach(t => {
+    const s = topicStat(t);
+    h += '<div class="trow"><b>' + t + '</b><div><strong>' + esc(topicName(t)) + '</strong><span>' + (st.read[t] ? 'Lesson read · ' : '') + (s.n ? pct(s.r, s.n) + '% right on ' + s.n + ' of ' + s.all + ' questions' : s.all + ' practice questions') + '</span></div><div class="row"><button class="btn sm pri" data-act="lesson" data-t="' + t + '">Lesson</button><button class="btn sm" data-act="topic" data-t="' + t + '">Practice</button></div></div>';
+  });
+  h += '</div><div class="mix"><button class="big" data-act="guide"><b>FRQ 3 guide</b><span>What each part asks, how readers score it, and four practice questions.</span></button><button class="big" data-act="exam"><b>Exam format</b><span>Sections, timing and how much each unit counts.</span></button></div></main>';
+  return h;
+}
+function lesson() {
+  const t = V.t, Ls = B.lessons[t];
+  if (!Ls) return learn();
+  if (!st.read[t]) { st.read[t] = 1; save(); }
+  if (lessonT !== t) { lessonT = t; lsAt = 0; }
+  LINES = [];
+  const sp = txt => { LINES.push(txt); return ' data-l="' + (LINES.length - 1) + '"'; };
+  const i = TKEYS.indexOf(t), prev = TKEYS[i - 1], next = TKEYS[i + 1];
+  let h = '<main class="wrap lwrap">' + topBar('learn', 'Unit 2 lessons');
+  h += '<div class="uhero"><div><div class="k">Topic ' + t + '</div><h1' + sp('Topic ' + t + ': ' + topicName(t) + '.') + '>' + esc(topicName(t)) + '</h1></div></div>';
+  h += '<div class="hook"' + sp(Ls.hook) + '>' + esc(Ls.hook) + '</div>';
+  h += '<section class="lsec"><h2>The big ideas</h2>' + Ls.concept.map(p => '<p' + sp(p) + '>' + esc(p) + '</p>').join('') + '</section>';
+  if (Ls.compare) h += '<section class="lsec"><h2>' + esc(Ls.compare.title) + '</h2><div class="tbl">' + tableHTML(Ls.compare.cols, Ls.compare.rows) + '</div></section>';
+  if (Ls.example) h += '<section class="lsec"><h2' + sp(Ls.example.title + '.') + '>' + esc(Ls.example.title) + '</h2><ol>' + Ls.example.steps.map(s => '<li' + sp(s) + '>' + esc(s) + '</li>').join('') + '</ol></section>';
+  h += '<section class="lsec"><h2>Key terms</h2><p class="mute" style="font:15px var(--sans)">Say the meaning to yourself, then tap the term to check.</p><div class="terms">' + Ls.terms.map(x => '<details><summary>' + esc(x[0]) + '</summary><p>' + esc(x[1]) + '</p></details>').join('') + '</div></section>';
+  h += '<section class="lsec"><h2' + sp('Exam traps.') + '>Exam traps</h2><ul class="traps">' + Ls.traps.map(x => '<li' + sp(x) + '>' + esc(x) + '</li>').join('') + '</ul></section>';
+  if (Ls.exam) h += '<section class="lsec"><h2' + sp('On the AP exam.') + '>On the AP exam</h2><ul>' + Ls.exam.map(x => '<li' + sp(x) + '>' + esc(x) + '</li>').join('') + '</ul></section>';
+  h += '<div class="lnav">' + (prev ? '<button class="btn" data-act="lesson" data-t="' + prev + '">‹ ' + prev + ' ' + esc(topicName(prev)) + '</button>' : '<span></span>') + '<button class="btn pri" data-act="topic" data-t="' + t + '">Practice ' + plural(topicIds(t).length, 'question') + '</button>' + (next ? '<button class="btn" data-act="lesson" data-t="' + next + '">' + next + ' ' + esc(topicName(next)) + ' ›</button>' : '<button class="btn" data-act="guide">FRQ 3 guide ›</button>') + '</div></main>';
+  h += '<div class="lbar"><div class="wrap lbar-in"><button class="btn pri" id="lplay" data-act="lplay">Listen</button><button class="btn sm" data-act="lrate" aria-label="Speaking speed">' + (st.voice.rate || 1) + '×</button><span class="vname">' + esc(voiceLabel()) + '</span><span class="sp"></span><button class="lnk" data-act="progress">Voice</button></div></div>';
+  return h;
+}
+function markLine(k) {
+  document.querySelectorAll('.speaking').forEach(e => e.classList.remove('speaking'));
+  if (k < 0) return;
+  const el = document.querySelector('[data-l="' + k + '"]');
+  if (el) { el.classList.add('speaking'); el.scrollIntoView({block: 'center', behavior: 'smooth'}); }
+}
+function updLbar() { const b = document.getElementById('lplay'); if (b) b.textContent = Voice.playing ? 'Pause' : lsAt > 0 ? 'Keep listening' : 'Listen'; }
+function lplay() {
+  if (Voice.playing) { Voice.stop(); updLbar(); return; }
+  if (!Voice.ok) { toast('This browser has no speech voice.'); return; }
+  const from = lsAt >= LINES.length ? 0 : lsAt;
+  Voice.play(LINES.slice(from), k => {
+    if (k >= 0) { lsAt = from + k; markLine(lsAt); updLbar(); }
+    else if (k === -1) { lsAt = 0; markLine(-1); updLbar(); }
+    else if (k === -3) { toast('The voice did not start. Check that the iPad is not on silent, then tap Listen again.'); updLbar(); }
+    else updLbar();
+  });
+  updLbar();
+}
+
+/* ---------------- guide, exam format, progress ---------------- */
+function guideBody() {
+  const G = B.guide;
+  let h = '<dl class="facts">' + G.facts.map(x => '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>').join('') + '</dl>';
+  h += G.parts.map(p => '<section class="gpart"><h3>Part ' + p.id + '</h3><p class="gp">' + esc(p.prompt) + '</p><p>' + esc(p.how) + '</p><ul>' + p.list.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></section>').join('');
+  h += '<section class="gpart"><h3>How answers lose the point</h3><ul>' + G.lose.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></section>';
+  h += '<section class="gpart"><h3>Task verbs</h3><dl class="facts">' + G.verbs.map(x => '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>').join('') + '</dl></section>';
+  return h;
+}
+function guide() {
+  let h = '<main class="wrap upage gwrap">' + topBar('home', 'Home');
+  h += '<div class="uhero"><div><div class="k">Free response · Question 3</div><h1>' + esc(B.guide.title) + '</h1><p>The exam’s FRQ 3 always follows the same pattern as the CED’s CableFusion example: a business gathers evidence, you name the research method, describe a finding, and explain how the business could use it.</p></div></div>';
+  h += '<h2 class="sech"><span>Practice FRQs</span></h2><div class="tlist">';
+  B.frqs.forEach(f => { const r = st.frq[f.id]; h += '<div class="trow"><b>' + f.set + '</b><div><strong>' + esc(f.title) + '</strong><span>Method: ' + esc(f.method) + (r && r.best != null ? ' · best ' + r.best + '/3' : '') + '</span></div><div class="row"><button class="btn sm pri" data-act="frqonly" data-id="' + f.id + '">Write it</button></div></div>'; });
+  h += '</div>' + guideBody() + '</main>';
+  return h;
+}
+function exam() {
+  let h = '<main class="wrap upage gwrap">' + topBar('home', 'Home');
+  h += '<div class="uhero"><div><div class="k">AP Business with Personal Finance exam</div><h1>Exam format</h1><p>2 hours 40 minutes. From the College Board’s Fall 2026 Course and Exam Description.</p></div></div>';
+  h += '<section class="lsec"><h2>Sections</h2>' + tableHTML(['Section', 'Questions', 'Weight', 'Time'], [
+    ['I: Multiple choice (includes scenario sets)', '60', '60%', '70 minutes'],
+    ['IIA: Q1 Business Canvas Project exam-day validation', '1', '15%', '25 minutes'],
+    ['IIB: Q2 Personal Finance', '1', '5%', 'about 12–13 min'],
+    ['IIB: Q3 Business Concept Application', '1', '5%', 'about 12–13 min'],
+    ['IIB: Q4 Business Decision', '1', '15%', 'about 40 min, with 15 reading']]) + '<p class="fine">Section IIB gives 65 minutes for questions 2, 3 and 4 together. A four-function calculator is allowed.</p></section>';
+  h += '<section class="lsec"><h2>How much each unit counts</h2>' + tableHTML(['Unit', 'Multiple-choice weight'], [
+    ['Unit 1: Businesses, Competition, and New Ideas', '20–30%'], ['Unit 2: Marketing', '20–30%'], ['Unit 3: Personal Saving and Borrowing; Business Finance and Accounting', '25–35%'], ['Unit 4: Management and Strategy', '15–20%'], ['Unit 5: Personal Goals, Budgeting, and Investing', 'not on the exam']]) + '<p class="fine">These include 12–15 personal finance questions (20–25% of the exam) spread across Units 1–4.</p></section>';
+  h += '<section class="lsec"><h2>Skills</h2>' + tableHTML(['Skill category', 'Multiple-choice weight'], [['1: Concept Application', '45–55%'], ['2: Entrepreneurship', '5–15%'], ['3: Decision Making', '25–35%'], ['4: Communication', '5–15%']]) + '</section>';
+  h += '<section class="lsec"><h2>What this app practices now</h2><ul><li>Unit 2 multiple choice at AP pace: 24 questions in 28 minutes (70 seconds a question, the same as 60 in 70 minutes).</li><li>FRQ 3, Business Concept Application, in the CED’s format, with the scoring approach from its scoring guidelines.</li><li>Units 1, 3 and 4 and FRQs 1, 2 and 4 come next, built from the class content as it arrives.</li></ul></section></main>';
+  return h;
+}
+function progress() {
+  let h = '<main class="wrap upage gwrap">' + topBar('home', 'Home');
+  h += '<div class="uhero"><div><div class="k">Saved on this iPad</div><h1>Progress and settings</h1></div></div>';
+  h += '<section class="lsec"><h2>Practice sets</h2>' + tableHTML(['Set', 'Best', 'Last', 'FRQ best', 'Tries'], SETS.map(s => { const r = st.sets[s.n] || {}, fr = st.frq[s.frq] || {}; return ['Practice set ' + s.n, r.best != null ? r.best + '/' + r.n : '—', r.last != null ? r.last + '/' + r.n : '—', fr.best != null ? fr.best + '/3' : '—', String(r.tries || 0)]; })) + '</section>';
+  h += '<section class="lsec"><h2>Topics</h2><div class="bars">' + TKEYS.map(t => { const s = topicStat(t); return s.n ? barRow(t + ' ' + topicName(t), s.r, s.n) : '<div class="brow"><span>' + t + ' ' + esc(topicName(t)) + '</span><span class="bar"></span><span class="rv">—</span></div>'; }).join('') + '</div><p class="fine">Counts your latest answer to each question you have tried.</p></section>';
+  if (st.hist.length) h += '<section class="lsec"><h2>History</h2><div class="hist">' + st.hist.map(x => '<div class="hrow"><span>' + esc(x.t) + (x.m === 'test' ? ' · timed' : '') + '</span><span>' + dateStr(x.at) + '</span><b>' + (x.s != null ? x.s + '/' + x.n : '') + (x.f != null ? (x.s != null ? ' · ' : '') + 'FRQ ' + x.f + '/3' : '') + '</b></div>').join('') + '</div></section>';
+  h += '<section class="lsec"><h2>Voice for lessons</h2>';
+  if (Voice.ok) {
+    const vs = Voice.voices(), cur = Voice.chosen();
+    h += '<div class="vsel"><select data-change="voice" aria-label="Voice">' + vs.map(v => '<option value="' + esc(v.voiceURI) + '"' + (cur && cur.voiceURI === v.voiceURI ? ' selected' : '') + '>' + esc(v.name + ' (' + v.lang + ')') + '</option>').join('') + '</select><select data-change="rate" aria-label="Speed">' + [0.85, 1, 1.15].map(r => '<option value="' + r + '"' + ((st.voice.rate || 1) === r ? ' selected' : '') + '>' + r + '× speed</option>').join('') + '</select><button class="btn sm" data-act="vtest">Test the voice</button></div>';
+    h += '<p class="fine">The clearest voices are Apple’s Enhanced and Premium voices. To add one: Settings, Accessibility, Spoken Content, Voices, English, then download a voice such as Ava (Premium) or Samantha (Enhanced). Then choose it here.</p>';
+  } else h += '<p>This browser has no speech voice.</p>';
+  h += '</section><section class="lsec"><h2>Start over</h2><p class="mute" style="font:16px var(--sans)">Clears scores, missed questions and saved FRQ answers on this device.</p><button class="btn danger" data-act="resetask">Reset progress</button></section></main>';
+  return h;
+}
+
+/* ---------------- sheets ---------------- */
+function sheetHTML() {
+  if (!sheet) return '';
+  let b = '';
+  if (sheet === 'nav' && S) {
+    b = '<div class="sh-h"><b>Questions</b><button class="lnk" data-act="close">Done</button></div><div class="cells">' + S.ids.map((id, i) => {
+      let c = 'cell';
+      if (S.mode === 'practice' && S.chk[id]) c += S.ans[id] === QI[id].a ? ' cok' : ' cbad'; else if (S.ans[id] != null) c += ' done';
+      if (i === S.i) c += ' cur'; if (S.flag[id]) c += ' fl';
+      return '<button class="' + c + '" data-act="jump" data-i="' + i + '" aria-label="Question ' + (i + 1) + '">' + (i + 1) + '</button>';
+    }).join('') + '</div><div class="key"><span>' + (S.mode === 'practice' ? 'Green right, red wrong' : 'Dark: answered') + '</span><span>Orange dot: flagged</span></div><div class="sh-btns">' + (S.mode === 'test' ? '<button class="btn pri wide" data-act="submitask">Review and submit</button>' : '<button class="btn pri wide" data-act="finishask">Finish practice</button>') + '</div>';
+  } else if ((sheet === 'submit' || sheet === 'finish') && S) {
+    const un = S.ids.filter(id => S.ans[id] == null).length, fl = S.ids.filter(id => S.flag[id]).length, unc = S.ids.filter(id => S.ans[id] != null && !S.chk[id]).length;
+    b = '<div class="sh-h"><b>' + (sheet === 'submit' ? 'Submit the multiple choice?' : 'Finish practice?') + '</b><button class="lnk" data-act="close">Keep working</button></div>'
+      + '<p>' + (sheet === 'submit' ? 'You answered ' + (S.ids.length - un) + ' of ' + S.ids.length + '.' + (un ? ' ' + plural(un, 'question is', 'questions are') + ' blank and will count as wrong.' : '') + (fl ? ' ' + plural(fl, 'question is', 'questions are') + ' flagged.' : '') + ' You can’t change answers after you submit.' : (un ? plural(un, 'question has', 'questions have') + ' no answer. ' : '') + (unc ? plural(unc, 'answer hasn’t', 'answers haven’t') + ' been checked yet; they will be marked now.' : 'Everything is checked.')) + '</p>'
+      + '<div class="sh-btns"><button class="btn pri wide" data-act="' + (sheet === 'submit' ? 'submit' : 'finish') + '">' + (sheet === 'submit' ? 'Submit' : 'Finish') + (S.frq ? ' and go to the FRQ' : '') + '</button><button class="btn wide" data-act="navsheet">See all questions</button></div>';
+  } else if (sheet === 'guide') {
+    b = '<div class="sh-h"><b>' + esc(B.guide.title) + '</b><button class="lnk" data-act="close">Done</button></div>' + guideBody();
+  } else if (sheet === 'reset') {
+    b = '<div class="sh-h"><b>Reset all progress?</b><button class="lnk" data-act="close">Cancel</button></div><p>This clears every score, the missed-question list and saved FRQ answers on this device. It can’t be undone.</p><div class="sh-btns"><button class="btn danger wide" data-act="reset">Reset progress</button></div>';
+  } else if (sheet === 'discard') {
+    b = '<div class="sh-h"><b>Discard this session?</b><button class="lnk" data-act="close">Cancel</button></div><p>Your answers in this unfinished session will be lost. Answers you already checked stay in your progress.</p><div class="sh-btns"><button class="btn danger wide" data-act="discard">Discard</button></div>';
+  }
+  return '<div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true">' + b + '</div>';
+}
+
+/* ---------------- actions ---------------- */
+const ACT = {
+  home: () => go('home'),
+  intro: d => go('intro', {n: +d.n}),
+  mixed: () => go('intro', {kind: 'mixed'}),
+  mode: d => { st.mode = d.m; save(); render(); },
+  timer: () => { st.timer = !st.timer; save(); render(); },
+  start: () => { if (V.kind === 'mixed') startMixed(st.mode); else startSet(V.n, st.mode); },
+  resume, discardask: () => { sheet = 'discard'; render(); },
+  discard: () => { runClock(false); S = null; save(); sheet = null; render(); },
+  exit: () => { save(); runClock(false); go('home'); },
+  pick: d => pick(+d.k), check, next, prev: () => nav(-1),
+  flag: () => { const id = S.ids[S.i]; if (S.flag[id]) delete S.flag[id]; else S.flag[id] = 1; save(); render(); },
+  navsheet: () => { sheet = 'nav'; render(); }, close: () => { sheet = null; render(); },
+  tostim: () => { const s = app.querySelector('.has-stim>.stim'); if (s) { s.open = true; window.scrollTo(0, Math.max(0, s.getBoundingClientRect().top + window.scrollY - 76)); } },
+  jump: d => { const was = QI[S.ids[S.i]].st; S.i = +d.i; sheet = null; save(); render(); scrollQ(was); },
+  submitask: () => { sheet = 'submit'; render(); }, submit: () => submitMCQ(false),
+  finishask: () => { sheet = 'finish'; render(); }, finish: () => submitMCQ(false),
+  fhint: d => { S.hint[d.p] = !S.hint[d.p]; save(); render(); },
+  fscore: () => { S.phase = 'score'; runClock(false); save(); go('fscore'); },
+  fback: () => { S.phase = 'frq'; save(); go('frq'); runClock(true); },
+  fchk: d => { const a = S.fchk[d.p] = S.fchk[d.p] || []; a[+d.i] = !a[+d.i]; save(); render(); },
+  fpt: d => { S.fself[d.p] = +d.v; save(); render(); },
+  ffinish: () => { if (PARTS.every(p => S.fself[p] != null)) finishAll(); },
+  cshare: () => { const t = claudeMsg(); if (navigator.share) navigator.share({text: t}).catch(() => {}); else copyText(t, 'Copied. Paste it into Claude.'); },
+  ccopy: () => copyText(claudeMsg(), 'Copied. Paste it into Claude.'),
+  learn: () => go('learn'), lesson: d => go('lesson', {t: d.t}),
+  topic: d => startDrill('Topic ' + d.t + ' · ' + topicName(d.t), topicIds(d.t)),
+  missed: () => startDrill('Missed questions', missedIds()),
+  retrywrong: () => startDrill('Missed in ' + R.title, R.ids.filter(id => R.ans[id] !== QI[id].a)),
+  guide: () => { if (view === 'frq') { sheet = 'guide'; render(); } else go('guide'); },
+  frqonly: d => startFrq(d.id),
+  exam: () => go('exam'), progress: () => go('progress'),
+  unit: d => { if (B.units[d.u].ready) go('learn'); else toast('Unit ' + d.u + ' is next. It will be built from the class content.'); },
+  filter: d => { V.filter = d.f; render(); },
+  hideinst: () => { st.hideInstall = true; save(); render(); },
+  lplay, lrate: () => { const r = [0.85, 1, 1.15], cur = st.voice.rate || 1; st.voice.rate = r[(r.indexOf(cur) + 1) % r.length]; save(); const was = Voice.playing; if (was) Voice.stop(); render(); if (was) lplay(); },
+  vtest: () => { if (!Voice.play(['This is how lessons will sound. Penetration pricing sets a low price at first, then raises it later.'])) toast('This browser has no speech voice.'); },
+  resetask: () => { sheet = 'reset'; render(); },
+  reset: () => { const keep = {voice: st.voice, hideInstall: st.hideInstall}; st = Object.assign(blank(), keep); S = null; R = null; save(); sheet = null; toast('Progress reset.'); go('home'); }
+};
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled || !app.contains(b)) return;
+  const fn = ACT[b.dataset.act];
+  if (fn) { if (b.tagName === 'A') return; e.preventDefault(); fn(b.dataset, e); }
+});
+let saveT = null;
+app.addEventListener('input', e => {
+  const p = e.target.dataset && e.target.dataset.part;
+  if (!p || !S) return;
+  S.ftxt[p] = e.target.value;
+  const w = document.getElementById('wc' + p); if (w) w.textContent = plural(words(e.target.value), 'word');
+  clearTimeout(saveT); saveT = setTimeout(save, 500);
+});
+app.addEventListener('change', e => {
+  const k = e.target.dataset && e.target.dataset.change;
+  if (k === 'voice') { st.voice.uri = e.target.value; save(); render(); }
+  if (k === 'rate') { st.voice.rate = +e.target.value; save(); }
+});
+app.addEventListener('toggle', e => { if (S && e.target.classList && e.target.classList.contains('stim') && (view === 'q' || view === 'frq')) { S.closed = !e.target.open; save(); } }, true);
+document.addEventListener('keydown', e => {
+  if (view !== 'q' || sheet || !S || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target && /TEXTAREA|INPUT|SELECT/.test(e.target.tagName)) return;
+  const k = (e.key || '').toUpperCase(), i = k.length === 1 ? Math.max('ABCD'.indexOf(k), '1234'.indexOf(k)) : -1;
+  const id = S.ids[S.i];
+  if (i >= 0) { pick(i); e.preventDefault(); }
+  else if (e.key === 'Enter') { if (S.mode === 'practice' && !S.chk[id]) check(); else next(); e.preventDefault(); }
+  else if (e.key === 'ArrowRight') nav(1);
+  else if (e.key === 'ArrowLeft') nav(-1);
+});
+let lastW = window.innerWidth, rsT = null;
+window.addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) > 40 && document.activeElement && document.activeElement.tagName !== 'TEXTAREA') { const y = window.scrollY; render(); window.scrollTo(0, y); } }, 250); });
+window.addEventListener('pagehide', save);
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+
+const VIEWS = {home, intro, q: qView, frq: frqView, fscore: fscoreView, result: resultView, learn, lesson, guide, exam, progress};
+window.__apbiz = {get state() { return st; }, get session() { return S; }, get view() { return view; }};
+render();
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>

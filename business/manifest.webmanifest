@@ -1,0 +1,31 @@
+{
+ "name": "AP Business with Personal Finance",
+ "short_name": "AP Business",
+ "description": "AP Business with Personal Finance practice: Unit 2 lessons, four 24-question practice sets with scenario sets, and FRQ 3 practice with scoring guides. Works offline.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
