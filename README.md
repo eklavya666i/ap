@@ -26,6 +26,14 @@ Offline iPad apps. Each saves its own progress and works without a connection on
 
 [AP_Cybersecurity_Tap_to_Check.pdf](cyber/AP_Cybersecurity_Tap_to_Check.pdf) is a printable or tablet version: tap an answer to jump to its explanation.
 
+**Listen & Learn (AP Cybersecurity, Unit 3).** https://eklavya666i.github.io/ap/cyber/listen.html, or tap the Listen & Learn card on the app's home screen. Lessons are read aloud with animated network diagrams, written from Ira's Unit 3 class notes. Works on iPad and iPhone, and offline. It has:
+- 8 lessons and 107 slides, about 35 minutes of narration: foundations, the four network attacks, vulnerabilities and risk, policies and wireless security, segmentation, firewalls, detection tools, and finding attacks in logs
+- 23 spoken check-ins inside the lessons, mostly her teacher's own Check It questions. A wrong answer offers to replay the part that explains it
+- a spoken 10-question test after each lesson and a 20-question unit test. Every missed question links back to the slide that teaches it
+- the iPad's best installed Apple voice (Premium, then Enhanced), a voice picker, and three speeds. Narration highlights each sentence as it is spoken
+
+Listening progress is saved separately from practice progress.
+
 **SAT Daily.** Two questions from each of the eight SAT skill areas every day: 16 questions, about 30 minutes. Every answer choice has an explanation. It has 901 Reading and Writing questions, about four months of new ones, and the math is generated fresh every day. Missed questions come back as retries. It tracks a streak calendar and accuracy by area. Back up progress and Restore move progress between devices. Source and build scripts are in [sat/src](sat/src).
 
 **Rational Expressions Prep.** Algebra 2 lessons 4.3–4.5: simplifying and domain, multiplying and dividing, adding and subtracting, complex fractions, rational equations and extraneous solutions, systems, and work problems. It has:

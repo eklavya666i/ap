@@ -117,6 +117,7 @@ h1,h2,h3{margin:0}
 .big b{display:block;font:700 22px/1.2 var(--serif)}
 .big span{display:block;color:var(--mute);font-size:15px;margin-top:4px}
 .big:disabled{opacity:.45}
+.big.listen{display:block;margin-top:22px;color:inherit;text-decoration:none;background:var(--paper);border-color:var(--focus)}.big.listen b{color:var(--focus)}
 .hist{margin-top:26px}
 .hist h3{font-size:15px;color:var(--mute);margin-bottom:4px}
 .hrow{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
@@ -709,6 +710,7 @@ function learnPage() {
   });
   app.innerHTML = h + '</div></main>';
 }
+const LISTEN_FOR = {'3.1': 'u3-attacks', '3.2': 'u3-policy', '3.3': 'u3-segment', '3.4': 'u3-firewalls', '3.5': 'u3-detect'};
 function lessonPage(t) {
   const L2 = B.lessons[t], u = unitOf(t), lab = LABFOR[t];
   let h = '<main class="wrap labw u' + u + '"><div class="col">' + topBar('learn', 'All lessons') + '<span class="tag">Unit ' + u + ' · ' + esc(B.units[u].name) + '</span>'
@@ -719,6 +721,7 @@ function lessonPage(t) {
   h += '<section class="card"><h2>Common traps</h2><ul>' + L2.traps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>'
     + '<div class="row" style="margin-top:16px"><button class="btn pri" data-act="start" data-kind="topic" data-a="' + t + '">Drill ' + t + ' (' + byTopic(t).length + ' questions)</button>'
     + (lab ? '<button class="btn" data-act="lab" data-a="' + lab + '">Lab: ' + esc(LAB.LABS[lab].title) + '</button>' : '')
+    + (LISTEN_FOR[t] ? '<a class="btn" href="listen.html#' + LISTEN_FOR[t] + '" style="text-decoration:none">Listen to this lesson</a>' : '')
     + '<button class="btn" data-act="unit" data-a="' + u + '">Unit ' + u + ' page</button></div>';
   app.innerHTML = h + '</div></main>';
 }
@@ -854,6 +857,7 @@ function home() {
   h += '<header class="hero"><div><h1>AP<br>Cybersecurity</h1><p>' + B.qs.length + ' AP-style questions across all five units and 24 topics, including source-based sets built on logs, rule tables and policies. Every answer choice comes with an explanation of why it is right or wrong.</p></div>'
     + '<div class="stats"><div><b>' + tried.length + '<small> / ' + B.qs.length + '</small></b><span>questions tried</span></div><div><b>' + acc + '</b><span>accuracy</span></div><div><b>' + mN + '</b><span>to review</span></div></div></header>';
   h += installHTML() + resumeHTML() + modesHTML();
+  h += '<a class="big listen" href="listen.html"><b>Listen &amp; Learn · Unit 3</b><span>Lessons read aloud with animated diagrams, quick checks as you go, and spoken tests. 8 lessons from your Unit 3 notes.</span></a>';
   h += '<h2 class="sech">Units</h2><div class="ugrid">' + UNITS.map(unitCard).join('') + '</div>';
   h += '<h2 class="sech">Study and practice</h2><section class="mix study"><button class="big" data-act="learn"><b>Lessons</b><span>All 24 topics: scenarios, key terms, comparisons and common traps.</span></button>'
     + '<button class="big" data-act="frqs"><b>Written practice</b><span>' + B.frqs.length + ' Device Security Analysis questions with scoring guides.</span></button>'

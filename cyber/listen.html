@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Listen &amp; Learn · AP Cybersecurity</title>
+<meta name="theme-color" content="#15171b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AP Cyber">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+:root{--bg:#ffffff;--paper:#f7f5ef;--ink:#15171b;--mute:#5c6067;--line:#e2dfd6;--focus:#08656e;--ok:#13763a;--okbg:#e5f4ea;--bad:#b3261e;--badbg:#fbe9e7;--warn:#9a5a05;--warnbg:#fdf1de;--blue:#2457c5;--bluebg:#e8effd;--selbg:#efeee8;
+--serif:ui-serif,"New York","Iowan Old Style",Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#111315;--paper:#1a1d20;--ink:#ecebe5;--mute:#a3a7ac;--line:#2d3136;--focus:#4fc5ce;--ok:#5bd48f;--okbg:#11301f;--bad:#ff8379;--badbg:#3b1715;--warn:#e7a64b;--warnbg:#33260f;--blue:#8fb0ff;--bluebg:#1a2440;--selbg:#24282c;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:20px max(18px,env(safe-area-inset-left)) calc(28px + env(safe-area-inset-bottom))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border:1.5px solid var(--ink);border-radius:999px;font-weight:600;background:var(--bg);white-space:nowrap}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:15px}
+.btn:disabled{opacity:.4}
+.lnk{background:none;border:0;padding:8px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.mute{color:var(--mute)}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* home */
+.hero{padding-bottom:18px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;gap:20px;align-items:flex-end;flex-wrap:wrap}
+.hero h1{font:700 clamp(32px,5vw,50px)/1.05 var(--serif);letter-spacing:-.02em}
+.hero p{margin:8px 0 0;max-width:60ch;color:var(--mute)}
+.sech{font:700 22px var(--serif);margin:28px 0 12px}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 12px}
+.vcard{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.vcard .sp{flex:1;min-width:220px}
+.vq{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.vq.q3{background:var(--okbg);color:var(--ok)}.vq.q2{background:var(--bluebg);color:var(--blue)}.vq.q1{background:var(--warnbg);color:var(--warn)}
+.how{margin:10px 0 0;padding-left:20px}.how li{margin:4px 0}
+.lessons{display:grid;gap:10px}
+.les{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);min-height:76px}
+.les:hover{border-color:var(--ink)}
+.les .n{font:700 26px/1 var(--serif);text-align:center}
+.les b{display:block;font-size:18px}
+.les small{color:var(--mute);display:block}
+.les .st{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:13px;color:var(--mute);white-space:nowrap}
+.pbar{width:110px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;background:var(--ink)}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--selbg)}
+.chip.ok{background:var(--okbg);color:var(--ok)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.foot{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+/* player */
+.pl{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.ptop{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line)}
+.ptop .in{max-width:1080px;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) 16px 8px;display:flex;align-items:center;gap:12px}
+.ptop .tt{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptop .ct{font-size:14px;color:var(--mute);white-space:nowrap}
+.prog{height:4px;background:var(--line)}.prog i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.pmain{flex:1;max-width:1080px;width:100%;margin:0 auto;padding:14px 16px 0;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px),(orientation:portrait){.pmain{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:10px;position:sticky;top:64px;overflow:hidden;z-index:1;box-shadow:0 0 0 1px var(--bg),0 12px 0 var(--bg)}
+@media (max-width:600px){.stage{top:58px;padding:6px;border-radius:14px}.pmain{padding-top:10px;gap:12px}.stitle{font-size:21px}.cap p{font-size:17px;padding:6px 10px}.cbtn{width:52px;height:52px}.cbtn.big{width:64px;height:64px}.ptop .tt{font-size:15px}}
+.stage svg.vis{display:block;width:100%;height:auto}
+.stitle{font:700 24px/1.2 var(--serif);margin:2px 0 10px}
+.cap{display:grid;gap:8px}
+.cap p{margin:0;padding:8px 12px;border-radius:12px;font-size:18px;line-height:1.5;color:var(--mute);transition:background .25s,color .25s}
+.cap p.now{background:var(--bluebg);color:var(--ink)}
+.cap p.done{color:var(--ink)}
+.pctl{position:sticky;bottom:0;background:var(--bg);border-top:1.5px solid var(--line);margin-top:16px}
+.pctl .in{max-width:1080px;margin:0 auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.cbtn{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);display:inline-flex;align-items:center;justify-content:center}
+.cbtn.big{width:72px;height:72px;background:var(--ink);color:var(--bg)}
+.cbtn.big .ic{width:30px;height:30px}
+.cbtn:disabled{opacity:.35}
+.speed{min-height:44px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:15px}
+.vmsg{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--warnbg);color:var(--warn);font-size:15px}
+/* questions */
+.qwrap{max-width:860px;margin:0 auto;padding:18px 16px 20px;width:100%}
+.qk{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.qq{font:600 23px/1.4 var(--serif);margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;min-height:64px;padding:12px 16px;border:2px solid var(--line);border-radius:16px;background:var(--bg);font-size:19px}
+.opt .L{flex:none;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;border:2px solid var(--ink)}
+.opt.speaking{border-color:var(--blue);background:var(--bluebg)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--badbg)}.opt.no .L{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;padding:14px 16px;border-radius:14px;font-size:18px}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.fb b{display:block;font-size:20px;margin-bottom:4px}
+.fb.ok b{color:var(--ok)}.fb.no b{color:var(--bad)}
+.qacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.qsrc{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px;font:14px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-x:auto}
+.score{font:700 64px/1 var(--serif)}
+.mis{border-top:1.5px solid var(--line);padding:12px 0}
+.mis p{margin:4px 0}
+.toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;z-index:20;max-width:90vw}
+/* visuals (SVG) */
+.vis text{font-family:var(--sans);fill:var(--ink)}
+.vis .lbl{font-size:18px;font-weight:700;text-anchor:middle}
+.vis .sub{font-size:15px;fill:var(--mute);text-anchor:middle}
+.vis .nd .bg{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.vis .nd.bad .bg{fill:var(--badbg);stroke:var(--bad);stroke-width:3}
+.vis .nd.ok .bg{fill:var(--okbg);stroke:var(--ok);stroke-width:3}
+.vis .nd.hi .bg{fill:var(--bluebg);stroke:var(--blue);stroke-width:3}
+.vis .nd.dim{opacity:.35}
+.vis .nd .gl{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vis .nd .gf{fill:var(--ink);stroke:none}
+.vis .nd.bad .gl{stroke:var(--bad)}.vis .nd.bad .gf{fill:var(--bad)}
+.vis .nd.ok .gl{stroke:var(--ok)}.vis .nd.ok .gf{fill:var(--ok)}
+.vis .nd.hi .gl{stroke:var(--blue)}.vis .nd.hi .gf{fill:var(--blue)}
+.vis .ln{stroke:var(--mute);stroke-width:3;fill:none}
+.vis .ln.wl{stroke-dasharray:3 7;stroke-linecap:round}
+.vis .ln.bad{stroke:var(--bad)}.vis .ln.ok{stroke:var(--ok)}.vis .ln.cut{stroke:var(--bad);stroke-dasharray:10 8}
+.vis .zn{fill:var(--bg);stroke:var(--line);stroke-width:2;stroke-dasharray:8 6}
+.vis .zn.z1{fill:#fdf1de;stroke:#d9a24a}.vis .zn.z2{fill:#e8effd;stroke:#7d9ce0}.vis .zn.z3{fill:#e5f4ea;stroke:#6fb486}.vis .zn.z4{fill:#fbe9e7;stroke:#e08a82}.vis .zn.z5{fill:#f1e9fb;stroke:#a48ad6}
+@media (prefers-color-scheme:dark){.vis .zn.z1{fill:#33260f}.vis .zn.z2{fill:#1a2440}.vis .zn.z3{fill:#11301f}.vis .zn.z4{fill:#3b1715}.vis .zn.z5{fill:#2a1f3d}}
+.vis .zl{font-size:16px;font-weight:800;letter-spacing:.04em;fill:var(--mute)}
+.vis .pk rect{stroke-width:2}
+.vis .pk text{font-size:14px;font-weight:800;text-anchor:middle}
+.vis .pk.ok rect{fill:var(--okbg);stroke:var(--ok)}.vis .pk.ok text{fill:var(--ok)}
+.vis .pk.bad rect{fill:var(--badbg);stroke:var(--bad)}.vis .pk.bad text{fill:var(--bad)}
+.vis .pk.n rect{fill:var(--bluebg);stroke:var(--blue)}.vis .pk.n text{fill:var(--blue)}
+.vis .pk.w rect{fill:var(--warnbg);stroke:var(--warn)}.vis .pk.w text{fill:var(--warn)}
+.vis .x{stroke:var(--bad);stroke-width:5;stroke-linecap:round}
+.vis .callout rect{fill:var(--ink)}.vis .callout text{fill:var(--bg);font-size:16.5px;font-weight:700;text-anchor:middle}
+.vis .card rect.b{fill:var(--bg);stroke:var(--line);stroke-width:2}
+.vis .card.ok rect.b{fill:var(--okbg);stroke:var(--ok)}.vis .card.bad rect.b{fill:var(--badbg);stroke:var(--bad)}.vis .card.hi rect.b{fill:var(--bluebg);stroke:var(--blue)}.vis .card.w rect.b{fill:var(--warnbg);stroke:var(--warn)}
+.vis .ct{font-size:22px;font-weight:700}
+.vis .cs{font-size:17px;fill:var(--mute)}
+.vis .big{font:700 34px var(--serif)}
+.vis .th{font-size:15px;font-weight:800;fill:var(--mute);letter-spacing:.04em}
+.vis .td{font-size:19px}
+.vis .tr rect{fill:var(--bg)}.vis .tr.hi rect{fill:var(--bluebg)}.vis .tr.bad rect{fill:var(--badbg)}.vis .tr.ok rect{fill:var(--okbg)}
+.vis .gridln{stroke:var(--line);stroke-width:1.5}
+.vis.ph .lbl{font-size:23px}.vis.ph .sub{font-size:19px}.vis.ph .pk text{font-size:17px}.vis.ph .zl{font-size:19px}.vis.ph .callout text{font-size:20px}.vis.ph .ct{font-size:27px}.vis.ph .cs{font-size:21px}.vis.ph .th{font-size:18px}.vis.ph .td{font-size:23px}
+.vis .el{transition:opacity .5s ease,transform .5s ease}
+.vis .el.off{opacity:0;transform:translateY(8px)}
+.vis .pulse{animation:pulse 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.vis .shake{animation:shake .5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.vis .pulse,.vis .shake{animation:none}.vis .el{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="bank.js"></script>
+<script src="listen-data.js"></script>
+<script>
+(function () {
+'use strict';
+const DATA = window.LISTEN, BANK = window.BANK || {qs: []};
+const KEY = 'apcyber-listen-v1';
+const app = document.getElementById('app');
+
+/* ---------------- saved progress (separate from the practice app's) ---------------- */
+let P;
+try { P = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { P = {}; }
+P.voice = P.voice || {uri: '', rate: 1, skip: []};
+P.ls = P.ls || {};      // lesson id -> {at: last slide, seen: {slide: 1}, done: 1}
+P.ck = P.ck || {};      // check id -> 1 right / 0 wrong (first try)
+P.tests = P.tests || {}; // test id -> {best, last, n}
+P.auto = P.auto !== false;
+function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+const ICON = {
+  play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>', pause: '<path d="M7 4.5v15M17 4.5v15" stroke-width="3.2"/>',
+  prev: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>', again: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>', ear: '<path d="M6 9a6 6 0 1 1 12 0c0 4-3 5-3.5 7.5S12 20 10 19"/><path d="M9.5 9.5a2.5 2.5 0 1 1 5 0c0 1.5-1.5 2-1.5 3"/>',
+  sound: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+};
+const ic = n => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + ICON[n] + '</svg>';
+
+/* ---------------- how words are said: acronyms and symbols, for the voice only ---------------- */
+const SAY = [
+  [/\bNIDS\b/g, 'N I D S'], [/\bNIPS\b/g, 'N I P S'], [/\bSIEM\b/g, 'seem'], [/\bNGFWs?\b/g, 'next-generation firewall'], [/\bACLs\b/g, 'A C Ls'], [/\bACL\b/g, 'A C L'],
+  [/\bVLANs\b/g, 'vee-lans'], [/\bVLAN\b/g, 'vee-lan'], [/\bDMZ\b/g, 'D M Z'], [/\bWPA3\b/g, 'W P A 3'], [/\bWPA2\b/g, 'W P A 2'], [/\bWPA\b/g, 'W P A'], [/\bWEP\b/g, 'wep'],
+  [/\bWPS\b/g, 'W P S'], [/\bSSIDs\b/g, 'S S I Ds'], [/\bSSID\b/g, 'S S I D'], [/\bEAP\b/g, 'E A P'], [/\bAES\b/g, 'A E S'], [/\bMFA\b/g, 'M F A'], [/\bIoCs\b/g, 'I O Cs'], [/\bIoC\b/g, 'I O C'],
+  [/\bDDoS\b/g, 'D-doss'], [/\bDoS\b/g, 'doss'], [/\bNIC\b/g, 'nick'], [/\bIPv4\b/g, 'I P version 4'], [/\bIPv6\b/g, 'I P version 6'], [/\biOS\b/g, 'eye O S'], [/\biPadOS\b/g, 'iPad O S'],
+  [/\bmacOS\b/g, 'mac O S'], [/\bICMP\b/g, 'I C M P'], [/\bARP\b/g, 'arp'], [/\bWAP\b/g, 'wap'], [/\bWAPs\b/g, 'waps'], [/\bSOC\b/g, 'sock'], [/\bCLI\b/g, 'C L I'], [/\bTCP\b/g, 'T C P'], [/\bUDP\b/g, 'U D P'],
+  [/\bSSH\b/g, 'S S H'], [/\bIoT\b/g, 'I O T'], [/\bLAN\b/g, 'lan'], [/\bWAN\b/g, 'wan'], [/\bLANs\b/g, 'lans'], [/\bMITM\b/g, 'man in the middle'], [/\bCIA\b/g, 'C I A'], [/\bVPN\b/g, 'V P N'], [/\bVPNs\b/g, 'V P Ns'],
+  [/\bRF\b/g, 'R F'], [/\bEM\b/g, 'E M'], [/\bHR\b/g, 'H R'], [/\bpcapng\b/g, 'P cap N G'], [/\bpcap\b/g, 'P cap'], [/\biptables\b/g, 'I P tables'], [/\bsudo\b/g, 'sue-doo'],
+  [/\be\.g\.,?/g, 'for example,'], [/\bi\.e\.,?/g, 'that is,'], [/\bvs\.?/g, 'versus'], [/→/g, ' to '], [/≈/g, ' about '], [/&/g, ' and '], [/%/g, ' percent'],
+  [/(\d+)\.(\d+)\.(\d+)\.(\d+)\/(\d+)/g, '$1 dot $2 dot $3 dot $4 slash $5'], [/(\d+)\.(\d+)\.(\d+)\.(\d+)/g, '$1 dot $2 dot $3 dot $4'],
+  [/\s[—–]\s/g, ', '], [/[“”"]/g, '']
+];
+function spoken(s) { let t = String(s).replace(/<[^>]+>/g, ''); SAY.forEach(r => { t = t.replace(r[0], r[1]); }); return t.replace(/\s+/g, ' ').trim(); }
+
+/* ---------------- Voice: Apple's best installed voice, with the fixes Safari on iPad needs ----------------
+   Same engine as Math 6: unlock on first tap, Premium > Enhanced > standard voices, never the novelty voices,
+   a silent voice is retried with the next one and remembered, pause is stop-and-remember. */
+const Voice = (() => {
+  const ok = typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined';
+  const START_MS = 3500;
+  let list = [], queue = [], at = 0, playing = false, onStep = null, onDone = null, token = 0;
+  const tried = [];
+  let unlocked = false, lastCancel = 0;
+  const bad = new Set(P.voice.skip || []);
+  const NOVELTY = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|pipe organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|princess|deranged|hysterical|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+  const NATURAL = /samantha|alex|ava|allison|susan|tom|evan|nathan|zoe|joelle|noelle|nicky|aaron|google us english/i;
+  const quality = v => { const id = v.name + ' ' + v.voiceURI; return /premium/i.test(id) ? 3 : /enhanced/i.test(id) ? 2 : 1; };
+  const score = v => quality(v) * 100 + (/^en[-_]US/i.test(v.lang) ? 20 : 0) + (NATURAL.test(v.name) ? 5 : 0);
+  const ranked = () => list.filter(v => !NOVELTY.test(v.name)).sort((a, b) => score(b) - score(a));
+  const stat = {state: ok ? 'untested' : 'none', voice: '', quality: 0};
+  const load = () => (list = ok ? speechSynthesis.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)) : []);
+  if (ok) { load(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', () => { load(); if (view === 'home') render(); }); }
+  function playback() { try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {} }
+  function unlock() { if (unlocked || !ok) return; unlocked = true; playback(); try { const u = new SpeechSynthesisUtterance(''); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }
+  if (ok) ['touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, unlock, {capture: true, passive: true}));
+  function chosen() {
+    if (!list.length) load();
+    const uri = P.voice.uri;
+    if (uri && !bad.has(uri)) { const v = list.find(v => v.voiceURI === uri); if (v) return v; }
+    return ranked().find(v => !bad.has(v.voiceURI)) || null;
+  }
+  const keepSkips = () => { P.voice.skip = [...bad]; save(); };
+  function chunks(text) {
+    const out = [];
+    for (const s of String(text).match(/[^.!?]+[.!?]*/g) || []) {
+      let t = s.trim();
+      while (t.length > 180) { const i = t.lastIndexOf(',', 180); if (i < 40) break; out.push(t.slice(0, i + 1)); t = t.slice(i + 1).trim(); }
+      if (t) out.push(t);
+    }
+    return out;
+  }
+  function sayAt(i, my, plain) {
+    if (!playing || my !== token) return;
+    if (i >= queue.length) { playing = false; queue = []; const d = onDone; onDone = null; onStep && onStep(-1); d && d(); return; }
+    const gap = Date.now() - lastCancel;
+    if (gap < 150) { setTimeout(() => sayAt(i, my, plain), 160 - gap); return; }
+    at = i;
+    const v = plain === true ? null : chosen(), u = new SpeechSynthesisUtterance(queue[i].said), t0 = Date.now();
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+    u.rate = P.voice.rate || 1;
+    let started = false, over = false, quiet = 0;
+    const live = () => !over && playing && at === i && my === token;
+    const begin = () => { if (started) return; started = true; if (tried.length) { keepSkips(); tried.length = 0; } stat.state = 'spoke'; stat.voice = v ? v.name : 'the default voice'; stat.quality = v ? quality(v) : 1; };
+    const finish = () => { if (!live()) return; over = true; clearInterval(watch); tried.length = 0; setTimeout(() => sayAt(i + 1, my, plain === true), 0); };
+    const fail = why => {
+      if (!live()) return; over = true; clearInterval(watch);
+      speechSynthesis.cancel(); lastCancel = Date.now();
+      if (v) { bad.add(v.voiceURI); tried.push(v.voiceURI); const nv = tried.length < 2 ? chosen() : null; return sayAt(i, my, nv ? 'fallback' : true); }
+      tried.forEach(x => bad.delete(x)); tried.length = 0;
+      playing = false; stat.state = 'blocked'; onStep && onStep(-3);
+    };
+    u.onstart = begin;
+    u.onend = () => { if (!started && Date.now() - t0 < Math.min(1500, 25 * u.text.length)) return fail('ended without speaking'); begin(); finish(); };
+    u.onerror = e => { const why = (e && e.error) || 'error'; if (started && (why === 'interrupted' || why === 'canceled')) finish(); else fail(why); };
+    onStep && onStep(queue[i].line);
+    speechSynthesis.speak(u);
+    const watch = setInterval(() => {
+      if (!live()) { clearInterval(watch); return; }
+      if (!started && speechSynthesis.speaking) begin();
+      if (!started) { const t = Date.now() - t0; if (t > START_MS || (t > 1500 && !speechSynthesis.speaking && !speechSynthesis.pending)) fail("didn't start"); return; }
+      quiet = !speechSynthesis.speaking && !speechSynthesis.pending ? quiet + 1 : 0;
+      if (quiet >= 3) finish();
+    }, 400);
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) { halt(); onStep && onStep(-2); } });
+  function halt() { const was = playing; playing = false; token++; if (was) { speechSynthesis.cancel(); lastCancel = Date.now(); } }
+  return {
+    ok, quality, chosen, voices: () => (load(), ranked()),
+    hasGood: () => (load(), ranked().some(v => quality(v) >= 2 && !bad.has(v.voiceURI))),
+    get status() { return stat; },
+    // lines: sentences in screen wording. cb(line) as each starts, cb(-1) at the end, cb(-2) hidden, cb(-3) blocked
+    play(lines, cb, done) {
+      if (!ok) { if (done) setTimeout(done, 0); return false; }
+      unlock(); playback(); halt();
+      queue = []; lines.forEach((l, line) => chunks(spoken(l)).forEach(said => queue.push({said, line})));
+      onStep = cb || null; onDone = done || null; playing = true; sayAt(0, token); return true;
+    },
+    stop() { halt(); queue = []; onDone = null; },
+    retry(uri) { if (bad.delete(uri)) keepSkips(); },
+    get playing() { return playing; }
+  };
+})();
+
+/* ---------------- drawn icons for network diagrams (64 x 64, centred on 0,0) ---------------- */
+const GLYPH = {
+  laptop: '<rect class="gl" x="-17" y="-14" width="34" height="22" rx="3"/><path class="gl" d="M-23 12h46"/>',
+  pc: '<rect class="gl" x="-17" y="-16" width="34" height="23" rx="3"/><path class="gl" d="M-6 13h12M0 7v6"/>',
+  server: '<rect class="gl" x="-14" y="-19" width="28" height="12" rx="2"/><rect class="gl" x="-14" y="-5" width="28" height="12" rx="2"/><rect class="gl" x="-14" y="9" width="28" height="10" rx="2"/><circle class="gf" cx="8" cy="-13" r="2"/><circle class="gf" cx="8" cy="1" r="2"/>',
+  web: '<circle class="gl" cx="0" cy="0" r="16"/><path class="gl" d="M-16 0h32M0-16c-8 9-8 23 0 32M0-16c8 9 8 23 0 32"/>',
+  db: '<ellipse class="gl" cx="0" cy="-12" rx="14" ry="5"/><path class="gl" d="M-14-12v24c0 3 6 5 14 5s14-2 14-5v-24M-14 0c0 3 6 5 14 5s14-2 14-5"/>',
+  sw: '<rect class="gl" x="-20" y="-9" width="40" height="18" rx="3"/><circle class="gf" cx="-11" cy="0" r="2"/><circle class="gf" cx="-4" cy="0" r="2"/><circle class="gf" cx="3" cy="0" r="2"/><circle class="gf" cx="10" cy="0" r="2"/>',
+  router: '<ellipse class="gl" cx="0" cy="3" rx="19" ry="9"/><path class="gl" d="M-8-16l8 6 8-6M0-10v-0M-8 3h16M4-1l4 4-4 4"/>',
+  ap: '<rect class="gl" x="-12" y="6" width="24" height="9" rx="2"/><path class="gl" d="M0 6v-8M-9-6a13 13 0 0 1 18 0M-14-12a20 20 0 0 1 28 0"/>',
+  fw: '<rect class="gl" x="-18" y="-15" width="36" height="30" rx="2"/><path class="gl" d="M-18-5h36M-18 5h36M-6-15v10M6-5v10M-6 5v10"/>',
+  cloud: '<path class="gl" d="M-14 10h28a9 9 0 0 0 0-18 12 12 0 0 0-23-3 8 8 0 0 0-5 21z"/>',
+  attacker: '<path class="gl" d="M-14 16c0-9 6-14 14-14s14 5 14 14"/><path class="gl" d="M-11-2c0-14 4-19 11-19s11 5 11 19"/><path class="gf" d="M-6-8h4v3h-4zM2-8h4v3h-4z"/>',
+  user: '<circle class="gl" cx="0" cy="-8" r="8"/><path class="gl" d="M-14 16c0-9 6-13 14-13s14 4 14 13"/>',
+  phone: '<rect class="gl" x="-10" y="-17" width="20" height="34" rx="4"/><path class="gl" d="M-3 12h6"/>',
+  printer: '<rect class="gl" x="-17" y="-5" width="34" height="14" rx="3"/><path class="gl" d="M-10-5v-10h20v10M-10 9v8h20v-8"/>',
+  cam: '<rect class="gl" x="-16" y="-8" width="24" height="15" rx="3"/><path class="gl" d="M8-3l9-5v15l-9-5M-10 7v8"/>',
+  iot: '<circle class="gl" cx="0" cy="0" r="15"/><path class="gl" d="M0 0l6-6M-9 6h18"/>',
+  lock: '<rect class="gl" x="-12" y="-3" width="24" height="18" rx="3"/><path class="gl" d="M-7-3v-6a7 7 0 0 1 14 0v6"/>',
+  car: '<path class="gl" d="M-19 6v-7l5-9h28l5 9v7zM-19 6h38"/><circle class="gl" cx="-11" cy="8" r="4"/><circle class="gl" cx="11" cy="8" r="4"/>',
+  chip: '<rect class="gl" x="-11" y="-11" width="22" height="22" rx="2"/><path class="gl" d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/>',
+  doc: '<path class="gl" d="M-11-17h15l8 8v26h-23z"/><path class="gl" d="M-6-3h12M-6 4h12M-6 11h8"/>',
+  scan: '<circle class="gl" cx="-3" cy="-3" r="11"/><path class="gl" d="M5 5l11 11"/>',
+  bell: '<path class="gl" d="M-11 9V-1a11 11 0 0 1 22 0v10l3 4h-28z"/><path class="gl" d="M-4 15a4 4 0 0 0 8 0"/>',
+  shield: '<path class="gl" d="M0-18l15 6v9c0 10-7 17-15 20-8-3-15-10-15-20v-9z"/><path class="gl" d="M-6 0l5 5 8-9"/>',
+  ai: '<rect class="gl" x="-15" y="-13" width="30" height="26" rx="5"/><circle class="gf" cx="-6" cy="-2" r="3"/><circle class="gf" cx="6" cy="-2" r="3"/><path class="gl" d="M-5 7h10M0-13v-5"/>',
+  wave: '<path class="gl" d="M-20 0c4-12 6-12 10 0s6 12 10 0 6-12 10 0 6 12 10 0"/>'
+};
+
+/* ---------------- visuals: each slide's picture, revealed sentence by sentence ----------------
+   Every element may carry `at`: it appears when narration sentence `at` starts (0 = from the start).
+   Packets loop along their path while the slide is showing. */
+let anim = null, packets = [], step = 0, visEl = null, K = 1; // K > 1 on phones: bigger text, recomputed wrapping
+const W = 800, H = 450;
+function el(at, inner, cls) { return '<g class="el' + (cls ? ' ' + cls : '') + '" data-at="' + (at || 0) + '">' + inner + '</g>'; }
+function wrapText(t, max) { const w = String(t).split(' '), out = []; let l = ''; w.forEach(x => { if ((l + ' ' + x).trim().length > max) { out.push(l.trim()); l = x; } else l += ' ' + x; }); if (l.trim()) out.push(l.trim()); return out; }
+function tspans(t, x, y, max, lh) { return wrapText(t, max).map((l, i) => '<tspan x="' + x + '" y="' + (y + i * lh) + '">' + esc(l) + '</tspan>').join(''); }
+
+function drawNet(v) {
+  const N = {}; (v.nodes || []).forEach(n => { N[n.id] = n; });
+  let s = '';
+  (v.zones || []).forEach(z => { s += el(z.at, '<rect class="zn ' + (z.c || '') + '" x="' + z.x + '" y="' + z.y + '" width="' + z.w + '" height="' + z.h + '" rx="16"/><text class="zl" x="' + (z.x + 14) + '" y="' + (z.y + 22) + '">' + esc(z.l) + '</text>'); });
+  (v.links || []).forEach(L => { const a = N[L[0]], b = N[L[1]]; if (!a || !b) return; s += el(L[3] || 0, '<line class="ln ' + (L[2] || '') + '" x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '"/>', 'lk'); });
+  (v.nodes || []).forEach(n => {
+    const r = n.r || 34;
+    let g = '<g class="nd ' + (n.c || '') + '" data-id="' + n.id + '" transform="translate(' + n.x + ' ' + n.y + ')">' + (n.sq ? '<rect class="bg" x="' + (-r) + '" y="' + (-r) + '" width="' + 2 * r + '" height="' + 2 * r + '" rx="14"/>' : '<circle class="bg" r="' + r + '"/>')
+      + '<g transform="scale(' + (r / 34).toFixed(2) + ')">' + (GLYPH[n.i] || '') + '</g></g>';
+    g += '<text class="lbl" x="' + n.x + '" y="' + (n.y + r + 22) + '">' + esc(n.l || '') + '</text>' + (n.s ? '<text class="sub" x="' + n.x + '" y="' + (n.y + r + 41 + (K > 1 ? 6 : 0)) + '">' + esc(n.s) + '</text>' : '');
+    s += el(n.at, g, n.anim || '');
+  });
+  (v.marks || []).forEach(m => { // a big red X or a check over a point
+    s += el(m.at, m.k === 'x' ? '<path class="x" d="M' + (m.x - 16) + ' ' + (m.y - 16) + 'l32 32M' + (m.x + 16) + ' ' + (m.y - 16) + 'l-32 32"/>' : '<path d="M' + (m.x - 16) + ' ' + m.y + 'l10 10 22-24" stroke="var(--ok)" stroke-width="6" fill="none" stroke-linecap="round"/>');
+  });
+  (v.notes || []).forEach(m => { const w = (m.w || (m.t.length * 8.2 + 24)) * (K > 1 ? 1.22 : 1); s += el(m.at, '<g class="callout"><rect x="' + (m.x - w / 2) + '" y="' + (m.y - 17) + '" width="' + w + '" height="34" rx="17"/><text x="' + m.x + '" y="' + (m.y + 5) + '">' + esc(m.t) + '</text></g>'); });
+  s += '<g class="pks"></g>';
+  // packet paths
+  packets = (v.pk || []).map(p => {
+    const pts = [p.f].concat(p.via || [], [p.t]).map(id => N[id] ? [N[id].x, N[id].y] : null).filter(Boolean);
+    return {pts, at: p.at || 0, c: p.c || 'n', l: p.l || '', n: p.n || 1, dur: p.dur || 2200, stop: p.stop, gap: p.gap || 0, delay: p.d || 0, till: p.till};
+  });
+  return s;
+}
+function drawCards(v) { // big cards in a grid: {cols, items:[{i,t,s,c,at}]}
+  const items = v.items || [], cols0 = v.cols || Math.min(items.length, items.length > 4 ? 3 : 2) || 1, cols = K > 1 && cols0 >= 3 ? (cols0 === 3 && items.length === 3 ? 1 : 2) : cols0, rows = Math.ceil(items.length / cols);
+  const gx = 16, gy = 16, cw = (W - 40 - gx * (cols - 1)) / cols, ch = Math.min(150, (H - 40 - gy * (rows - 1)) / rows);
+  const top = (H - (rows * ch + (rows - 1) * gy)) / 2;
+  return items.map((it, k) => {
+    const x = 20 + (k % cols) * (cw + gx), y = top + Math.floor(k / cols) * (ch + gy), hasI = !!it.i, tx = hasI ? x + 78 : x + 20;
+    const max = Math.floor((cw - (hasI ? 96 : 40)) / (10 * K));
+    const lines = wrapText(it.t, Math.floor((cw - (hasI ? 96 : 40)) / (12.2 * K))).length;
+    return el(it.at, '<g class="card ' + (it.c || '') + '"><rect class="b" x="' + x + '" y="' + y + '" width="' + cw + '" height="' + ch + '" rx="16"/>'
+      + (hasI ? '<g class="nd ' + (it.c || '') + '" transform="translate(' + (x + 42) + ' ' + (y + ch / 2) + ') scale(.9)"><circle class="bg" r="28"/><g transform="scale(.8)">' + (GLYPH[it.i] || '') + '</g></g>' : '')
+      + '<text class="ct">' + tspans(it.t, tx, y + (it.s ? ch / 2 - 8 * K - (lines - 1) * 13 * K : ch / 2 + 8 * K - (lines - 1) * 13 * K), Math.floor((cw - (hasI ? 96 : 40)) / (12.2 * K)), 26 * K) + '</text>'
+      + (it.s ? '<text class="cs">' + tspans(it.s, tx, y + ch / 2 + 20 * K + (lines - 1) * 13 * K, max, 21 * K) + '</text>' : '') + '</g>');
+  }).join('');
+}
+function drawTable(v) { // {cols:[..], w:[fractions], rows:[[..],..], at:[..], hi:[{row, c, at}]}
+  const cols = v.cols, rows = v.rows, n = rows.length, wsum = (v.w || cols.map(() => 1)).reduce((a, b) => a + b, 0);
+  const ws = (v.w || cols.map(() => 1)).map(x => (W - 40) * x / wsum), rh = Math.min(66 * K, (H - 60) / n), top = (H - (36 + n * rh)) / 2;
+  let x0 = 20, s = '';
+  if (v.title) s += '<text class="th" x="20" y="' + (top - 10) + '">' + esc(v.title.toUpperCase()) + '</text>';
+  cols.forEach((c, i) => { s += '<text class="th" x="' + (x0 + 12) + '" y="' + (top + 22) + '">' + esc(c.toUpperCase()) + '</text>'; x0 += ws[i]; });
+  rows.forEach((r, k) => {
+    const y = top + 36 + k * rh, at = (v.at || [])[k] || 0;
+    let xx = 20, cells = '';
+    r.forEach((c, i) => { const mx = Math.floor(ws[i] / (10.6 * K)), ls = wrapText(c, mx); cells += '<text class="td"' + (i === 0 ? ' font-weight="700"' : '') + '>' + tspans(c, xx + 12, y + rh / 2 + 7 * K - (ls.length - 1) * 10.5 * K, mx, 21 * K) + '</text>'; xx += ws[i]; });
+    s += el(at, '<g class="tr" data-row="' + k + '"><rect x="20" y="' + y + '" width="' + (W - 40) + '" height="' + (rh - 4) + '" rx="10"/>' + cells + '</g>');
+  });
+  return s;
+}
+function drawStack(v) { // labelled boxes stacked: frame anatomy, rule anatomy. {title, rows:[{t,s,c,at}], h}
+  const rows = v.rows, n = rows.length, room = H - 24 - (v.title ? 46 : 0), bh = Math.min(78, room / n - 8), top = (v.title ? 46 : 0) + 12 + (room - n * (bh + 8)) / 2;
+  let s = v.title ? '<text class="ct" x="' + W / 2 + '" y="' + (top - 18) + '" text-anchor="middle">' + esc(v.title) + '</text>' : '';
+  rows.forEach((r, k) => {
+    const y = top + k * (bh + 8);
+    s += el(r.at, '<g class="card ' + (r.c || '') + '"><rect class="b" x="70" y="' + y + '" width="660" height="' + bh + '" rx="12"/><text class="ct" x="96" y="' + (y + bh / 2 + (r.s ? -3 : 7)) + '">' + esc(r.t) + '</text>'
+      + (r.s ? '<text class="cs" x="96" y="' + (y + bh / 2 + 21 * K) + '">' + esc(r.s) + '</text>' : '') + '</g>');
+  });
+  return s;
+}
+function drawBars(v) { // probability bars with a threshold: {thr, items:[{t,p,at}]}
+  const n = v.items.length, bh = 46, top = (H - n * (bh + 22)) / 2 + 10, x0 = 270, bw = 470;
+  // it.lab replaces the percent label; it.bad colours a bar red without a threshold
+  let s = '';
+  v.items.forEach((it, k) => {
+    const y = top + k * (bh + 22), over = it.bad || (v.thr != null && it.p >= v.thr);
+    s += el(it.at, '<text class="td" font-weight="700" x="20" y="' + (y + bh / 2 + 6) + '">' + esc(it.t) + '</text><rect x="' + x0 + '" y="' + y + '" width="' + bw + '" height="' + bh + '" rx="10" fill="var(--selbg)"/>'
+      + '<rect x="' + x0 + '" y="' + y + '" width="' + (bw * it.p / 100) + '" height="' + bh + '" rx="10" fill="' + (over ? 'var(--bad)' : 'var(--blue)') + '" opacity=".85"/>'
+      + '<text class="ct" x="' + (x0 + bw * it.p / 100 - 12) + '" y="' + (y + bh / 2 + 7) + '" text-anchor="end" style="fill:#fff">' + (it.lab || it.p + '%') + '</text>'
+      + (over && v.thr != null ? '<g transform="translate(' + (x0 + bw + 26) + ' ' + (y + bh / 2) + ') scale(.7)" class="nd bad"><circle class="bg" r="26"/>' + GLYPH.bell + '</g>' : ''));
+  });
+  if (v.thr != null) { const tx = x0 + bw * v.thr / 100; s += el(v.thrAt, '<line x1="' + tx + '" y1="' + (top - 26) + '" x2="' + tx + '" y2="' + (top + n * (bh + 22)) + '" stroke="var(--ink)" stroke-width="3" stroke-dasharray="7 5"/><text class="th" x="' + tx + '" y="' + (top - 32) + '" text-anchor="middle">ALERT AT ' + v.thr + '%</text>'); }
+  return s;
+}
+function drawChart(v) { // traffic over time with a normal band (baseline) and optional spike / known-pattern match
+  const x0 = 60, x1 = 760, y0 = 380, y1 = 70, pts = [];
+  const base = [40, 44, 41, 46, 43, 45, 42, 47, 44, 43, 46, 45, 41, 44, 46, 43, 45, 44, 42, 45];
+  const spikeAt = v.spike != null ? v.spike : -1;
+  base.forEach((b, i) => { let val = b; if (i === spikeAt) val = 92; if (i === spikeAt + 1) val = 85; pts.push([x0 + (x1 - x0) * i / (base.length - 1), y0 - (y0 - y1) * val / 100]); });
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+  let s = '<line class="gridln" x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '"/><line class="gridln" x1="' + x0 + '" y1="' + y1 + '" x2="' + x0 + '" y2="' + y0 + '"/>'
+    + '<text class="th" x="' + x0 + '" y="' + (y0 + 26) + '">TIME →</text><text class="th" x="' + (x0 - 6) + '" y="' + (y1 - 12) + '">' + esc(v.ylab || 'TRAFFIC') + '</text>';
+  if (v.band) { const by0 = y0 - (y0 - y1) * 52 / 100, by1 = y0 - (y0 - y1) * 36 / 100; s += el(v.band, '<rect x="' + x0 + '" y="' + by0 + '" width="' + (x1 - x0) + '" height="' + (by1 - by0) + '" fill="var(--okbg)" stroke="var(--ok)" stroke-dasharray="6 5"/><text class="th" x="' + (x1 - 8) + '" y="' + (by0 - 8) + '" text-anchor="end" style="fill:var(--ok)">NORMAL BASELINE</text>'); }
+  s += el(v.lineAt || 0, '<path d="' + d + '" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-linejoin="round"/>');
+  if (spikeAt >= 0) { const p = pts[spikeAt]; s += el(v.spikeLabelAt || 0, '<g class="pulse"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="16" fill="none" stroke="var(--bad)" stroke-width="4"/></g><g class="callout"><rect x="' + (p[0] - 70) + '" y="' + (p[1] - 56) + '" width="140" height="32" rx="16"/><text x="' + p[0] + '" y="' + (p[1] - 35) + '">' + esc(v.spikeLabel || 'Outside normal') + '</text></g>'); }
+  return s;
+}
+function drawTriad(v) {
+  const P3 = [[400, 70], [170, 380], [630, 380]], hi = v.hi || [];
+  let s = el(0, '<path d="M400 70L170 380L630 380Z" fill="none" stroke="var(--line)" stroke-width="4"/>');
+  [['Confidentiality', 'Only the right people can see it'], ['Integrity', 'Data is accurate, not altered'], ['Availability', 'Systems work when needed']].forEach((c, i) => {
+    const p = P3[i], on = hi.indexOf(i) >= 0;
+    s += el((v.at || [])[i] || 0, '<g class="card ' + (on ? 'bad' : 'hi') + '"><rect class="b" x="' + (p[0] - 140) + '" y="' + (p[1] - 36) + '" width="280" height="72" rx="16"/><text class="ct" x="' + p[0] + '" y="' + (p[1] - 4) + '" text-anchor="middle">' + c[0] + '</text><text class="cs" x="' + p[0] + '" y="' + (p[1] + 20) + '" text-anchor="middle" style="font-size:16px">' + c[1] + '</text></g>');
+  });
+  return s;
+}
+function drawSplit(v) { // a file broken into numbered packets that travel different routes and reassemble
+  let s = el(0, '<g class="card hi"><rect class="b" x="30" y="175" width="110" height="100" rx="12"/><text class="ct" x="85" y="232" text-anchor="middle">File</text></g>')
+    + el(0, '<g class="card ok"><rect class="b" x="660" y="175" width="110" height="100" rx="12"/><text class="ct" x="715" y="222" text-anchor="middle" style="font-size:20px">Same file</text><text class="cs" x="715" y="246" text-anchor="middle" style="font-size:16px">reassembled</text></g>');
+  const R = [[[160, 225], [300, 110], [500, 110], [640, 225]], [[160, 225], [300, 225], [500, 225], [640, 225]], [[160, 225], [300, 340], [500, 340], [640, 225]]];
+  [[300, 110], [500, 110], [300, 225], [500, 225], [300, 340], [500, 340]].forEach(p => { s += el(0, '<g class="nd" transform="translate(' + p[0] + ' ' + p[1] + ') scale(.7)"><circle class="bg" r="30"/>' + GLYPH.router + '</g>'); });
+  R.forEach(r => { s += el(0, '<path class="ln" d="M' + r.map(p => p.join(' ')).join('L') + '"/>', 'lk'); });
+  if (v.cut) s += el(v.cut, '<path class="x" d="M384 211l32 28M416 211l-32 28"/>');
+  s += '<g class="pks"></g>';
+  packets = [1, 2, 3, 4, 5, 6].map(k => ({pts: R[v.cut ? (k % 2 ? 0 : 2) : k % 3], at: v.at || 0, c: 'n', l: '#' + k, n: 1, dur: 2600, delay: k * 380, gap: 900}));
+  return s;
+}
+function renderVis(v) {
+  packets = []; K = (window.__K || (innerWidth <= 600 ? 1.25 : 1));
+  let inner = '';
+  if (!v) inner = '';
+  else if (v.v === 'net') inner = drawNet(v);
+  else if (v.v === 'cards') inner = drawCards(v);
+  else if (v.v === 'table') inner = drawTable(v);
+  else if (v.v === 'stack') inner = drawStack(v);
+  else if (v.v === 'bars') inner = drawBars(v);
+  else if (v.v === 'chart') inner = drawChart(v);
+  else if (v.v === 'triad') inner = drawTriad(v);
+  else if (v.v === 'split') inner = drawSplit(v);
+  return '<svg class="vis' + (K > 1 ? ' ph' : '') + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Animated diagram for this part of the lesson">' + inner + '</svg>';
+}
+function setStep(k) {
+  step = k;
+  if (!visEl) return;
+  visEl.querySelectorAll('.el').forEach(e => e.classList.toggle('off', +e.getAttribute('data-at') > k));
+  // node changes keyed to sentences: {id, at, c, l}
+  const fx = (cur && cur.vis && cur.vis.fx) || [];
+  const nodes = {};
+  ((cur && cur.vis && cur.vis.nodes) || []).forEach(n => { nodes[n.id] = {c: n.c || '', l: n.l || ''}; });
+  fx.forEach(f => { if (f.at <= k && nodes[f.id]) { if (f.c != null) nodes[f.id].c = f.c; if (f.l != null) nodes[f.id].l = f.l; } });
+  Object.keys(nodes).forEach(id => {
+    const g = visEl.querySelector('.nd[data-id="' + id + '"]'); if (!g) return;
+    g.setAttribute('class', 'nd ' + nodes[id].c);
+    const t = g.nextElementSibling; if (t && t.classList.contains('lbl') && t.textContent !== nodes[id].l) t.textContent = nodes[id].l;
+  });
+  ((cur && cur.vis && cur.vis.rowfx) || []).forEach(f => { const r = visEl.querySelector('.tr[data-row="' + f.row + '"]'); if (r) r.setAttribute('class', 'tr' + (f.at <= k ? ' ' + f.c : '')); });
+}
+function along(pts, t) { // point at fraction t along a polyline
+  let L = 0; const seg = []; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d; }
+  let want = t * L; for (let i = 0; i < seg.length; i++) { if (want <= seg[i]) { const f = seg[i] ? want / seg[i] : 0; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]; } want -= seg[i]; }
+  return pts[pts.length - 1];
+}
+const REDUCED = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+function tick(now) {
+  anim = null;
+  if (!visEl || !packets.length) return;
+  const g = visEl.querySelector('.pks'); if (!g) return;
+  let s = '';
+  packets.forEach(p => {
+    if (p.at > step || (p.till != null && step >= p.till) || p.pts.length < 2) return;
+    if (p.t0 == null) p.t0 = now;
+    for (let k = 0; k < p.n; k++) {
+      const cyc = p.dur + p.gap, t = REDUCED ? 0.5 : (((now - p.t0 - p.delay - k * (p.dur / p.n)) % cyc) + cyc) % cyc / p.dur;
+      if (now - p.t0 < p.delay + k * (p.dur / p.n) && !REDUCED) continue;
+      if (t > 1) continue;
+      const stopAt = p.stop ? p.stop : 1, tt = Math.min(t / (p.stop ? 1 : 1), 1) * stopAt, pos = along(p.pts, tt);
+      const w = Math.max(44, p.l.length * 9.4 * K + 18), blocked = p.stop && t >= 0.98;
+      s += '<g class="pk ' + p.c + '" transform="translate(' + pos[0].toFixed(1) + ' ' + pos[1].toFixed(1) + ')"><rect x="' + (-w / 2) + '" y="-15" width="' + w + '" height="30" rx="9"/><text y="5">' + esc(p.l) + '</text></g>';
+      if (blocked || (p.stop && t > .9)) s += '<path class="x" transform="translate(' + pos[0].toFixed(1) + ' ' + (pos[1] - 30).toFixed(1) + ')" d="M-11-11l22 22M11-11l-22 22"/>';
+    }
+  });
+  g.innerHTML = s;
+  anim = requestAnimationFrame(tick);
+}
+function startAnim() { if (anim) cancelAnimationFrame(anim); anim = requestAnimationFrame(tick); }
+
+/* ---------------- lessons and slides ---------------- */
+const LES = {}; DATA.lessons.forEach((l, i) => { l.n = i; LES[l.id] = l; });
+const BQ = {}; (BANK.qs || []).forEach(q => { BQ[q.id] = q; });
+let view = 'home', L = null, si = 0, cur = null, line = -1, playingSlide = false, pausedByUser = false, blocked = false;
+let Q = null; // question state: {kind:'check'|'test', items, i, picked, results}
+function lp(id) { return P.ls[id] || (P.ls[id] = {at: 0, seen: {}}); }
+
+function render() {
+  if (anim) { cancelAnimationFrame(anim); anim = null; }
+  visEl = null;
+  if (view === 'home') return home();
+  if (view === 'slide') return slideView();
+  if (view === 'q') return qView();
+  if (view === 'result') return resultView();
+}
+function voiceCard() {
+  const v = Voice.chosen(), q = v ? Voice.quality(v) : 0, lab = ['', 'Standard', 'Enhanced', 'Premium'][q];
+  const list = Voice.voices().slice(0, 12);
+  let h = '<section class="card"><div class="vcard"><div class="sp"><b>Voice:</b> ' + (Voice.ok ? (v ? esc(v.name) + '<span class="vq q' + q + '">' + lab + '</span>' : 'the iPad default voice') : 'this browser has no speech voice') + '<div class="mute" style="font-size:15px">Lessons and tests are read aloud. Tap any choice to answer.</div></div>'
+    + '<button class="btn" data-act="testvoice">' + ic('sound') + 'Hear it</button>'
+    + (list.length > 1 ? '<select class="btn" data-act="pickvoice" aria-label="Choose a voice" style="max-width:260px">' + list.map(x => '<option value="' + esc(x.voiceURI) + '"' + (v && x.voiceURI === v.voiceURI ? ' selected' : '') + '>' + esc(x.name) + ' · ' + ['', 'standard', 'enhanced', 'premium'][Voice.quality(x)] + '</option>').join('') + '</select>' : '')
+    + '<button class="speed" data-act="rate">Speed ' + (P.voice.rate || 1) + '×</button></div>';
+  if (Voice.ok && !Voice.hasGood()) h += '<p class="vmsg"><b>For the clearest voice, download a free Premium voice once.</b> On the iPad open <b>Settings › Accessibility › Spoken Content › Voices › English</b>, tap <b>Ava</b> or <b>Zoe</b>, then download the <b>Premium</b> version. Come back here and pick it above.</p>';
+  return h + '</section>';
+}
+function home() {
+  const tot = DATA.lessons.length;
+  let h = '<main class="wrap"><div class="row" style="justify-content:space-between;margin-bottom:10px"><a class="lnk" href="./" style="color:inherit">‹ AP Cybersecurity</a><span class="mute" style="font-size:14px">Progress here is saved on this iPad, separately from practice.</span></div>'
+    + '<header class="hero"><div><h1>Listen &amp; Learn</h1><p>' + esc(DATA.unit) + '. Each lesson is explained out loud with animated pictures, checks that you understood as you go, then ends with a spoken test.</p></div></header>';
+  h += '<h2 class="sech">Your voice</h2>' + voiceCard();
+  h += '<h2 class="sech">Lessons</h2><div class="lessons">' + DATA.lessons.map(l => {
+    const p = lp(l.id), n = l.slides.length, seen = Object.keys(p.seen).length, tb = P.tests[l.id];
+    return '<button class="les" data-act="open" data-a="' + l.id + '"><span class="n">' + (l.n + 1) + '</span><span><b>' + esc(l.title) + '</b><small>' + esc(l.sub) + '</small></span><span class="st"><span class="pbar"><i style="width:' + Math.round(100 * seen / n) + '%"></i></span>'
+      + (p.done ? '<span class="chip ok">Lesson done</span>' : seen ? 'Slide ' + (p.at + 1) + ' of ' + n : n + ' slides') + (tb ? '<span>Test best ' + tb.best + '/' + tb.n + '</span>' : '') + '</span></button>';
+  }).join('') + '</div>';
+  const ub = P.tests.unit;
+  h += '<h2 class="sech">Unit test</h2><section class="card vcard"><div class="sp"><b>Unit 3 spoken test</b><div class="mute" style="font-size:15px">' + DATA.unitTestN + ' questions drawn from every lesson, read aloud. Missed ones point you to the part of the lesson to hear again.' + (ub ? ' Best: ' + ub.best + '/' + ub.n + '.' : '') + '</div></div><button class="btn pri" data-act="unittest">Start the unit test</button></section>';
+  h += '<div class="foot"><span>' + tot + ' lessons from Ira\'s Unit 3 notes</span><button class="lnk" data-act="reset">Reset listening progress</button></div></main>';
+  app.innerHTML = h;
+}
+function openLesson(id, at) {
+  L = LES[id]; const p = lp(id);
+  si = at != null ? at : (p.done ? 0 : p.at || 0);
+  pausedByUser = false; view = 'slide'; showSlide(true);
+}
+function showSlide(autoplay) {
+  Voice.stop(); line = -1; blocked = false;
+  cur = L.slides[si];
+  const p = lp(L.id); p.at = si; p.seen[si] = 1; save();
+  if (cur.k === 'check') { Q = {kind: 'check', items: [cur], i: 0, picked: null, ret: si}; view = 'q'; render(); if (autoplay !== false) readQuestion(); return; }
+  view = 'slide'; render();
+  if (autoplay !== false && !pausedByUser) playSlide(); else setStep(99);
+}
+function slideView() {
+  const n = L.slides.length;
+  let h = '<div class="pl"><header class="ptop"><div class="in"><button class="lnk" data-act="home">‹ Lessons</button><span class="tt">' + (L.n + 1) + '. ' + esc(L.title) + '</span><span class="ct">' + (si + 1) + ' / ' + n + '</span></div><div class="prog"><i style="width:' + (100 * (si + 1) / n) + '%"></i></div></header>'
+    + '<div class="pmain"><div class="stage" id="stage">' + renderVis(cur.vis) + '</div><div><h2 class="stitle">' + esc(cur.title || '') + '</h2><div class="cap">' + cur.say.map((s, i) => '<p data-l="' + i + '">' + esc(s) + '</p>').join('') + '</div>'
+    + (blocked ? '<p class="vmsg">The voice didn\'t start. Check the iPad isn\'t muted and the volume is up, then tap play.</p>' : '') + '</div></div>'
+    + '<footer class="pctl"><div class="in"><button class="cbtn" data-act="prev" aria-label="Previous slide"' + (si ? '' : ' disabled') + '>' + ic('prev') + '</button>'
+    + '<button class="cbtn" data-act="again" aria-label="Play this slide again">' + ic('again') + '</button>'
+    + '<button class="cbtn big" data-act="pp" id="ppb" aria-label="' + (Voice.playing ? 'Pause' : 'Play') + '">' + ic(Voice.playing ? 'pause' : 'play') + '</button>'
+    + '<button class="cbtn" data-act="next" aria-label="Next slide">' + ic('next') + '</button>'
+    + '<button class="speed" data-act="rate">' + (P.voice.rate || 1) + '×</button></div></footer></div>';
+  app.innerHTML = h;
+  visEl = document.querySelector('#stage svg');
+  setStep(line < 0 ? 0 : line);
+  markLine(line);
+  startAnim();
+}
+function markLine(k) {
+  app.querySelectorAll('.cap p').forEach(p => { const i = +p.getAttribute('data-l'); p.classList.toggle('now', i === k); p.classList.toggle('done', k >= 0 && i < k); });
+  const now = app.querySelector('.cap p.now');
+  if (now && now.getBoundingClientRect().bottom > innerHeight - 110) now.scrollIntoView({block: 'center', behavior: REDUCED ? 'auto' : 'smooth'});
+}
+function ppIcon() { const b = document.getElementById('ppb'); if (b) { b.innerHTML = ic(Voice.playing ? 'pause' : 'play'); b.setAttribute('aria-label', Voice.playing ? 'Pause' : 'Play'); } }
+function playSlide(fromLine) {
+  const lines = cur.say.slice(fromLine || 0), off = fromLine || 0;
+  if (!Voice.ok) { setStep(99); return; }
+  Voice.play(lines, k => {
+    if (k >= 0) { line = k + off; setStep(line); markLine(line); ppIcon(); }
+    else if (k === -3) { blocked = true; setStep(99); render(); }
+    else ppIcon();
+  }, () => {
+    setStep(99); markLine(cur.say.length); ppIcon();
+    if (P.auto && view === 'slide') setTimeout(() => { if (view === 'slide' && !Voice.playing && !pausedByUser && cur === L.slides[si]) nextSlide(); }, 900);
+  });
+  ppIcon();
+}
+function nextSlide() {
+  if (si + 1 < L.slides.length) { si++; showSlide(true); return; }
+  const p = lp(L.id); p.done = 1; p.at = 0; save();
+  startTest(L.id);
+}
+
+/* ---------------- questions: check-ins inside lessons, and spoken tests ---------------- */
+function testItems(lesson, n) {
+  const own = (lesson.test || []).map(q => Object.assign({lesson: lesson.id}, q));
+  const bank = (lesson.bank || []).map(id => BQ[id]).filter(q => q && !q.st).map(q => ({q: q.q, o: q.c, a: q.a, why: q.r[q.a].replace(/^Correct\.\s*/, ''), wrong: q.r, lesson: lesson.id, ref: lesson.bankRef || 0, src: 'bank'}));
+  const all = own.concat(shuffle(bank).slice(0, Math.max(0, (n || 10) - own.length)));
+  return shuffle(all).slice(0, n || 10);
+}
+function startTest(id) {
+  Voice.stop();
+  if (id === 'unit') {
+    let items = []; DATA.lessons.forEach(l => { items = items.concat(shuffle(testItems(l, 6)).slice(0, Math.ceil(DATA.unitTestN / DATA.lessons.length))); });
+    Q = {kind: 'test', id: 'unit', title: 'Unit 3 test', items: shuffle(items).slice(0, DATA.unitTestN), i: 0, picked: null, res: []};
+  } else Q = {kind: 'test', id, title: LES[id].title + ' · test', items: testItems(LES[id], LES[id].testN || 10), i: 0, picked: null, res: []};
+  Q.items.forEach(it => { it.perm = it.keep ? it.o.map((_, k) => k) : shuffle(it.o.map((_, k) => k)); });
+  view = 'q'; render(); readQuestion();
+}
+function qItem() { return Q.items[Q.i]; }
+function qView() {
+  const it = qItem(), check = Q.kind === 'check', perm = it.perm || (it.perm = it.keep ? it.o.map((_, k) => k) : shuffle(it.o.map((_, k) => k)));
+  const answered = Q.picked != null, right = answered && Q.picked === it.a;
+  let h = '<div class="pl"><header class="ptop"><div class="in"><button class="lnk" data-act="' + (check ? 'home' : 'qquit') + '">‹ ' + (check ? 'Lessons' : 'Stop test') + '</button><span class="tt">' + esc(check ? (L.n + 1) + '. ' + L.title : Q.title) + '</span><span class="ct">' + (check ? 'Check-in' : 'Question ' + (Q.i + 1) + ' of ' + Q.items.length) + '</span></div>'
+    + '<div class="prog"><i style="width:' + (check ? 100 * (si + 1) / L.slides.length : 100 * (Q.i + (answered ? 1 : 0)) / Q.items.length) + '%"></i></div></header><main class="qwrap">'
+    + '<div class="qk">' + (check ? 'Quick check' : 'Spoken test') + '</div>' + (it.src_text ? '<div class="qsrc">' + esc(it.src_text) + '</div>' : '') + '<p class="qq">' + esc(it.q) + '</p><div class="opts">'
+    + perm.map((k, j) => { let c = ''; if (answered) c = k === it.a ? 'ok' : k === Q.picked ? 'no' : 'dim'; return '<button class="opt ' + c + '" data-act="pick" data-k="' + k + '" data-j="' + j + '"' + (answered ? ' disabled' : '') + '><span class="L">' + 'ABCD'[j] + '</span><span>' + esc(it.o[k]) + '</span></button>'; }).join('') + '</div>';
+  if (answered) {
+    h += '<div class="fb ' + (right ? 'ok' : 'no') + '"><b>' + (right ? 'Correct' : 'Not quite. The answer is ' + 'ABCD'[perm.indexOf(it.a)] + '.') + '</b>' + esc(feedbackText(it, right)) + '</div><div class="qacts">';
+    if (check) h += '<button class="btn pri" data-act="qnext">Continue the lesson</button>' + (right ? '' : '<button class="btn" data-act="hearback">' + ic('ear') + 'Hear that part again</button>');
+    else h += '<button class="btn pri" data-act="qnext">' + (Q.i + 1 < Q.items.length ? 'Next question' : 'See my score') + '</button>' + (right ? '' : '<button class="btn" data-act="hearref">' + ic('ear') + 'Hear the lesson part</button>');
+    h += '<button class="btn" data-act="sayfb">' + ic('sound') + 'Say it again</button></div>';
+  } else h += '<div class="qacts"><button class="btn" data-act="readq">' + ic('sound') + 'Read it again</button></div>';
+  h += '</main></div>';
+  app.innerHTML = h;
+}
+function feedbackText(it, right) {
+  if (it.wrong && Q.picked != null && !right) return it.wrong[Q.picked].replace(/^Wrong\.\s*/, '') + ' ' + it.why;
+  return it.why || '';
+}
+function readQuestion() {
+  const it = qItem(), perm = it.perm;
+  const lines = [(Q.kind === 'check' ? 'Quick check. ' : 'Question ' + (Q.i + 1) + '. ') + (it.src_text ? 'Look at the source on the screen. ' : '') + it.q].concat(perm.map((k, j) => 'ABCD'[j] + '. ' + it.o[k] + '.'));
+  Voice.play(lines, k => {
+    app.querySelectorAll('.opt').forEach(b => b.classList.toggle('speaking', k >= 1 && +b.getAttribute('data-j') === k - 1));
+  });
+}
+function pick(k) {
+  if (Q.picked != null) return;
+  const it = qItem(); Q.picked = k; const right = k === it.a;
+  Voice.stop();
+  if (Q.kind === 'check') { if (P.ck[L.id + ':' + si] == null) P.ck[L.id + ':' + si] = right ? 1 : 0; save(); }
+  else Q.res.push({it, picked: k, right});
+  render(); sayFeedback(true);
+}
+function sayFeedback(auto) {
+  const it = qItem(), right = Q.picked === it.a, perm = it.perm;
+  const lines = [right ? pickOne(['Correct!', 'Yes, that\'s right.', 'Nice. That\'s it.', 'Exactly right.']) : 'Not quite. The answer is ' + 'ABCD'[perm.indexOf(it.a)] + ', ' + it.o[it.a] + '.'].concat(feedbackText(it, right) ? [feedbackText(it, right)] : []);
+  Voice.play(lines, null, () => {
+    if (!auto || !P.auto || view !== 'q') return;
+    if (Q.kind === 'check' && right) setTimeout(() => { if (view === 'q' && Q && Q.kind === 'check' && !Voice.playing) qNext(); }, 900);
+  });
+}
+const pickOne = a => a[Math.floor(Math.random() * a.length)];
+function qNext() {
+  Voice.stop();
+  if (Q.kind === 'check') { Q = null; si++; if (si < L.slides.length) showSlide(true); else { si = L.slides.length - 1; nextSlide(); } return; }
+  if (Q.i + 1 < Q.items.length) { Q.i++; Q.picked = null; render(); readQuestion(); return; }
+  finishTest();
+}
+function finishTest() {
+  const n = Q.items.length, c = Q.res.filter(r => r.right).length, t = P.tests[Q.id] || {best: 0, n};
+  t.best = Math.max(t.best || 0, c); t.last = c; t.n = n; P.tests[Q.id] = t; save();
+  Q.done = true; view = 'result'; render();
+  const pct = c / n;
+  Voice.play(['You got ' + c + ' out of ' + n + '.', pct >= .9 ? 'Excellent. You really understand this.' : pct >= .7 ? 'Good work. Listen again to the parts you missed, and you\'ll have it.' : 'Let\'s go over the parts you missed. Tap hear it again next to each one.']);
+}
+function resultView() {
+  const n = Q.items.length, miss = Q.res.filter(r => !r.right);
+  let h = '<main class="wrap"><div class="row" style="margin-bottom:10px"><button class="lnk" data-act="home">‹ Lessons</button></div><section class="card" style="text-align:center"><div class="score">' + (n - miss.length) + '<span class="mute" style="font-size:32px"> / ' + n + '</span></div><p>' + esc(Q.title) + '</p>'
+    + '<div class="row" style="justify-content:center"><button class="btn pri" data-act="retest">Take it again</button>' + (Q.id !== 'unit' && LES[Q.id].n + 1 < DATA.lessons.length ? '<button class="btn" data-act="open" data-a="' + DATA.lessons[LES[Q.id].n + 1].id + '">Next lesson</button>' : '') + '<button class="btn" data-act="home">All lessons</button></div></section>';
+  if (miss.length) h += '<h2 class="sech">To hear again</h2>' + miss.map((r, k) => '<div class="mis"><p><b>' + esc(r.it.q) + '</b></p><p>Answer: ' + esc(r.it.o[r.it.a]) + '. <span class="mute">' + esc(r.it.why) + '</span></p><button class="btn sm" data-act="hearmiss" data-k="' + k + '">' + ic('ear') + 'Hear it again in ' + esc(LES[r.it.lesson].title) + '</button></div>').join('');
+  app.innerHTML = h + '</main>';
+}
+
+/* ---------------- taps ---------------- */
+app.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]'); if (!t || t.disabled) return;
+  const a = t.getAttribute('data-act');
+  if (a === 'pickvoice') return;
+  switch (a) {
+    case 'home': Voice.stop(); view = 'home'; Q = null; render(); break;
+    case 'open': openLesson(t.getAttribute('data-a')); break;
+    case 'testvoice': Voice.play(['Hi Ira. This is the voice that will teach your cybersecurity lessons.'], null, () => render()); setTimeout(render, 1500); break;
+    case 'rate': { const R = [0.85, 1, 1.15]; P.voice.rate = R[(R.indexOf(P.voice.rate || 1) + 1) % R.length]; save(); if (view === 'home') render(); else { t.textContent = (view === 'home' ? 'Speed ' : '') + P.voice.rate + '×'; } toast('Speed ' + P.voice.rate + '×'); break; }
+    case 'pp': if (Voice.playing) { pausedByUser = true; Voice.stop(); ppIcon(); } else { pausedByUser = false; playSlide(line >= 0 && line < cur.say.length ? line : 0); } break;
+    case 'again': pausedByUser = false; line = -1; setStep(0); markLine(-1); playSlide(0); break;
+    case 'prev': if (si > 0) { si--; if (L.slides[si].k === 'check' && si > 0) si--; showSlide(true); } break;
+    case 'next': pausedByUser = false; nextSlide(); break;
+    case 'pick': pick(+t.getAttribute('data-k')); break;
+    case 'readq': readQuestion(); break;
+    case 'sayfb': sayFeedback(false); break;
+    case 'qnext': qNext(); break;
+    case 'hearback': { Voice.stop(); const back = cur.ref != null ? cur.ref : Math.max(0, si - 1); Q = null; si = back; showSlide(true); break; }
+    case 'hearref': case 'hearmiss': {
+      const r = a === 'hearref' ? {it: qItem()} : Q.res.filter(x => !x.right)[+t.getAttribute('data-k')];
+      Voice.stop(); const l = LES[r.it.lesson]; L = l; si = r.it.ref || 0; Q = null; showSlide(true); break;
+    }
+    case 'qquit': Voice.stop(); Q = null; view = 'home'; render(); break;
+    case 'retest': startTest(Q.id); break;
+    case 'unittest': startTest('unit'); break;
+    case 'reset': if (confirm('Reset listening progress on this iPad? Practice progress is not affected.')) { P.ls = {}; P.ck = {}; P.tests = {}; save(); render(); } break;
+  }
+});
+app.addEventListener('change', e => {
+  const t = e.target; if (t.getAttribute('data-act') !== 'pickvoice') return;
+  P.voice.uri = t.value; Voice.retry(t.value); save();
+  Voice.play(['This is how I sound.'], null, () => render());
+});
+addEventListener('keydown', e => {
+  if (view === 'slide') { if (e.key === ' ') { e.preventDefault(); app.querySelector('[data-act=pp]').click(); } if (e.key === 'ArrowRight') nextSlide(); if (e.key === 'ArrowLeft' && si) app.querySelector('[data-act=prev]').click(); }
+  if (view === 'q' && Q.picked == null) { const j = 'abcd'.indexOf(e.key.toLowerCase()); const b = app.querySelectorAll('.opt')[j]; if (b) b.click(); }
+});
+try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js'); } catch (e) {}
+// deep link: listen.html#3.1-attacks
+const hash = decodeURIComponent(location.hash.slice(1)); if (hash && LES[hash]) openLesson(hash, 0); else render();
+window.__listen = {_cur: () => Q && Q.items[Q.i].a, get state() { return {view, si, line, L: L && L.id, Q: Q && {kind: Q.kind, i: Q.i, n: Q.items.length, picked: Q.picked}}; }, openLesson, startTest, pick, next: nextSlide, LES, render, Voice};
+})();
+</script>
+</body>
+</html>
