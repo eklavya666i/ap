@@ -10,6 +10,7 @@ Offline iPad apps. Each saves its own progress and works without a connection on
 | SAT Daily | https://eklavya666i.github.io/ap/sat/ |
 | Algebra 2: Rational Expressions (4.3–4.5) | https://eklavya666i.github.io/ap/alg2-rational/ |
 | Algebra 2: Topic 4 Prep (Rational Functions) | https://eklavya666i.github.io/ap/alg2-topic4/ |
+| Algebra 2: Topic 5 Prep (Function Operations & Inverses, with voice lessons) | https://eklavya666i.github.io/ap/alg2-topic5/ |
 | Algebra 2: Rational Expressions, Detailed | https://eklavya666i.github.io/ap/alg2-detailed/ |
 | Chemistry (SC300A/B, all 10 units) | https://eklavya666i.github.io/ap/chem/ |
 | English 10H (Honors Lit Analysis & Composition 2) | https://eklavya666i.github.io/ap/english10/ |

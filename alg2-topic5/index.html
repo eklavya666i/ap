@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Topic 5 Prep: Function Operations & Inverses</title>
+<meta name="theme-color" content="#2448d8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Topic 5 Prep">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232448d8'/%3E%3Crect x='14' y='29' width='36' height='6' rx='3' fill='white'/%3E%3Ccircle cx='32' cy='18' r='5' fill='white'/%3E%3Ccircle cx='32' cy='46' r='5' fill='white'/%3E%3C/svg%3E">
+<style>
+/* VOICE everyday study tool: calm, focused, a little playful
+   IDEA a graph-paper math notebook marked up in teacher's red pen
+   PICTURE the question card: big textbook math; home shows the title set as a fraction
+   COLOUR white paper with a faint blue grid, ink #15171c, pen blue #2448d8, red pen #d33a2c, check green #0d8656
+   TYPE Iowan Old Style / Palatino headings, system sans UI, Times math (all on-device, works offline)
+   LAYOUT bottom tab bar; one column up to 940px; tiles 3 columns on iPad, 2 on phone */
+:root{--bg:#fbfcff;--paper:#fff;--ink:#15171c;--mute:#5a6071;--line:#dfe4ee;--grid:rgba(36,72,216,.055);--blue:#2448d8;--blue2:#eef2ff;--onblue:#fff;--red:#c9352a;--red2:#fff0ee;--green:#0d7f52;--green2:#e7f6ef;--amber:#9a5b00;--amber2:#fff5e2;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--math:"Times New Roman","STIX Two Text",Times,serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1220;--paper:#151c2c;--ink:#e9edf6;--mute:#9ea7bc;--line:#28324d;--grid:rgba(142,166,255,.05);--blue:#8ea6ff;--blue2:#1c2648;--onblue:#0b1020;--red:#ff8073;--red2:#3a1d1d;--green:#4fd6a0;--green2:#11302a;--amber:#ffc46b;--amber2:#33280f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1220;--paper:#151c2c;--ink:#e9edf6;--mute:#9ea7bc;--line:#28324d;--grid:rgba(142,166,255,.05);--blue:#8ea6ff;--blue2:#1c2648;--onblue:#0b1020;--red:#ff8073;--red2:#3a1d1d;--green:#4fd6a0;--green2:#11302a;--amber:#ffc46b;--amber2:#33280f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;height:100%}
+body{margin:0;min-height:100%;background-color:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:940px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+@supports (background:color-mix(in srgb,red 50%,blue)){.top{background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
+.topin{display:flex;align-items:center;gap:10px;min-height:54px}
+.tt{flex:1;font-family:var(--serif);font-size:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr{display:flex;align-items:center;gap:8px}
+.back{border:0;background:none;color:var(--blue);font-weight:600;font-size:16px;min-height:44px;padding:0 6px 0 0;cursor:pointer;white-space:nowrap}
+main{padding:14px 0 calc(100px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tin{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:680px;margin:0 auto}
+.tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;color:var(--mute);font-size:12px;font-weight:600;cursor:pointer}
+.tab .ic{width:24px;height:24px;stroke-width:1.8}
+.tab[aria-current=page]{color:var(--blue)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}
+.btn{border:1.5px solid var(--line);background:var(--paper);border-radius:12px;min-height:48px;padding:10px 18px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);text-decoration:none}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+.btn.big{min-height:54px;padding:12px 22px;font-size:17px}
+.btn.sm{min-height:44px;padding:6px 14px;font-size:15px}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.gotit{border-color:var(--green);color:var(--green);background:var(--green2)}
+.btn.flagged{border-color:var(--amber);color:var(--amber);background:var(--amber2)}
+.lnk{background:none;border:0;color:var(--blue);font-weight:600;padding:8px 4px;min-height:44px;cursor:pointer}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.h1{font-family:var(--serif);font-size:clamp(30px,4.6vw,44px);line-height:1.05;margin:0;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+.h2{font-family:var(--serif);font-size:24px;line-height:1.15;font-weight:600;margin:28px 0 10px}
+h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:0 0 10px}
+.lede{font-size:18px;color:var(--mute);margin:4px 0 16px;max-width:64ch}
+.num{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute);white-space:nowrap}
+.bar{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.bar.g>i{background:var(--green)}
+/* math */
+.m{font-family:var(--math);font-size:1.16em;white-space:nowrap;line-height:1}
+.m i{font-style:italic;padding-right:.02em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .1em;line-height:1.18}
+.fr>.nu{padding:0 .16em .06em;border-bottom:.065em solid currentColor}
+.fr>.de{padding:.08em .16em 0}
+.fr .fr{font-size:.92em}
+.m sup{font-size:.68em;line-height:0;vertical-align:.62em;margin-left:.03em}
+.m sub{font-size:.68em;line-height:0;vertical-align:-.28em}
+.bin{margin:0 .2em}.rel{margin:0 .3em}
+.s1{display:inline-block;width:.17em}.s2{display:inline-block;width:.3em}.s3{display:inline-block;width:1em}
+.tx{font-style:normal}
+.sqa{margin-left:.03em}
+.lr{display:inline-flex;align-items:center;vertical-align:middle}
+.lr>.dl{font-size:2em;line-height:1;font-weight:300;margin:0 .03em;transform:scaleY(1.1)}
+.mb{overflow-x:auto;overflow-y:hidden;padding:6px 2px;-webkit-overflow-scrolling:touch}
+.mb .m{font-size:1.3em;white-space:normal}
+.nb{white-space:nowrap}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:14px 0 22px}
+.tfrac{display:inline-flex;flex-direction:column;align-items:center;font-family:var(--serif);font-size:clamp(34px,8.5vw,66px);line-height:1.04;letter-spacing:-.015em;font-weight:600}
+.tfrac .tn{padding:0 .16em .1em;border-bottom:.075em solid var(--blue)}
+.tfrac .td{padding:.1em .16em 0}
+.sub{color:var(--mute);margin:12px 0 18px}
+.ringbox{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.ring{width:150px;height:150px}
+.ring .rb{fill:none;stroke:var(--line);stroke-width:12}
+.ring .rf{fill:none;stroke:var(--blue);stroke-width:12;stroke-linecap:round}
+.ring .r1{font:700 30px var(--sans);fill:var(--ink);text-anchor:middle}
+.ring .r2{font:600 13px var(--sans);fill:var(--mute);text-anchor:middle}
+.rl{margin:0;font-size:14px;color:var(--mute);max-width:16em}
+.rl b{color:var(--ink)}
+.acts{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px;margin:0 0 6px}
+.tile{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:16px;min-height:112px;display:flex;flex-direction:column;gap:4px;cursor:pointer;color:var(--ink)}
+.tile .ic{width:28px;height:28px;color:var(--blue);margin-bottom:6px}
+.tile b{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.15}
+.tile span{color:var(--mute);font-size:14.5px;line-height:1.35}
+.tile.pri{background:var(--blue);border-color:var(--blue);color:var(--onblue);grid-row:span 2}
+.tile.pri .ic{margin-bottom:auto}
+.tile.pri .ic,.tile.pri span{color:var(--onblue)}
+.tile.pri b{font-size:30px}
+.list{padding:4px 0}
+.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 18px;min-height:62px;cursor:pointer;color:var(--ink)}
+.row:last-child{border-bottom:0}
+.row.static{cursor:default}
+.rt{flex:1;display:flex;flex-direction:column}
+.rt b{font-weight:600}
+.rt>span{color:var(--mute);font-size:14px}
+.rm{display:flex;align-items:center;gap:10px;width:min(40%,230px)}
+.rm .bar{flex:1}
+.row>.ic{width:18px;height:18px;color:var(--mute)}
+.seen{font-size:12px;font-weight:700;color:var(--green);background:var(--green2);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.chk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
+.chk li{display:flex;gap:10px}
+.chk .ic{color:var(--red);margin-top:3px}
+.foot{color:var(--mute);font-size:14px;margin:22px 0 6px}
+/* lesson */
+.lhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:6px 0 14px}
+.meta{color:var(--mute);margin:6px 0 0}
+.hook{display:flex;gap:12px;background:var(--green2);border-radius:14px;padding:14px 16px;margin:0 0 16px}
+.hook .ic{width:24px;height:24px;color:var(--green);margin-top:1px}
+.hook p{margin:0}
+.big{font-size:19px;margin:0 0 18px;max-width:64ch}
+.keys{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 22px;align-items:center}
+.kl{font-weight:600;color:var(--mute);font-size:15px}
+.how{padding-left:1.4em;margin:0 0 6px;max-width:64ch}
+.how li{margin:7px 0;padding-left:4px}
+.traps{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:8px}
+.traps li{position:relative;padding:10px 14px 10px 40px;background:var(--red2);border-radius:12px}
+.traps li::before{content:"\2717";position:absolute;left:15px;top:10px;color:var(--red);font-weight:700}
+.ex .exh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.prob .m{font-size:1.42em}
+.prob{font-size:18px}
+.steps{display:grid;gap:10px;margin-top:8px}
+.st{border-left:3px solid var(--blue);padding:4px 0 4px 14px}
+.st .mb{padding:4px 2px}
+.st .mb .m{font-size:1.24em}
+.stx{margin:2px 0 0;color:var(--mute);font-size:16px}
+.ans{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--blue2);overflow-x:auto}
+.ans>b{margin-right:8px;color:var(--blue)}
+.trap{display:flex;gap:8px;margin:8px 0 0;color:var(--red);font-size:16px}
+.trap .ic{margin-top:3px}
+.exbtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tag{display:inline-flex;align-items:center;font-size:13px;font-weight:700;color:var(--blue);background:var(--blue2);border-radius:99px;padding:4px 10px;line-height:1.3}
+.tag.tw{color:var(--amber);background:var(--amber2)}
+/* practice */
+.form{display:grid;gap:18px}
+.fl{display:grid;gap:8px}
+.fl>b{font-size:15px;color:var(--mute);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px;cursor:pointer}
+.chip span{opacity:.65;font-weight:500;margin-left:3px}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;width:max-content;max-width:100%}
+.seg button{border:0;border-right:1.5px solid var(--line);background:var(--paper);padding:8px 16px;min-height:44px;font-weight:600;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--blue2);color:var(--blue)}
+.go{display:flex;flex-wrap:wrap;gap:10px}
+.resume{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.qprog{display:flex;align-items:center;gap:12px;margin:4px 0 12px;font-size:15px;color:var(--mute)}
+.qprog .bar{flex:1}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.dots{display:inline-flex;gap:3px;margin-left:2px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--blue)}
+.prompt{font-size:21px;line-height:1.6;margin:4px 0 16px;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.prompt .m{font-size:1.2em}
+.choices{display:grid;gap:10px}
+.ch{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:62px;padding:10px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;font-size:19px;color:var(--ink)}
+.ch .lt{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--blue2);color:var(--blue);font-weight:700;font-size:15px;font-family:var(--sans)}
+.ch .ct{flex:1;overflow-x:auto;overflow-y:hidden;padding:6px 0}
+.ch.sel{border-color:var(--blue);background:var(--blue2)}
+.ch.ok{border-color:var(--green);background:var(--green2)}
+.ch.ok .lt{background:var(--green);color:var(--paper)}
+.ch.no{border-color:var(--red);background:var(--red2)}
+.ch.no .lt{background:var(--red);color:var(--paper)}
+.ch.dim{opacity:.55}
+.ch[disabled]{cursor:default}
+.qtools{display:flex;gap:10px;margin-top:12px}
+.hint{background:var(--amber2);border-radius:12px;padding:10px 14px;margin-top:10px}
+.fb{border-radius:16px;padding:14px 18px;margin:0 0 14px;border:1.5px solid}
+.fb.ok{background:var(--green2);border-color:var(--green)}
+.fb.no{background:var(--red2);border-color:var(--red)}
+.fbh{display:flex;align-items:center;gap:8px;font-size:19px}
+.fb.ok .fbh{color:var(--green)}
+.fb.no .fbh{color:var(--red)}
+.fb p{margin:6px 0 0}
+.why{margin-top:14px}
+.why summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:44px;display:flex;align-items:center}
+.why ul{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:10px}
+.why li{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--red2)}
+.why .wc{overflow-x:auto}
+.score .big-n{font-family:var(--serif);font-size:72px;line-height:1;font-weight:600}
+.score .big-n span{font-size:.45em;color:var(--mute)}
+.score>p{font-size:18px;margin:8px 0 12px}
+details.rv{padding:0}
+details.rv>summary{padding:14px 18px;cursor:pointer;list-style:none;font-size:18px;line-height:1.6;overflow-x:auto}
+details.rv>summary::-webkit-details-marker{display:none}
+details.rv[open]>summary{border-bottom:1px solid var(--line)}
+.rvb{padding:12px 18px 16px}
+.yours{margin:0 0 8px;color:var(--red)}
+.yours.ok{color:var(--green)}
+/* test */
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;color:var(--blue)}
+.timer.low{color:var(--red)}
+.tnav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:0 0 14px}
+.tnav .btn{flex:1;min-width:110px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}
+.pal button{min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;cursor:pointer}
+.pal .ans{background:var(--blue2);border-color:var(--blue);color:var(--blue)}
+.pal .flag{border-color:var(--amber);box-shadow:inset 0 -4px 0 var(--amber)}
+.pal .cur{outline:3px solid var(--blue);outline-offset:1px}
+.facts{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:10px}
+.facts li{display:flex;gap:10px;align-items:center}
+.facts .ic{color:var(--blue)}
+/* speed */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px;cursor:pointer;color:var(--ink);min-height:150px}
+.mode .ic{width:30px;height:30px;color:var(--blue);margin-bottom:6px}
+.mode b{font-family:var(--serif);font-size:26px;font-weight:600}
+.mode span{color:var(--mute)}
+.mode em{font-style:normal;font-weight:700;color:var(--blue);margin-top:auto;padding-top:8px}
+.sbar{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.tbar{flex:1;height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.tbar>i{display:block;height:100%;width:100%;background:var(--blue);border-radius:99px}
+.choices.two{grid-template-columns:1fr 1fr}
+.speedq .prompt{min-height:64px}
+.ch.ok{animation:pop .28s ease}
+@keyframes pop{50%{transform:scale(1.025)}}
+.newbest{display:inline-block;margin-left:10px;font-size:14px;font-weight:700;color:var(--green);background:var(--green2);border-radius:99px;padding:3px 10px;vertical-align:middle;font-family:var(--sans)}
+.miss{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+.miss:last-child{border-bottom:0}
+.miss .stx{font-size:15px}
+/* sheet */
+.sh .pn{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--blue);line-height:1}
+.sh .dir{color:var(--mute);flex:1}
+.gotbar{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.gotbar .bar{flex:1}
+.modal{position:fixed;inset:0;background:rgba(10,14,25,.5);display:grid;place-items:center;z-index:20;padding:20px}
+.modal .card{max-width:440px;width:100%;margin:0}
+.modal p{font-size:18px;margin:0 0 4px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:30;font-size:15px;max-width:90vw}
+@media (max-width:640px){
+.acts{grid-template-columns:1fr 1fr}
+.tile.pri{grid-row:auto;grid-column:1/-1;min-height:96px}
+.tile.pri b{font-size:24px}
+.chk{grid-template-columns:1fr}
+.keys{grid-template-columns:1fr}
+.kl{margin-top:8px}
+.hero{grid-template-columns:1fr;gap:16px}
+.ringbox{flex-direction:row;text-align:left;gap:14px}
+.ring{width:92px;height:92px}
+.hl .btn{width:100%}
+.prompt{font-size:19px}
+.ch{font-size:18px;padding:8px 12px;gap:10px}
+.rm{width:34%}
+.row{padding:12px 14px}
+}
+@media (max-width:560px){.choices.two,.modes{grid-template-columns:1fr}.lhead{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* graph */
+.gph{display:block;width:100%;max-width:380px;margin:12px auto 6px}
+.gph .gg{stroke:var(--line);stroke-width:.7}
+.gph .ga{stroke:var(--mute);stroke-width:1.3}
+.gph .gas{stroke:var(--red);stroke-width:1.5;stroke-dasharray:6 5}
+.gph .gcv{fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.gph .gt{font:9.5px -apple-system,system-ui,sans-serif;fill:var(--mute);text-anchor:middle;paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
+.gph .ge{text-anchor:end}
+.gph .gl{font-style:italic;font-size:11px}
+.gph .gd{fill:var(--blue)}
+.gph .gh{fill:var(--paper);stroke:var(--blue);stroke-width:2.2}
+.sech{margin-top:26px}
+/* voice lessons */
+body.playing .tabs{display:none}
+body.playing main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.pl{padding-top:2px}
+.prog{height:4px;background:var(--line);border-radius:4px;margin:0 0 12px}.prog i{display:block;height:100%;background:var(--blue);border-radius:4px;transition:width .3s}
+.pmain{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px),(orientation:portrait){.pmain{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;position:sticky;top:64px;z-index:2;box-shadow:0 12px 0 var(--bg);min-height:120px}
+@media (max-width:600px){.stage{top:58px;padding:10px}}
+.stitle{font:700 23px/1.25 var(--serif);margin:2px 0 10px}
+.cap{display:grid;gap:8px}.cap p{margin:0;padding:8px 12px;border-radius:12px;font-size:18px;line-height:1.55;color:var(--mute);transition:background .25s,color .25s}
+.cap p.now{background:var(--blue2);color:var(--ink)}.cap p.done{color:var(--ink)}
+.pctl{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.pctl .in{max-width:940px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center}
+.cbtn{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.cbtn.big{width:68px;height:68px;background:var(--blue);border-color:var(--blue);color:var(--onblue)}.cbtn.big .ic{width:28px;height:28px}.cbtn:disabled{opacity:.35}
+.sbtn{min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;color:var(--ink)}
+.el{transition:opacity .45s ease,transform .45s ease}.el.off{opacity:0;transform:translateY(8px)}
+@media (prefers-reduced-motion:reduce){.el{transition:none}}
+.vw h3{margin:0 0 8px;font:700 18px var(--serif)}
+.vwl{padding:6px 10px;border-radius:12px;border-left:4px solid transparent;margin:0 0 6px}
+.vwl .m{font-size:1.5em}.vwl.now{background:var(--blue2);border-left-color:var(--blue)}
+.vwl.ok .m{color:var(--green)}.vwl.bad .m{color:var(--red)}.vwl.hi{border-left-color:var(--amber)}
+.vwn{margin:2px 0 0;color:var(--mute);font-size:15px}
+.vcs{display:grid;gap:10px}
+.vc{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);min-height:86px}
+.vc.hi{border-color:var(--blue);background:var(--blue2)}.vc.ok{border-color:var(--green);background:var(--green2)}.vc.bad{border-color:var(--red);background:var(--red2)}.vc.w{border-color:var(--amber);background:var(--amber2)}
+.vct{font-size:19px;font-weight:700}.vct .m{font-size:1.35em}.vcsub{color:var(--mute);font-size:15px;margin-top:4px}
+.vm{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:center;padding:18px 4px}
+.vtok{min-width:58px;padding:10px 14px;border-radius:999px;background:var(--blue2);border:2px solid var(--blue);font:700 22px var(--math);text-align:center}
+.vtok.last{background:var(--green2);border-color:var(--green)}
+.vbox{position:relative;min-width:110px;padding:12px 14px 14px;border-radius:14px;border:2px solid var(--ink);background:var(--paper);text-align:center;overflow:hidden}
+.vbox .vbn{display:block;font:italic 700 22px var(--math);color:var(--blue)}.vbox .m{font-size:1.4em}
+.vbox.now{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue2)}
+.vbox .vflow{position:absolute;left:-30%;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,var(--blue2),transparent);animation:vflow 1.6s linear infinite}
+.vbox:not(.now) .vflow{display:none}
+@keyframes vflow{to{left:110%}}
+.vm .vbox::before,.vm .vtok.out::before{content:'';position:absolute}
+.vtb{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:6px}
+.vt{border-collapse:collapse;font:20px var(--math);min-width:120px}.vt caption{font:700 15px var(--sans);color:var(--mute);padding-bottom:6px}
+.vt th,.vt td{border:1.5px solid var(--line);padding:7px 16px;text-align:center}.vt th{background:var(--blue2);font:italic 700 18px var(--math)}
+.vt tr.hi td:first-child{background:var(--red2);color:var(--red);font-weight:700}
+.vtar{font:700 28px var(--sans);color:var(--blue);display:flex;flex-direction:column;align-items:center}.vtar span{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.nl{display:block;width:100%;height:auto}.nla{stroke:var(--mute);stroke-width:2}.nlt{stroke:var(--mute);stroke-width:1.5}
+.nln{font:12px var(--sans);fill:var(--mute);text-anchor:middle}.nll{font:16px var(--sans);text-align:right;padding-right:6px;line-height:40px;white-space:nowrap}
+.nli{stroke-width:9;stroke-linecap:round;opacity:.85}.nli.b{stroke:var(--blue)}.nli.r{stroke:var(--red)}.nli.g{stroke:var(--green)}
+.nle{stroke-width:3;fill:var(--paper)}.nle.cl.b{fill:var(--blue)}.nle.cl.r{fill:var(--red)}.nle.cl.g{fill:var(--green)}.nle.b{stroke:var(--blue)}.nle.r{stroke:var(--red)}.nle.g{stroke:var(--green)}
+.nlr{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.nlr.b{stroke:var(--blue)}.nlr.r{stroke:var(--red)}.nlr.g{stroke:var(--green)}
+.gph{display:block;width:100%;max-width:420px;margin:6px auto}
+.gph .gg{stroke:var(--line);stroke-width:.7}.gph .ga{stroke:var(--mute);stroke-width:1.3}
+.gph .gcv{fill:none;stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round}.gph .gcv.b{stroke:var(--blue)}.gph .gcv.r{stroke:var(--red)}.gph .gcv.g{stroke:var(--green)}
+.gph .gyx{stroke:var(--green);stroke-width:1.6;stroke-dasharray:6 5}.gph .gpr{stroke:var(--mute);stroke-width:1.4;stroke-dasharray:3 4}.gph .ghl{stroke:var(--amber);stroke-width:2.2;stroke-dasharray:8 5}
+.gph .gt{font:10px -apple-system,system-ui,sans-serif;fill:var(--mute);text-anchor:middle;paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
+.gph .ge{text-anchor:end}.gph .gyl{fill:var(--green);font-weight:700;text-anchor:end}
+.gph .gfl{font:italic 700 13px var(--math);text-anchor:end}.gph .gfl.b{fill:var(--blue)}.gph .gfl.r{fill:var(--red)}
+.gph .gpl{text-anchor:start;font-size:10.5px;fill:var(--ink)}
+.gph .gd{stroke:var(--paper);stroke-width:1.5}.gph .gd.b{fill:var(--blue)}.gph .gd.r{fill:var(--red)}
+.gph .gh{fill:var(--paper);stroke:var(--blue);stroke-width:2.4}
+.vcard .vrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.vcard .vtx{flex:1;min-width:200px}.vcard .vsub{display:block;color:var(--mute);font-size:14px}
+.vq{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:2px}.vq.q3{background:var(--green2);color:var(--green)}.vq.q2{background:var(--blue2);color:var(--blue)}.vq.q1{background:var(--amber2);color:var(--amber)}
+.vsel{max-width:240px}.vmsg{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--amber2);color:var(--amber);font-size:15px}.vtip{margin:8px 0 0;color:var(--mute);font-size:14px}
+.vnum{font:700 24px var(--serif);width:34px;text-align:center;flex:none}
+.vblock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:9;max-width:min(560px,92vw);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.vblock .lnk{color:var(--bg);margin-left:8px}
+.choices .ch.speaking{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue2)}
+.rix{font-size:.55em;vertical-align:.9em;margin-right:-.25em}
+.card.done{text-align:center}.card.done .cta{justify-content:center}
+@media (max-width:600px){.vwl .m{font-size:1.22em}.vcs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.vc{padding:11px;min-height:0}.vct{font-size:16px}.vct .m{font-size:1.2em}.vcsub{font-size:13.5px}
+ .vtok{min-width:44px;padding:7px 10px;font-size:18px}.vbox{min-width:84px;padding:8px 10px 10px}.vbox .vbn{font-size:18px}.vbox .m{font-size:1.15em}.vm{gap:7px;padding:10px 0}
+ .vt{font-size:16px;min-width:0}.vt th,.vt td{padding:5px 9px}.stitle{font-size:20px}.cap p{font-size:17px;padding:7px 10px}.nll{font-size:14px}}
+.m sup{margin-left:.06em}
+@media (max-width:600px){.list .row .vnum+.rt+.rm{width:auto}.list .row .vnum+.rt+.rm .bar{display:none}.vnum{width:24px;font-size:20px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin"><button class="back" id="bk" data-a="back" hidden></button><div class="tt" id="tt">Topic 5 Prep</div><div class="tr" id="tr"></div></div></header>
+<main id="main"></main>
+<nav class="tabs" aria-label="Sections"><div class="tin">
+<button class="tab" data-a="tab" data-go="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+<button class="tab" data-a="tab" data-go="learn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.3 6-1.1 9 .8 3-1.9 6-2.1 9-.8v13c-3-1.3-6-1.1-9 .8-3-1.9-6-2.1-9-.8z"/><path d="M12 6.3v13"/></svg><span>Learn</span></button>
+<button class="tab" data-a="tab" data-go="practice"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5z"/><path d="M13.5 7l3.5 3.5"/></svg><span>Practice</span></button>
+<button class="tab" data-a="tab" data-go="speed"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5M12 2.5V6"/></svg><span>Speed</span></button>
+<button class="tab" data-a="tab" data-go="sheet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg><span>Sheet</span></button>
+</div></nav>
+<div id="modal"></div>
+<script>
+{
+const D={"skills":[{"k":"ops","n":"Add, subtract, multiply","sh":"5-5 · Examples 1–2"},{"k":"div","n":"Divide and find the domain","sh":"5-5 · Example 3"},{"k":"comp","n":"Composition","sh":"5-5 · Examples 4–5"},{"k":"capp","n":"Composition models","sh":"5-5 · Example 6"},{"k":"invr","n":"Inverse relations & graphs","sh":"5-6 · Examples 1–3"},{"k":"inve","n":"Inverse equations","sh":"5-6 · Examples 2–4"},{"k":"invv","n":"Verify with composition","sh":"5-6 · Example 5"},{"k":"invm","n":"Inverse models & formulas","sh":"5-6 · Example 6"}],"qs":[{"s":"ops","d":1,"q":"Let $f(x)=3x+4$ and $g(x)=x^2-5x+2$. What is $(f+g)(x)$?","c":["$x^2-2x+6$","$x^2+8x+6$","$x^2-2x+2$","$4x^2-5x+6$"],"w":["$3x+(-5x)=-2x$. Adding $3x$ and $5x$ ignores the minus sign on $5x$.","You dropped the $4$. The constants are $4+2=6$.","$3x$ and $x^2$ are not like terms, so they can't combine into $4x^2$."],"h":"Add the rules, then combine only like terms.","x":[["(f+g)(x)=(3x+4)+(x^2-5x+2)","Add the two rules."],["=x^2+(3x-5x)+(4+2)","Group like terms."],["=x^2-2x+6",""]],"tw":null,"id":"q001"},{"s":"ops","d":1,"q":"Let $f(x)=3x+4$ and $g(x)=x^2-5x+2$. What is $(f-g)(x)$?","c":["$-x^2+8x+2$","$-x^2-2x+6$","$x^2-8x-2$","$-x^2+8x+6$"],"w":["The minus sign must reach every term of $g$: $-(x^2-5x+2)=-x^2+5x-2$.","That is $(g-f)(x)$. Order matters when you subtract.","$-(+2)=-2$, so the constant is $4-2=2$, not $6$."],"h":"Put $g(x)$ in parentheses, then distribute the minus sign.","x":[["(3x+4)-(x^2-5x+2)",""],["=3x+4-x^2+5x-2","Distribute the minus to all three terms."],["=-x^2+8x+2",""]],"tw":"Ex 1B","id":"q002"},{"s":"ops","d":2,"q":"Let $f(x)=2x^2+7x-1$ and $g(x)=3-2x$. What is $(f-g)(x)$?","c":["$2x^2+9x-4$","$2x^2+5x+2$","$2x^2+5x-4$","$2x^2+9x+2$"],"w":["That is $(f+g)(x)$.","$-(3-2x)=-3+2x$, so the $x$-term is $7x+2x=9x$.","$-(3)=-3$, so the constant is $-1-3=-4$."],"h":"$-(3-2x)$ flips both signs: $-3+2x$.","x":[["(2x^2+7x-1)-(3-2x)",""],["=2x^2+7x-1-3+2x",""],["=2x^2+9x-4",""]],"tw":"Try It 1","id":"q003"},{"s":"ops","d":2,"q":"Let $f(x)=3x^2+5x+1$ and $g(x)=2x-1$. What is $(g-f)(x)$?","c":["$-3x^2-3x-2$","$3x^2+3x+2$","$-3x^2+7x$","$-3x^2-3x$"],"w":["That is $(f-g)(x)$, the opposite order.","Only the first term of $f$ was subtracted. All of $f$ must be.","The constants are $-1-1=-2$."],"h":"$(g-f)(x)=g(x)-f(x)$. Subtract every term of $f$.","x":[["(2x-1)-(3x^2+5x+1)",""],["=2x-1-3x^2-5x-1",""],["=-3x^2-3x-2",""]],"tw":"DYK 7","id":"q004"},{"s":"ops","d":1,"q":"Let $f(x)=x^2+2x+1$ and $g(x)=x-4$. What is $(f\\cdot g)(x)$?","c":["$x^3-2x^2-7x-4$","$x^3-4$","$x^3-2x^2+7x-4$","$x^3-6x^2-7x-4$"],"w":["Every term of $f$ must multiply every term of $g$, not just first and last.","$2x(-4)=-8x$ and $1\\cdot x=x$, so the $x$-term is $-7x$.","$x^2(-4)+2x\\cdot x=-4x^2+2x^2=-2x^2$."],"h":"Distribute: each of the 3 terms times each of the 2 terms.","x":[["(x^2+2x+1)(x-4)",""],["=x^3-4x^2+2x^2-8x+x-4","Six products."],["=x^3-2x^2-7x-4",""]],"tw":"DYK 8","id":"q005"},{"s":"ops","d":1,"q":"For $f(x)=3x+5$ and $g(x)=x-3$, what is $(f\\cdot g)(x)$?","c":["$3x^2-4x-15$","$3x^2-15$","$3x^2+4x-15$","$4x+2$"],"w":["FOIL has four products. The middle terms $-9x+5x=-4x$ are missing.","Sign: $3x(-3)=-9x$ and $5x$, so $-4x$.","That is $f+g$, not $f\\cdot g$."],"h":"FOIL: first, outer, inner, last.","x":[["(3x+5)(x-3)=3x^2-9x+5x-15",""],["=3x^2-4x-15",""]],"tw":null,"id":"q006"},{"s":"ops","d":1,"q":"Which statement is always true for any functions $f$ and $g$?","c":["$(f+g)(x)=(g+f)(x)$","$(f-g)(x)=(g-f)(x)$","$(f\\cdot g)(x)=f(g(x))$","$\\left(\\f{f}{g}\\right)(x)=\\left(\\f{g}{f}\\right)(x)$"],"w":["Subtraction is not commutative: $f-g=-(g-f)$.","$f\\cdot g$ multiplies outputs; $f(g(x))$ is composition. They are different.","Division is not commutative."],"h":"Which operations on numbers let you swap the order?","x":[["(f+g)(x)=f(x)+g(x)=g(x)+f(x)","Adding real numbers is commutative, so adding functions is too."]],"tw":null,"id":"q007"},{"s":"ops","d":2,"q":"Let $f(x)=2x^2+5x-1$ and $g(x)=3x+2$. Identify $(f-g)(x)$.","c":["$2x^2+2x-3$","$2x^2+2x+1$","$2x^2+8x+1$","$2x^2-2x-3$"],"w":["$-(3x+2)=-3x-2$, so the constant is $-1-2=-3$, not $+1$.","That is $(f+g)(x)$.","$5x-3x=+2x$, not $-2x$."],"h":"Subtract both terms of $g$.","x":[["(2x^2+5x-1)-(3x+2)",""],["=2x^2+5x-1-3x-2=2x^2+2x-3",""]],"tw":"P 21","id":"q008"},{"s":"ops","d":2,"q":"Which pair of linear functions makes $(f-g)(x)$ the horizontal line $y=6$?","c":["$f(x)=2x+5,\\ g(x)=2x-1$","$f(x)=2x+5,\\ g(x)=-2x-1$","$f(x)=3x+6,\\ g(x)=x$","$f(x)=2x+3,\\ g(x)=2x+9$"],"w":["$(2x+5)-(-2x-1)=4x+6$: the slopes don't cancel.","$(3x+6)-x=2x+6$, a slanted line.","$(2x+3)-(2x+9)=-6$: horizontal, but $y=-6$."],"h":"For $f-g$ to be horizontal, the $x$-terms must cancel: equal slopes.","x":[["(2x+5)-(2x-1)=2x+5-2x+1",""],["=6","Equal slopes cancel, leaving a constant."]],"tw":"P 19","id":"q009"},{"s":"ops","d":2,"q":"Demand for jeans at price $x$ dollars is $d(x)=600-4x$. Revenue is price times demand. Which gives $r(x)$ and its domain?","c":["$r(x)=600x-4x^2,\\ 0\\le x\\le150$","$r(x)=600x-4x^2,\\ 0\\le x\\le600$","$r(x)=600-3x,\\ x\\ge0$","$r(x)=600x-4x^2,\\ x\\ge0$"],"w":["Demand can't be negative: $600-4x\\ge0$ gives $x\\le150$, not $600$.","That added price and demand. Revenue multiplies them.","Demand would be negative for prices above $150$."],"h":"$r(x)=x\\cdot d(x)$. Price $\\ge0$ and demand $\\ge0$.","x":[["r(x)=x(600-4x)=600x-4x^2",""],["x\\ge0\\ \\text{and}\\ 600-4x\\ge0\\Rightarrow x\\le150","Domain is the intersection."]],"tw":"P 22a","id":"q010"},{"s":"ops","d":2,"q":"With $r(x)=600x-4x^2$, how much revenue does the company earn if jeans cost $\\$40$?","c":["$\\$17{,}600$","$\\$440$","$\\$23{,}840$","$\\$6{,}400$"],"w":["$440$ is the demand $d(40)$, the number of pairs sold, not revenue.","$4x^2$ means $4(40)^2=6400$, not $4\\cdot40$.","That is only the $4x^2$ part."],"h":"Substitute $x=40$ into $r(x)$.","x":[["r(40)=600(40)-4(40)^2",""],["=24000-6400=17600",""]],"tw":"P 22b","id":"q011"},{"s":"ops","d":3,"q":"Demand at price $x$ is $d(x)=-0.25x^2+1000$ and the price is $p(x)=x+16$. Which is the revenue $R(x)=p(x)\\cdot d(x)$?","c":["$-0.25x^3-4x^2+1000x+16000$","$-0.25x^3+1000x+16000$","$-0.25x^2+x+1016$","$-0.25x^3-4x^2+1016$"],"w":["$16\\cdot(-0.25x^2)=-4x^2$ is missing.","That added the functions instead of multiplying.","$x\\cdot1000=1000x$ and $16\\cdot1000=16000$ are separate terms."],"h":"Distribute both terms of $p(x)$ across $d(x)$.","x":[["(x+16)(-0.25x^2+1000)",""],["=-0.25x^3+1000x-4x^2+16000",""],["=-0.25x^3-4x^2+1000x+16000",""]],"tw":"Try It 2","id":"q012"},{"s":"ops","d":2,"q":"Births in a county (in hundreds) are $b(x)=300-5x$ and deaths are $d(x)=10x+5$, $x$ years after 2000. Which function gives the net increase in population?","c":["$p(x)=295-15x$","$p(x)=305-15x$","$p(x)=310+5x$","$p(x)=15x-295$"],"w":["$-(10x+5)=-10x-5$, so the constant is $300-5=295$.","That adds births and deaths. Net increase is births minus deaths.","That is deaths minus births."],"h":"Net increase $=$ births $-$ deaths.","x":[["p(x)=(300-5x)-(10x+5)",""],["=295-15x",""]],"tw":"P 33","id":"q013"},{"s":"ops","d":3,"q":"Using $p(x)=295-15x$ (net increase, in hundreds, $x$ years after 2000), in what year would the net increase first become negative if the trend continued?","c":["2020","2019","2015","2030"],"w":["At $x=19$, $p=295-285=10>0$: still an increase.","At $x=15$, $p=70>0$.","It turns negative well before 2030."],"h":"Solve $295-15x<0$.","x":[["295-15x<0\\Rightarrow x>19.67",""],["x=20\\Rightarrow2020","The first whole year past $19.67$."]],"tw":null,"id":"q014"},{"s":"ops","d":3,"q":"Given $f(x)=x^2+8x+3$ and $g(x)=-x-7$, which statement is FALSE?","c":["The domain of $\\f{f}{g}$ is all real numbers.","$(f+g)(x)=x^2+7x-4$","$f(g(x))=x^2+6x-4$","In $g\\circ f$, the output $f(x)$ is used as the input for $g$."],"w":["True: $x^2+8x+3-x-7=x^2+7x-4$.","True: $(-x-7)^2+8(-x-7)+3=x^2+14x+49-8x-56+3=x^2+6x-4$.","True: $(g\\circ f)(x)=g(f(x))$."],"h":"Can $g(x)$ ever be $0$?","x":[["g(x)=0\\Rightarrow-x-7=0\\Rightarrow x=-7","So $x=-7$ is excluded from the domain of $\\f{f}{g}$."]],"tw":"P 34","id":"q015"},{"s":"div","d":1,"q":"Let $f(x)=x^2-3x-18$ and $g(x)=x+3$. What is $\\left(\\f{f}{g}\\right)(x)$ and its domain?","c":["$x-6,\\ x\\ne-3$","$x-6$, all real numbers","$x+6,\\ x\\ne-3$","$x-6,\\ x\\ne6$"],"w":["$g(-3)=0$, so $x=-3$ stays excluded even after cancelling.","$x^2-3x-18=(x-6)(x+3)$, so the quotient is $x-6$.","Exclude zeros of the denominator $g$, not of the answer."],"h":"Factor the numerator, cancel, but keep the restriction from $g$.","x":[["\\f{x^2-3x-18}{x+3}=\\f{(x-6)(x+3)}{x+3}",""],["=x-6,\\ x\\ne-3",""]],"tw":"Try It 3a","id":"q016"},{"s":"div","d":2,"q":"Let $f(x)=x-7$ and $g(x)=2x^2-13x-7$. What is the domain of $\\f{f}{g}$?","c":["All real numbers except $x=7$ and $x=-\\f{1}{2}$","All real numbers except $x=-\\f{1}{2}$","All real numbers","All real numbers except $x=7$"],"w":["$\\f{f}{g}$ simplifies to $\\f{1}{2x+1}$, but $x=7$ makes $g(7)=0$. Find the domain BEFORE simplifying.","$g$ has zeros, so some values are excluded.","$2x^2-13x-7=(2x+1)(x-7)$ also has the zero $x=-\\f{1}{2}$."],"h":"Factor $g$ and exclude every zero.","x":[["2x^2-13x-7=(2x+1)(x-7)",""],["g(x)=0\\Rightarrow x=-\\f{1}{2},\\ 7",""],["\\f{x-7}{(2x+1)(x-7)}=\\f{1}{2x+1}","The simplified rule hides $x=7$."]],"tw":"Ex 3","id":"q017"},{"s":"div","d":1,"q":"Let $f(x)=x-3$ and $g(x)=x^2-x-6$. What is $\\left(\\f{f}{g}\\right)(x)$?","c":["$\\f{1}{x+2},\\ x\\ne3,\\ x\\ne-2$","$\\f{1}{x+2},\\ x\\ne-2$","$\\f{1}{x-2},\\ x\\ne3,\\ x\\ne-2$","$x+2,\\ x\\ne3$"],"w":["$x=3$ is a zero of $g$, so it stays excluded.","$x^2-x-6=(x-3)(x+2)$, so the factor left is $x+2$.","Upside down: $f$ is on top."],"h":"Factor $g(x)$.","x":[["\\f{x-3}{(x-3)(x+2)}=\\f{1}{x+2}",""],["x\\ne3,\\ -2","Both zeros of $g$."]],"tw":"Try It 3b","id":"q018"},{"s":"div","d":1,"q":"Reagan said the domain of $\\f{f}{g}$ is all real numbers when $f(x)=5x^2$ and $g(x)=x+3$. Why is Reagan incorrect?","c":["$g(-3)=0$, so $x=-3$ must be excluded","$f(0)=0$, so $x=0$ must be excluded","The domain of $f$ is $x\\ge0$","Quotients of functions never include negative numbers"],"w":["A zero in the numerator is fine; only the denominator can't be $0$.","$5x^2$ is defined for every real $x$.","Any $x$ with $g(x)\\ne0$ works, including negatives."],"h":"Where is the denominator zero?","x":[["x+3=0\\Rightarrow x=-3","Domain: all reals except $-3$."]],"tw":"DYU 3","id":"q019"},{"s":"div","d":2,"q":"Let $f(x)=x^2+3x-28$ and $g(x)=x+7$. Identify $\\left(\\f{f}{g}\\right)(x)$ and its domain.","c":["$x-4,\\ x\\ne-7$","$x+4,\\ x\\ne-7$","$x-4,\\ x\\ne4$","$x-4$, all real numbers"],"w":["$x^2+3x-28=(x+7)(x-4)$, so the result is $x-4$.","Exclude the zero of the denominator, $-7$.","$g(-7)=0$, so $-7$ is excluded."],"h":"Product $-28$, sum $3$: $7$ and $-4$.","x":[["\\f{(x+7)(x-4)}{x+7}=x-4",""],["x\\ne-7",""]],"tw":"P 23","id":"q020"},{"s":"div","d":2,"q":"Let $f(x)=x^2+2x+1$ and $g(x)=x-4$. Identify $\\left(\\f{g}{f}\\right)(x)$ and its domain.","c":["$\\f{x-4}{(x+1)^2},\\ x\\ne-1$","$\\f{x-4}{(x+1)^2},\\ x\\ne-1,\\ x\\ne4$","$\\f{(x+1)^2}{x-4},\\ x\\ne4$","$\\f{x-4}{(x+1)^2}$, all real numbers"],"w":["$x=4$ only makes the numerator $0$, which is allowed.","That is $\\f{f}{g}$.","$f(-1)=0$, so $-1$ is excluded."],"h":"Now $f$ is the denominator.","x":[["\\f{x-4}{x^2+2x+1}=\\f{x-4}{(x+1)^2}",""],["x\\ne-1",""]],"tw":"DYK 10","id":"q021"},{"s":"div","d":2,"q":"When you divide two functions, when should you find the domain?","c":["Before simplifying, from the original denominator","After simplifying, from the final answer","Only if the numerator can be factored","Never; quotients have the same domain as $f$"],"w":["Simplifying can cancel a factor that still makes the original undefined.","The denominator always matters.","Zeros of $g$ must be excluded."],"h":"Think about $\\f{x-7}{(2x+1)(x-7)}$.","x":[["\\f{x-7}{(2x+1)(x-7)}=\\f{1}{2x+1}","The simplified form hides $x\\ne7$."]],"tw":null,"id":"q022"},{"s":"div","d":2,"q":"Let $f(x)=\\sqrt{x}$ and $g(x)=x-2$. What is the domain of $\\f{f}{g}$?","c":["$x\\ge0,\\ x\\ne2$","$x>2$","$x\\ge0$","$x\\ne2$"],"w":["Values between $0$ and $2$ work: $\\f{\\sqrt{1}}{-1}=-1$.","$g(2)=0$, so $x=2$ must go.","$\\sqrt{x}$ needs $x\\ge0$."],"h":"Intersection of the domains, minus the zeros of $g$.","x":[["\\sqrt{x}:\\ x\\ge0",""],["g(x)=0\\Rightarrow x=2",""],["x\\ge0,\\ x\\ne2",""]],"tw":null,"id":"q023"},{"s":"div","d":3,"q":"Let $f(x)=\\sqrt{x+4}$ and $g(x)=x^2-9$. What is the domain of $\\f{f}{g}$?","c":["$x\\ge-4,\\ x\\ne-3,\\ x\\ne3$","$x\\ge-4,\\ x\\ne3$","$x\\ne\\pm3$","$x>-4,\\ x\\ne\\pm3$"],"w":["$-3$ is inside $x\\ge-4$, and $g(-3)=0$ too.","$\\sqrt{x+4}$ needs $x\\ge-4$.","$x=-4$ works: $\\f{0}{7}=0$."],"h":"Domain of $f$, then remove zeros of $g$.","x":[["x+4\\ge0\\Rightarrow x\\ge-4",""],["x^2-9=0\\Rightarrow x=\\pm3","Both are $\\ge-4$."]],"tw":null,"id":"q024"},{"s":"div","d":3,"q":"Let $f(x)=\\sqrt{x+4}$ and $g(x)=x^2-9$. What is the domain of $\\f{g}{f}$?","c":["$x>-4$","$x\\ge-4$","$x\\ge-4,\\ x\\ne\\pm3$","All real numbers"],"w":["$f(-4)=0$ is now a denominator.","$x=\\pm3$ only zero the numerator: allowed.","$\\sqrt{x+4}$ requires $x\\ge-4$."],"h":"Now $f$ is the denominator: it must be defined AND nonzero.","x":[["\\sqrt{x+4}>0\\Rightarrow x>-4",""]],"tw":null,"id":"q025"},{"s":"div","d":3,"q":"Let $f(x)=x^2-4$ and $g(x)=x+2$. Which describes the graph of $y=\\left(\\f{f}{g}\\right)(x)$?","c":["The line $y=x-2$ with a hole at $(-2,-4)$","The line $y=x-2$ with no holes","The line $y=x-2$ with a hole at $(-2,0)$","The line $y=x+2$ with a hole at $(2,0)$"],"w":["$x=-2$ is excluded, so the graph has a gap there.","The hole's $y$-value comes from $x-2$ at $x=-2$: $-4$.","$\\f{(x-2)(x+2)}{x+2}=x-2$, not $x+2$."],"h":"Simplify, then plug the excluded $x$ into the simplified rule.","x":[["\\f{(x-2)(x+2)}{x+2}=x-2,\\ x\\ne-2",""],["-2-2=-4","Hole at $(-2,-4)$."]],"tw":null,"id":"q026"},{"s":"div","d":3,"q":"If $\\left(\\f{f}{g}\\right)(x)=\\f{x+5}{x-1}$ and $g(x)=x^2-1$, what is $f(x)$?","c":["$x^2+6x+5$","$x+5$","$x^2+4x-5$","$x^2-4x-5$"],"w":["$f=\\f{f}{g}\\cdot g=\\f{x+5}{x-1}(x-1)(x+1)$, which keeps the $(x+1)$.","That multiplied by $(x-1)$ only. $g(x)=(x-1)(x+1)$, and the $(x-1)$ cancels, leaving $(x+5)(x+1)$.","Sign: $(x+5)(x+1)=x^2+6x+5$."],"h":"Multiply the quotient by $g(x)$.","x":[["f=\\f{x+5}{x-1}\\cdot(x-1)(x+1)",""],["=(x+5)(x+1)=x^2+6x+5",""]],"tw":null,"id":"q027"},{"s":"comp","d":1,"q":"Let $f(x)=x^2$ and $g(x)=x+1$. Find $f(g(3))$.","c":["$16$","$10$","$13$","$36$"],"w":["That is $g(f(3))=9+1$. Work from the inside out: $g$ first.","That is $f(3)+g(3)$.","That is $f(3)\\cdot g(3)$."],"h":"Inside first: $g(3)$.","x":[["g(3)=3+1=4","Apply $g$."],["f(4)=4^2=16","Apply $f$ to the result."]],"tw":"Ex 4A","id":"q028"},{"s":"comp","d":1,"q":"Let $f(x)=2x-1$ and $g(x)=3x$. Find $f(g(2))$.","c":["$11$","$9$","$18$","$12$"],"w":["That is $g(f(2))=g(3)=9$.","That multiplies $f(2)\\cdot g(2)=3\\cdot6$.","$f(6)=2(6)-1=11$. Don't forget the $-1$."],"h":"$g(2)$ first.","x":[["g(2)=6",""],["f(6)=12-1=11",""]],"tw":"Try It 4a","id":"q029"},{"s":"comp","d":1,"q":"Let $f(x)=2x-1$ and $g(x)=3x$. Identify the rule for $f(g(x))$.","c":["$6x-1$","$6x-3$","$6x^2-3x$","$5x-1$"],"w":["That is $g(f(x))=3(2x-1)$.","That is $f(x)\\cdot g(x)$.","That adds $2x+3x$. Replace $x$ in $f$ with $3x$."],"h":"Replace every $x$ in $f$ with $g(x)=3x$.","x":[["f(3x)=2(3x)-1",""],["=6x-1",""]],"tw":"Try It 4b","id":"q030"},{"s":"comp","d":1,"q":"Let $f(x)=4x-5$ and $g(x)=-7x$. Evaluate $g(f(2))$.","c":["$-21$","$-61$","$21$","$-35$"],"w":["That is $f(g(2))=4(-14)-5$.","$g(3)=-7(3)=-21$: keep the negative.","$f(2)=8-5=3$, not $5$."],"h":"$f(2)$ first.","x":[["f(2)=8-5=3",""],["g(3)=-21",""]],"tw":"P 26","id":"q031"},{"s":"comp","d":1,"q":"What does $(f\\circ g)(x)$ mean?","c":["$f(g(x))$","$g(f(x))$","$f(x)\\cdot g(x)$","$f(x)+g(x)$"],"w":["The order is reversed: $f\\circ g$ applies $g$ first.","The circle means composition, not multiplication.","Composition is not addition."],"h":"Read $f\\circ g$ as \"$f$ of $g$\".","x":[["(f\\circ g)(x)=f(g(x))","Apply $g$ first, then $f$."]],"tw":null,"id":"q032"},{"s":"comp","d":2,"q":"Let $f(x)=x^2+x$ and $g(x)=9-2x$. Identify the rule for $f\\circ g$.","c":["$4x^2-38x+90$","$-2x^2-2x+9$","$4x^2-34x+90$","$x^2-38x+90$"],"w":["That is $g\\circ f$.","$(9-2x)+$ the $-2x$ from $(9-2x)$ gives $-36x-2x=-38x$.","$(-2x)^2=4x^2$, not $x^2$."],"h":"$f(9-2x)=(9-2x)^2+(9-2x)$.","x":[["(9-2x)^2+(9-2x)",""],["=81-36x+4x^2+9-2x",""],["=4x^2-38x+90",""]],"tw":"P 28","id":"q033"},{"s":"comp","d":2,"q":"Let $f(x)=x^2+x$ and $g(x)=9-2x$. Identify the rule for $g\\circ f$.","c":["$-2x^2-2x+9$","$4x^2-38x+90$","$-2x^2+2x+9$","$9-2x^2+x$"],"w":["That is $f\\circ g$.","$-2(x^2+x)=-2x^2-2x$.","The $-2$ must multiply both terms of $f$."],"h":"$g(f(x))=9-2(x^2+x)$.","x":[["9-2(x^2+x)",""],["=-2x^2-2x+9",""]],"tw":"P 29","id":"q034"},{"s":"comp","d":2,"q":"A student found $f\\circ g$ for $f(x)=3x^2-x+2$ and $g(x)=2x+1$ and got $12x^2+10x+6$. What is the correct rule?","c":["$12x^2+10x+4$","$12x^2+10x+6$","$12x^2+14x+6$","$12x^2+10x+1$"],"w":["The student wrote $-2x+1$ instead of $-(2x+1)=-2x-1$.","That treats $-(2x+1)$ as $+(2x+1)$.","$3(2x+1)^2=3(4x^2+4x+1)=12x^2+12x+3$: keep the $3$."],"h":"Put $g(x)$ in parentheses everywhere $x$ appears.","x":[["3(2x+1)^2-(2x+1)+2",""],["=12x^2+12x+3-2x-1+2",""],["=12x^2+10x+4",""]],"tw":"P 14","id":"q035"},{"s":"comp","d":2,"q":"Let $f(x)=\\sqrt{x+7}$ and $g(x)=2x-5$. Which gives $(f\\circ g)(x)$ and its domain?","c":["$\\sqrt{2x+2},\\ x\\ge-1$","$\\sqrt{2x+2},\\ x\\ge-7$","$\\sqrt{2x-12},\\ x\\ge6$","$2\\sqrt{x+7}-5,\\ x\\ge-7$"],"w":["The inside $2x+2$ must be $\\ge0$, so $x\\ge-1$.","$(2x-5)+7=2x+2$, not $2x-12$.","That is $g\\circ f$."],"h":"$f(2x-5)=\\sqrt{(2x-5)+7}$.","x":[["\\sqrt{(2x-5)+7}=\\sqrt{2x+2}",""],["2x+2\\ge0\\Rightarrow x\\ge-1",""]],"tw":"Ex 5A","id":"q036"},{"s":"comp","d":2,"q":"$f=\\{(6,7),(5,2),(4,1),(10,8)\\}$ and $g=\\{(5,4),(3,6),(1,5),(2,10)\\}$. Which ordered pairs make up $f\\circ g$?","c":["$(5,1),(3,7),(1,2),(2,8)$","$(4,5),(5,10)$","$(5,4),(3,6),(1,5),(2,10)$","$(6,7),(5,2),(4,1),(10,8)$"],"w":["That is $g\\circ f$.","That is just $g$.","That is just $f$."],"h":"Start with each input of $g$.","x":[["5\\to g\\to4\\to f\\to1",""],["3\\to6\\to7,\\ 1\\to5\\to2,\\ 2\\to10\\to8",""]],"tw":"P 16","id":"q037"},{"s":"comp","d":2,"q":"If $f(x)=2x^2+5$ and $g(x)=-3x$, what is $f(g(x))$?","c":["$18x^2+5$","$-6x^2+5$","$-6x^2-15$","$36x^2+5$"],"w":["$(-3x)^2=9x^2$, so $2(9x^2)=18x^2$.","That is $g(f(x))$.","Only $-3x$ is squared, then multiplied by $2$."],"h":"$f(-3x)=2(-3x)^2+5$.","x":[["2(-3x)^2+5=2(9x^2)+5",""],["=18x^2+5",""]],"tw":"DYK 11","id":"q038"},{"s":"comp","d":2,"q":"Find $f(g(5))$ if $f(x)=4x+1$ and $g(x)=x^2+6$.","c":["$125$","$101$","$124$","$447$"],"w":["That squares $5$ inside $f$: $4(25)+1$. Apply $g$ first.","$4(31)+1=125$: keep the $+1$.","That is $g(f(5))$."],"h":"$g(5)$ first.","x":[["g(5)=25+6=31",""],["f(31)=125",""]],"tw":"P 35","id":"q039"},{"s":"comp","d":3,"q":"Let $f(x)=\\f{1}{x-2}$ and $g(x)=\\sqrt{x}$. What is the domain of $f\\circ g$?","c":["$x\\ge0,\\ x\\ne4$","$x\\ne2$","$x\\ge0,\\ x\\ne2$","$x>0$"],"w":["$g$ needs $x\\ge0$ first.","The excluded input of $f$ is $g(x)=2$, which is $x=4$.","$x=0$ works: $f(0)=-\\f{1}{2}$."],"h":"$x$ must be in the domain of $g$, and $g(x)$ in the domain of $f$.","x":[["f(g(x))=\\f{1}{\\sqrt{x}-2}",""],["x\\ge0","From $g$."],["\\sqrt{x}\\ne2\\Rightarrow x\\ne4",""]],"tw":null,"id":"q040"},{"s":"comp","d":3,"q":"Let $f(x)=\\sqrt{x-3}$ and $g(x)=x^2$. What is the domain of $f\\circ g$?","c":["$x\\le-\\sqrt{3}$ or $x\\ge\\sqrt{3}$","$x\\ge3$","$x\\ge\\sqrt{3}$","All real numbers"],"w":["That is the domain of $f$. The input here is $x^2$.","Negative $x$ work too: $(-2)^2-3=1$.","$x=0$ gives $\\sqrt{-3}$."],"h":"Solve $x^2-3\\ge0$.","x":[["f(g(x))=\\sqrt{x^2-3}",""],["x^2\\ge3\\Rightarrow|x|\\ge\\sqrt{3}",""]],"tw":null,"id":"q041"},{"s":"comp","d":3,"q":"$h(x)=(3x-1)^2+4$. Which pair gives $h(x)=f(g(x))$?","c":["$f(x)=x^2+4,\\ g(x)=3x-1$","$f(x)=3x-1,\\ g(x)=x^2+4$","$f(x)=x+4,\\ g(x)=9x^2-1$","$f(x)=(x-1)^2,\\ g(x)=3x+4$"],"w":["That gives $3(x^2+4)-1=3x^2+11$.","That gives $9x^2-1+4=9x^2+3$.","That gives $(3x+3)^2$."],"h":"What happens first to $x$? That is $g$.","x":[["g(x)=3x-1","Inner"],["f(u)=u^2+4","Outer"]],"tw":null,"id":"q042"},{"s":"comp","d":3,"q":"Let $f(x)=x^3$ and $g(x)=x+1$. For which $x$ does $(f\\circ g)(x)=(g\\circ f)(x)$?","c":["$x=0$ or $x=-1$","All real numbers","No real numbers","$x=0$ only"],"w":["$(x+1)^3\\ne x^3+1$ in general.","Check $x=0$: $1=1$.","Check $x=-1$: $0=0$."],"h":"$(x+1)^3=x^3+1$.","x":[["x^3+3x^2+3x+1=x^3+1",""],["3x(x+1)=0",""],["x=0,\\ -1",""]],"tw":"Try It 5a","id":"q043"},{"s":"comp","d":3,"q":"Which pair satisfies $f\\circ g=g\\circ f$ for every $x$?","c":["$f(x)=x+3,\\ g(x)=x-7$","$f(x)=2x,\\ g(x)=x+1$","$f(x)=x^2,\\ g(x)=x+1$","$f(x)=3x,\\ g(x)=x-3$"],"w":["$2x+2$ vs $2x+1$.","$(x+1)^2$ vs $x^2+1$.","$3x-9$ vs $3x-3$."],"h":"Two shifts can be done in either order.","x":[["f(g(x))=x-4=g(f(x))",""]],"tw":"P 15","id":"q044"},{"s":"comp","d":2,"q":"If $f(x)=2x-1$, what is $f(f(x))$?","c":["$4x-3$","$4x^2-4x+1$","$4x-2$","$4x-1$"],"w":["That is $f(x)\\cdot f(x)$.","$2(2x-1)-1=4x-2-1$: one more $-1$.","$2(2x-1)=4x-2$: distribute."],"h":"$f(2x-1)=2(2x-1)-1$.","x":[["2(2x-1)-1=4x-3",""]],"tw":null,"id":"q045"},{"s":"capp","d":1,"q":"Let $f(x)=x-5$ ($\\$5$ off) and $g(x)=0.9x$ ($10\\%$ off). Which rule applies $10\\%$ off first, then $\\$5$ off?","c":["$f(g(x))=0.9x-5$","$g(f(x))=0.9x-4.5$","$f(x)\\cdot g(x)$","$0.1x-5$"],"w":["$g(f(x))$ takes $\\$5$ off first.","Discounts are applied one after another, not multiplied.","$0.1x$ is the discount amount, not the price."],"h":"The first discount is the inner function.","x":[["f(g(x))=f(0.9x)=0.9x-5",""]],"tw":"Ex 6","id":"q046"},{"s":"capp","d":1,"q":"A shirt costs $\\$30$. Which order of discounts ($10\\%$ off and $\\$5$ off) gives the lower price?","c":["$10\\%$ first, then $\\$5$: $\\$22.00$","$\\$5$ first, then $10\\%$: $\\$22.00$","$\\$5$ first, then $10\\%$: $\\$22.50$","Both orders give the same price"],"w":["$\\$5$ first gives $0.9(25)=\\$22.50$.","$\\$22.50$ is the higher price.","$\\$22.00$ vs $\\$22.50$."],"h":"Compute both.","x":[["0.9(30)-5=22",""],["0.9(30-5)=22.5",""]],"tw":"Ex 6","id":"q047"},{"s":"capp","d":2,"q":"A $\\$400$ snowboard has a $\\$50$ instant rebate and a $10\\%$ discount. Which order benefits Kayden, and what does he pay?","c":["Discount first, then rebate: $\\$310$","Rebate first, then discount: $\\$315$","Either order: $\\$310$","Discount first, then rebate: $\\$315$"],"w":["$0.9(350)=315$ costs more.","The orders give different prices.","$0.9(400)-50=310$."],"h":"Take the percent off the larger number.","x":[["0.9(400)-50=310",""],["0.9(400-50)=315",""]],"tw":"P 30","id":"q048"},{"s":"capp","d":2,"q":"A $\\$90$ purchase gets $\\$5$ off, then $15\\%$ off. What is the sale price?","c":["$\\$72.25$","$\\$71.50$","$\\$76.50$","$\\$85.00$"],"w":["That applies $15\\%$ first: $0.85(90)-5$.","That skipped the $\\$5$.","That skipped the $15\\%$."],"h":"$0.85(90-5)$.","x":[["0.85(85)=72.25",""]],"tw":"P 32a","id":"q049"},{"s":"capp","d":2,"q":"Games Shop gives a $20\\%$ discount, then charges $6\\%$ sales tax. Which rule gives the final price for a list price $x$?","c":["$1.06(0.8x)=0.848x$","$0.86x$","$0.74x$","$1.86x$"],"w":["You can't add $-20\\%$ and $+6\\%$: tax applies to the discounted price.","$0.8-0.06$ treats tax as another discount.","$1.06+0.8$ adds the multipliers."],"h":"Discount $d(x)=0.8x$, tax $t(x)=1.06x$, final $t(d(x))$.","x":[["1.06(0.8x)=0.848x",""]],"tw":"Try It 6","id":"q050"},{"s":"capp","d":2,"q":"Cost to make $x$ shovels is $C(x)=20x+500$, and $x(h)=30h$ shovels are made in $h$ hours. Find $C(x(h))$.","c":["$600h+500$","$600h+15000$","$20h+530$","$600h$"],"w":["That is $x(C(h))=30(20h+500)$.","Replace $x$ with $30h$, not $h+30$.","The fixed $\\$500$ is still part of the cost."],"h":"Replace $x$ in $C$ with $30h$.","x":[["20(30h)+500=600h+500",""]],"tw":"P 31","id":"q051"},{"s":"capp","d":2,"q":"With $C(x(h))=600h+500$, what is the cost of making shovels for $8$ hours?","c":["$\\$5{,}300$","$\\$19{,}800$","$\\$4{,}800$","$\\$660$"],"w":["That is $30(20\\cdot8+500)$, the wrong order.","The $\\$500$ fixed cost is missing.","$C(8)$ is the cost of $8$ shovels, not $8$ hours."],"h":"Substitute $h=8$.","x":[["600(8)+500=5300",""]],"tw":"P 31b","id":"q052"},{"s":"capp","d":3,"q":"Celsius $C=\\f{5}{9}(F-32)$ and Kelvin $K=C+273$. What is the Kelvin temperature when it is $27^\\circ$F (to the nearest degree)?","c":["$270$","$300$","$256$","$306$"],"w":["That adds $273$ to $27^\\circ$F directly.","$\\f{5}{9}(27)-32$ multiplies before subtracting $32$.","$27+32$ should be $27-32$."],"h":"$K(F)=\\f{5}{9}(F-32)+273$.","x":[["\\f{5}{9}(27-32)=-2.78",""],["-2.78+273\\approx270",""]],"tw":"P 36","id":"q053"},{"s":"capp","d":3,"q":"Using $C=\\f{5}{9}(F-32)$ and $K=C+273$, which formula gives Kelvin from Fahrenheit?","c":["$K=\\f{5}{9}(x-32)+273$","$K=\\f{5}{9}x-32+273$","$K=\\f{5}{9}(x+241)$","$K=\\f{9}{5}(x-32)+273$"],"w":["The $\\f{5}{9}$ must multiply $(x-32)$.","That adds $273$ before multiplying by $\\f{5}{9}$.","$\\f{9}{5}$ is the factor for Celsius to Fahrenheit."],"h":"$K(C(F))$ with $F=x$.","x":[["K=C+273=\\f{5}{9}(x-32)+273",""]],"tw":"P 36A","id":"q054"},{"s":"capp","d":3,"q":"A bonus adds 2 points ($f(x)=x+2$), then the score rises $3\\%$ ($g(x)=1.03x$). What is $g(f(78))$, and what does it mean?","c":["$82.4$: add the 2 points, then raise by $3\\%$","$82.34$: raise by $3\\%$, then add 2","$80.34$: only the $3\\%$ increase","$82.4$: raise by $3\\%$, then add 2"],"w":["That is $f(g(78))$.","The 2 points are missing.","The number is right but $f$ happens first in $g(f(78))$."],"h":"$f(78)$ first.","x":[["f(78)=80",""],["g(80)=82.4",""]],"tw":"Review 53","id":"q055"},{"s":"capp","d":3,"q":"Grooming USA charges $\\$25$ per pet. Each pet costs $\\$15$ in materials, plus $\\$1{,}000$ fixed per month. What is the profit for $95$ pets?","c":["A loss of $\\$50$","A profit of $\\$50$","A profit of $\\$950$","A profit of $\\$1{,}425$"],"w":["$10(95)-1000=-50$: negative means a loss.","The $\\$1{,}000$ fixed cost is missing.","That is the materials cost $15(95)$."],"h":"$P(x)=R(x)-C(x)=25x-(15x+1000)$.","x":[["P(x)=10x-1000",""],["P(95)=950-1000=-50",""]],"tw":"M&D","id":"q056"},{"s":"capp","d":3,"q":"Converting euros to dollars is $D(p)=1.1p$, then shipping adds $\\$12$: $S(D)=D+12$. What does a €50 item cost in total, and which composition?","c":["$S(D(50))=\\$67$","$D(S(50))=\\$68.20$","$S(D(50))=\\$68.20$","$D(S(50))=\\$67$"],"w":["That converts after adding shipping in euros.","$1.1(50)+12=67$.","$D(S(50))=1.1(62)=68.2$."],"h":"Convert first (inner), then add shipping (outer).","x":[["D(50)=55",""],["S(55)=67",""]],"tw":null,"id":"q057"},{"s":"invr","d":1,"q":"A relation is $\\{(-2,1),(-1,4),(0,3),(1,1)\\}$. Is its inverse relation a function?","c":["No: the input $1$ would pair with both $-2$ and $1$","Yes: every $x$ in the original is different","No: the input $3$ repeats","Yes: the original relation is a function"],"w":["What matters is the inverse's inputs: the original $y$-values.","$3$ appears only once.","A function can have an inverse that is not a function."],"h":"Swap each pair, then look for a repeated input.","x":[["(1,-2),(4,-1),(3,0),(1,1)","Swap $x$ and $y$."],["1\\to-2\\ \\text{and}\\ 1\\to1","One input, two outputs: not a function."]],"tw":"Ex 1","id":"q058"},{"s":"invr","d":1,"q":"$f$ has the points $(-1,9),(0,7),(1,5),(2,3),(3,1),(4,-1)$. Which point is on the inverse of $f$?","c":["$(5,1)$","$(1,5)$","$(-1,9)$","$(-5,-1)$"],"w":["$(1,5)$ is on $f$ itself.","$(-1,9)$ is on $f$; its swap $(9,-1)$ is on the inverse.","Swapping doesn't change signs."],"h":"Swap the coordinates of a point on $f$.","x":[["(1,5)\\to(5,1)",""]],"tw":"Try It 1","id":"q059"},{"s":"invr","d":1,"q":"The point $(3,-8)$ is on the graph of $f$. Which point must be on the graph of $f^{-1}$?","c":["$(-8,3)$","$(3,8)$","$(-3,8)$","$(8,-3)$"],"w":["That reflects over the $x$-axis.","That reflects through the origin.","Swap the numbers exactly: $(-8,3)$."],"h":"Inverses swap inputs and outputs.","x":[["(a,b)\\ \\text{on}\\ f\\Rightarrow(b,a)\\ \\text{on}\\ f^{-1}",""]],"tw":null,"id":"q060"},{"s":"invr","d":1,"q":"The graph of $f^{-1}$ is a reflection of the graph of $f$ across which line?","c":["$y=x$","the $x$-axis","the $y$-axis","$y=-x$"],"w":["Reflecting over the $x$-axis changes $(a,b)$ to $(a,-b)$.","Reflecting over the $y$-axis changes $(a,b)$ to $(-a,b)$.","$y=-x$ sends $(a,b)$ to $(-b,-a)$."],"h":"Which reflection swaps $x$ and $y$?","x":[["(a,b)\\to(b,a)","That is reflection across $y=x$."]],"tw":null,"id":"q061"},{"s":"invr","d":1,"q":"No horizontal line crosses the graph of $f$ more than once. What does that tell you?","c":["The inverse of $f$ is a function","$f$ is not a function","$f$ is its own inverse","The inverse of $f$ has no domain"],"w":["The vertical line test checks whether $f$ is a function.","Only some functions are their own inverses.","The inverse's domain is the range of $f$."],"h":"Horizontal lines on $f$ become vertical lines on $f^{-1}$.","x":[["\\text{horizontal line test on}\\ f=\\text{vertical line test on}\\ f^{-1}",""]],"tw":null,"id":"q062"},{"s":"invr","d":2,"q":"A table has $x=-2,-1,0,1,2,3$ and $y=9,3,-4,8,-6,3$. Is the inverse relation a function?","c":["No: input $3$ would go to both $-1$ and $3$","Yes: no $x$-value repeats","No: $-4$ appears twice","Yes: the original is a function"],"w":["The inverse's inputs are the original outputs, and $3$ repeats there.","$-4$ appears once.","Being a function doesn't guarantee the inverse is one."],"h":"Look for a repeated $y$-value.","x":[["(-1,3),(3,3)\\to(3,-1),(3,3)",""]],"tw":"P 16","id":"q063"},{"s":"invr","d":2,"q":"A table has $x=-2,-1,0,1,2,3$ and $y=-7,6,8,-1,3,7$. Is the inverse relation a function?","c":["Yes: no $y$-value repeats","No: $3$ appears in both rows","No: the inverse of a table is never a function","Yes: but only because the $x$-values are consecutive"],"w":["Appearing as both an $x$ and a $y$ is fine.","Many tables have inverses that are functions.","What matters is that the outputs are all different."],"h":"Inverse inputs $=$ original outputs.","x":[["-7,6,8,-1,3,7\\ \\text{all different}",""]],"tw":"P 17","id":"q064"},{"s":"invr","d":2,"q":"$f$ has domain $x\\ge2$ and range $y\\ge0$. What are the domain and range of $f^{-1}$?","c":["Domain $x\\ge0$, range $y\\ge2$","Domain $x\\ge2$, range $y\\ge0$","Domain $x\\le0$, range $y\\le2$","Both are all real numbers"],"w":["Domain and range trade places for the inverse.","Swapping doesn't flip inequalities.","The restrictions carry over."],"h":"Domain of $f$ becomes range of $f^{-1}$.","x":[["D_{f^{-1}}=R_f,\\ R_{f^{-1}}=D_f",""]],"tw":"Ex 4A","id":"q065"},{"s":"invr","d":2,"q":"Which function has an inverse that is NOT a function?","c":["$f(x)=x^2+4$","$f(x)=2x-9$","$f(x)=x^3-6$","$f(x)=\\sqrt{2x+7}$"],"w":["Lines (other than horizontal) pass the horizontal line test.","Cubics like $x^3-6$ are always increasing.","Square roots only increase."],"h":"Which graph fails the horizontal line test?","x":[["f(-1)=f(1)=5","Two inputs, same output."]],"tw":"P 36","id":"q066"},{"s":"invr","d":2,"q":"Which function has an inverse that IS a function?","c":["$f(x)=x^3-6$","$f(x)=x^2-10x+25$","$f(x)=x^4$","$f(x)=x^6$"],"w":["$(x-5)^2$ gives $f(4)=f(6)=1$.","Even powers repeat outputs: $f(-1)=f(1)$.","Even power."],"h":"Odd powers pass the horizontal line test.","x":[["x^3-6\\ \\text{is one-to-one}",""]],"tw":"P 36","id":"q067"},{"s":"invr","d":3,"q":"For $f(x)=x^n$, where $n$ is a positive integer, when is $f^{-1}$ a function on all real numbers?","c":["When $n$ is odd","When $n$ is even","Always","Only when $n=1$"],"w":["Even powers make $(-a)^n=a^n$.","$x^2$ is a counterexample.","$x^3,\\ x^5$ also work."],"h":"Compare $x^2$ with $x^3$.","x":[["x^3\\to\\sqrt[3]{x},\\ x^5\\to\\sqrt[5]{x}","Functions"],["x^4\\to\\pm\\sqrt[4]{x}","Not a function"]],"tw":"P 38","id":"q068"},{"s":"invr","d":3,"q":"A function has the ordered pairs $(1,3),(7,4),(8,6),(9,y)$. What restriction on $y$ makes the inverse also a function?","c":["$y$ cannot be $3$, $4$ or $6$","$y$ cannot be $1$, $7$ or $8$","$y$ must be greater than $6$","Any value of $y$ works"],"w":["Those are inputs; the inverse needs distinct outputs.","$y=5$ would also work.","$y=4$ would repeat an output."],"h":"The outputs must all be different.","x":[["y\\ne3,\\ 4,\\ 6",""]],"tw":"P 12","id":"q069"},{"s":"invr","d":3,"q":"The graph shows $f(x)=(x-1)^2-2$. Which domain restriction on $f$ makes its inverse a function?","c":["$x\\ge1$","$x\\ge0$","$x\\ge-2$","No restriction is needed"],"w":["On $x\\ge0$, $f(0)=f(2)=-1$: still two inputs for one output.","$x\\ge-2$ includes both sides of the vertex.","The parabola fails the horizontal line test."],"h":"Keep only one side of the vertex.","x":[["\\text{vertex}\\ (1,-2)",""],["x\\ge1","One half of the parabola."]],"tw":null,"g":{"fns":[{"e":"(x-1)*(x-1)-2","c":"b","lo":-10,"hi":10,"l":"f"}],"yx":false,"pts":[[1,-2]],"w":6},"id":"q070"},{"s":"invr","d":3,"q":"$y=2x+1$ has $x$-intercept $\\left(-\\f{1}{2},0\\right)$ and $y$-intercept $(0,1)$. What are the intercepts of its inverse?","c":["$x$-int $(1,0)$, $y$-int $\\left(0,-\\f{1}{2}\\right)$","$x$-int $\\left(-\\f{1}{2},0\\right)$, $y$-int $(0,1)$","$x$-int $(-1,0)$, $y$-int $\\left(0,\\f{1}{2}\\right)$","$x$-int $(2,0)$, $y$-int $(0,-1)$"],"w":["Inverse intercepts are the swaps.","Swapping doesn't change signs.","Check $y=\\f{x-1}{2}$."],"h":"Swap each intercept.","x":[["(0,1)\\to(1,0)",""],["\\left(-\\f{1}{2},0\\right)\\to\\left(0,-\\f{1}{2}\\right)",""]],"tw":"P 15","id":"q071"},{"s":"inve","d":1,"q":"Find the inverse of $y=x+9$.","c":["$y=x-9$","$y=x+9$","$y=-x-9$","$y=9-x$"],"w":["That is the original function.","Swap, then subtract 9 from both sides.","No negative coefficient appears."],"h":"Swap $x$ and $y$, solve for $y$.","x":[["x=y+9",""],["y=x-9",""]],"tw":"Summary","id":"q072"},{"s":"inve","d":1,"q":"Find $f^{-1}(x)$ for $f(x)=9x+5$.","c":["$\\f{x-5}{9}$","$\\f{x}{9}-5$","$\\f{x+5}{9}$","$9x-5$"],"w":["Subtract $5$ before dividing by $9$.","Subtract $5$, not add.","Divide, don't multiply."],"h":"Swap, subtract $5$, divide by $9$.","x":[["x=9y+5",""],["y=\\f{x-5}{9}",""]],"tw":"Review 56","id":"q073"},{"s":"inve","d":1,"q":"Find $f^{-1}(x)$ for $f(x)=4x-1$.","c":["$\\f{x+1}{4}$","$\\f{x-1}{4}$","$4x+1$","$\\f{1}{4x-1}$"],"w":["Undo $-1$ by adding $1$.","Divide by $4$.","$f^{-1}$ is not the reciprocal $\\f{1}{f(x)}$."],"h":"Undo in reverse order: $+1$, then $\\div4$.","x":[["x=4y-1",""],["y=\\f{x+1}{4}",""]],"tw":"P 19","id":"q074"},{"s":"inve","d":1,"q":"Find $f^{-1}(x)$ for $f(x)=x+3$.","c":["$x-3$","$x+3$","$3-x$","$\\f{x}{3}$"],"w":["That is $f$ itself.","Only the $+3$ is undone. The $x$ keeps its sign, so it is $x-3$, not $3-x$.","$f$ adds 3; it doesn't multiply by 3. Undo it by subtracting 3."],"h":"Undo $+3$.","x":[["y=x-3",""]],"tw":"P 18","id":"q075"},{"s":"inve","d":2,"q":"Abi said the inverse of $f(x)=3x+1$ is $f^{-1}(x)=\\f{1}{3}x-1$. Is she correct?","c":["No. $f^{-1}(x)=\\f{x-1}{3}$, which is $\\f{1}{3}x-\\f{1}{3}$","Yes","No. $f^{-1}(x)=\\f{1}{3x+1}$","No. $f^{-1}(x)=3x-1$"],"w":["$f\\left(\\f{1}{3}(3)-1\\right)=f(0)=1\\ne3$.","Inverse is not reciprocal.","Divide by $3$."],"h":"Subtract $1$ before dividing by $3$.","x":[["x=3y+1\\Rightarrow y=\\f{x-1}{3}",""]],"tw":"DYU 2","id":"q076"},{"s":"inve","d":2,"q":"Find $f^{-1}(x)$ for $f(x)=-\\f{1}{2}x+5$.","c":["$-2x+10$","$-2x+5$","$2x-10$","$-\\f{1}{2}x-5$"],"w":["Multiply both terms by $-2$: $(x-5)(-2)=-2x+10$.","Sign: $(x-5)(-2)$.","Inverse slope is the reciprocal $-2$."],"h":"Swap, subtract $5$, multiply by $-2$.","x":[["x=-\\f{1}{2}y+5",""],["x-5=-\\f{1}{2}y",""],["y=-2x+10",""]],"tw":"DYK 4","id":"q077"},{"s":"inve","d":2,"q":"Find $f^{-1}(x)$ for $f(x)=\\sqrt{x-4}$.","c":["$x^2+4,\\ x\\ge0$","$(x+4)^2,\\ x\\ge0$","$x^2-4,\\ x\\ge0$","$x^2+4,\\ x\\ge4$"],"w":["Square first, then add $4$.","Add $4$, don't subtract.","The inverse's domain is the range of $f$: $x\\ge0$."],"h":"Swap, square, add $4$. Domain of $f^{-1}$ = range of $f$.","x":[["x=\\sqrt{y-4}",""],["x^2=y-4\\Rightarrow y=x^2+4",""],["x\\ge0",""]],"tw":"Review 55","id":"q078"},{"s":"inve","d":2,"q":"Find $f^{-1}(x)$ for $f(x)=\\sqrt{x+5}$.","c":["$x^2-5,\\ x\\ge0$","$x^2+5,\\ x\\ge0$","$(x-5)^2,\\ x\\ge0$","$x^2-5,\\ x\\ge-5$"],"w":["Subtract $5$.","Square first.","Range of $f$ is $y\\ge0$."],"h":"Swap, square, subtract $5$.","x":[["x^2=y+5\\Rightarrow y=x^2-5",""]],"tw":"P 21","id":"q079"},{"s":"inve","d":2,"q":"Let $f(x)=2x^2-5$ with $x\\ge0$. Find $f^{-1}(x)$ and its domain.","c":["$\\sqrt{\\f{x+5}{2}},\\ x\\ge-5$","$\\sqrt{\\f{x-5}{2}},\\ x\\ge5$","$\\f{\\sqrt{x+5}}{2},\\ x\\ge-5$","$\\f{x+5}{2},\\ x\\ge-5$"],"w":["Add $5$ first.","Divide by $2$ under the root.","Take the square root."],"h":"Swap, add $5$, divide by $2$, root.","x":[["x=2y^2-5",""],["y^2=\\f{x+5}{2}",""],["y=\\sqrt{\\f{x+5}{2}}","Positive root."],["x\\ge-5","Range of $f$."]],"tw":"P 26","id":"q080"},{"s":"inve","d":2,"q":"Find $f^{-1}(x)$ for $f(x)=\\sqrt{x+6}$.","c":["$x^2-6,\\ x\\ge0$","$x^2+6,\\ x\\ge0$","$(x-6)^2,\\ x\\ge0$","$\\sqrt{x-6},\\ x\\ge6$"],"w":["Subtract 6.","Square first.","Inverse of a root is a square."],"h":"Swap and square.","x":[["y=x^2-6",""]],"tw":"P 27","id":"q081"},{"s":"inve","d":2,"q":"Find $f^{-1}(x)$ for $f(x)=3x+10$.","c":["$\\f{x-10}{3}$","$\\f{x}{3}-10$","$3x-10$","$\\f{x+10}{3}$"],"w":["Subtract $10$ before dividing.","Divide by $3$.","Subtract $10$."],"h":"Swap, solve.","x":[["y=\\f{x-10}{3}",""]],"tw":"P 28","id":"q082"},{"s":"inve","d":2,"q":"Jamie said the inverse of $f(x)=\\sqrt{x-9}$ is $f^{-1}(x)=(x+9)^2$. Is Jamie correct?","c":["No. $f^{-1}(x)=x^2+9,\\ x\\ge0$","Yes","No. $f^{-1}(x)=(x-9)^2$","No. $f^{-1}(x)=\\sqrt{x+9}$"],"w":["$f((1+9)^2)=f(100)=\\sqrt{91}\\ne1$.","Square $x$, then add $9$.","Inverse of a root is a square."],"h":"Square both sides BEFORE adding 9.","x":[["x=\\sqrt{y-9}",""],["x^2=y-9\\Rightarrow y=x^2+9",""],["x\\ge0",""]],"tw":"Review 58","id":"q083"},{"s":"inve","d":3,"q":"Restrict $f(x)=x^2+4x+4$ to $x\\ge-2$. Find $f^{-1}(x)$.","c":["$\\sqrt{x}-2,\\ x\\ge0$","$\\sqrt{x-2},\\ x\\ge2$","$\\sqrt{x}+2,\\ x\\ge0$","$\\sqrt{x+2},\\ x\\ge-2$"],"w":["Subtract $2$ after taking the root.","Undo $+2$ by subtracting.","Factor first: $(x+2)^2$."],"h":"Factor: $(x+2)^2$.","x":[["x=(y+2)^2",""],["\\sqrt{x}=y+2","Positive root, since $y\\ge-2$."],["y=\\sqrt{x}-2",""]],"tw":"P 22","id":"q084"},{"s":"inve","d":3,"q":"Restrict $f(x)=x^2-6x+9$ to $x\\ge3$. Find $f^{-1}(x)$.","c":["$\\sqrt{x}+3,\\ x\\ge0$","$\\sqrt{x}-3,\\ x\\ge0$","$\\sqrt{x+3},\\ x\\ge-3$","$\\sqrt{x-3},\\ x\\ge3$"],"w":["Add 3: $(x-3)^2$ undone gives $+3$.","Factor first.","Factor first."],"h":"$(x-3)^2$.","x":[["\\sqrt{x}=y-3\\Rightarrow y=\\sqrt{x}+3",""]],"tw":"P 23","id":"q085"},{"s":"inve","d":3,"q":"Restrict $f(x)=x^2+8x+16$ to $x\\ge-4$. Find $f^{-1}(x)$.","c":["$\\sqrt{x}-4,\\ x\\ge0$","$\\sqrt{x}+4,\\ x\\ge0$","$\\sqrt{x-4},\\ x\\ge4$","$\\sqrt{x}-8,\\ x\\ge0$"],"w":["Subtract 4.","Factor first: $(x+4)^2$.","The $8$ is $2\\cdot4$, not the shift."],"h":"$(x+4)^2$.","x":[["y=\\sqrt{x}-4",""]],"tw":"Try It 3a","id":"q086"},{"s":"inve","d":3,"q":"Restrict $f(x)=-4x^2+3$ to $x\\ge0$. Find $f^{-1}(x)$.","c":["$\\f{\\sqrt{3-x}}{2},\\ x\\le3$","$\\f{\\sqrt{x-3}}{2},\\ x\\ge3$","$\\f{\\sqrt{x+3}}{2},\\ x\\ge-3$","$\\sqrt{3-4x},\\ x\\le\\f{3}{4}$"],"w":["$\\f{x-3}{-4}=\\f{3-x}{4}$: the sign flips.","Subtract $3$.","Solve for $y$, don't substitute."],"h":"Swap, subtract 3, divide by $-4$.","x":[["x=-4y^2+3",""],["y^2=\\f{3-x}{4}",""],["y=\\f{\\sqrt{3-x}}{2},\\ x\\le3",""]],"tw":"Review 54","id":"q087"},{"s":"inve","d":3,"q":"Find $f^{-1}(x)$ for $f(x)=\\sqrt{x+7}-1$.","c":["$(x+1)^2-7,\\ x\\ge-1$","$(x-1)^2-7,\\ x\\ge1$","$(x+1)^2+7,\\ x\\ge-1$","$x^2+6,\\ x\\ge0$"],"w":["Add $1$ first.","Subtract $7$.","Square after adding 1."],"h":"Swap, add 1, square, subtract 7.","x":[["x=\\sqrt{y+7}-1",""],["x+1=\\sqrt{y+7}",""],["y=(x+1)^2-7",""],["x\\ge-1","Range of $f$."]],"tw":"Review 57","id":"q088"},{"s":"inve","d":3,"q":"Find $f^{-1}(x)$ for $f(x)=-\\sqrt[3]{4x}$.","c":["$-\\f{x^3}{4}$","$\\f{x^3}{4}$","$-4x^3$","$-\\f{x^3}{64}$"],"w":["Cube $-x$: $(-x)^3=-x^3$.","Divide by 4.","Only $x$ is cubed."],"h":"Swap, cube.","x":[["x=-\\sqrt[3]{4y}",""],["-x^3=4y",""],["y=-\\f{x^3}{4}",""]],"tw":"Ex 4B","id":"q089"},{"s":"inve","d":3,"q":"Find $f^{-1}(x)$ for $f(x)=2-\\sqrt[3]{x+1}$.","c":["$(2-x)^3-1$","$(x-2)^3-1$","$(2-x)^3+1$","$2-(x+1)^3$"],"w":["$\\sqrt[3]{y+1}=2-x$.","Subtract 1.","Solve, don't swap the function."],"h":"Isolate the root.","x":[["x=2-\\sqrt[3]{y+1}",""],["\\sqrt[3]{y+1}=2-x",""],["y=(2-x)^3-1",""]],"tw":"Try It 4","id":"q090"},{"s":"inve","d":3,"q":"Restrict $f(x)=x^4-1$ to $x\\ge0$. Find $f^{-1}(x)$.","c":["$\\sqrt[4]{x+1},\\ x\\ge-1$","$\\sqrt[4]{x-1},\\ x\\ge1$","$\\sqrt{x+1},\\ x\\ge-1$","$(x+1)^4,\\ x\\ge-1$"],"w":["Add 1.","Fourth root, not square root.","Inverse of a 4th power is a 4th root."],"h":"Swap, add 1, fourth root.","x":[["y=\\sqrt[4]{x+1}",""]],"tw":"P 11","id":"q091"},{"s":"invv","d":1,"q":"To verify $f$ and $g$ are inverses, what must be true?","c":["$f(g(x))=x$ and $g(f(x))=x$","$f(g(x))=g(f(x))$","$f(x)\\cdot g(x)=1$","$f(x)=g(x)$"],"w":["Equal compositions aren't enough: $x^2$ and $x^3$ commute.","That describes reciprocals.","A function equal to its inverse is rare."],"h":"Inverses undo each other.","x":[["f(f^{-1}(x))=x,\\ f^{-1}(f(x))=x",""]],"tw":"Summary","id":"q092"},{"s":"invv","d":1,"q":"$f(x)=2x+5$ and $g(x)=\\f{1}{2}x-\\f{5}{2}$. What is $g(f(x))$?","c":["$x$","$x+5$","$2x-5$","$x-\\f{5}{2}$"],"w":["$\\f{1}{2}(2x+5)=x+\\f{5}{2}$, then $-\\f{5}{2}$.","That is not the composition.","Finish the subtraction."],"h":"Substitute $f$ into $g$.","x":[["\\f{1}{2}(2x+5)-\\f{5}{2}=x",""]],"tw":"Ex 5A","id":"q093"},{"s":"invv","d":1,"q":"Are $f(x)=\\f{1}{4}x+7$ and $g(x)=4x-7$ inverses?","c":["No: $f(g(x))=x+\\f{21}{4}$","Yes","No: $f(g(x))=x-7$","No: only $g(f(x))$ equals $x$"],"w":["$\\f{1}{4}(4x-7)+7=x+\\f{21}{4}\\ne x$.","$\\f{1}{4}(-7)+7=\\f{21}{4}$.","$g(f(x))=x+21$."],"h":"Compose.","x":[["\\f{1}{4}(4x-7)+7",""],["=x-\\f{7}{4}+7=x+\\f{21}{4}",""]],"tw":"Try It 5a","id":"q094"},{"s":"invv","d":1,"q":"Are $f(x)=\\sqrt[3]{x-1}$ and $g(x)=x^3+1$ inverses?","c":["Yes: both compositions equal $x$","No: $f(g(x))=x+1$","No: $g(f(x))=x-1$","No: cube roots have no inverse"],"w":["$\\sqrt[3]{x^3+1-1}=x$.","$(x-1)+1=x$.","Cubing undoes a cube root."],"h":"Compose both ways.","x":[["f(g(x))=\\sqrt[3]{x^3}=x",""],["g(f(x))=(x-1)+1=x",""]],"tw":"Try It 5b","id":"q095"},{"s":"invv","d":2,"q":"Are $f(x)=x^2+5$ and $g(x)=\\sqrt{x}-5$ inverses?","c":["No: $f(g(x))=x-10\\sqrt{x}+30$","Yes: both compositions equal $x$","No: $f(g(x))=x+30$","Yes: $f(g(x))=x$"],"w":["$(\\sqrt{x}-5)^2=x-10\\sqrt{x}+25$.","The middle term doesn't vanish.","Check the squaring."],"h":"Square $(\\sqrt{x}-5)$.","x":[["(\\sqrt{x}-5)^2+5",""],["=x-10\\sqrt{x}+30",""]],"tw":"Ex 5B","id":"q096"},{"s":"invv","d":2,"q":"Are $f(x)=2x-9$ and $g(x)=\\f{1}{2}x+9$ inverses?","c":["No: $f(g(x))=x+9$","Yes","No: $f(g(x))=x-9$","No: $f(g(x))=2x$"],"w":["$2\\left(\\f{1}{2}x+9\\right)-9=x+9$.","Compute $18-9=9$.","Distribute."],"h":"Compose.","x":[["2\\left(\\f{1}{2}x+9\\right)-9=x+9","Not $x$. The inverse is $\\f{x+9}{2}$."]],"tw":"P 30","id":"q097"},{"s":"invv","d":2,"q":"$f(x)=\\sqrt{x-2}$. What is the range of $f^{-1}$?","c":["$y\\ge2$","$y\\ge0$","$x\\ge2$","All real numbers"],"w":["That is the range of $f$.","That describes a domain.","Range of $f^{-1}$ = domain of $f$."],"h":"Swap.","x":[["D_f:\\ x\\ge2\\Rightarrow R_{f^{-1}}:\\ y\\ge2",""]],"tw":"Ex 4A","id":"q098"},{"s":"invv","d":2,"q":"Without finding $f^{-1}$, what is the range of the inverse of $f(x)=\\sqrt{2x-3}$?","c":["$y\\ge\\f{3}{2}$","$y\\ge0$","$y\\ge3$","$y\\ge-\\f{3}{2}$"],"w":["That is the range of $f$.","$2x-3\\ge0\\Rightarrow x\\ge\\f{3}{2}$.","Sign."],"h":"Range of $f^{-1}$ = domain of $f$.","x":[["2x-3\\ge0\\Rightarrow x\\ge\\f{3}{2}",""]],"tw":"P 9","id":"q099"},{"s":"invv","d":3,"q":"$f(x)=\\sqrt{-ax+b}-c$, where $a>0$. What is the range of $f^{-1}$?","c":["$y\\le\\f{b}{a}$","$y\\ge\\f{a}{b}$","$y\\ge-\\f{b}{a}$","$y\\ge c$"],"w":["Domain of $f$: $-ax+b\\ge0$.","Dividing by $-a$ flips the inequality.","$c$ shifts the range of $f$, not $f^{-1}$."],"h":"Range of $f^{-1}$ = domain of $f$.","x":[["-ax+b\\ge0",""],["x\\le\\f{b}{a}","Divide by $-a$; flip."]],"tw":"P 37","id":"q100"},{"s":"invv","d":3,"q":"$f(x)=\\sqrt{\\f{x+4}{3}}$ and $g(x)=3x^2-4$. What is $f(g(x))$, and are they inverses?","c":["$|x|$; inverses only if $g$ is restricted to $x\\ge0$","$x$ for all real $x$; inverses","$3x^2$; not inverses","$x+4$; not inverses"],"w":["$\\sqrt{x^2}=|x|$, not $x$, for negative $x$.","Simplify inside the root.","Recompute."],"h":"$\\sqrt{x^2}=|x|$.","x":[["\\sqrt{\\f{3x^2-4+4}{3}}=\\sqrt{x^2}=|x|",""],["g(f(x))=x","for $x\\ge-4$"]],"tw":"P 31","id":"q101"},{"s":"invv","d":3,"q":"$a(b)=\\f{1}{4}b^2$ for $b\\ge0$. What is the inverse?","c":["$2\\sqrt{x}$","$\\f{1}{2}\\sqrt{x}$","$4x^2$","$\\f{\\sqrt{x}}{4}$"],"w":["$x=\\f{1}{4}y^2\\Rightarrow y=\\sqrt{4x}=2\\sqrt{x}$.","Square root, not square.","$\\sqrt{4x}=2\\sqrt{x}$."],"h":"Swap, multiply by 4, root.","x":[["y^2=4x",""],["y=2\\sqrt{x}",""]],"tw":"P 13","id":"q102"},{"s":"invv","d":3,"q":"The red line is the reflection of $f(x)=2x+5$ (blue) across $y=x$. Which equation is it?","c":["$\\f{1}{2}x-\\f{5}{2}$","$\\f{1}{2}x+\\f{5}{2}$","$-2x+5$","$2x-5$"],"w":["Check $(3,-1)$: $\\f{3}{2}+\\f{5}{2}=4$.","Slope must be $\\f{1}{2}$.","Slope must be $\\f{1}{2}$."],"h":"It's the inverse of $f$.","x":[["x=2y+5\\Rightarrow y=\\f{x-5}{2}",""]],"tw":"Ex 5A","g":{"fns":[{"e":"2*x+5","c":"b","lo":-10,"hi":10,"l":"f"},{"e":"x/2-2.5","c":"r","lo":-10,"hi":10,"l":"?"}],"yx":true,"pts":[[-1,3],[3,-1]],"w":6},"id":"q103"},{"s":"invm","d":1,"q":"A DJ charges $\\$75$ an hour plus a $\\$100$ setup fee. Which function gives the cost for $n$ hours?","c":["$C(n)=75n+100$","$C(n)=100n+75$","$C(n)=175n$","$C(n)=75(n+100)$"],"w":["The hourly rate multiplies $n$.","Setup is charged once.","That charges for 100 extra hours."],"h":"Rate times hours plus fee.","x":[["75n+100",""]],"tw":"P 34a","id":"q104"},{"s":"invm","d":1,"q":"The DJ charged $\\$550$. Using $n=\\f{C-100}{75}$, how many hours was the DJ hired?","c":["6 hours","7.33 hours","8.67 hours","5.33 hours"],"w":["$\\f{550}{75}$ ignores the fee.","Subtract the fee.","$\\f{450}{75}=6$."],"h":"Substitute $C=550$.","x":[["\\f{550-100}{75}=6",""]],"tw":"P 34c","id":"q105"},{"s":"invm","d":1,"q":"An electrician charges $\\$50$ per visit plus $\\$40$ per hour. The bill is $\\$150$. How long did they work?","c":["2.5 hours","3.75 hours","5 hours","2 hours"],"w":["Subtract $\\$50$ first.","Subtract, don't add.","$100\\div40=2.5$."],"h":"$h=\\f{C-50}{40}$.","x":[["\\f{150-50}{40}=2.5",""]],"tw":"Review 59","id":"q106"},{"s":"invm","d":2,"q":"$C=\\f{5}{9}(F-32)$ converts Fahrenheit to Celsius. Which inverse gives Fahrenheit from Celsius?","c":["$F=\\f{9}{5}C+32$","$F=\\f{9}{5}(C-32)$","$F=\\f{5}{9}C+32$","$F=\\f{9}{5}C-32$"],"w":["Multiply first, then add 32.","The inverse uses $\\f{9}{5}$.","Add 32."],"h":"Multiply by $\\f{9}{5}$, add $32$.","x":[["F-32=\\f{9}{5}C",""],["F=\\f{9}{5}C+32",""]],"tw":"P 33","id":"q107"},{"s":"invm","d":2,"q":"Using $C=\\f{5}{9}(F-32)$, what Celsius temperature equals $56^\\circ$F?","c":["about $13.3^\\circ$C","about $63.1^\\circ$C","about $-17.8^\\circ$C","about $132.8^\\circ$C"],"w":["$\\f{5}{9}\\cdot56+32$ is backwards.","$56-32=24$, not $0$.","That converts Celsius to Fahrenheit."],"h":"$\\f{5}{9}(24)$.","x":[["\\f{5}{9}(56-32)\\approx13.3",""]],"tw":"P 33","id":"q108"},{"s":"invm","d":2,"q":"A cylindrical can has $V=\\pi r^2h$. Which formula gives $r$?","c":["$r=\\sqrt{\\f{V}{\\pi h}}$","$r=\\f{V}{\\pi h}$","$r=\\sqrt{V\\pi h}$","$r=\\f{\\sqrt{V}}{\\pi h}$"],"w":["Take the square root.","Divide by $\\pi h$.","Root the whole quotient."],"h":"Divide by $\\pi h$, then root.","x":[["r^2=\\f{V}{\\pi h}",""],["r=\\sqrt{\\f{V}{\\pi h}}",""]],"tw":"P 35a","id":"q109"},{"s":"invm","d":2,"q":"A coffee can has $V=67.5\\pi$ in$^3$ and $h=7.5$ in. What is its radius?","c":["3 in.","9 in.","1.73 in.","$3\\pi$ in."],"w":["$r^2=9$, so $r=3$.","$\\sqrt{3}$ is not the radius.","$\\pi$ cancels."],"h":"$\\sqrt{\\f{67.5\\pi}{7.5\\pi}}$.","x":[["\\sqrt{9}=3",""]],"tw":"P 35c","id":"q110"},{"s":"invm","d":2,"q":"A cone has $V=\\f{1}{3}\\pi r^2h$, $V=290\\pi$ cm$^3$, $h=15$ cm. What is $r$?","c":["about $7.62$ cm","about $4.40$ cm","about $58$ cm","about $19.3$ cm"],"w":["Multiply by 3.","Take the root.","Root, too."],"h":"$r=\\sqrt{\\f{3V}{\\pi h}}$.","x":[["\\sqrt{\\f{870\\pi}{15\\pi}}=\\sqrt{58}\\approx7.62",""]],"tw":"P 32","id":"q111"},{"s":"invm","d":2,"q":"A sphere mold holds $4500$ cm$^3$. Using $r=\\sqrt[3]{\\f{3V}{4\\pi}}$, what is $r$?","c":["about $10.2$ cm","about $20.5$ cm","about $7.1$ cm","about $32.8$ cm"],"w":["That is the diameter.","Multiply by 3.","Cube root, not square root."],"h":"Substitute.","x":[["\\sqrt[3]{\\f{13500}{4\\pi}}\\approx10.2",""]],"tw":"Ex 6","id":"q112"},{"s":"invm","d":3,"q":"A gift box has length and width each twice its height $h$. Which formula gives $h$ from volume $V$?","c":["$h=\\sqrt[3]{\\f{V}{4}}$","$h=\\sqrt[3]{\\f{V}{8}}$","$h=\\sqrt{\\f{V}{4}}$","$h=\\f{V}{4}$"],"w":["$V=2h\\cdot2h\\cdot h=4h^3$.","Cube root.","Root."],"h":"$V=4h^3$.","x":[["V=4h^3",""],["h=\\sqrt[3]{\\f{V}{4}}",""]],"tw":"Try It 6","id":"q113"},{"s":"invm","d":3,"q":"The gift box ($V=4h^3$) has volume $640$ cm$^3$. What is its height?","c":["about $5.43$ cm","about $4.31$ cm","about $12.65$ cm","$160$ cm"],"w":["That uses $V=8h^3$.","Cube root.","Root."],"h":"$\\sqrt[3]{160}$.","x":[["h=\\sqrt[3]{160}\\approx5.43",""]],"tw":"Try It 6","id":"q114"},{"s":"invm","d":3,"q":"Which function gives the hours $h$ an electrician worked for a bill $C$ ($\\$50$ visit, $\\$40$/hour)?","c":["$h(C)=\\f{C-50}{40}$","$h(C)=\\f{C+50}{40}$","$h(C)=40C+50$","$h(C)=\\f{C}{40}-50$"],"w":["Subtract.","That is not inverted.","Subtract 50 before dividing."],"h":"Inverse of $C=40h+50$.","x":[["h=\\f{C-50}{40}",""]],"tw":"Review 59","id":"q115"},{"s":"invm","d":3,"q":"For $r=\\sqrt{\\f{V}{\\pi h}}$ (a cylinder), which restriction makes sense?","c":["$V>0$ and $h>0$","$V\\ge0$ only","$h<0$","None needed"],"w":["Height must be positive too.","Negative height is impossible.","Lengths and volumes are positive."],"h":"Real-world quantities.","x":[["V>0,\\ h>0\\Rightarrow r>0",""]],"tw":"P 35b","id":"q116"},{"s":"invm","d":3,"q":"For the DJ, $C(n)=75n+100$. What does the inverse $n(C)=\\f{C-100}{75}$ represent?","c":["The number of hours for a total cost $C$","The cost for $n$ hours","The hourly rate","The setup fee"],"w":["That is $C(n)$.","The rate is 75.","The fee is 100."],"h":"Inputs and outputs swap.","x":[["C\\to n",""]],"tw":"P 34b","id":"q117"}],"vl":[{"id":"l1","skills":["ops"],"t":"Adding, subtracting and multiplying functions","sub":"Lesson 5-5 · Examples 1 and 2","slides":[{"k":"say","key":"idea","title":"Functions can be combined","say":["You already know how to add, subtract and multiply numbers. You can do the same with functions.","The sum of $f$ and $g$ is a new function: $(f+g)(x)=f(x)+g(x)$.","The difference is $(f-g)(x)=f(x)-g(x)$, and the product is $(f\\cdot g)(x)=f(x)\\cdot g(x)$.","In every case you just combine the rules, then simplify."],"vis":{"v":"cards","cols":2,"items":[{"t":"$(f+g)(x)$","s":"add the rules","c":"hi","at":1},{"t":"$(f-g)(x)$","s":"subtract the rules","c":"w","at":2},{"t":"$(f\\cdot g)(x)$","s":"multiply the rules","c":"ok","at":2},{"t":"$\\left(\\f{f}{g}\\right)(x)$","s":"divide the rules (next lesson)","c":"","at":3}]}},{"k":"say","key":"sum","title":"Example: the sum","say":["Let $f(x)=3x+4$ and $g(x)=x^2-5x+2$.","Write the sum: $(3x+4)+(x^2-5x+2)$.","Group like terms: the $x^2$ term, the $x$ terms, and the numbers.","$3x$ plus negative $5x$ is negative $2x$, and $4+2=6$.","So $(f+g)(x)=x^2-2x+6$."],"vis":{"v":"work","title":null,"lines":[{"m":"f(x)=3x+4,\\ g(x)=x^2-5x+2","n":"","at":0,"c":""},{"m":"(f+g)(x)=(3x+4)+(x^2-5x+2)","n":"Add the rules.","at":1,"c":""},{"m":"=x^2+(3x-5x)+(4+2)","n":"Group like terms.","at":2,"c":""},{"m":"=x^2-2x+6","n":"","at":4,"c":"ok"}]}},{"k":"say","key":"diff","title":"Example: the difference, and the trap","say":["Now the difference, $(f-g)(x)$.","Put $g(x)$ in parentheses: $(3x+4)-(x^2-5x+2)$.","Here is the trap. The minus sign must reach every term inside the parentheses.","So minus $x^2$, plus $5x$, and minus $2$.","That gives $(f-g)(x)=-x^2+8x+2$."],"vis":{"v":"work","title":null,"lines":[{"m":"(f-g)(x)=(3x+4)-(x^2-5x+2)","n":"Parentheses first.","at":1,"c":""},{"m":"=3x+4-x^2+5x-2","n":"The minus reaches every term.","at":3,"c":"hi"},{"m":"=-x^2+8x+2","n":"","at":4,"c":"ok"}]}},{"k":"check","q":"Let $f(x)=2x^2+7x-1$ and $g(x)=3-2x$. What is $(f-g)(x)$?","o":["$2x^2+9x-4$","$2x^2+5x+2$","$2x^2+5x-4$","$2x^2+9x+2$"],"a":0,"why":"Minus $(3-2x)$ is $-3+2x$. So $7x+2x=9x$ and $-1-3=-4$.","ref":2},{"k":"say","key":"dom","title":"The domain is where both work","say":["A combined function only works where both $f$ and $g$ work.","For example, $\\sqrt{x}$ needs $x\\ge0$.","And $\\sqrt{4-x}$ needs $x\\le4$.","Their sum only works where both do: the overlap, from 0 to 4. That overlap is called the intersection of the domains."],"vis":{"v":"nl","lo":-2,"hi":7,"marks":[],"rows":[{"l":"$\\sqrt{x}$","iv":[[0,null,1,0]],"c":"b","at":1},{"l":"$\\sqrt{4-x}$","iv":[[null,4,0,1]],"c":"r","at":2},{"l":"sum","iv":[[0,4,1,1]],"c":"g","at":3}]}},{"k":"say","key":"prod","title":"Multiplying: revenue = price × demand","say":["A phone company expects to sell $d(x)=5000-10x$ phones at a price of $x$ dollars.","Revenue is price times demand, so multiply the functions: $R(x)=x\\cdot d(x)$.","Distribute: $R(x)=5000x-10x^2$.","The price can't be negative, so $x\\ge0$. Demand can't be negative either, so $5000-10x\\ge0$, which means $x\\le500$.","So the domain of $R$ is the intersection: $0\\le x\\le500$."],"vis":{"v":"work","title":null,"lines":[{"m":"p(x)=x,\\ d(x)=5000-10x","n":"","at":0,"c":""},{"m":"R(x)=x(5000-10x)","n":"Price times demand.","at":1,"c":""},{"m":"=5000x-10x^2","n":"","at":2,"c":"ok"},{"m":"x\\ge0\\ \\text{and}\\ x\\le500","n":"Both must make sense.","at":3,"c":""},{"m":"0\\le x\\le500","n":"Domain of $R$.","at":4,"c":"ok"}]}},{"k":"check","q":"Demand for jeans at price $x$ is $d(x)=600-4x$. Which is the revenue function?","o":["$r(x)=600x-4x^2$","$r(x)=600-3x$","$r(x)=600-4x^2$","$r(x)=604x$"],"a":0,"why":"Revenue is price times demand: $x(600-4x)=600x-4x^2$.","ref":5},{"k":"say","key":"order","title":"Does order matter?","say":["Adding and multiplying functions works in either order, just like numbers: $f+g=g+f$.","But subtracting and dividing do not. $f-g$ is the opposite of $g-f$.","So always read carefully which function comes first."],"vis":{"v":"cards","cols":2,"items":[{"t":"$f+g=g+f$","s":"order doesn't matter","c":"ok","at":0},{"t":"$f\\cdot g=g\\cdot f$","s":"order doesn't matter","c":"ok","at":0},{"t":"$f-g\\ne g-f$","s":"order matters","c":"bad","at":1},{"t":"$\\f{f}{g}\\ne\\f{g}{f}$","s":"order matters","c":"bad","at":1}]}}]},{"id":"l2","skills":["div"],"t":"Dividing functions and the domain","sub":"Lesson 5-5 · Example 3","slides":[{"k":"say","key":"rule","title":"Dividing functions","say":["To divide functions, divide their rules: $\\left(\\f{f}{g}\\right)(x)=\\f{f(x)}{g(x)}$.","There's one extra rule. You can never divide by zero.","So any $x$ that makes $g(x)=0$ is NOT in the domain."],"vis":{"v":"cards","cols":2,"items":[{"t":"$\\left(\\f{f}{g}\\right)(x)=\\f{f(x)}{g(x)}$","s":"divide the rules","c":"hi","at":0},{"t":"$g(x)\\ne0$","s":"never divide by zero","c":"bad","at":1}]}},{"k":"say","key":"ex3","title":"Example: simplify, but keep the restriction","say":["Let $f(x)=x-7$ and $g(x)=2x^2-13x-7$.","Write the quotient, then factor the bottom: $2x^2-13x-7=(2x+1)(x-7)$.","The $(x-7)$ cancels, leaving $\\f{1}{2x+1}$.","Now the domain. Look at the ORIGINAL bottom. It is zero when $x=-\\f{1}{2}$ and when $x=7$.","So $\\left(\\f{f}{g}\\right)(x)=\\f{1}{2x+1}$, with $x\\ne7$ and $x\\ne-\\f{1}{2}$."],"vis":{"v":"work","title":null,"lines":[{"m":"\\f{x-7}{2x^2-13x-7}","n":"","at":0,"c":""},{"m":"=\\f{x-7}{(2x+1)(x-7)}","n":"Factor the denominator.","at":1,"c":""},{"m":"=\\f{1}{2x+1}","n":"Simplify.","at":2,"c":""},{"m":"x\\ne-\\f{1}{2},\\ x\\ne7","n":"From the original denominator.","at":3,"c":"bad"},{"m":"\\f{1}{2x+1},\\ x\\ne7,\\ x\\ne-\\f{1}{2}","n":"","at":4,"c":"ok"}]}},{"k":"say","key":"trap","title":"The trap: finding the domain too late","say":["Many students find the domain from the simplified answer, $\\f{1}{2x+1}$. That only excludes $-\\f{1}{2}$.","But $x=7$ still makes the original quotient undefined.","So always find the domain BEFORE you simplify."],"vis":{"v":"cards","cols":2,"items":[{"t":"After simplifying","s":"misses $x\\ne7$","c":"bad","at":0},{"t":"Before simplifying","s":"finds both $x\\ne7$ and $x\\ne-\\f{1}{2}$","c":"ok","at":2}]}},{"k":"say","key":"hole","title":"What the cancelled factor looks like","say":["Here is $\\f{x^2-4}{x+2}$.","It simplifies to $x-2$, so the graph is a straight line.","But $x=-2$ is not allowed. So there is a tiny gap in the line, a hole, at the point $(-2,-4)$."],"vis":{"v":"graph","w":6,"yx":false,"fns":[{"e":"x-2","c":"b","lo":-8,"hi":8,"l":"f/g","at":1}],"pts":[],"holes":[{"x":-2,"y":-4,"at":2}],"pairs":[],"hline":null}},{"k":"check","q":"Let $f(x)=x^2-3x-18$ and $g(x)=x+3$. What is $\\left(\\f{f}{g}\\right)(x)$?","o":["$x-6,\\ x\\ne-3$","$x-6$ for all real $x$","$x+6,\\ x\\ne-3$","$x-6,\\ x\\ne6$"],"a":0,"why":"Factor: $(x-6)(x+3)$. Cancel $(x+3)$, but $g(-3)=0$, so $x\\ne-3$ stays.","ref":1},{"k":"say","key":"roots","title":"Quotients with square roots","say":["Let $f(x)=\\sqrt{x}$ and $g(x)=x-2$.","First, $f$ only works for $x\\ge0$.","Second, $g(x)$ can't be zero, so $x\\ne2$.","Put them together: $x\\ge0$, but skip $x=2$."],"vis":{"v":"nl","lo":-2,"hi":7,"marks":[],"rows":[{"l":"$\\sqrt{x}$","iv":[[0,null,1,0]],"c":"b","at":1},{"l":"$g(x)\\ne0$","iv":[[null,2,0,0],[2,null,0,0]],"c":"r","at":2},{"l":"$\\f{f}{g}$","iv":[[0,2,1,0],[2,null,0,0]],"c":"g","at":3}]}},{"k":"check","q":"Let $f(x)=\\sqrt{x+4}$ and $g(x)=x^2-9$. What is the domain of $\\f{f}{g}$?","o":["$x\\ge-4,\\ x\\ne\\pm3$","$x\\ge-4,\\ x\\ne3$","$x\\ne\\pm3$","$x>-4$"],"a":0,"why":"The root needs $x\\ge-4$, and $g(x)=0$ at both $3$ and $-3$, which are both inside that range.","ref":5}]},{"id":"l3","skills":["comp"],"t":"Composing functions","sub":"Lesson 5-5 · Examples 4 and 5","slides":[{"k":"say","key":"machine","title":"Two machines in a row","say":["Think of a function as a machine. A number goes in, a number comes out.","Let $g(x)=x+1$ and $f(x)=x^2$. Put in $3$.","The $g$ machine adds 1, so $3$ becomes $4$.","That $4$ goes straight into the $f$ machine, which squares it: $16$.","Feeding one function's output into another is called composition. Here we found $f(g(3))=16$."],"vis":{"v":"machine","inp":"3","at0":1,"steps":[{"n":"g","r":"x+1","out":"4","at":2},{"n":"f","r":"x^2","out":"16","at":3}]}},{"k":"say","key":"order","title":"Order matters","say":["Now swap the order. Put $3$ into $f$ first: $3^2=9$.","Then into $g$: $9+1=10$.","So $g(f(3))=10$, but $f(g(3))=16$. Different answers!","In composition, the order really matters."],"vis":{"v":"machine","inp":"3","at0":0,"steps":[{"n":"f","r":"x^2","out":"9","at":0},{"n":"g","r":"x+1","out":"10","at":1}]}},{"k":"say","key":"notation","title":"The notation","say":["Composition has its own symbol, a small circle: $(f\\circ g)(x)$.","It means $f(g(x))$. Read it as: $f$ of $g$ of $x$.","Work from the inside out. The function written closest to $x$, here $g$, goes first."],"vis":{"v":"cards","cols":2,"items":[{"t":"$(f\\circ g)(x)=f(g(x))$","s":"$g$ first, then $f$","c":"hi","at":1},{"t":"$(g\\circ f)(x)=g(f(x))$","s":"$f$ first, then $g$","c":"w","at":2}]}},{"k":"say","key":"rule","title":"Finding the rule","say":["To find the rule for $f(g(x))$, replace every $x$ in $f$ with the whole rule for $g$.","With $f(x)=x^2$ and $g(x)=x+1$: $f(g(x))=f(x+1)$.","Square it: $(x+1)^2$.","Expand: $x^2+2x+1$."],"vis":{"v":"work","title":null,"lines":[{"m":"f(g(x))=f(x+1)","n":"Apply $g$ first.","at":1,"c":""},{"m":"=(x+1)^2","n":"Use the rule for $f$.","at":2,"c":""},{"m":"=x^2+2x+1","n":"Square the binomial.","at":3,"c":"ok"}]}},{"k":"say","key":"ex5b","title":"A harder rule","say":["Let $f(x)=x^2+x+2$ and $g(x)=4-x$.","Replace each $x$ in $f$ with $(4-x)$: $(4-x)^2+(4-x)+2$.","Expand the square: $16-8x+x^2$.","Then combine everything: $x^2-9x+22$."],"vis":{"v":"work","title":null,"lines":[{"m":"f(4-x)=(4-x)^2+(4-x)+2","n":"Use parentheses!","at":1,"c":""},{"m":"=16-8x+x^2+4-x+2","n":"Expand.","at":2,"c":""},{"m":"=x^2-9x+22","n":"","at":3,"c":"ok"}]}},{"k":"check","q":"Let $f(x)=2x-1$ and $g(x)=3x$. What is $f(g(2))$?","o":["$11$","$9$","$18$","$12$"],"a":0,"why":"Inside first: $g(2)=6$. Then $f(6)=12-1=11$.","ref":0},{"k":"say","key":"domain","title":"The domain of a composition","say":["Let $f(x)=\\sqrt{x+7}$ and $g(x)=2x-5$.","Then $f(g(x))=\\sqrt{(2x-5)+7}=\\sqrt{2x+2}$.","What's inside the square root can't be negative, so $2x+2\\ge0$.","That gives $x\\ge-1$. Notice this is different from the domain of $f$ alone, which was $x\\ge-7$."],"vis":{"v":"work","title":null,"lines":[{"m":"f(g(x))=\\sqrt{(2x-5)+7}","n":"","at":1,"c":""},{"m":"=\\sqrt{2x+2}","n":"","at":1,"c":""},{"m":"2x+2\\ge0","n":"Inside the root.","at":2,"c":""},{"m":"x\\ge-1","n":"","at":3,"c":"ok"}]}},{"k":"say","key":"trap","title":"The parentheses trap","say":["A student composed $f(x)=3x^2-x+2$ with $g(x)=2x+1$.","The middle term must be $-(2x+1)$, which is $-2x-1$.","The student wrote $-2x+1$, and got the wrong constant.","The fix is simple: always put the inside function in parentheses before you simplify."],"vis":{"v":"work","title":null,"lines":[{"m":"3(2x+1)^2-(2x+1)+2","n":"","at":1,"c":""},{"m":"=12x^2+12x+3-2x-1+2","n":"Distribute the minus.","at":2,"c":"hi"},{"m":"=12x^2+10x+4","n":"","at":3,"c":"ok"}]}},{"k":"check","q":"Let $f(x)=x^2+x$ and $g(x)=9-2x$. Which is $(g\\circ f)(x)$?","o":["$-2x^2-2x+9$","$4x^2-38x+90$","$-2x^2+2x+9$","$9-2x^2+x$"],"a":0,"why":"$g\\circ f$ means $g(f(x))=9-2(x^2+x)=-2x^2-2x+9$.","ref":2}]},{"id":"l4","skills":["capp"],"t":"Composition in the real world","sub":"Lesson 5-5 · Example 6","slides":[{"k":"say","key":"setup","title":"Two discounts","say":["A store offers two coupons: $\\$5$ off, and $10\\%$ off. You can choose the order.","Write each as a function of the price $x$. Five dollars off is $f(x)=x-5$.","Ten percent off means you pay $90\\%$, so $g(x)=0.9x$."],"vis":{"v":"cards","cols":2,"items":[{"t":"$f(x)=x-5$","s":"$\\$5$ off","c":"w","at":1},{"t":"$g(x)=0.9x$","s":"$10\\%$ off","c":"hi","at":2}]}},{"k":"say","key":"first","title":"Ten percent first","say":["A shirt costs $\\$30$.","Take $10\\%$ off first: $0.9\\times30=27$.","Then $\\$5$ off: $22$. This is $f(g(30))=\\$22$."],"vis":{"v":"machine","inp":"$30","at0":0,"steps":[{"n":"g","r":"0.9x","out":"$27","at":1},{"n":"f","r":"x-5","out":"$22","at":2}]}},{"k":"say","key":"second","title":"Five dollars first","say":["Now the other order. Take $\\$5$ off first: $25$.","Then $10\\%$ off: $0.9\\times25=22.50$. This is $g(f(30))=\\$22.50$.","So taking the percent off first saves you fifty cents. It takes $10\\%$ of the bigger number."],"vis":{"v":"machine","inp":"$30","at0":0,"steps":[{"n":"f","r":"x-5","out":"$25","at":0},{"n":"g","r":"0.9x","out":"$22.50","at":1}]}},{"k":"say","key":"rules","title":"Comparing the rules","say":["Compare the rules. $f(g(x))=0.9x-5$.","And $g(f(x))=0.9(x-5)=0.9x-4.5$.","The first is always 50 cents cheaper, whatever the price."],"vis":{"v":"work","title":null,"lines":[{"m":"f(g(x))=0.9x-5","n":"$10\\%$ off first","at":0,"c":"ok"},{"m":"g(f(x))=0.9(x-5)=0.9x-4.5","n":"$\\$5$ off first","at":1,"c":""},{"m":"\\text{difference}=0.50","n":"","at":2,"c":"hi"}]}},{"k":"check","q":"A $\\$400$ snowboard has a $\\$50$ rebate and $10\\%$ off. Which order gives the lower price?","o":["$10\\%$ off first: $\\$310$","Rebate first: $\\$315$","Either order: $\\$310$","Rebate first: $\\$310$"],"a":0,"why":"$0.9(400)-50=310$, but $0.9(400-50)=315$. Take the percent off first.","ref":3},{"k":"say","key":"temp","title":"Chaining unit conversions","say":["Composition also chains conversions. To go from Fahrenheit to Kelvin, go through Celsius.","Celsius is $C(F)=\\f{5}{9}(F-32)$. Kelvin is $K(C)=C+273$.","Start at $27^\\circ$F. Celsius: $\\f{5}{9}(27-32)\\approx-2.8$.","Kelvin: $-2.8+273\\approx270$. So $K(C(27))\\approx270$."],"vis":{"v":"machine","inp":"27°F","at0":1,"steps":[{"n":"C","r":"\\f{5}{9}(x-32)","out":"−2.8°C","at":2},{"n":"K","r":"x+273","out":"270 K","at":3}]}},{"k":"say","key":"shovel","title":"Chaining rates","say":["A factory makes $x(h)=30h$ shovels in $h$ hours. Making $x$ shovels costs $C(x)=20x+500$.","The cost after $h$ hours is $C(x(h))$. Replace $x$ with $30h$: $20(30h)+500$.","That is $600h+500$. For 8 hours: $600(8)+500=\\$5300$."],"vis":{"v":"work","title":null,"lines":[{"m":"C(x(h))=20(30h)+500","n":"","at":1,"c":""},{"m":"=600h+500","n":"","at":2,"c":"ok"},{"m":"C(x(8))=5300","n":"","at":2,"c":""}]}},{"k":"check","q":"A store takes $20\\%$ off, then adds $6\\%$ tax. Which rule gives the final price?","o":["$1.06(0.8x)=0.848x$","$0.86x$","$0.74x$","$1.86x$"],"a":0,"why":"Tax is charged on the discounted price, so multiply: $1.06\\times0.8=0.848$.","ref":6}]},{"id":"l5","skills":["invr"],"t":"Inverse relations and their graphs","sub":"Lesson 5-6 · Examples 1 to 3","slides":[{"k":"say","key":"swap","title":"Swap the inputs and outputs","say":["A relation is a set of ordered pairs. An inverse relation swaps every pair: inputs become outputs.","Here, $(-2,1)$ becomes $(1,-2)$, and $(-1,4)$ becomes $(4,-1)$.","In the inverse, the input $1$ now goes to two outputs, $-2$ and $1$.","So the original is a function, but its inverse is not."],"vis":{"v":"tables","left":{"t":"Relation","rows":[[-2,1],[-1,4],[0,3],[1,1]]},"right":{"t":"Inverse","rows":[[1,-2],[4,-1],[3,0],[1,1]]},"at":1,"hi":[[0,2],[3,2]]}},{"k":"say","key":"rule","title":"When is the inverse a function?","say":["If two different inputs of $f$ give the same output, the inverse can't be a function.","Those repeated outputs become repeated inputs in the inverse.","When the inverse IS a function, we call it the inverse function, written $f^{-1}(x)$.","Careful: that $-1$ is not an exponent. $f^{-1}$ does not mean $\\f{1}{f(x)}$."],"vis":{"v":"cards","cols":3,"items":[{"t":"Repeated output in $f$","s":"inverse is NOT a function","c":"bad","at":0},{"t":"All outputs different","s":"inverse IS a function","c":"ok","at":2},{"t":"$f^{-1}(x)\\ne\\f{1}{f(x)}$","s":"not a reciprocal","c":"w","at":3}]}},{"k":"say","key":"mirror","title":"Swapping is a reflection","say":["Plot a point, like $(1,3)$. Its swap is $(3,1)$.","Draw the line $y=x$. The two points are mirror images across it.","Every point of a function and its inverse pair up this way.","So the graph of an inverse is the reflection of the original graph across $y=x$."],"vis":{"v":"graph","w":6,"yx":true,"fns":[{"e":"2*x+1","c":"b","lo":-8,"hi":8,"l":"f","at":3},{"e":"(x-1)/2","c":"r","lo":-8,"hi":8,"l":"f⁻¹","at":3}],"pts":[{"x":1,"y":3,"c":"b","at":0},{"x":3,"y":1,"c":"r","at":0},{"x":-2,"y":-3,"c":"b","at":2},{"x":-3,"y":-2,"c":"r","at":2}],"holes":[],"pairs":[{"a":[1,3],"b":[3,1],"at":1},{"a":[-2,-3],"b":[-3,-2],"at":2}],"hline":null}},{"k":"say","key":"square","title":"The inverse of $x^2$","say":["Here is $f(x)=x^2$.","Reflect it across $y=x$. The parabola turns on its side.","Its equation is $y=\\pm\\sqrt{x}$: a top half and a bottom half.","A vertical line hits it twice, so the inverse of $x^2$ is not a function."],"vis":{"v":"graph","w":6,"yx":true,"fns":[{"e":"x*x","c":"b","lo":-3,"hi":3,"l":"y=x²","at":0},{"e":"Math.sqrt(x)","c":"r","lo":0,"hi":9,"l":"","at":1},{"e":"-Math.sqrt(x)","c":"r","lo":0,"hi":9,"l":"","at":1}],"pts":[{"x":4,"y":2,"c":"r","at":3},{"x":4,"y":-2,"c":"r","at":3}],"holes":[],"pairs":[],"hline":null}},{"k":"say","key":"hlt","title":"The horizontal line test","say":["You can check this on the original graph. Draw a horizontal line.","The line $y=4$ hits $x^2$ at two points: $(-2,4)$ and $(2,4)$.","That means the inverse would send $4$ to both $-2$ and $2$.","Rule: if a horizontal line crosses the graph more than once, the inverse is not a function."],"vis":{"v":"graph","w":6,"yx":false,"fns":[{"e":"x*x","c":"b","lo":-3,"hi":3,"l":"f","at":0}],"pts":[{"x":-2,"y":4,"c":"r","at":1},{"x":2,"y":4,"c":"r","at":1}],"holes":[],"pairs":[],"hline":{"y":4,"at":0}}},{"k":"say","key":"restrict","title":"Restricting the domain","say":["We can fix this by keeping only half the parabola. Restrict $f(x)=x^2$ to $x\\ge0$.","Now no horizontal line crosses it twice.","Its reflection is just the top half: $f^{-1}(x)=\\sqrt{x}$, a function."],"vis":{"v":"graph","w":6,"yx":true,"fns":[{"e":"x*x","c":"b","lo":0,"hi":3,"l":"f, x≥0","at":0},{"e":"Math.sqrt(x)","c":"r","lo":0,"hi":9,"l":"f⁻¹","at":2}],"pts":[],"holes":[],"pairs":[],"hline":null}},{"k":"check","q":"Which point must be on the graph of $f^{-1}$ if $(3,-8)$ is on $f$?","o":["$(-8,3)$","$(3,8)$","$(-3,8)$","$(8,-3)$"],"a":0,"why":"The inverse swaps the coordinates: $(3,-8)$ becomes $(-8,3)$.","ref":2},{"k":"check","q":"A table has $y$-values $9,3,-4,8,-6,3$. Is the inverse a function?","o":["No, the output $3$ repeats","Yes, every $y$ is different","No, $-4$ repeats","Yes, it is a table"],"a":0,"why":"The output $3$ appears twice, so in the inverse the input $3$ would have two outputs.","ref":1}]},{"id":"l6","skills":["inve","invv","invm"],"t":"Finding and checking inverse functions","sub":"Lesson 5-6 · Examples 2 to 6","slides":[{"k":"say","key":"method","title":"The method: swap, then solve","say":["To find an inverse equation, swap $x$ and $y$, then solve for $y$.","Take $y=x+9$. Swap: $x=y+9$.","Solve: subtract 9. So $y=x-9$.","The inverse undoes what $f$ did. $f$ added 9, so $f^{-1}$ subtracts 9."],"vis":{"v":"work","title":null,"lines":[{"m":"y=x+9","n":"","at":0,"c":""},{"m":"x=y+9","n":"Swap $x$ and $y$.","at":1,"c":""},{"m":"y=x-9","n":"Solve for $y$.","at":2,"c":"ok"}]}},{"k":"say","key":"linear","title":"Example: $f(x)=2x+5$","say":["Write $y=2x+5$ and swap: $x=2y+5$.","Subtract 5: $2y=x-5$.","Divide by 2: $y=\\f{1}{2}x-\\f{5}{2}$.","Notice the order. $f$ multiplies by 2, then adds 5. The inverse undoes those in reverse: subtract 5, then divide by 2."],"vis":{"v":"work","title":null,"lines":[{"m":"x=2y+5","n":"Swap.","at":0,"c":""},{"m":"2y=x-5","n":"Subtract 5.","at":1,"c":""},{"m":"y=\\f{1}{2}x-\\f{5}{2}","n":"Divide by 2.","at":2,"c":"ok"}]}},{"k":"say","key":"sqrt","title":"Square roots: keep track of the domain","say":["Now $f(x)=\\sqrt{x-2}$. Swap: $x=\\sqrt{y-2}$.","Square both sides: $x^2=y-2$, so $y=x^2+2$.","But a square root only gives outputs $\\ge0$. Those outputs become the inverse's inputs.","So $f^{-1}(x)=x^2+2$ with $x\\ge0$. On the graph, it is only half a parabola."],"vis":{"v":"graph","w":8,"yx":true,"fns":[{"e":"Math.sqrt(x-2)","c":"b","lo":2,"hi":12,"l":"f","at":0},{"e":"x*x+2","c":"r","lo":0,"hi":3.2,"l":"f⁻¹","at":1}],"pts":[],"holes":[],"pairs":[],"hline":null}},{"k":"say","key":"swapdr","title":"Domain and range trade places","say":["Here is a shortcut. The domain of $f$ becomes the range of $f^{-1}$.","And the range of $f$ becomes the domain of $f^{-1}$.","For $f(x)=\\sqrt{x-2}$: domain $x\\ge2$, range $y\\ge0$. So $f^{-1}$ has domain $x\\ge0$ and range $y\\ge2$."],"vis":{"v":"tables","left":{"t":"f","rows":[["domain","x ≥ 2"],["range","y ≥ 0"]]},"right":{"t":"f⁻¹","rows":[["domain","x ≥ 0"],["range","y ≥ 2"]]},"at":2,"hi":[],"heads":["",""]}},{"k":"check","q":"What is $f^{-1}(x)$ for $f(x)=\\sqrt{x-4}$?","o":["$x^2+4,\\ x\\ge0$","$(x+4)^2,\\ x\\ge0$","$x^2-4,\\ x\\ge0$","$\\sqrt{x+4}$"],"a":0,"why":"Swap: $x=\\sqrt{y-4}$. Square: $x^2=y-4$. So $y=x^2+4$, for $x\\ge0$.","ref":2},{"k":"say","key":"verify","title":"Checking with composition","say":["How do you know two functions really are inverses? Compose them.","If $f(g(x))=x$ AND $g(f(x))=x$, they undo each other, so they are inverses.","Check $f(x)=2x+5$ and $g(x)=\\f{1}{2}x-\\f{5}{2}$. $f(g(x))=2\\left(\\f{1}{2}x-\\f{5}{2}\\right)+5=x-5+5=x$.","And $g(f(x))=\\f{1}{2}(2x+5)-\\f{5}{2}=x$. Both give $x$, so they are inverses."],"vis":{"v":"work","title":null,"lines":[{"m":"f(g(x))=2\\left(\\f{1}{2}x-\\f{5}{2}\\right)+5","n":"","at":2,"c":""},{"m":"=x-5+5=x","n":"","at":2,"c":"ok"},{"m":"g(f(x))=\\f{1}{2}(2x+5)-\\f{5}{2}=x","n":"","at":3,"c":"ok"}]}},{"k":"say","key":"notinv","title":"When the check fails","say":["Try $f(x)=x^2+5$ and $g(x)=\\sqrt{x}-5$.","$f(g(x))=(\\sqrt{x}-5)^2+5$.","Expand: $x-10\\sqrt{x}+30$. That is not $x$.","So these are NOT inverses, even though they look like they undo each other."],"vis":{"v":"work","title":null,"lines":[{"m":"f(g(x))=(\\sqrt{x}-5)^2+5","n":"","at":1,"c":""},{"m":"=x-10\\sqrt{x}+25+5","n":"","at":2,"c":""},{"m":"=x-10\\sqrt{x}+30\\ne x","n":"Not inverses.","at":2,"c":"bad"}]}},{"k":"check","q":"Are $f(x)=\\sqrt[3]{x-1}$ and $g(x)=x^3+1$ inverses?","o":["Yes, both compositions give $x$","No, $f(g(x))=x+1$","No, $g(f(x))=x-1$","No, cube roots have no inverse"],"a":0,"why":"$f(g(x))=\\sqrt[3]{x^3}=x$ and $g(f(x))=(x-1)+1=x$.","ref":5},{"k":"say","key":"formula","title":"Rewriting a formula","say":["Inverses solve real problems. A sphere's volume is $V=\\f{4}{3}\\pi r^3$.","To find the radius from the volume, solve for $r$: $r^3=\\f{3V}{4\\pi}$.","So $r=\\sqrt[3]{\\f{3V}{4\\pi}}$.","An ice sculpture mold holds 4.5 liters, which is $4500$ cubic centimeters. Then $r\\approx10.2$ centimeters."],"vis":{"v":"work","title":null,"lines":[{"m":"V=\\f{4}{3}\\pi r^3","n":"","at":0,"c":""},{"m":"r^3=\\f{3V}{4\\pi}","n":"","at":1,"c":""},{"m":"r=\\sqrt[3]{\\f{3V}{4\\pi}}","n":"","at":2,"c":"ok"},{"m":"r=\\sqrt[3]{\\f{3(4500)}{4\\pi}}\\approx10.2\\ \\text{cm}","n":"","at":3,"c":""}]}},{"k":"say","key":"money","title":"Working backwards from a bill","say":["An electrician charges $\\$50$ per visit plus $\\$40$ per hour: $C(h)=40h+50$.","The inverse tells you the hours from the bill: $h(C)=\\f{C-50}{40}$.","A bill of $\\$150$ means $\\f{150-50}{40}=2.5$ hours."],"vis":{"v":"machine","inp":"$150","at0":0,"steps":[{"n":"−50","r":"C-50","out":"100","at":1},{"n":"÷40","r":"\\f{x}{40}","out":"2.5 h","at":2}]}},{"k":"check","q":"A DJ charges $\\$75$ per hour plus $\\$100$ setup. The bill is $\\$550$. How many hours?","o":["6","7.33","8.67","5.33"],"a":0,"why":"Undo in reverse: subtract the $\\$100$, then divide by 75. $\\f{450}{75}=6$.","ref":9}]}],"sheet":[{"n":"r48","lab":48,"set":"t5","sk":"ops","dir":"Let $f(x)=-x+6$ and $g(x)=5x$. Identify the rule.","q":"(f+g)(x)","s":[["(-x+6)+5x","Add the rules."],["=4x+6","Combine like terms."]],"a":"$(f+g)(x)=4x+6$","trap":"Combine $-x$ and $5x$ into $4x$."},{"n":"r49","lab":49,"set":"t5","sk":"ops","dir":"Same $f$ and $g$. Identify the rule.","q":"(f-g)(x)","s":[["(-x+6)-5x","Subtract the whole rule for $g$."],["=-6x+6",""]],"a":"$(f-g)(x)=-6x+6$","trap":"$-x-5x=-6x$, not $4x$."},{"n":"r50","lab":50,"set":"t5","sk":"comp","dir":"Same $f$ and $g$. Evaluate.","q":"g(f(2))","s":[["f(2)=-2+6=4","Inside first."],["g(4)=5(4)=20",""]],"a":"$20$","trap":"Work from the inside out: $f$ first here."},{"n":"r51","lab":51,"set":"t5","sk":"comp","dir":"Same $f$ and $g$. Evaluate.","q":"f(g(-1))","s":[["g(-1)=5(-1)=-5",""],["f(-5)=-(-5)+6=11","Minus a negative is plus."]],"a":"$11$","trap":"$-(-5)=+5$."},{"n":"r52","lab":52,"set":"t5","sk":"div","dir":"For functions $f$ and $g$, what is the domain of $f\\circ g$, $\\f{f}{g}$ and $\\f{g}{f}$?","q":"f\\circ g,\\ \\f{f}{g},\\ \\f{g}{f}","s":[["f\\circ g:\\ x\\ \\text{in the domain of}\\ g\\ \\text{with}\\ g(x)\\ \\text{in the domain of}\\ f",""],["\\f{f}{g}:\\ \\text{both domains, minus zeros of}\\ g",""],["\\f{g}{f}:\\ \\text{both domains, minus zeros of}\\ f",""]],"a":"Composition: inputs of $g$ whose outputs $f$ accepts. Quotients: the intersection, minus zeros of the denominator.","trap":"Find quotient domains BEFORE simplifying."},{"n":"r53","lab":53,"set":"t5","sk":"capp","dir":"A bonus adds 2 points, then the score rises $3\\%$: $f(x)=x+2$, $g(x)=1.03x$. Find $g(f(78))$ and say what it means.","q":"g(f(78))","s":[["f(78)=80","Add the 2 bonus points."],["g(80)=1.03(80)=82.4","Then raise by 3%."]],"a":"$82.4$: the final score when a student scores 78, gets the bonus, then the 3% increase.","trap":"Inside function happens first: the bonus before the percent."},{"n":"r54","lab":54,"set":"t5","sk":"inve","dir":"Find an equation of the inverse.","q":"f(x)=-4x^2+3","s":[["x=-4y^2+3","Swap $x$ and $y$."],["y^2=\\f{3-x}{4}",""],["y=\\pm\\f{\\sqrt{3-x}}{2}","Not a function unless $f$ is restricted."]],"a":"$y=\\pm\\f{\\sqrt{3-x}}{2}$; restrict $f$ to $x\\ge0$ to get $f^{-1}(x)=\\f{\\sqrt{3-x}}{2}$, $x\\le3$","trap":"Dividing by $-4$ flips $x-3$ to $3-x$."},{"n":"r55","lab":55,"set":"t5","sk":"inve","dir":"Find an equation of the inverse function.","q":"f(x)=\\sqrt{x-4}","s":[["x=\\sqrt{y-4}","Swap."],["x^2=y-4","Square."],["y=x^2+4,\\ x\\ge0","Range of $f$ is $y\\ge0$."]],"a":"$f^{-1}(x)=x^2+4$, $x\\ge0$","trap":"The domain of the inverse is the range of $f$."},{"n":"r56","lab":56,"set":"t5","sk":"inve","dir":"Find an equation of the inverse function.","q":"f(x)=9x+5","s":[["x=9y+5",""],["y=\\f{x-5}{9}","Subtract 5, divide by 9."]],"a":"$f^{-1}(x)=\\f{x-5}{9}$","trap":"Undo in reverse order."},{"n":"r57","lab":57,"set":"t5","sk":"inve","dir":"Find an equation of the inverse function.","q":"f(x)=\\sqrt{x+7}-1","s":[["x=\\sqrt{y+7}-1",""],["x+1=\\sqrt{y+7}",""],["y=(x+1)^2-7,\\ x\\ge-1","Range of $f$ is $y\\ge-1$."]],"a":"$f^{-1}(x)=(x+1)^2-7$, $x\\ge-1$","trap":"Add 1 before squaring."},{"n":"r58","lab":58,"set":"t5","sk":"inve","dir":"Jamie said the inverse of $f(x)=\\sqrt{x-9}$ is $f^{-1}(x)=(x+9)^2$. Is Jamie correct?","q":"f(x)=\\sqrt{x-9}","s":[["x=\\sqrt{y-9}",""],["x^2=y-9","Square BEFORE adding 9."],["y=x^2+9,\\ x\\ge0",""]],"a":"No. $f^{-1}(x)=x^2+9$, $x\\ge0$","trap":"Jamie added 9 before squaring."},{"n":"r59","lab":59,"set":"t5","sk":"invm","dir":"An electrician charges $\\$50$ per visit plus $\\$40$ per hour. Write the cost function, its inverse, and find the hours for a $\\$150$ bill.","q":"C(h)=40h+50","s":[["C=40h+50",""],["h=\\f{C-50}{40}","The inverse."],["h=\\f{150-50}{40}=2.5",""]],"a":"$C(h)=40h+50$; $h(C)=\\f{C-50}{40}$; $2.5$ hours","trap":"Subtract the visit fee before dividing."}],"lessons":[],"checklist":["Put the inside function in parentheses before you simplify: $-(2x+1)=-2x-1$.","$f\\circ g$ means $g$ first, then $f$. Work from the inside out.","For $\\f{f}{g}$, find the domain BEFORE simplifying: every zero of $g$ is excluded.","The domain of a sum, difference or product is the overlap of the two domains.","Inverse: swap $x$ and $y$, then solve for $y$. Undo the steps in reverse order.","$f^{-1}(x)$ is not $\\f{1}{f(x)}$.","The domain of $f^{-1}$ is the range of $f$, so $\\sqrt{\\ }$ inverses need $x\\ge$ something.","Check inverses both ways: $f(g(x))=x$ AND $g(f(x))=x$."]};
+const KEY='alg2-topic5-v1';
+let ST={};
+try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ST={}}
+for(const k of ['q','sp','sh','ls','po'])ST[k]=ST[k]||{};
+ST.tests=ST.tests||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+
+const SK={},BYSK={},QID={},LES={};
+D.skills.forEach(s=>{SK[s.k]=s;BYSK[s.k]=[]});
+D.qs.forEach(q=>{BYSK[q.s].push(q);QID[q.id]=q});
+
+
+const main=document.getElementById('main'),tt=document.getElementById('tt'),tr=document.getElementById('tr'),bk=document.getElementById('bk'),modal=document.getElementById('modal');
+const tabs=[...document.querySelectorAll('.tab')];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const reduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+
+/* ---------- math renderer: \f{a}{b}, ^, _, \ne, \pm, \sqrt, \text, \left( \right) ---------- */
+const SYMS={circ:'∘',ne:'≠',pm:'±',mp:'∓',cdot:'·',div:'÷',times:'×',le:'≤',ge:'≥',approx:'≈',Rightarrow:'⇒',to:'→',ldots:'…',cdots:'⋯',infty:'∞'};
+const RELS='=≠≤≥≈⇒→<>',BINS='+−±∓·÷×∘';
+function tex(src){
+  let i=0,prev=false;const n=src.length;
+  const atEnd=e=>e==='}'?src[i]==='}':e==='R'?src.startsWith('\\right',i):false;
+  function seq(e){let h='';const s=prev;prev=false;while(i<n&&!atEnd(e))h+=atom();prev=s;return h}
+  function grp(){while(src[i]===' ')i++;if(src[i]==='{'){i++;const h=seq('}');i++;return h}if(src[i]==='\\'){const s=prev;const h=atom();prev=s;return h}const c=src[i++]||'';return /[A-Za-z]/.test(c)?'<i>'+c+'</i>':c==='-'?'−':esc(c)}
+  function op(s){const cls=RELS.includes(s)?'rel':BINS.includes(s)?(prev?'bin':'un'):'un';prev=false;return '<span class="'+cls+'">'+s+'</span>'}
+  function atom(){
+    const c=src[i];
+    if(c===' '){i++;return ''}
+    if(c==='\\'){
+      i++;const d=src[i];
+      if('$%{}#&'.includes(d)){i++;prev=true;return esc(d)}
+      if(d===','||d===';'||d===' '||d==='!'){i++;return d==='!'?'':'<span class="s'+(d===','?1:2)+'"></span>'}
+      let j=i;while(j<n&&/[A-Za-z]/.test(src[j]))j++;
+      const cmd=src.slice(i,j);i=j;
+      if(cmd==='f'||cmd==='frac'){const a=grp(),b=grp();prev=true;return '<span class="fr"><span class="nu">'+a+'</span><span class="de">'+b+'</span></span>'}
+      if(cmd==='sqrt'){let ix='';if(src[i]==='['){const e=src.indexOf(']',i);ix=src.slice(i+1,e);i=e+1}const a=grp();prev=true;return '<span class="sq">'+(ix?'<sup class="rix">'+esc(ix)+'</sup>':'')+'√<span class="sqa">'+a+'</span></span>'}
+      if(cmd==='pi'){prev=true;return 'π'}
+      if(cmd==='text'){while(src[i]===' ')i++;const s0=i+1;let dep=1;i++;while(i<n&&dep){if(src[i]==='{')dep++;else if(src[i]==='}')dep--;i++}prev=true;return '<span class="tx">'+esc(src.slice(s0,i-1))+'</span>'}
+      if(cmd==='left'){const o=src[i++];const inner=seq('R');i+=6;const cl=src[i++]||'';prev=true;return inner.includes('class="fr"')?'<span class="lr"><span class="dl">'+o+'</span>'+inner+'<span class="dl">'+cl+'</span></span>':o+inner+cl}
+      if(cmd==='quad')return '<span class="s3"></span>';
+      if(SYMS[cmd])return op(SYMS[cmd]);
+      prev=true;return '<span class="tx">'+esc(cmd)+'</span>';
+    }
+    if(src.startsWith('{,}',i)){i+=3;prev=true;return ','}
+    if(src.startsWith('^\\circ',i)){i+=6;prev=true;return '°'}
+    if(c==='^'||c==='_'){i++;const a=grp();prev=true;return c==='^'?'<sup>'+a+'</sup>':'<sub>'+a+'</sub>'}
+    if(c==='{'){i++;const h=seq('}');i++;prev=true;return h}
+    i++;
+    if(c==='-')return op('−');
+    if('+=<>'.includes(c))return op(c);
+    if(c===','||c===';'){prev=false;return c+'<span class="s2"></span>'}
+    if(c==='('||c==='['){prev=false;return c}
+    if(c===')'||c===']'){prev=true;return c}
+    if(/[A-Za-z]/.test(c)){prev=true;return '<i>'+c+'</i>'}
+    prev=true;return esc(c);
+  }
+  let h='<span class="nb">';prev=false;
+  while(i<n){const a=atom();h+=a;if(a.indexOf('<span class="rel">')===0||a.charAt(0)===',')h+='</span><wbr><span class="nb">'}
+  return h+'</span>';
+}
+const R=s=>s?splitMath(String(s)).map((p,k)=>k%2?'<span class="m">'+tex(p)+'</span>':p.replace(/\\\$/g,'$')).join(''):'';
+const disp=s=>/(^|[^\\])\$/.test(s)?R(s):'<span class="m">'+tex(s)+'</span>';
+const stepHTML=s=>(s[0]?'<div class="mb"><span class="m">'+tex(s[0])+'</span></div>':'')+(s[1]?'<p class="stx">'+R(s[1])+'</p>':'');
+
+/* ---------- small UI helpers ---------- */
+const ICON={prev:'<path d="M15 5l-7 7 7 7"/>',next:'<path d="M9 5l7 7-7 7"/>',again:'<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>',play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/>',pause:'<path d="M8 5v14M16 5v14" stroke-width="3.4"/>',chev:'<path d="M9 6l6 6-6 6"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',flag:'<path d="M6 21V3.5"/><path d="M6 4l11 3.8L6 11.6"/>',flag2:'<path d="M6 21V4h11l-2.5 4L17 12H6"/>',sound:'<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/>',bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',book:'<path d="M3 5.5c3-1.3 6-1.1 9 .8 3-1.9 6-2.1 9-.8v13c-3-1.3-6-1.1-9 .8-3-1.9-6-2.1-9-.8z"/><path d="M12 6.3v13"/>',pencil:'<path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5z"/><path d="M13.5 7l3.5 3.5"/>',bolt:'<path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/>',clock:'<circle cx="12" cy="12.5" r="8"/><path d="M12 8v4.5l3 2"/>',sheet:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>'};
+const ic=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+ICON[n]+'</svg>';
+const bar=(p,c)=>'<span class="bar '+(c||'')+'"><i style="width:'+Math.max(0,Math.min(100,p||0)).toFixed(1)+'%"></i></span>';
+const dots=d=>'<span class="dots" aria-label="Difficulty '+d+' of 3">'+[1,2,3].map(k=>'<i class="'+(k<=d?'on':'')+'"></i>').join('')+'</span>';
+const fmtT=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2400)}
+function stats(k){const qs=k?BYSK[k]:D.qs;let mastered=0,n=0,c=0,answered=0;qs.forEach(q=>{const r=ST.q[q.id];if(r){answered++;n+=r.n;c+=r.c;if(r.l)mastered++}});return{mastered,total:qs.length,answered,acc:n?Math.round(100*c/n):0}}
+function record(q,ok){const r=ST.q[q.id]||(ST.q[q.id]={n:0,c:0,l:0});r.n++;if(ok)r.c++;r.l=ok?1:0;r.t=Date.now();save()}
+let MFN=null;
+function confirmBox(msg,ok,fn){modal.innerHTML='<div class="modal" role="dialog" aria-modal="true"><div class="card"><p>'+msg+'</p><div class="cta"><button class="btn pri" data-a="mok">'+ok+'</button><button class="btn" data-a="mcancel">Cancel</button></div></div></div>';MFN=fn;const b=modal.querySelector('[data-a=mok]');b&&b.focus()}
+
+/* ---------- top bar, tabs, routing ---------- */
+let tick=null,curView='',lastH=null,PS=null,TS=null,SS=null;
+const stopTick=()=>{if(tick){clearInterval(tick);tick=null}};
+function top(title,right,back){tt.textContent=title;tr.innerHTML=right||'';if(back){bk.hidden=false;bk.dataset.to=back[0];bk.textContent='‹ '+back[1]}else{bk.hidden=true}}
+function setTab(t){tabs.forEach(b=>b.setAttribute('aria-current',b.dataset.go===t?'page':'false'))}
+const VIEWS={home:vHome,learn:vLearn,practice:vPractice,speed:vSpeed,sheet:vSheet,test:vTestIntro};
+function route(force){
+  const h=(location.hash||'').slice(1)||'home';
+  if(!force&&h===lastH)return;
+  lastH=h;stopTick();curView='';
+  Voice.stop();if(h.indexOf('vl-')!==0){LV=null;document.body.classList.remove('playing')}
+  if(SS&&!SS.done)SS=null;
+  window.scrollTo(0,0);
+  if(h.indexOf('vl-')===0&&VL[h.slice(3)]){curView='vl';return vLessonPlay(h.slice(3))}
+  if(h.indexOf('lesson-')===0&&SKL[h.slice(7)])return go('vl-'+SKL[h.slice(7)]);
+  (VIEWS[h]||vHome)();
+}
+function quietHash(h){lastH=h;if(location.hash!=='#'+h){try{location.hash=h}catch(e){}}}
+function go(h){quietHash(h);route(true)}
+addEventListener('hashchange',()=>route());
+
+/* ---------- HOME ---------- */
+function nextUp(){
+  for(const l of D.vl){if(!lp(l.id).done)return '<button class="btn pri big" data-a="nav" data-to="vl-'+l.id+'">'+ic('sound')+(Object.keys(lp(l.id).seen).length?'Continue: ':'Start here: ')+esc(l.t)+'</button>';
+    for(const k of l.skills){const t=stats(k);if(t.mastered<t.total*.8)return '<button class="btn pri big" data-a="pskill" data-k="'+k+'">Next up: '+SK[k].n+'</button>'}}
+  return '<button class="btn pri big" data-a="nav" data-to="test">Take a test sim</button>';
+}
+function ring(p){const r=52,C=2*Math.PI*r;return '<svg class="ring" viewBox="0 0 132 132" role="img" aria-label="'+p+'% ready"><circle cx="66" cy="66" r="'+r+'" class="rb"/>'+(p>0?'<circle cx="66" cy="66" r="'+r+'" class="rf" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-p/100)).toFixed(1)+'" transform="rotate(-90 66 66)"/>':'')+'<text x="66" y="70" class="r1">'+p+'%</text><text x="66" y="92" class="r2">ready</text></svg>'}
+const tile=(to,icn,t,s,pri)=>'<button class="tile'+(pri?' pri':'')+'" data-a="nav" data-to="'+to+'">'+ic(icn)+'<b>'+t+'</b><span>'+s+'</span></button>';
+let SWOK=false;
+function offText(){if(SWOK)return 'Saved for offline use on this device';if(/claude/i.test(location.hostname)||location.protocol!=='https:')return 'Online preview';return 'Saving an offline copy…'}
+function vHome(){
+  top('Topic 5 Prep');setTab('home');
+  const m=stats(),pct=Math.round(100*m.mastered/m.total);
+  main.innerHTML='<div class="wrap"><section class="hero"><div class="hl"><div class="tfrac" role="heading" aria-level="1" aria-label="Functions and Inverses"><span class="tn">Functions</span><span class="td">&amp; Inverses</span></div><p class="sub">Algebra 2 · Lessons 5-5 and 5-6, with voice lessons</p>'+nextUp()+'</div>'
+  +'<div class="ringbox">'+ring(pct)+'<p class="rl"><b>'+m.mastered+'</b> of '+m.total+' questions mastered'+(m.answered?' · '+m.acc+'% accuracy':'')+'</p></div></section>'
+  +'<section class="acts">'+tile('practice','pencil','Practice',D.qs.length+' questions. Every wrong answer explained, every solution worked.',1)+tile('learn','sound','Learn by ear',D.vl.length+' voice lessons with animated examples')+tile('speed','bolt','Speed','Timed drills, endless questions')+tile('test','clock','Test sim','20 questions · 30 minutes')+tile('sheet','sheet','Topic review','Problems 48–59, solved step by step')+'</section>'
+  +'<h2 class="h2">Skills</h2><section class="card list">'+D.skills.map(s=>{const t=stats(s.k);return '<button class="row" data-a="nav" data-to="lesson-'+s.k+'"><span class="rt"><b>'+s.n+'</b><span>'+s.sh+'</span></span><span class="rm">'+bar(100*t.mastered/t.total)+'<span class="num">'+t.mastered+'/'+t.total+'</span></span>'+ic('chev')+'</button>'}).join('')+'</section>'
+  +'<h2 class="h2">Before you hand it in</h2><section class="card"><ul class="chk">'+D.checklist.map(c=>'<li>'+ic('check')+'<span>'+R(c)+'</span></li>').join('')+'</ul></section>'
+  +'<p class="foot"><span id="offl">'+offText()+'</span> · Progress is saved on this device · <button class="lnk" data-a="reset">Reset progress</button></p></div>';
+}
+
+/* ---------- VOICE: Apple's best installed voice (same engine as AP Cyber Listen & Learn) ----------
+   Unlocks on the first tap, prefers Premium > Enhanced voices, never the novelty voices, retries a voice that stays
+   silent with the next one, and reports when Safari blocks speech so the page can say how to fix it. */
+const VS=()=>ST.voice||(ST.voice={uri:'',rate:1,skip:[],read:1});
+const Voice=(()=>{
+  const ok=typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined';
+  const START_MS=3500;let list=[],queue=[],at=0,playing=false,onStep=null,onDone=null,token=0,unlocked=false,lastCancel=0;const tried=[];
+  const bad=new Set(VS().skip||[]);
+  const NOVELTY=/^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|pipe organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|princess|deranged|hysterical|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+  const NATURAL=/samantha|alex|ava|allison|susan|tom|evan|nathan|zoe|joelle|noelle|nicky|aaron|google us english/i;
+  const quality=v=>{const id=v.name+' '+v.voiceURI;return /premium/i.test(id)?3:/enhanced/i.test(id)?2:1};
+  const score=v=>quality(v)*100+(/^en[-_]US/i.test(v.lang)?20:0)+(NATURAL.test(v.name)?5:0);
+  const ranked=()=>list.filter(v=>!NOVELTY.test(v.name)).sort((a,b)=>score(b)-score(a));
+  const stat={state:ok?'untested':'none',voice:'',quality:0};
+  const load=()=>(list=ok?speechSynthesis.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang)):[]);
+  if(ok){load();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',()=>{load();const v=document.getElementById('vcard');if(v)v.outerHTML=voiceCard()})}
+  function playback(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}}
+  function unlock(){if(unlocked||!ok)return;unlocked=true;playback();try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+  if(ok)['touchend','click','keydown'].forEach(t=>document.addEventListener(t,unlock,{capture:true,passive:true}));
+  function chosen(){if(!list.length)load();const uri=VS().uri;if(uri&&!bad.has(uri)){const v=list.find(v=>v.voiceURI===uri);if(v)return v}return ranked().find(v=>!bad.has(v.voiceURI))||null}
+  const keepSkips=()=>{VS().skip=[...bad];save()};
+  function chunks(text){const out=[];for(const s of String(text).match(/[^.!?]+[.!?]*/g)||[]){let t=s.trim();while(t.length>180){const i=t.lastIndexOf(',',180);if(i<40)break;out.push(t.slice(0,i+1));t=t.slice(i+1).trim()}if(t)out.push(t)}return out}
+  function sayAt(i,my,plain){
+    if(!playing||my!==token)return;
+    if(i>=queue.length){playing=false;queue=[];const d=onDone;onDone=null;onStep&&onStep(-1);d&&d();return}
+    const gap=Date.now()-lastCancel;if(gap<150){setTimeout(()=>sayAt(i,my,plain),160-gap);return}
+    at=i;const v=plain===true?null:chosen(),u=new SpeechSynthesisUtterance(queue[i].said),t0=Date.now();
+    if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=VS().rate||1;
+    let started=false,over=false,quiet=0;
+    const live=()=>!over&&playing&&at===i&&my===token;
+    const begin=()=>{if(started)return;started=true;if(tried.length){keepSkips();tried.length=0}stat.state='spoke';stat.voice=v?v.name:'the default voice';stat.quality=v?quality(v):1;hideBlocked()};
+    const finish=()=>{if(!live())return;over=true;clearInterval(watch);tried.length=0;setTimeout(()=>sayAt(i+1,my,plain===true),0)};
+    const fail=()=>{if(!live())return;over=true;clearInterval(watch);speechSynthesis.cancel();lastCancel=Date.now();
+      if(v){bad.add(v.voiceURI);tried.push(v.voiceURI);const nv=tried.length<2?chosen():null;return sayAt(i,my,nv?'fallback':true)}
+      tried.forEach(x=>bad.delete(x));tried.length=0;playing=false;stat.state='blocked';onStep&&onStep(-3);showBlocked()};
+    u.onstart=begin;
+    u.onend=()=>{if(!started&&Date.now()-t0<Math.min(1500,25*u.text.length))return fail();begin();finish()};
+    u.onerror=e=>{const why=(e&&e.error)||'error';if(started&&(why==='interrupted'||why==='canceled'))finish();else fail()};
+    onStep&&onStep(queue[i].line);speechSynthesis.speak(u);
+    const watch=setInterval(()=>{if(!live()){clearInterval(watch);return}if(!started&&speechSynthesis.speaking)begin();
+      if(!started){const t=Date.now()-t0;if(t>START_MS||(t>1500&&!speechSynthesis.speaking&&!speechSynthesis.pending))fail();return}
+      quiet=!speechSynthesis.speaking&&!speechSynthesis.pending?quiet+1:0;if(quiet>=3)finish()},400);
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){halt();onStep&&onStep(-2)}});
+  function halt(){const was=playing;playing=false;token++;if(was){speechSynthesis.cancel();lastCancel=Date.now()}}
+  return {ok,quality,chosen,voices:()=>(load(),ranked()),hasGood:()=>(load(),ranked().some(v=>quality(v)>=2&&!bad.has(v.voiceURI))),get status(){return stat},
+    play(lines,cb,done){if(!ok){if(done)setTimeout(done,0);return false}unlock();playback();halt();queue=[];
+      lines.forEach((l,line)=>chunks(sayText(l)).forEach(said=>queue.push({said,line})));onStep=cb||null;onDone=done||null;playing=true;sayAt(0,token);return true},
+    stop(){halt();queue=[];onDone=null},retry(uri){if(bad.delete(uri))keepSkips()},get playing(){return playing}};
+})();
+function showBlocked(){let b=document.getElementById('vblock');if(!b){b=document.createElement('div');b.id='vblock';b.className='vblock';document.body.appendChild(b)}
+  b.innerHTML='<b>No sound?</b> Flip the ring/silent switch so the ringer is on, turn the volume up, then tap <b>Play</b>. On iPad, check Control Centre for the silent bell.<button class="lnk" data-a="vbx">OK</button>';b.hidden=false}
+function hideBlocked(){const b=document.getElementById('vblock');if(b)b.hidden=true}
+
+/* ---------- math read aloud: "f of g of x", "x squared", "the cube root of", "f inverse" ---------- */
+function sayMath(s){
+  let t=' '+s+' ';
+  t=t.replace(/\\\$\s*([\d,.]+)/g,' $1 dollars ').replace(/\\%/g,' percent ').replace(/\^\\circ/g,' degrees ').replace(/\{,\}/g,',');
+  for(let k=0;k<6;k++)t=t
+    .replace(/\\sqrt\[3\]\{([^{}]*)\}/g,' the cube root of $1, ').replace(/\\sqrt\[4\]\{([^{}]*)\}/g,' the fourth root of $1, ').replace(/\\sqrt\{([^{}]*)\}/g,' the square root of $1, ')
+    .replace(/\\f\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,(m,a,b)=>/^[\w.\s]+$/.test(a)&&/^[\w.\s]+$/.test(b)?' '+a+' over '+b+' ':' the fraction '+a+', over '+b+', ')
+    .replace(/\\text\{([^{}]*)\}/g,' $1 ').replace(/\\left|\\right/g,'');
+  t=t.replace(/\^\{-1\}/g,' inverse ').replace(/\^\{?2\}?/g,' squared ').replace(/\^\{?3\}?/g,' cubed ').replace(/\^\{([^{}]*)\}/g,' to the $1 power ').replace(/\^(\w)/g,' to the $1 power ')
+   .replace(/\\circ/g,' composed with ').replace(/\\cdot|\\times/g,' times ').replace(/\\div/g,' divided by ').replace(/\\pm/g,' plus or minus ').replace(/\\ne/g,' is not equal to ')
+   .replace(/\\le/g,' is less than or equal to ').replace(/\\ge/g,' is greater than or equal to ').replace(/\\approx/g,' is about ').replace(/\\Rightarrow/g,', so ').replace(/\\pi/g,' pi ').replace(/\\infty/g,' infinity ')
+   .replace(/\\[a-zA-Z]+/g,' ').replace(/\\./g,' ');
+  t=t.replace(/\)\s*\(/g,') of (').replace(/\b([fghpdrRCKDSaxn])\s*\(/g,(m,c)=>c==='x'?'x times (':c+' of (').replace(/([\d])([a-zA-Z])/g,'$1 $2');
+  t=t.replace(/(^|[=(,]|\s(?:plus|minus|times|equals)\s)\s*-/g,'$1 negative ').replace(/-/g,' minus ').replace(/\+/g,' plus ').replace(/=/g,' equals ').replace(/</g,' is less than ').replace(/>/g,' is greater than ');
+  return t.replace(/[(){}\[\]]/g,' ').replace(/\s+,/g,',').replace(/\s+/g,' ').trim();
+}
+function splitMath(s){const out=[];let cur='',inM=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==='\\'&&s[i+1]==='$'){cur+='\\$';i++;continue}if(c==='$'){out.push(cur);cur='';inM=!inM;continue}cur+=c}out.push(cur);return out}
+const sayText=s=>splitMath(String(s)).map((p,k)=>k%2?sayMath(p):p.replace(/<[^>]+>/g,'').replace(/\\\$/g,'$')).join(' ').replace(/\s+/g,' ').trim();
+
+/* ---------- graphs: any functions, y = x, points, holes, mirrored pairs, a horizontal line ---------- */
+let GID=0;
+function graphSVG(g){
+  const W=g.w||6,S=320,u=S/(2*W),X=v=>((v+W)*u).toFixed(1),Y=v=>((W-v)*u).toFixed(1),id='gc'+(++GID),EL=(at,s)=>'<g class="el" data-at="'+(at||0)+'">'+s+'</g>';
+  const step=W>7?2:1;
+  let s='<svg class="gph" viewBox="-16 -8 '+(S+26)+' '+(S+26)+'" role="img" aria-label="Graph"><defs><clipPath id="'+id+'"><rect x="0" y="0" width="'+S+'" height="'+S+'"/></clipPath></defs>';
+  for(let i=-W;i<=W;i+=step)s+='<line class="gg" x1="'+X(i)+'" y1="0" x2="'+X(i)+'" y2="'+S+'"/><line class="gg" x1="0" y1="'+Y(i)+'" x2="'+S+'" y2="'+Y(i)+'"/>';
+  s+='<line class="ga" x1="0" y1="'+Y(0)+'" x2="'+S+'" y2="'+Y(0)+'"/><line class="ga" x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+S+'"/>';
+  const lab=W>7?4:2;for(let i=-W+lab;i<W;i+=lab){if(!i)continue;const t=i<0?'−'+(-i):String(i);s+='<text class="gt" x="'+X(i)+'" y="'+(+Y(0)+12)+'">'+t+'</text><text class="gt ge" x="'+(+X(0)-4)+'" y="'+(+Y(i)+3.5)+'">'+t+'</text>'}
+  s+='<g clip-path="url(#'+id+')">';
+  if(g.yx)s+=EL(g.yxAt,'<line class="gyx" x1="0" y1="'+S+'" x2="'+S+'" y2="0"/><text class="gt gyl" x="'+(S-6)+'" y="18">y = x</text>');
+  (g.pairs||[]).forEach(p=>{s+=EL(p.at,'<line class="gpr" x1="'+X(p.a[0])+'" y1="'+Y(p.a[1])+'" x2="'+X(p.b[0])+'" y2="'+Y(p.b[1])+'"/>')});
+  if(g.hline)s+=EL(g.hline.at,'<line class="ghl" x1="0" y1="'+Y(g.hline.y)+'" x2="'+S+'" y2="'+Y(g.hline.y)+'"/>');
+  (g.fns||[]).forEach(f=>{let fn;try{fn=new Function('x','return '+f.e)}catch(e){return}
+    const lo=Math.max(f.lo==null?-W-1:f.lo,-W-1),hi=Math.min(f.hi==null?W+1:f.hi,W+1),N=360;let d='',pen=false,last=null;
+    for(let j=0;j<=N;j++){const xv=lo+(hi-lo)*j/N;let yv;try{yv=fn(xv)}catch(e){yv=NaN}
+      if(!isFinite(yv)||Math.abs(yv)>W*4){pen=false;continue}d+=(pen?'L':'M')+X(xv)+' '+Y(yv);pen=true;if(Math.abs(yv)<W&&Math.abs(xv)<W)last=[xv,yv]}
+    s+=EL(f.at,'<path class="gcv '+(f.c||'b')+'" d="'+d+'"/>'+(f.l&&last?'<text class="gt gfl '+(f.c||'b')+'" x="'+X(Math.min(last[0],W-0.6))+'" y="'+(+Y(last[1])-8)+'">'+esc(f.l)+'</text>':''))});
+  s+='</g>';
+  (g.pts||[]).forEach(p=>{const P=Array.isArray(p)?{x:p[0],y:p[1],c:p[2]||'b',at:0}:p;s+=EL(P.at,'<circle class="gd '+(P.c||'b')+'" cx="'+X(P.x)+'" cy="'+Y(P.y)+'" r="4.2"/><text class="gt gpl" x="'+(+X(P.x)+7)+'" y="'+(+Y(P.y)-7)+'">('+String(P.x).replace('-','−')+', '+String(P.y).replace('-','−')+')</text>')});
+  (g.holes||[]).forEach(h=>{const H=Array.isArray(h)?{x:h[0],y:h[1],at:0}:h;s+=EL(H.at,'<circle class="gh" cx="'+X(H.x)+'" cy="'+Y(H.y)+'" r="5"/>')});
+  return s+'</svg>';
+}
+
+/* ---------- LEARN: voice lessons with animated visuals ---------- */
+const VL={},SKL={};D.vl.forEach((l,i)=>{l.n=i;VL[l.id]=l;l.skills.forEach(k=>{if(!SKL[k])SKL[k]=l.id})});
+const lp=id=>ST.ls[id]||(ST.ls[id]={at:0,seen:{}});
+let LV=null; // live lesson: {l, si, line, paused, q:{picked}}
+function voiceCard(){
+  const v=Voice.chosen(),q=v?Voice.quality(v):0,lab=['','Standard','Enhanced','Premium'][q],list=Voice.voices().slice(0,14);
+  let h='<section class="card vcard" id="vcard"><div class="vrow"><div class="vtx"><b>Voice:</b> '+(Voice.ok?(v?esc(v.name)+'<span class="vq q'+q+'">'+lab+'</span>':'the device default'):'this browser can\'t speak')+'<span class="vsub">Lessons are read aloud. Tap Play to start.</span></div>'
+    +'<button class="btn" data-a="vtest">'+ic('sound')+'Hear it</button>'
+    +(list.length>1?'<select class="btn vsel" data-a="vpick" aria-label="Choose a voice">'+list.map(x=>'<option value="'+esc(x.voiceURI)+'"'+(v&&x.voiceURI===v.voiceURI?' selected':'')+'>'+esc(x.name)+' · '+['','standard','enhanced','premium'][Voice.quality(x)]+'</option>').join('')+'</select>':'')
+    +'<button class="btn sm" data-a="vrate">Speed '+(VS().rate||1)+'×</button></div>';
+  if(Voice.ok&&!Voice.hasGood())h+='<p class="vmsg"><b>For the clearest voice, download a free Premium voice once:</b> Settings › Accessibility › Spoken Content › Voices › English › <b>Ava</b> or <b>Zoe</b> › Premium. Then pick it here.</p>';
+  return h+'<p class="vtip">No sound? Turn the ringer on (silent mode mutes web voices) and the volume up.</p></section>';
+}
+function vLearn(){
+  top('Learn');setTab('learn');Voice.stop();LV=null;document.body.classList.remove('playing');
+  main.innerHTML='<div class="wrap"><p class="lede">Six lessons, read aloud with animated examples. Each one checks you understood as you go, then ends with a spoken 10-question test.</p>'+voiceCard()
+  +'<section class="card list">'+D.vl.map(l=>{const p=lp(l.id),n=l.slides.length,seen=Object.keys(p.seen).length;const t=l.skills.map(k=>stats(k)).reduce((a,b)=>({m:a.m+b.mastered,n:a.n+b.total}),{m:0,n:0});
+    return '<button class="row" data-a="nav" data-to="vl-'+l.id+'"><span class="vnum">'+(l.n+1)+'</span><span class="rt"><b>'+esc(l.t)+(p.done?'<span class="seen">Heard</span>':'')+'</b><span>'+esc(l.sub)+' · '+(seen?Math.round(100*seen/n)+'% heard':n+' slides')+'</span></span><span class="rm">'+bar(100*t.m/t.n)+'<span class="num">'+t.m+'/'+t.n+'</span></span>'+ic('chev')+'</button>'}).join('')+'</section></div>';
+}
+/* visuals */
+const EL=(at,cls,inner,tag)=>'<'+(tag||'div')+' class="el '+(cls||'')+'" data-at="'+(at||0)+'">'+inner+'</'+(tag||'div')+'>';
+function nlSVG(v){
+  const lo=v.lo,hi=v.hi,W=640,L=150,RX=W-20,x=t=>L+(RX-L)*(t-lo)/(hi-lo),rh=64,H=v.rows.length*rh+36;
+  let s='<svg class="nl" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Number lines">';
+  v.rows.forEach((r,k)=>{const y=30+k*rh;let g='<foreignObject x="0" y="'+(y-18)+'" width="'+(L-12)+'" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="nll">'+R(r.l)+'</div></foreignObject><line class="nla" x1="'+L+'" y1="'+y+'" x2="'+RX+'" y2="'+y+'"/>';
+    for(let t=Math.ceil(lo);t<=hi;t++)g+='<line class="nlt" x1="'+x(t)+'" y1="'+(y-5)+'" x2="'+x(t)+'" y2="'+(y+5)+'"/>'+(k===v.rows.length-1||true?'<text class="nln" x="'+x(t)+'" y="'+(y+22)+'">'+(t<0?'−'+(-t):t)+'</text>':'');
+    r.iv.forEach(iv=>{const a=iv[0]==null?lo:iv[0],b=iv[1]==null?hi:iv[1];g+='<line class="nli '+r.c+'" x1="'+x(a)+'" y1="'+y+'" x2="'+x(b)+'" y2="'+y+'"/>';
+      if(iv[0]!=null)g+='<circle class="nle '+r.c+(iv[2]?' cl':'')+'" cx="'+x(a)+'" cy="'+y+'" r="7"/>';else g+='<path class="nlr '+r.c+'" d="M'+(x(a)+12)+' '+(y-8)+'L'+x(a)+' '+y+'L'+(x(a)+12)+' '+(y+8)+'"/>';
+      if(iv[1]!=null)g+='<circle class="nle '+r.c+(iv[3]?' cl':'')+'" cx="'+x(b)+'" cy="'+y+'" r="7"/>';else g+='<path class="nlr '+r.c+'" d="M'+(x(b)-12)+' '+(y-8)+'L'+x(b)+' '+y+'L'+(x(b)-12)+' '+(y+8)+'"/>'});
+    s+=EL(r.at,'',g,'g')});
+  return s+'</svg>';
+}
+function visHTML(v){
+  if(!v)return '';
+  if(v.v==='graph')return graphSVG(v);
+  if(v.v==='nl')return nlSVG(v);
+  if(v.v==='work')return '<div class="vw">'+(v.title?'<h3>'+R(v.title)+'</h3>':'')+v.lines.map((l,i)=>EL(l.at,'vwl '+(l.c||''),'<div class="mb"><span class="m">'+tex(l.m)+'</span></div>'+(l.n?'<p class="vwn">'+R(l.n)+'</p>':''))).join('')+'</div>';
+  if(v.v==='cards'){const n=v.items.length,c=v.cols||(n>4?3:2);return '<div class="vcs" style="grid-template-columns:repeat('+c+',minmax(0,1fr))">'+v.items.map(it=>EL(it.at,'vc '+(it.c||''),'<div class="vct">'+R(it.t)+'</div>'+(it.s?'<div class="vcsub">'+R(it.s)+'</div>':''))).join('')+'</div>'}
+  if(v.v==='machine'){let h='<div class="vm">'+EL(v.at0||0,'vtok in','<span>'+R(v.inp)+'</span>');
+    v.steps.forEach((s,i)=>{h+=EL(s.at,'vbox','<span class="vbn">'+esc(s.n)+'</span><span class="m">'+tex(s.r)+'</span><i class="vflow"></i>')+EL(s.at,'vtok out'+(i===v.steps.length-1?' last':''),'<span>'+R(s.out)+'</span>')});
+    return h+'</div>'}
+  if(v.v==='tables'){const hd=v.heads||['x','y'],tb=(t,rows,right)=>'<table class="vt"><caption>'+esc(t)+'</caption>'+(hd[0]||hd[1]?'<tr><th>'+hd[0]+'</th><th>'+hd[1]+'</th></tr>':'')+rows.map((r,i)=>'<tr'+(right&&v.hi.some(h=>h[0]===i)?' class="hi"':'')+'><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table>';
+    return '<div class="vtb">'+tb(v.left.t,v.left.rows)+EL(v.at,'vtar','<span>swap</span>→')+EL(v.at,'',tb(v.right.t,v.right.rows,1))+'</div>'}
+  return '';
+}
+function setStep(k){const st=document.getElementById('stage');if(!st)return;st.querySelectorAll('.el').forEach(e=>e.classList.toggle('off',+e.getAttribute('data-at')>k));
+  const hl=st.querySelectorAll('.el.vwl:not(.off)');st.querySelectorAll('.el.vwl').forEach(e=>e.classList.remove('now'));if(hl.length)hl[hl.length-1].classList.add('now');
+  st.querySelectorAll('.el.vbox:not(.off)').forEach((e,i,a)=>e.classList.toggle('now',i===a.length-1))}
+/* player */
+function vLessonPlay(id,at){
+  const l=VL[id];if(!l)return vLearn();
+  if(!LV||LV.l!==l)LV={l,si:at!=null?at:(lp(id).done?0:(lp(id).at||0)),line:-1,paused:false};
+  showSlide(true);
+}
+function slideTop(){const l=LV.l;top((l.n+1)+'. '+l.t,'<span class="num">'+(LV.si+1)+' / '+l.slides.length+'</span>',['learn','Lessons']);setTab('learn')}
+function showSlide(auto){
+  Voice.stop();const l=LV.l,s=l.slides[LV.si];LV.line=-1;LV.q=null;
+  const p=lp(l.id);p.at=LV.si;p.seen[LV.si]=1;save();quietHash('vl-'+l.id);
+  document.body.classList.add('playing');slideTop();window.scrollTo(0,0);
+  if(s.k==='check'){LV.q={perm:shuf([0,1,2,3].slice(0,s.o.length)),picked:null};renderCheck();if(auto)readCheck();return}
+  main.innerHTML='<div class="wrap pl"><div class="prog"><i style="width:'+(100*(LV.si+1)/l.slides.length)+'%"></i></div><div class="pmain"><div class="stage" id="stage">'+visHTML(s.vis)+'</div><div class="capw"><h2 class="stitle">'+R(s.title)+'</h2><div class="cap">'+s.say.map((t,i)=>'<p data-l="'+i+'">'+R(t)+'</p>').join('')+'</div></div></div></div>'+ctlBar();
+  setStep(0);
+  if(auto&&!LV.paused)playSlide(0);else setStep(99);
+}
+function ctlBar(){return '<div class="pctl"><div class="in"><button class="cbtn" data-a="vprev" aria-label="Previous"'+(LV.si?'':' disabled')+'>'+ic('prev')+'</button><button class="cbtn" data-a="vagain" aria-label="Play this slide again">'+ic('again')+'</button><button class="cbtn big" data-a="vpp" id="ppb" aria-label="Play">'+ic(Voice.playing?'pause':'play')+'</button><button class="cbtn" data-a="vnext" aria-label="Next">'+ic('next')+'</button><button class="sbtn" data-a="vrate">'+(VS().rate||1)+'×</button></div></div>'}
+function ppIcon(){const b=document.getElementById('ppb');if(b){b.innerHTML=ic(Voice.playing?'pause':'play');b.setAttribute('aria-label',Voice.playing?'Pause':'Play')}}
+function markLine(k){main.querySelectorAll('.cap p').forEach(p=>{const i=+p.getAttribute('data-l');p.classList.toggle('now',i===k);p.classList.toggle('done',k>=0&&i<k)});
+  const n=main.querySelector('.cap p.now');if(n){const r=n.getBoundingClientRect();if(r.bottom>innerHeight-120||r.top<80)n.scrollIntoView({block:'center',behavior:reduced()?'auto':'smooth'})}}
+function playSlide(from){
+  const s=LV.l.slides[LV.si],off=from||0,mine=LV.si;
+  if(!Voice.ok){setStep(99);return}
+  Voice.play(s.say.slice(off),k=>{if(!LV||LV.si!==mine)return;if(k>=0){LV.line=k+off;setStep(LV.line);markLine(LV.line)}ppIcon()},
+    ()=>{if(!LV||LV.si!==mine)return;setStep(99);markLine(s.say.length);ppIcon();
+      if(VS().auto!==0)setTimeout(()=>{if(LV&&LV.si===mine&&!Voice.playing&&!LV.paused&&curView==='vl')nextSlide()},900)});
+  ppIcon();
+}
+function nextSlide(){if(LV.si+1<LV.l.slides.length){LV.si++;showSlide(true)}else lessonDone()}
+function renderCheck(){
+  const s=LV.l.slides[LV.si],q=LV.q,ans=q.picked!=null,right=ans&&q.picked===s.a;
+  main.innerHTML='<div class="wrap pl"><div class="prog"><i style="width:'+(100*(LV.si+1)/LV.l.slides.length)+'%"></i></div><section class="card qcard"><div class="qmeta"><span class="tag">Quick check</span></div><div class="prompt">'+R(s.q)+'</div><div class="choices">'
+  +q.perm.map((ci,k)=>{let c='';if(ans)c=ci===s.a?'ok':ci===q.picked?'no':'dim';return '<button class="ch '+c+'" data-a="'+(ans?'':'vchoose')+'" data-ci="'+ci+'" data-j="'+k+'"'+(ans?' disabled':'')+'><span class="lt">'+'ABCD'[k]+'</span><span class="ct">'+R(s.o[ci])+'</span></button>'}).join('')+'</div></section>'
+  +(ans?'<section class="fb '+(right?'ok':'no')+'"><div class="fbh">'+ic(right?'check':'x')+'<b>'+(right?'Correct':'Not quite. The answer is '+'ABCD'[q.perm.indexOf(s.a)])+'</b></div><p>'+R(s.why)+'</p></section><div class="cta"><button class="btn pri big" data-a="vcont">Continue the lesson</button>'+(right?'':'<button class="btn big" data-a="vback">'+ic('again')+'Hear that part again</button>')+'</div>'
+     :'<div class="cta"><button class="btn big" data-a="vreadq">'+ic('sound')+'Read it again</button></div>')+'</div>'+ctlBar();
+  curView='vl';
+}
+function readCheck(){const s=LV.l.slides[LV.si],q=LV.q;Voice.play(['Quick check. '+s.q].concat(q.perm.map((ci,k)=>'ABCD'[k]+'. '+s.o[ci]+'.')),k=>{main.querySelectorAll('.choices .ch').forEach(b=>b.classList.toggle('speaking',k>=1&&+b.dataset.j===k-1));ppIcon()},ppIcon)}
+function lessonDone(){
+  Voice.stop();const l=LV.l,p=lp(l.id);p.done=1;p.at=0;save();document.body.classList.remove('playing');LV=null;curView='';
+  const nx=D.vl[l.n+1],pool=[].concat(...l.skills.map(k=>BYSK[k]));
+  top(l.t,'',['learn','Lessons']);
+  main.innerHTML='<div class="wrap"><section class="card done"><h1 class="h1">Lesson done</h1><p class="big">Now prove it. The test reads each question aloud; tap your answer and hear why.</p><div class="cta"><button class="btn pri big" data-a="vtest10" data-k="'+l.id+'">'+ic('sound')+'Spoken test · 10 questions</button><button class="btn big" data-a="nav" data-to="vl-'+l.id+'">Hear the lesson again</button>'+(nx?'<button class="btn big" data-a="nav" data-to="vl-'+nx.id+'">Next: '+esc(nx.t)+ic('chev')+'</button>':'<button class="btn big" data-a="nav" data-to="test">Take a test sim</button>')+'</div><p class="meta">'+pool.length+' practice questions on this lesson.</p></section></div>';
+  Voice.play(['Lesson done. Now take the spoken test.']);
+}
+/* reading practice questions aloud */
+function readQ(q,perm){Voice.play([(PS&&PS.voice?'Question '+(PS.i+1)+'. ':'')+q.q+(q.g?' Look at the graph.':'')].concat(perm.map((ci,k)=>'ABCD'[k]+'. '+q.c[ci]+'.')),k=>main.querySelectorAll('.choices .ch').forEach(b=>b.classList.toggle('speaking',k>=1&&b===main.querySelectorAll('.choices .ch')[k-1])))}
+function readFb(q,picked,perm){const ok=picked===0;Voice.play(ok?['Correct.',q.x.length?'':'']:['Not quite. The answer is '+'ABCD'[perm.indexOf(0)]+'. '+q.c[0]+'.',q.w[picked-1]])}
+
+/* ---------- PRACTICE ---------- */
+const chip=(k,l,on,c)=>'<button class="chip" data-a="pchip" data-k="'+k+'" aria-pressed="'+on+'">'+l+(c!==undefined?'<span>'+c+'</span>':'')+'</button>';
+const seg=(nm,opts,v,act)=>'<div class="seg" role="group">'+opts.map(o=>'<button data-a="'+(act||'pseg')+'" data-n="'+nm+'" data-v="'+o[0]+'" aria-pressed="'+(o[0]==v)+'">'+o[1]+'</button>').join('')+'</div>';
+function poOpts(){const p=ST.po;if(!Array.isArray(p.sk))p.sk=[];if(p.d===undefined)p.d=0;if(p.n===undefined)p.n=10;return p}
+function poolFor(p){return D.qs.filter(q=>(!p.sk.length||p.sk.includes(q.s))&&(!p.d||q.d==p.d))}
+function smartPick(pool,n){const pr=q=>{const r=ST.q[q.id];return !r?1:r.l?2:0};const a=shuf(pool).sort((x,y)=>pr(x)-pr(y));return n?a.slice(0,n):a}
+function vPractice(){
+  top('Practice');setTab('practice');
+  const p=poOpts(),pool=poolFor(p),missed=D.qs.filter(q=>ST.q[q.id]&&!ST.q[q.id].l);
+  const cnt=p.n?Math.min(p.n,pool.length):pool.length;
+  main.innerHTML='<div class="wrap">'+(PS&&!PS.done?'<div class="card resume"><span>Set in progress · question '+(PS.i+1)+' of '+PS.list.length+'</span><button class="btn pri" data-a="resume">Resume</button></div>':'')
+  +'<p class="lede">Instant feedback on every answer, including why each wrong choice is wrong. Missed and unseen questions come first.</p>'
+  +'<section class="card form"><div class="fl"><b>Skills</b><div class="chips">'+chip('all','All skills',!p.sk.length,D.qs.length)+D.skills.map(s=>chip(s.k,s.n,p.sk.includes(s.k),BYSK[s.k].length)).join('')+'</div></div>'
+  +'<div class="fl"><b>Difficulty</b>'+seg('d',[[0,'All'],[1,'Easy'],[2,'Medium'],[3,'Hard']],p.d)+'</div>'
+  +'<div class="fl"><b>Length</b>'+seg('n',[[10,'10'],[20,'20'],[0,'All ('+pool.length+')']],p.n)+'</div>'
+  +'<div class="go"><button class="btn pri big" data-a="pstart"'+(pool.length?'':' disabled')+'>'+(pool.length?'Start '+cnt+' questions':'No questions match')+'</button>'+(missed.length?'<button class="btn big" data-a="pmissed">Redo missed ('+missed.length+')</button>':'')+'</div></section>'
+  +'<section class="card list">'+D.skills.map(s=>{const t=stats(s.k);return '<div class="row static"><span class="rt"><b>'+s.n+'</b><span>'+(t.answered?t.acc+'% accuracy · '+t.answered+' tried':'Not started')+'</span></span><span class="rm">'+bar(100*t.mastered/t.total)+'<span class="num">'+t.mastered+'/'+t.total+'</span></span></div>'}).join('')+'</section></div>';
+}
+function startPractice(list){PS={list:list.map(q=>q.id),i:0,ans:{},perm:{},right:0,done:false};quietHash('practice');vQ();window.scrollTo(0,0)}
+const TWL={'Ex':'Example ','P':'Practice #','DYK':'Do You Know How #','DYU':'Do You Understand #','Review':'Topic Review #','M&D':'Model & Discuss','Summary':'Concept Summary','Try It':'Try It '};
+function twLab(t){const m=/^(Try It|Review|DYK|DYU|M&D|Summary|Ex|P)\s*(.*)$/.exec(t);return m?'Textbook: '+TWL[m[1]]+m[2]:'Textbook: '+t}
+function qCard(q,perm,st){
+  return '<div class="qmeta"><span class="tag">'+SK[q.s].n+'</span>'+dots(q.d)+(q.tw?'<span class="tag tw">'+twLab(q.tw)+'</span>':'')+'</div><div class="prompt">'+R(q.q)+'</div>'+(q.g?graphSVG(q.g):'')+'<div class="choices">'
+  +perm.map((ci,k)=>{let cls='';if(st.reveal){cls=ci===0?'ok':ci===st.picked?'no':'dim'}else if(st.picked===ci)cls='sel';return '<button class="ch '+cls+'" data-a="'+(st.reveal?'':'choose')+'" data-ci="'+ci+'"'+(st.reveal?' disabled':'')+'><span class="lt">'+'ABCD'[k]+'</span><span class="ct">'+R(q.c[ci])+'</span></button>'}).join('')+'</div>';
+}
+function solHTML(q){return '<h3>Solution</h3><div class="steps">'+q.x.map(s=>'<div class="st">'+stepHTML(s)+'</div>').join('')+'</div><div class="ans"><b>Answer</b>'+R(q.c[0])+'</div>'}
+function fbBlock(q,picked){
+  const ok=picked===0,others=[1,2,3].filter(i=>i!==picked);
+  return '<section class="fb '+(ok?'ok':'no')+'" id="fb"><div class="fbh">'+ic(ok?'check':'x')+'<b>'+(ok?'Correct':'Not quite')+'</b></div>'+(ok?'':'<p>'+R(q.w[picked-1])+'</p>')+'</section>'
+  +'<section class="card">'+solHTML(q)+'<details class="why"><summary>Why the '+(ok?'other':'remaining')+' choices are wrong</summary><ul>'+others.map(i=>'<li><span class="wc">'+R(q.c[i])+'</span><span>'+R(q.w[i-1])+'</span></li>').join('')+'</ul></details></section>';
+}
+function vQ(){
+  curView='prac';const S=PS,q=QID[S.list[S.i]];
+  if(!S.perm[q.id])S.perm[q.id]=shuf([0,1,2,3]);
+  const picked=S.ans[q.id],rev=picked!==undefined;
+  top('Practice','<button class="btn sm" data-a="pend">End set</button>');setTab('practice');
+  main.innerHTML='<div class="wrap"><div class="qprog"><span>Question '+(S.i+1)+' of '+S.list.length+'</span>'+bar(100*(S.i+(rev?1:0))/S.list.length)+'<span class="num">'+S.right+' right</span></div>'
+  +'<section class="card qcard">'+qCard(q,S.perm[q.id],{picked,reveal:rev})+(rev?'':'<div class="qtools"><button class="btn sm" data-a="qread">'+ic('sound')+'Listen</button><button class="btn sm" data-a="hint">'+ic('bulb')+'Hint</button></div><div class="hint" hidden>'+R(q.h)+'</div>')+'</section>'
+  +(rev?fbBlock(q,picked)+'<div class="cta"><button class="btn pri big" data-a="pnext" id="nextb">'+(S.i+1<S.list.length?'Next question':'See results')+'</button><button class="btn big" data-a="nav" data-to="lesson-'+q.s+'">Open the lesson</button></div>':'')+'</div>';
+  if(!rev&&S.voice)setTimeout(()=>{if(curView==='prac'&&PS===S&&QID[S.list[S.i]]===q)readQ(q,S.perm[q.id])},250);
+  if(rev){const f=document.getElementById('fb');if(f&&f.getBoundingClientRect().top>innerHeight*.6)f.scrollIntoView({block:'start',behavior:reduced()?'auto':'smooth'})}
+}
+function msg(r,n){const p=n?r/n:0;return p>=.9?'Tournament ready.':p>=.7?'Solid round. Clean up the misses below.':p>=.5?'You made the cut. Review the traps, then redo the misses.':'Range session first: reread the lessons, then redo these.'}
+function reviewItem(q,picked){
+  const ans=picked!==undefined,ok=picked===0;
+  return '<details class="card rv"><summary>'+(ok?'':'')+R(q.q)+'</summary><div class="rvb"><p class="yours'+(ok?' ok':'')+'">'+(!ans?'Not answered.':ok?'You answered correctly.':'Your answer: '+R(q.c[picked])+' — '+R(q.w[picked-1]))+'</p>'+(q.g?graphSVG(q.g):'')+solHTML(q)+'</div></details>';
+}
+function byskill(ids,ans){const by={};ids.forEach(id=>{const q=QID[id];const b=by[q.s]||(by[q.s]={n:0,c:0});b.n++;if(ans[id]===0)b.c++});return D.skills.filter(s=>by[s.k]).map(s=>'<div class="row static"><span class="rt"><b>'+s.n+'</b></span><span class="rm">'+bar(100*by[s.k].c/by[s.k].n,by[s.k].c===by[s.k].n?'g':'')+'<span class="num">'+by[s.k].c+'/'+by[s.k].n+'</span></span></div>').join('')}
+function vPEnd(){
+  curView='';const S=PS,ids=S.list.filter(id=>S.ans[id]!==undefined),right=ids.filter(id=>S.ans[id]===0).length,miss=ids.filter(id=>S.ans[id]!==0);
+  top('Results');setTab('practice');
+  main.innerHTML='<div class="wrap"><section class="card score"><div class="big-n">'+right+'<span> / '+ids.length+'</span></div><p>'+msg(right,ids.length)+'</p><div class="list">'+byskill(ids,S.ans)+'</div></section>'
+  +(miss.length?'<h2 class="h2">Your misses, worked out</h2>'+miss.map(id=>reviewItem(QID[id],S.ans[id])).join(''):'')
+  +'<div class="cta">'+(miss.length?'<button class="btn pri big" data-a="predo">Redo these '+miss.length+'</button>':'')+'<button class="btn big" data-a="nav" data-to="practice">New set</button></div></div>';
+  PS.missIds=miss;window.scrollTo(0,0);
+}
+
+/* ---------- TEST SIM ---------- */
+const MIX={ops:2,div:2,comp:4,capp:2,invr:3,inve:4,invv:2,invm:1};
+const left=()=>TS?Math.max(0,(TS.start+TS.dur-Date.now())/1000):0;
+function vTestIntro(){
+  top('Test sim');setTab('home');const act=TS&&!TS.done&&left()>0;
+  main.innerHTML='<div class="wrap"><section class="card"><h1 class="h1">Test sim</h1><p class="lede">20 questions across all eight skills of Lessons 5-5 and 5-6. No feedback until you submit, just like the real test.</p><ul class="facts"><li>'+ic('clock')+'30-minute countdown</li><li>'+ic('flag2')+'Flag questions to come back to</li><li>'+ic('check')+'Full solutions and a skill breakdown at the end</li></ul><div class="cta">'
+  +(act?'<button class="btn pri big" data-a="tresume">Resume test · '+fmtT(left())+' left</button><button class="btn big" data-a="tstart">Start over</button>':'<button class="btn pri big" data-a="tstart">Start the test</button>')+'</div></section>'
+  +(ST.tests.length?'<section class="card"><h3>Past tests</h3><div class="list">'+ST.tests.slice(-6).reverse().map(t=>'<div class="row static"><span class="rt"><b>'+t.s+' / '+t.n+'</b><span>'+new Date(t.d).toLocaleDateString()+'</span></span><span class="num">'+fmtT(t.t)+' used</span></div>').join('')+'</div></section>':'')+'</div>';
+}
+function startTest(){let L=[];for(const k in MIX)L=L.concat(shuf(BYSK[k]).slice(0,MIX[k]));TS={list:L.map(q=>q.id),i:0,ans:{},flag:{},perm:{},start:Date.now(),dur:30*60*1000,done:false};vTest()}
+function vTest(){
+  curView='test';const S=TS,q=QID[S.list[S.i]];
+  if(!S.perm[q.id])S.perm[q.id]=shuf([0,1,2,3]);
+  const na=Object.keys(S.ans).length;
+  top('Test sim','<span class="timer" id="tmr">'+fmtT(left())+'</span>');setTab('home');
+  main.innerHTML='<div class="wrap"><div class="qprog"><span>Question '+(S.i+1)+' of '+S.list.length+'</span>'+bar(100*na/S.list.length)+'<span class="num">'+na+' answered</span></div>'
+  +'<section class="card qcard">'+qCard(q,S.perm[q.id],{picked:S.ans[q.id],reveal:false})+'</section>'
+  +'<div class="tnav"><button class="btn" data-a="tprev"'+(S.i?'':' disabled')+'>‹ Back</button><button class="btn'+(S.flag[q.id]?' flagged':'')+'" data-a="tflag">'+ic('flag2')+(S.flag[q.id]?'Flagged':'Flag')+'</button><button class="btn pri" data-a="tnext">'+(S.i+1<S.list.length?'Next ›':'Finish')+'</button></div>'
+  +'<section class="card"><div class="pal">'+S.list.map((id,k)=>'<button data-a="tgo" data-i="'+k+'" class="'+(S.ans[id]!==undefined?'ans ':'')+(S.flag[id]?'flag ':'')+(k===S.i?'cur':'')+'" aria-label="Question '+(k+1)+'">'+(k+1)+'</button>').join('')+'</div><div class="cta"><button class="btn big" data-a="tsubmit">Submit test</button></div></section></div>';
+  stopTick();tick=setInterval(()=>{const l=left(),el=document.getElementById('tmr');if(el){el.textContent=fmtT(l);el.classList.toggle('low',l<120)}if(l<=0){stopTick();finishTest()}},1000);
+}
+function askSubmit(){const un=TS.list.filter(id=>TS.ans[id]===undefined).length;if(un)confirmBox('Submit with '+un+' unanswered question'+(un>1?'s':'')+'?','Submit',finishTest);else confirmBox('Submit your test?','Submit',finishTest)}
+function finishTest(){
+  if(!TS||TS.done)return;stopTick();TS.done=true;
+  const used=Math.min(TS.dur,Date.now()-TS.start)/1000;let s=0;
+  TS.list.forEach(id=>{const a=TS.ans[id];if(a!==undefined){record(QID[id],a===0);if(a===0)s++}});
+  ST.tests.push({s,n:TS.list.length,t:Math.round(used),d:Date.now()});ST.tests=ST.tests.slice(-20);save();
+  TS.score=s;TS.used=used;vTestEnd();
+}
+function vTestEnd(){
+  curView='';const S=TS;top('Test results');setTab('home');
+  main.innerHTML='<div class="wrap"><section class="card score"><div class="big-n">'+S.score+'<span> / '+S.list.length+'</span></div><p>'+msg(S.score,S.list.length)+' Time used: '+fmtT(S.used)+'.</p><div class="list">'+byskill(S.list,S.ans)+'</div></section>'
+  +'<h2 class="h2">Every question, worked out</h2>'+S.list.map(id=>reviewItem(QID[id],S.ans[id])).join('')
+  +'<div class="cta"><button class="btn pri big" data-a="tstart">New test</button><button class="btn big" data-a="nav" data-to="practice">Practice</button></div></div>';
+  window.scrollTo(0,0);
+}
+
+/* ---------- SPEED (generated questions) ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nz=(a,b)=>{let v=0;while(!v)v=ri(a,b);return v};
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+const lin=(v,k)=>k===0?v:v+(k<0?'-':'+')+Math.abs(k);
+const tri=(r,s)=>{const b=r+s,c=r*s;let t='x^2';if(b)t+=(b<0?'-':'+')+(Math.abs(b)===1?'':Math.abs(b))+'x';if(c)t+=(c<0?'-':'+')+Math.abs(c);return t};
+const fN=v=>Number.isInteger(v)?String(v):String(+v.toFixed(2));
+const mk=(q,c,w,x)=>{const all=[c].concat(w);return new Set(all).size<4?null:{q,c:all,x}};
+const lx=(a,b)=>{let s=a===1?'x':a===-1?'-x':a+'x';if(b)s+=(b<0?'-':'+')+Math.abs(b);return s};
+const G={
+ comp:[
+  ()=>{const a=nz(-4,4),b=nz(-6,6),c=nz(-5,5),n=nz(-4,4);const gv=n*n+c,ans=a*gv+b,wr=(a*n+b)**2+c;return mk('$f(x)='+lx(a,b)+'$ and $g(x)='+(c?'x^2'+(c<0?'-':'+')+Math.abs(c):'x^2')+'$. Find $f(g('+n+'))$.','$'+ans+'$',['$'+wr+'$','$'+(a*n+b+gv)+'$','$'+((a*n+b)*gv)+'$'],'$g('+n+')='+gv+'$, then $f('+gv+')='+ans+'$.')},
+  ()=>{const a=nz(-5,5),b=nz(-7,7),c=nz(-5,5),d=nz(-7,7);if(a===c)return null;return mk('$f(x)='+lx(a,b)+'$, $g(x)='+lx(c,d)+'$. Which is $f(g(x))$?','$'+lx(a*c,a*d+b)+'$',['$'+lx(c*a,c*b+d)+'$','$'+lx(a+c,b+d)+'$','$'+lx(a*c,b+d)+'$'],'Replace $x$ in $f$ with $('+lx(c,d)+')$: $'+a+'('+lx(c,d)+')'+(b<0?'-':'+')+Math.abs(b)+'='+lx(a*c,a*d+b)+'$.')},
+  ()=>{const a=nz(2,5),b=nz(-6,6),n=nz(-3,4);const ans=a*(a*n+b)+b;return mk('$f(x)='+lx(a,b)+'$. Find $f(f('+n+'))$.','$'+ans+'$',['$'+(a*n+b)+'$','$'+((a*n+b)**2)+'$','$'+(a*a*n+b)+'$'],'$f('+n+')='+(a*n+b)+'$, then $f('+(a*n+b)+')='+ans+'$.')}],
+ inv:[
+  ()=>{const a=nz(-6,6),b=nz(-9,9);if(Math.abs(a)===1)return null;return mk('Find $f^{-1}(x)$ for $f(x)='+lx(a,b)+'$.','$\\f{'+lx(1,-b)+'}{'+a+'}$',['$\\f{'+lx(1,b)+'}{'+a+'}$','$\\f{x}{'+a+'}'+(b<0?'+':'-')+Math.abs(b)+'$','$\\f{1}{'+lx(a,b)+'}$'],'Swap and solve: $x='+lx(a,b).replace(/x/,'y')+'$, so $y=\\f{'+lx(1,-b)+'}{'+a+'}$.')},
+  ()=>{const p=nz(-8,8),q=nz(-8,8);if(Math.abs(p)===Math.abs(q))return null;return mk('$('+p+','+q+')$ is on the graph of $f$. Which point is on $f^{-1}$?','$('+q+','+p+')$',['$('+p+','+(-q)+')$','$('+(-p)+','+q+')$','$('+(-q)+','+(-p)+')$'],'Inverses swap coordinates.')},
+  ()=>{const h=nz(-6,6),k=pk([0,1,2,3]);return mk('Find $f^{-1}(x)$ for $f(x)=\\sqrt{'+lx(1,h)+'}'+(k?'+'+k:'')+'$.','$'+(k?'('+lx(1,-k)+')^2':'x^2')+(h?(h<0?'+':'-')+Math.abs(h):'')+',\\ x\\ge'+k+'$',['$'+(k?'('+lx(1,k)+')^2':'x^2')+(h?(h<0?'+':'-')+Math.abs(h):'')+',\\ x\\ge'+k+'$','$'+(k?'('+lx(1,-k)+')^2':'x^2')+(h?(h<0?'-':'+')+Math.abs(h):'')+',\\ x\\ge'+k+'$','$\\sqrt{'+lx(1,-h)+'}'+(k?'-'+k:'')+'$'],'Swap, '+(k?'subtract '+k+', ':'')+'square, then '+(h<0?'add '+Math.abs(h):'subtract '+h)+'. Domain: range of $f$, $x\\ge'+k+'$.')}],
+ ops:[
+  ()=>{const a=nz(-6,6),b=nz(-9,9),c=nz(-6,6),d=nz(-9,9);if(a===c)return null;return mk('$f(x)='+lx(a,b)+'$, $g(x)='+lx(c,d)+'$. Which is $(f-g)(x)$?','$'+lx(a-c,b-d)+'$',['$'+lx(a+c,b+d)+'$','$'+lx(a-c,b+d)+'$','$'+lx(c-a,d-b)+'$'],'Subtract both terms: $'+lx(a-c,b-d)+'$.')},
+  ()=>{const r=nz(-7,7),s=nz(-7,7);if(r===s||r===-s)return null;return mk('Domain of $\\f{f}{g}$ for $f(x)='+lx(1,s)+'$, $g(x)='+lx(1,-r)+'$?','$x\\ne'+r+'$',['$x\\ne'+(-r)+'$','$x\\ne'+(-s)+'$','All real numbers'],'$g('+r+')=0$, so exclude $x='+r+'$.')}]
+};
+const FOCUS=[['mix','Mixed'],['comp','Composition'],['inv','Inverses'],['ops','Operations']];
+function genQ(f){const pool=f==='mix'?[].concat(...Object.values(G)):G[f];let g=null,t=0;while(!g&&t<80){g=pk(pool)();t++;if(g&&SS&&SS.recent.includes(g.q))g=null}g.perm=shuf([0,1,2,3]);return g}
+const bestTxt=(m,f)=>{const b=ST.sp[m+':'+f];return b===undefined?'—':m==='sprint'?b+' correct':fmtT(b)};
+function vSpeed(){
+  top('Speed');setTab('speed');const f=ST.po.sf||'mix';
+  main.innerHTML='<div class="wrap"><p class="lede">Fast recall on the moves every problem needs. Questions are generated fresh each round, so you never run out.</p><section class="card form"><div class="fl"><b>Focus</b><div class="chips">'+FOCUS.map(x=>'<button class="chip" data-a="sfocus" data-k="'+x[0]+'" aria-pressed="'+(x[0]===f)+'">'+x[1]+'</button>').join('')+'</div></div></section>'
+  +'<div class="modes"><button class="mode" data-a="sstart" data-m="sprint">'+ic('bolt')+'<b>Sprint</b><span>90 seconds. Answer as many as you can.</span><em>Best: '+bestTxt('sprint',f)+'</em></button><button class="mode" data-a="sstart" data-m="trial">'+ic('clock')+'<b>Time trial</b><span>10 questions against the clock. Each miss adds 5 seconds.</span><em>Best: '+bestTxt('trial',f)+'</em></button></div></div>';
+}
+function startSpeed(m){const f=ST.po.sf||'mix';SS={mode:m,f,score:0,n:0,miss:[],start:Date.now(),end:Date.now()+90000,pen:0,recent:[],lock:false,done:false};SS.q=genQ(f);vSpeedQ()}
+function spCard(){const g=SS.q;return '<div class="prompt">'+R(g.q)+'</div><div class="choices two">'+g.perm.map((ci,k)=>'<button class="ch" data-a="choose" data-ci="'+ci+'"><span class="lt">'+'ABCD'[k]+'</span><span class="ct">'+R(g.c[ci])+'</span></button>').join('')+'</div>'}
+function vSpeedQ(){
+  curView='speed';top(SS.mode==='sprint'?'Sprint':'Time trial','<span class="timer" id="stm"></span>');setTab('speed');
+  main.innerHTML='<div class="wrap"><div class="sbar"><div class="tbar"><i id="tbi"></i></div><span class="num" id="sct"></span></div><section class="card qcard speedq" id="sq">'+spCard()+'</section><div class="cta"><button class="btn" data-a="sstop">Stop</button></div></div>';
+  supd();stopTick();tick=setInterval(()=>{supd();if(SS&&SS.mode==='sprint'&&Date.now()>=SS.end&&!SS.lock)endSpeed()},100);
+}
+function supd(){
+  const S=SS;if(!S)return;const bi=document.getElementById('tbi'),ct=document.getElementById('sct'),tm=document.getElementById('stm');
+  if(S.mode==='sprint'){const l=Math.max(0,S.end-Date.now());if(bi)bi.style.width=(100*l/90000).toFixed(2)+'%';if(ct)ct.textContent=S.score+' correct';if(tm){tm.textContent=fmtT(Math.ceil(l/1000));tm.classList.toggle('low',l<15000)}}
+  else{if(bi)bi.style.width=(100*S.n/10)+'%';if(ct)ct.textContent=Math.min(S.n+1,10)+' / 10';if(tm)tm.textContent=fmtT((Date.now()-S.start)/1000+S.pen)}
+}
+function spChoose(ci){
+  const S=SS;if(!S||S.lock)return;S.lock=true;const ok=ci===0;S.n++;
+  if(ok)S.score++;else{S.miss.push(S.q);S.pen+=5}
+  S.recent.push(S.q.q);S.recent=S.recent.slice(-8);
+  document.querySelectorAll('#sq .ch').forEach(b=>{const c=+b.dataset.ci;b.disabled=true;if(c===0)b.classList.add('ok');else if(c===ci)b.classList.add('no')});
+  setTimeout(()=>{if(SS!==S||S.done)return;S.lock=false;if(S.mode==='trial'&&S.n>=10)return endSpeed();if(S.mode==='sprint'&&Date.now()>=S.end)return endSpeed();S.q=genQ(S.f);const sq=document.getElementById('sq');if(sq)sq.innerHTML=spCard();supd()},ok?300:950);
+}
+function endSpeed(){
+  const S=SS;if(!S||S.done)return;S.done=true;stopTick();
+  const key=S.mode+':'+S.f;let nb=false;
+  if(S.mode==='sprint'){if(ST.sp[key]===undefined||S.score>ST.sp[key]){if(S.score>0){ST.sp[key]=S.score;nb=true}}}
+  else{S.time=(Date.now()-S.start)/1000+S.pen;if(S.n>=10&&(ST.sp[key]===undefined||S.time<ST.sp[key])){ST.sp[key]=Math.round(S.time);nb=true}}
+  save();curView='';top(S.mode==='sprint'?'Sprint results':'Time trial results');
+  const acc=S.n?Math.round(100*S.score/S.n):0;
+  main.innerHTML='<div class="wrap"><section class="card score"><div class="big-n">'+(S.mode==='sprint'?S.score+'<span> correct</span>':fmtT(S.time))+(nb?'<span class="newbest">New best</span>':'')+'</div><p>'+(S.mode==='sprint'?S.n+' answered · '+acc+'% accuracy':S.score+' / '+S.n+' correct · '+S.miss.length*5+' s penalty')+'</p></section>'
+  +(S.miss.length?'<h2 class="h2">Misses</h2><section class="card">'+S.miss.map(g=>'<div class="miss"><div>'+R(g.q)+'</div><div><b>Answer:</b> '+R(g.c[0])+'</div><p class="stx">'+R(g.x)+'</p></div>').join('')+'</section>':'')
+  +'<div class="cta"><button class="btn pri big" data-a="sstart" data-m="'+S.mode+'">Go again</button><button class="btn big" data-a="nav" data-to="speed">Change mode</button></div></div>';
+  window.scrollTo(0,0);
+}
+
+/* ---------- REVIEW SHEET ---------- */
+function shCard(s){return '<section class="card ex sh"><div class="exh"><span class="pn">#'+(s.lab||s.n)+'</span><span class="dir">'+R(s.dir)+'</span></div>'+(s.g?'':'<div class="mb prob">'+disp(s.q)+'</div>')+(s.g?graphSVG(s.g):'')+'<div class="steps">'+s.s.map(x=>'<div class="st" hidden>'+stepHTML(x)+'</div>').join('')+'</div><div class="ans" hidden><b>Answer</b>'+R(s.a)+'<p class="trap">'+ic('x')+'<span>'+R(s.trap)+'</span></p></div><div class="exbtn"><button class="btn pri" data-a="step">Show step 1 of '+s.s.length+'</button><button class="btn" data-a="allsteps">Show all</button><button class="btn'+(ST.sh[s.n]?' gotit':'')+'" data-a="got" data-n="'+s.n+'" aria-pressed="'+!!ST.sh[s.n]+'">'+ic('check')+(ST.sh[s.n]?'Got it':'I can do this')+'</button><button class="btn" data-a="nav" data-to="lesson-'+s.sk+'">Lesson</button></div></section>'}
+const gotHTML=()=>{const g=D.sheet.filter(s=>ST.sh[s.n]).length;return bar(100*g/D.sheet.length,'g')+'<span class="num" id="gotn">'+g+' / '+D.sheet.length+' confident</span>'};
+function vSheet(){
+  top('Topic review');setTab('sheet');
+  main.innerHTML='<div class="wrap"><p class="lede">Topic 5 Review, problems 48–59 (page 293), worked step by step. Try each on paper first, then reveal one step at a time.</p><div class="gotbar">'+gotHTML()+'</div>'+D.sheet.map(shCard).join('')+'</div>';
+}
+
+/* ---------- actions ---------- */
+const ACT={
+  tab:t=>go(t.dataset.go),
+  nav:t=>go(t.dataset.to),
+  back:t=>go(t.dataset.to||'home'),
+  reset:()=>confirmBox('Reset all progress on this device? This clears mastery, test history, and best times.','Reset',()=>{ST={q:{},sp:{},sh:{},ls:{},po:{},tests:[]};save();PS=null;TS=null;go('home')}),
+  mok:()=>{modal.innerHTML='';const f=MFN;MFN=null;f&&f()},
+  mcancel:()=>{modal.innerHTML='';MFN=null},
+  vtest:()=>Voice.play(['Hi Ira. This is the voice that will teach your function lessons. f of g of x means: do g first, then f.']),
+  vrate:t=>{const RR=[0.85,1,1.15];VS().rate=RR[(RR.indexOf(VS().rate||1)+1)%RR.length];save();t.textContent=(curView==='vl'?'':'Speed ')+VS().rate+'×';toast('Speed '+VS().rate+'×')},
+  vpp:()=>{if(Voice.playing){LV.paused=true;Voice.stop();ppIcon()}else{LV.paused=false;const s=LV.l.slides[LV.si];if(s.k==='check')readCheck();else playSlide(LV.line>=0&&LV.line<s.say.length?LV.line:0)}},
+  vagain:()=>{LV.paused=false;const s=LV.l.slides[LV.si];if(s.k==='check')return readCheck();LV.line=-1;setStep(0);markLine(-1);playSlide(0)},
+  vprev:()=>{if(LV.si>0){LV.si--;LV.paused=false;showSlide(true)}},
+  vnext:()=>{LV.paused=false;nextSlide()},
+  vchoose:t=>{const s=LV.l.slides[LV.si];if(LV.q.picked!=null)return;LV.q.picked=+t.dataset.ci;const ok=LV.q.picked===s.a;ST.ck=ST.ck||{};const key=LV.l.id+':'+LV.si;if(ST.ck[key]==null)ST.ck[key]=ok?1:0;save();Voice.stop();renderCheck();
+    Voice.play([ok?pk(['Correct!','Yes, that\'s right.','Exactly.']):'Not quite. The answer is '+'ABCD'[LV.q.perm.indexOf(s.a)]+'. '+s.o[s.a]+'.',s.why],null,()=>{if(ok&&LV&&curView==='vl'&&LV.q&&LV.q.picked!=null&&!LV.paused)setTimeout(()=>{if(LV&&LV.q&&LV.q.picked!=null&&!Voice.playing)ACT.vcont()},900)})},
+  vcont:()=>{LV.paused=false;nextSlide()},
+  vback:()=>{const s=LV.l.slides[LV.si];LV.si=s.ref!=null?s.ref:Math.max(0,LV.si-1);LV.paused=false;showSlide(true)},
+  vreadq:()=>readCheck(),
+  vtest10:t=>{const l=VL[t.dataset.k],pool=[].concat(...l.skills.map(k=>BYSK[k]));startPractice(smartPick(pool,10));PS.voice=true;vQ()},
+  qread:()=>{const q=QID[PS.list[PS.i]];readQ(q,PS.perm[q.id])},
+  vbx:()=>hideBlocked(),
+  step:t=>{const c=t.closest('.ex'),h=c.querySelector('.st[hidden]');if(h)h.hidden=false;const all=c.querySelectorAll('.st').length,lf=c.querySelectorAll('.st[hidden]').length;if(!lf){c.querySelector('.ans').hidden=false;c.querySelectorAll('[data-a=step],[data-a=allsteps]').forEach(b=>b.hidden=true)}else t.textContent='Show step '+(all-lf+1)+' of '+all},
+  allsteps:t=>{const c=t.closest('.ex');c.querySelectorAll('.st').forEach(s=>s.hidden=false);c.querySelector('.ans').hidden=false;c.querySelectorAll('[data-a=step],[data-a=allsteps]').forEach(b=>b.hidden=true)},
+  got:t=>{const n=t.dataset.n;if(ST.sh[n])delete ST.sh[n];else ST.sh[n]=1;save();const on=!!ST.sh[n];t.classList.toggle('gotit',on);t.setAttribute('aria-pressed',on);t.innerHTML=ic('check')+(on?'Got it':'I can do this');const gb=document.querySelector('.gotbar');if(gb)gb.innerHTML=gotHTML()},
+  pchip:t=>{const p=poOpts(),k=t.dataset.k;if(k==='all')p.sk=[];else{const i=p.sk.indexOf(k);if(i>=0)p.sk.splice(i,1);else p.sk.push(k);if(p.sk.length===D.skills.length)p.sk=[]}save();vPractice()},
+  pseg:t=>{const p=poOpts();p[t.dataset.n]=+t.dataset.v;save();vPractice()},
+  pstart:()=>{const p=poOpts(),pool=poolFor(p);if(pool.length)startPractice(smartPick(pool,p.n))},
+  pmissed:()=>startPractice(shuf(D.qs.filter(q=>ST.q[q.id]&&!ST.q[q.id].l))),
+  pskill:t=>startPractice(smartPick(BYSK[t.dataset.k],10)),
+  resume:()=>{quietHash('practice');vQ()},
+  hint:t=>{const h=main.querySelector('.hint');if(h)h.hidden=!h.hidden},
+  pnext:()=>{Voice.stop();PS.i++;if(PS.i>=PS.list.length){PS.done=true;vPEnd();if(PS.voice)Voice.play(['You got '+PS.right+' out of '+PS.list.length+'.',PS.right>=PS.list.length*.9?'Excellent. You have this.':PS.right>=PS.list.length*.7?'Good work. Review the ones you missed.':'Hear the lesson again, then retry the ones you missed.'])}else{vQ();window.scrollTo(0,0)}},
+  pend:()=>{if(!Object.keys(PS.ans).length){PS=null;go('practice')}else{PS.done=true;vPEnd()}},
+  predo:()=>startPractice(shuf((PS.missIds||[]).map(id=>QID[id]))),
+  choose:t=>{const ci=+t.dataset.ci;
+    if(curView==='prac'&&PS){const q=QID[PS.list[PS.i]];if(PS.ans[q.id]!==undefined)return;PS.ans[q.id]=ci;if(ci===0)PS.right++;record(q,ci===0);Voice.stop();vQ();if(PS.voice)readFb(q,ci,PS.perm[q.id])}
+    else if(curView==='test'&&TS&&!TS.done){TS.ans[TS.list[TS.i]]=ci;vTest()}
+    else if(curView==='speed')spChoose(ci)},
+  tstart:()=>{quietHash('test');startTest();window.scrollTo(0,0)},
+  tresume:()=>vTest(),
+  tprev:()=>{if(TS.i>0){TS.i--;vTest()}},
+  tnext:()=>{if(TS.i+1<TS.list.length){TS.i++;vTest()}else askSubmit()},
+  tgo:t=>{TS.i=+t.dataset.i;vTest()},
+  tflag:()=>{const id=TS.list[TS.i];TS.flag[id]=!TS.flag[id];vTest()},
+  tsubmit:()=>askSubmit(),
+  sfocus:t=>{ST.po.sf=t.dataset.k;save();vSpeed()},
+  sstart:t=>{quietHash('speed');startSpeed(t.dataset.m);window.scrollTo(0,0)},
+  sstop:()=>{if(SS&&SS.n)endSpeed();else{SS=null;go('speed')}}
+};
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.a==='vpick'){VS().uri=t.value;Voice.retry(t.value);save();Voice.play(['This is how I sound.'])}});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const f=ACT[t.dataset.a];if(f){e.preventDefault();f(t)}});
+addEventListener('keydown',e=>{
+  if(modal.innerHTML){if(e.key==='Escape')ACT.mcancel();return}
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key.toLowerCase();let i='1234'.indexOf(k);if(i<0&&k.length===1)i='abcd'.indexOf(k);
+  if(k.length===1&&i>=0){const b=main.querySelectorAll('.choices .ch')[i];if(b&&!b.disabled&&(b.dataset.a==='choose'||b.dataset.a==='vchoose')){e.preventDefault();b.click()}return}
+  if(k==='enter'){const n=main.querySelector('[data-a=pnext]');if(n){e.preventDefault();n.click()}}
+  if(curView==='test'){if(k==='arrowright')ACT.tnext();if(k==='arrowleft')ACT.tprev()}
+  if(curView==='vl'&&LV){if(k===' '){e.preventDefault();ACT.vpp()}if(k==='arrowright')ACT.vnext();if(k==='arrowleft')ACT.vprev()}
+});
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/i.test(location.hostname)){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{SWOK=true;const o=document.getElementById('offl');if(o)o.textContent=offText()}).catch(()=>{})}}catch(e){}
+route(true);
+}
+</script>
+</body>
+</html>
