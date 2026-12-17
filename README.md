@@ -14,6 +14,7 @@ Offline iPad apps. Each saves its own progress and works without a connection on
 | Algebra 2: Rational Expressions, Detailed | https://eklavya666i.github.io/ap/alg2-detailed/ |
 | Chemistry (SC300A/B, all 10 units) | https://eklavya666i.github.io/ap/chem/ |
 | English 10H (Honors Lit Analysis & Composition 2) | https://eklavya666i.github.io/ap/english10/ |
+| AP World Unit 5 (Revolutions): voice study guide, evidence, drills, LEQ builder | https://eklavya666i.github.io/ap/world5/ |
 | PROOF (confidence: launch, receipts, affirmations, event prep) | https://eklavya666i.github.io/ap/proof/ |
 | Driver Workbench (golf: GSPro driver and whole-bag analysis) | Runs in Claude, not on this site: [driver-workbench](driver-workbench/README.md) |
 
@@ -134,3 +135,8 @@ Changing any file here republishes the site. Installed copies pick up the new ve
 The Driver Workbench is the exception: it is republished to Claude from [driver-workbench/app](driver-workbench/app), as its README describes.
 
 AP and SAT are registered trademarks of College Board, which was not involved in making these apps.
+
+**AP World Unit 5: Listen, Memorize, Argue.** Built from the class Unit 5 study guide (topics 5.1 to 5.10). https://eklavya666i.github.io/ap/world5/
+- Listen: a podcast for each topic, read aloud by the iPad's best voice, with a Concepts track, an Evidence track, recall pauses and quick checks
+- Memorize and Drill: 73 evidence cards (name, date, what happened, why it matters, which reasoning it supports), fill-in-the-blank, cue to evidence, and evidence to analysis, with spaced review
+- LEQ builder: 6 broad 1750 to 1900 prompts or your own; thesis, context, two proofs, counter, rebuttal and conclusion, with live checks, a 6-point self-score, complexity moves and a model essay

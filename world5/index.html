@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="World U5">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>AP World Unit 5: Listen, Memorize, Argue</title>
+<style>
+:root{--ink:#1c1b19;--mute:#6b665e;--line:#e4e0d8;--bg:#faf8f4;--card:#fff;--acc:#8a2c1a;--acc2:#f6e7e2;--ok:#1f7a45;--okbg:#e5f4ea;--bad:#b3261e;--badbg:#fbe9e7;--gold:#b7791f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:14px 14px 150px}
+h1{font-size:24px;margin:6px 0 2px}h2{font-size:20px;margin:18px 0 8px}h3{font-size:17px;margin:0 0 4px}
+p{margin:6px 0}.mute{color:var(--mute);font-size:15px}.small{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+button,select,textarea,input{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+button.on{background:var(--acc2);border-color:var(--acc);color:var(--acc);font-weight:600}
+button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+button.no{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:600}
+button:disabled{opacity:.45}
+select{border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#fff;min-height:44px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+textarea{min-height:130px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row.sp{justify-content:space-between}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--acc2);color:var(--acc);font-size:13px;font-weight:600;margin:2px 4px 2px 0}
+.chip.g{background:var(--okbg);color:var(--ok)}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav button{flex:1;border:0;border-radius:0;background:none;min-height:56px;font-size:13px;color:var(--mute);padding:6px 2px}
+nav button b{display:block;font-size:20px;line-height:1}
+nav button.on{color:var(--acc);background:none}
+#player{position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);padding:8px 12px;z-index:19;display:none}
+#player .row{justify-content:center}
+#player button{min-width:46px;padding:8px 10px}
+.sent{padding:6px 8px;border-radius:8px;cursor:pointer}
+.sent.cur{background:var(--acc2);border-left:4px solid var(--acc)}
+.sent.cue{font-weight:700}
+.sent.ans{color:var(--mute)}
+.topic{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px}
+.topic.cur{border-color:var(--acc);background:var(--acc2)}
+.cov{color:var(--mute);font-style:italic}
+.ev{border-left:4px solid var(--gold)}
+.blank{display:inline-block;width:150px;max-width:44%;padding:3px 8px;margin:0 2px;min-height:34px;border-radius:8px}
+.good{background:var(--okbg);border-color:var(--ok)!important}.badf{background:var(--badbg);border-color:var(--bad)!important}
+.stepbar{display:flex;gap:4px;overflow-x:auto;padding:2px 0 8px}
+.stepbar button{white-space:nowrap;min-height:38px;padding:6px 10px;font-size:14px}
+.chk{padding:2px 0}.chk.y{color:var(--ok)}.chk.n{color:var(--bad)}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top;font-size:15px}th{background:#f1ede5}
+.essay p{margin:8px 0}.lab{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
+.bar{height:8px;border-radius:6px;background:#eee7dc;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+details>summary{cursor:pointer;font-weight:600;padding:8px 0}
+.big{font-size:20px;font-weight:700}
+</style></head>
+<body>
+<main id="app"></main>
+<div id="player"></div>
+<nav id="nav"></nav>
+<script src="data1.js"></script>
+<script src="data2.js"></script>
+<script>
+(function(){
+'use strict';
+var T=window.W5T,LP=window.W5L,RUB=window.W5RUBRIC,CX=window.W5COMPLEX;
+var cards=[],byId={};
+T.forEach(function(t){t.cards.forEach(function(c){c.topic=t.n;cards.push(c);byId[c.id]=c;});});
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function plain(s){return s.replace(/\[\[|\]\]/g,'');}
+function blanksOf(s){var m=[],r=/\[\[(.+?)\]\]/g,x;while((x=r.exec(s)))m.push(x[1]);return m;}
+function norm(s){return String(s).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();}
+function words(s){return norm(s).split(' ').filter(Boolean);}
+function lev(a,b){var m=a.length,n=b.length,d=[],i,j;if(Math.abs(m-n)>2)return 9;for(i=0;i<=m;i++){d[i]=[i];}for(j=1;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n];}
+function fuzzy(typed,ans){var a=norm(typed),b=norm(ans);if(!a)return false;if(a===b)return true;if(b.length>=4&&(a.indexOf(b)>=0))return true;if(a.length>=4&&b.indexOf(a)>=0&&a.length>=b.length*0.6)return true;if(b.length>=5&&lev(a,b)<=1)return true;
+ var bw=words(b).filter(function(w){return w.length>3;});if(bw.length>1){var hit=bw.filter(function(w){return a.indexOf(w)>=0;}).length;return hit>=Math.ceil(bw.length*0.7);}return false;}
+function hit(text,key){var t=' '+norm(text)+' ',k=norm(key);if(!k)return false;if(t.indexOf(' '+k+' ')>=0||t.indexOf(k)>=0&&k.length>=5)return true;
+ var kw=words(k).filter(function(w){return w.length>3;});if(kw.length>1){var h=kw.filter(function(w){return t.indexOf(w)>=0;}).length;return h>=Math.ceil(kw.length*0.7);}return false;}
+function cardKeys(c){return blanksOf(c.what);}
+function cardHit(text,c){var ks=cardKeys(c);var n=0;ks.forEach(function(k){if(hit(text,k))n++;});return n;}
+function matchedCards(text){return cards.filter(function(c){return cardHit(text,c)>=1;});}
+
+/* ---------- saved progress ---------- */
+var KEY='world5-u5-v1';
+var S;try{S=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){S={};}
+S.known=S.known||{};S.box=S.box||{};S.due=S.due||{};S.drafts=S.drafts||{};S.heard=S.heard||{};S.set=S.set||{rate:1,voice:'',recall:4,auto:true,track:'both'};S.drills=S.drills||0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- voice ---------- */
+var TTS={ok:('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window),voices:[]};
+var NOVELTY=/albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
+function loadVoices(){if(!TTS.ok)return;var vs=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang)&&!NOVELTY.test(v.name);});
+ vs.sort(function(a,b){return score(b)-score(a);});TTS.voices=vs;}
+function score(v){var s=0;if(/premium/i.test(v.name))s+=6;if(/enhanced/i.test(v.name))s+=4;if(/ava|zoe|samantha|allison|evan|nathan|daniel|serena|karen/i.test(v.name))s+=2;if(/en-US/i.test(v.lang))s+=1;return s;}
+function pickVoice(){var vs=TTS.voices;if(S.set.voice){for(var i=0;i<vs.length;i++)if(vs[i].name===S.set.voice)return vs[i];}return vs[0]||null;}
+if(TTS.ok){loadVoices();speechSynthesis.onvoiceschanged=function(){loadVoices();if(view==='listen')renderPlayer();};}
+
+/* ---------- player ---------- */
+var P={topic:0,items:[],i:-1,playing:false,tok:0,timer:null,track:S.set.track,custom:null};
+function buildItems(ti,track){var t=T[ti],out=[],rc=S.set.recall*1000;
+ function add(txt,kind,pause){out.push({t:txt,kind:kind||'',pause:pause==null?500:pause});}
+ if(track==='concepts'||track==='both'){
+  add('Topic '+t.n+'. '+t.title+'. Theme: '+t.theme+'. Goal: '+t.goal,'intro',700);
+  t.pod.forEach(function(s){add(s);});
+  var qs=t.cards.slice(0,2);
+  qs.forEach(function(c){add('Quick check. '+c.cue,'cue',rc?rc:700);add('Answer: '+c.name+', '+c.when+'.','ans',900);});
+ }
+ if(track==='evidence'||track==='both'){
+  add('Now the evidence for topic '+t.n+'. Say each one out loud with me.','intro',700);
+  t.cards.forEach(function(c,k){
+   add('Evidence '+(k+1)+'. '+c.cue,'cue',rc?rc:600);
+   add(c.name+', '+c.when+'.','ans',600);
+   add(plain(c.what),'',500);
+   add('Why it matters: '+c.why,'',500);
+   add('Use it for '+c.uses.join(' and ')+'.','',1000);
+  });
+ }
+ return out;}
+function stopSpeech(){P.tok++;clearTimeout(P.timer);if(TTS.ok)try{speechSynthesis.cancel();}catch(e){}}
+function speakItem(i){stopSpeech();if(i<0||i>=P.items.length){return;}P.i=i;paintCur();var my=P.tok,it=P.items[i];
+ function done(){if(my!==P.tok)return;P.timer=setTimeout(function(){if(my!==P.tok)return;if(i+1<P.items.length)speakItem(i+1);else finishQueue();},it.pause);}
+ if(!TTS.ok){var ms=Math.max(900,words(it.t).length*330/S.set.rate);P.timer=setTimeout(done,ms);return;}
+ var u=new SpeechSynthesisUtterance(it.t);var v=pickVoice();if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-US';u.rate=S.set.rate*(it.kind==='cue'?0.95:1);
+ var started=false;u.onstart=function(){started=true;};u.onend=done;u.onerror=function(){if(my===P.tok)done();};
+ try{speechSynthesis.speak(u);}catch(e){done();return;}
+ /* if the voice never starts (silent switch, no voice installed), keep the text moving on a timer */
+ setTimeout(function(){if(my===P.tok&&!started){try{speechSynthesis.cancel();}catch(e){}P.timer=setTimeout(done,Math.max(900,words(it.t).length*330/S.set.rate));}},4000);}
+function finishQueue(){S.heard[T[P.topic].n]=1;save();if(P.custom){P.playing=false;P.custom=null;renderPlayer();return;}
+ if(S.set.auto&&P.topic<T.length-1){loadTopic(P.topic+1,true);}else{P.playing=false;renderPlayer();render();}}
+function loadTopic(ti,play){stopSpeech();P.custom=null;P.topic=ti;P.items=buildItems(ti,S.set.track);P.i=-1;P.playing=!!play;render();renderPlayer();if(play)speakItem(0);}
+function playToggle(){if(!P.items.length&&!P.custom){loadTopic(P.topic,true);return;}if(P.playing){P.playing=false;stopSpeech();}else{P.playing=true;speakItem(Math.max(0,P.i));}renderPlayer();}
+function step(d){if(!P.items.length)return;var n=Math.min(P.items.length-1,Math.max(0,(P.i<0?0:P.i)+d));if(P.playing)speakItem(n);else{P.i=n;paintCur();}}
+function paintCur(){var els=document.querySelectorAll('.sent');for(var k=0;k<els.length;k++){els[k].classList.toggle('cur',k===P.i);}var c=document.querySelector('.sent.cur');if(c&&c.scrollIntoView)try{c.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}}
+function speakCustom(text){stopSpeech();var parts=text.split(/(?<=[.!?])\s+/).filter(function(s){return s.trim();});P.custom=parts;P.items=parts.map(function(s){return {t:s,kind:'',pause:350};});P.i=-1;P.playing=true;renderPlayer();speakItem(0);}
+function renderPlayer(){var el=$('player');if(!P.items.length&&!P.playing){el.style.display='none';return;}el.style.display='block';
+ var vs=TTS.voices.map(function(v){return '<option value="'+esc(v.name)+'"'+(S.set.voice===v.name?' selected':'')+'>'+esc(v.name)+'</option>';}).join('');
+ el.innerHTML='<div class="row"><button id="pT" title="Previous topic">⏮</button><button id="pB">⏪</button><button class="pri" id="pP" style="min-width:90px">'+(P.playing?'⏸ Pause':'▶ Play')+'</button><button id="pF">⏩</button><button id="pN" title="Next topic">⏭</button>'+
+ '<select id="pR"><option value="0.85">0.85×</option><option value="1">1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select>'+
+ (TTS.ok?'<select id="pV"><option value="">Best voice</option>'+vs+'</select>':'<span class="mute small">No voice here: text plays on a timer.</span>')+'</div>';
+ $('pP').onclick=playToggle;$('pB').onclick=function(){step(-1);};$('pF').onclick=function(){step(1);};
+ $('pT').onclick=function(){if(!P.custom)loadTopic(Math.max(0,P.topic-1),P.playing);};$('pN').onclick=function(){if(!P.custom)loadTopic(Math.min(T.length-1,P.topic+1),P.playing);};
+ $('pR').value=String(S.set.rate);$('pR').onchange=function(){S.set.rate=parseFloat(this.value);save();if(P.playing)speakItem(P.i);};
+ if($('pV'))$('pV').onchange=function(){S.set.voice=this.value;save();if(P.playing)speakItem(P.i);};}
+
+/* ---------- views ---------- */
+var view='listen',app=$('app');
+var TABS=[['listen','🎧','Listen'],['mem','🧠','Memorize'],['drill','✍️','Drill'],['write','📝','LEQ'],['guide','📊','Rubric']];
+function renderNav(){$('nav').innerHTML=TABS.map(function(t){return '<button data-v="'+t[0]+'" class="'+(view===t[0]?'on':'')+'"><b>'+t[1]+'</b>'+t[2]+'</button>';}).join('');
+ Array.prototype.forEach.call($('nav').children,function(b){b.onclick=function(){go(b.getAttribute('data-v'));};});}
+function go(v){if(!P.custom){stopSpeech();P.playing=false;}view=v;render();window.scrollTo(0,0);}
+function render(){renderNav();if(view==='listen')vListen();else if(view==='mem')vMem();else if(view==='drill')vDrill();else if(view==='write')vWrite();else vGuide();renderPlayer();}
+
+function knownCount(t){return t.cards.filter(function(c){return S.known[c.id];}).length;}
+function vListen(){var t=T[P.topic];
+ var h='<h1>Listen</h1><p class="mute">Unit 5, Revolutions, 1750 to 1900. A podcast for each topic in your study guide. Turn on Recall pauses to say the answer before you hear it.</p>';
+ h+='<div class="card"><div class="row"><span class="mute small">Track</span>'+[['concepts','Concepts'],['evidence','Evidence'],['both','Both']].map(function(x){return '<button data-tr="'+x[0]+'" class="'+(S.set.track===x[0]?'on':'')+'">'+x[1]+'</button>';}).join('')+'</div>'+
+ '<div class="row" style="margin-top:8px"><span class="mute small">Recall pause</span><select id="rp"><option value="0">Off</option><option value="4">4 seconds</option><option value="7">7 seconds</option><option value="10">10 seconds</option></select>'+
+ '<label class="small"><input type="checkbox" id="au"'+(S.set.auto?' checked':'')+'> Go on to the next topic</label></div></div>';
+ T.forEach(function(x,i){h+='<div class="card topic'+(i===P.topic?' cur':'')+'"><div><h3>'+x.n+' '+esc(x.title)+'</h3><span class="mute small">'+esc(x.theme)+(S.heard[x.n]?' · heard':'')+'</span></div><button class="pri" data-t="'+i+'">▶</button></div>';});
+ if(P.items.length&&!P.custom){h+='<h2>'+t.n+' '+esc(t.title)+'</h2><div class="card" id="tr">'+P.items.map(function(it,k){return '<div class="sent '+it.kind+(k===P.i?' cur':'')+'" data-k="'+k+'">'+esc(it.t)+'</div>';}).join('')+'</div>';}
+ app.innerHTML=h;
+ Array.prototype.forEach.call(app.querySelectorAll('[data-tr]'),function(b){b.onclick=function(){S.set.track=b.getAttribute('data-tr');save();loadTopic(P.topic,false);};});
+ Array.prototype.forEach.call(app.querySelectorAll('[data-t]'),function(b){b.onclick=function(){loadTopic(parseInt(b.getAttribute('data-t'),10),true);};});
+ Array.prototype.forEach.call(app.querySelectorAll('.sent'),function(b){b.onclick=function(){P.playing=true;speakItem(parseInt(b.getAttribute('data-k'),10));renderPlayer();};});
+ $('rp').value=String(S.set.recall);$('rp').onchange=function(){S.set.recall=parseInt(this.value,10);save();var cur=P.i;P.items=buildItems(P.topic,S.set.track);P.i=cur;render();};
+ $('au').onchange=function(){S.set.auto=this.checked;save();};}
+
+var cover=true;
+function cardHTML(c){var open=!cover||c._o;
+ return '<div class="card ev"><div class="row sp"><div><span class="chip">'+c.id+'</span> <b>'+esc(c.name)+'</b><div class="mute small">'+esc(c.when)+'</div></div><button data-k="'+c.id+'" class="'+(S.known[c.id]?'ok':'')+'">'+(S.known[c.id]?'✓ Know it':'Know it?')+'</button></div>'+
+ (open?'<p>'+esc(plain(c.what)).replace(/(^|\s)/,'$1')+'</p><p><b>Why it matters:</b> '+esc(c.why)+'</p><p>'+c.uses.map(function(u){return '<span class="chip g">'+esc(u)+'</span>';}).join('')+'</p>':'<p class="cov" data-o="'+c.id+'">Cue: '+esc(c.cue)+' Tap to reveal.</p>')+'</div>';}
+function vMem(){var h='<h1>Memorize</h1><p class="mute">Each card is one piece of evidence for an LEQ: name, date, what happened, why it matters. Cover mode shows only the cue. Say the answer out loud, then tap to check.</p>'+
+ '<div class="row"><button id="cv" class="'+(cover?'on':'')+'">'+(cover?'Cover answers: on':'Cover answers: off')+'</button></div>';
+ T.forEach(function(t){var k=knownCount(t);h+='<details class="card"'+(t._d?' open':'')+' data-d="'+t.n+'"><summary>'+t.n+' '+esc(t.title)+' <span class="mute small">('+k+'/'+t.cards.length+' known)</span></summary><p class="mute small">'+esc(t.goal)+'</p><div class="bar"><i style="width:'+Math.round(k/t.cards.length*100)+'%"></i></div>'+t.cards.map(cardHTML).join('')+'</details>';});
+ app.innerHTML=h;
+ $('cv').onclick=function(){cover=!cover;cards.forEach(function(c){c._o=false;});render();};
+ Array.prototype.forEach.call(app.querySelectorAll('details'),function(d){d.addEventListener('toggle',function(){var t=T.filter(function(x){return x.n===d.getAttribute('data-d');})[0];t._d=d.open;});});
+ Array.prototype.forEach.call(app.querySelectorAll('[data-o]'),function(b){b.onclick=function(){byId[b.getAttribute('data-o')]._o=true;render();};});
+ Array.prototype.forEach.call(app.querySelectorAll('[data-k]'),function(b){b.onclick=function(e){e.stopPropagation();var id=b.getAttribute('data-k');S.known[id]=S.known[id]?0:1;save();render();};});}
+
+/* ---------- drill ---------- */
+var D={q:[],i:0,mode:'mixed',scope:'all',n:10,right:0,miss:[],ph:'setup',redo:{}};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function grade(c,ok){var b=S.box[c.id]||0;if(ok){b=Math.min(5,b+1);S.due[c.id]=Date.now()+[0.007,1,2,4,8,16][b]*86400000;S.known[c.id]=b>=3?1:S.known[c.id];D.right++;}else{b=0;S.due[c.id]=Date.now()+600000;S.known[c.id]=0;D.miss.push(c);if(!D.redo[c.id]){D.redo[c.id]=1;D.q.push({c:c,m:D.q[D.i].m});}}S.box[c.id]=b;S.drills++;save();D.i++;vDrill();}
+function startDrill(){var pool=cards.filter(function(c){return D.scope==='all'||c.topic===D.scope;});
+ pool=shuffle(pool.slice()).sort(function(a,b){return (S.due[a.id]||0)-(S.due[b.id]||0);}).slice(0,D.n);pool=shuffle(pool);
+ var modes=['name','blank','why'];D.q=pool.map(function(c,k){return {c:c,m:D.mode==='mixed'?modes[k%3]:D.mode};});D.i=0;D.right=0;D.miss=[];D.redo={};D.ph='run';vDrill();}
+function vDrill(){var h='';
+ if(D.ph==='setup'||!D.q.length){h='<h1>Drill</h1><p class="mute">Retrieval beats rereading. Cards you miss come back sooner. Cards you get right come back later.</p><div class="card"><p class="lab">Which topics</p><select id="ds"><option value="all">All of Unit 5</option>'+T.map(function(t){return '<option value="'+t.n+'">'+t.n+' '+esc(t.title)+'</option>';}).join('')+'</select>'+
+ '<p class="lab" style="margin-top:12px">Style</p><div class="row">'+[['mixed','Mixed'],['name','Cue to evidence'],['blank','Fill the blanks'],['why','Evidence to analysis']].map(function(x){return '<button data-m="'+x[0]+'" class="'+(D.mode===x[0]?'on':'')+'">'+x[1]+'</button>';}).join('')+'</div>'+
+ '<p class="lab" style="margin-top:12px">How many</p><div class="row">'+[5,10,20].map(function(n){return '<button data-n="'+n+'" class="'+(D.n===n?'on':'')+'">'+n+'</button>';}).join('')+'</div><p><button class="pri" id="go">Start</button></p></div>';
+ var dueN=cards.filter(function(c){return (S.due[c.id]||0)<=Date.now();}).length;h+='<p class="mute small">'+dueN+' of '+cards.length+' cards are due now. Known: '+cards.filter(function(c){return S.known[c.id];}).length+'.</p>';
+ app.innerHTML=h;$('ds').value=D.scope;$('ds').onchange=function(){D.scope=this.value;};
+ Array.prototype.forEach.call(app.querySelectorAll('[data-m]'),function(b){b.onclick=function(){D.mode=b.getAttribute('data-m');vDrill();};});
+ Array.prototype.forEach.call(app.querySelectorAll('[data-n]'),function(b){b.onclick=function(){D.n=parseInt(b.getAttribute('data-n'),10);vDrill();};});
+ $('go').onclick=startDrill;return;}
+ if(D.i>=D.q.length){var tot=D.q.length;h='<h1>Done</h1><div class="card"><p class="big">'+D.right+' right of '+tot+' tries</p>'+(D.miss.length?'<p>Review these:</p>'+D.miss.map(function(c){return '<p>• <b>'+esc(c.name)+'</b>, '+esc(c.when)+'</p>';}).join(''):'<p>No misses. Strong.</p>')+'<p><button class="pri" id="again">Another round</button> <button id="back">Settings</button></p></div>';
+ app.innerHTML=h;$('again').onclick=startDrill;$('back').onclick=function(){D.ph='setup';vDrill();};return;}
+ var q=D.q[D.i],c=q.c;h='<div class="row sp"><span class="mute small">'+(D.i+1)+' of '+D.q.length+'</span><span class="chip">'+c.id+'</span></div><div class="bar"><i style="width:'+Math.round(D.i/D.q.length*100)+'%"></i></div>';
+ if(q.m==='name'){h+='<div class="card"><p class="lab">Cue to evidence</p><p class="big">'+esc(c.cue)+'</p><input type="text" id="an" placeholder="Type the name and the date" autocomplete="off"><p><button class="pri" id="chk">Check</button></p><div id="rv"></div></div>';app.innerHTML=h;
+  $('chk').onclick=function(){var typed=$('an').value;var ks=cardKeys(c);var hits=ks.filter(function(k){return hit(typed,k);}).length;var ok=hits>=1;$('rv').innerHTML='<p><b>'+esc(c.name)+'</b>, '+esc(c.when)+'</p><p>'+esc(plain(c.what))+'</p><p class="mute">'+(ok?'You named a key term.':'No key term found yet.')+' Be honest:</p><div class="row"><button class="ok" id="y">I knew it</button><button class="no" id="n">Missed it</button></div>';$('chk').style.display='none';$('y').onclick=function(){grade(c,true);};$('n').onclick=function(){grade(c,false);};};}
+ else if(q.m==='blank'){var parts=c.what.split(/\[\[(.+?)\]\]/);var bl=[];var body=parts.map(function(p,k){if(k%2===0)return esc(p);bl.push(p);return '<input type="text" class="blank" data-b="'+(bl.length-1)+'" autocomplete="off" autocapitalize="off">';}).join('');
+  h+='<div class="card"><p class="lab">Fill the blanks: '+esc(c.name)+'</p><p style="line-height:2.3">'+body+'</p><p><button class="pri" id="chk">Check</button></p><div id="rv"></div></div>';app.innerHTML=h;
+  $('chk').onclick=function(){var okN=0;Array.prototype.forEach.call(app.querySelectorAll('.blank'),function(inp){var a=bl[parseInt(inp.getAttribute('data-b'),10)];var ok=fuzzy(inp.value,a);if(ok)okN++;inp.classList.add(ok?'good':'badf');if(!ok){inp.value=a;}inp.readOnly=true;});var all=okN===bl.length;$('chk').style.display='none';$('rv').innerHTML='<p><b>Why it matters:</b> '+esc(c.why)+'</p><p>'+(all?'All blanks right.':okN+' of '+bl.length+' right (answers filled in).')+'</p><div class="row"><button class="ok" id="y">'+(all?'Next':'I knew it')+'</button><button class="no" id="n">Missed it</button></div>';$('y').onclick=function(){grade(c,all||okN>=Math.ceil(bl.length*0.75));};$('n').onclick=function(){grade(c,false);};};}
+ else{h+='<div class="card"><p class="lab">Evidence to analysis</p><p class="big">'+esc(c.name)+'</p><p class="mute">'+esc(c.when)+'. Say or type: what happened, and why does it matter for an argument?</p><textarea id="an" placeholder="Why it matters, and what argument it supports"></textarea><p><button class="pri" id="chk">Reveal</button></p><div id="rv"></div></div>';app.innerHTML=h;
+  $('chk').onclick=function(){$('chk').style.display='none';$('rv').innerHTML='<p>'+esc(plain(c.what))+'</p><p><b>Why it matters:</b> '+esc(c.why)+'</p><p>Use it for: '+c.uses.map(function(u){return '<span class="chip g">'+esc(u)+'</span>';}).join('')+'</p><div class="row"><button class="ok" id="y">I had the point</button><button class="no" id="n">Missed it</button></div>';$('y').onclick=function(){grade(c,true);};$('n').onclick=function(){grade(c,false);};};}
+ var inp=$('an')||app.querySelector('.blank');if(inp)try{inp.focus({preventScroll:true});}catch(e){}}
+
+/* ---------- LEQ builder ---------- */
+var STEPS=[
+ {k:'thesis',label:'Thesis',pt:'Thesis (1 point)',inst:'Answer the prompt with a claim and a line of reasoning. Use although and because. Two reasons, in the order you will argue them.'},
+ {k:'context',label:'Context',pt:'Contextualization (1 point)',inst:'Two or three sentences on the broader situation before, during or after your topic. Do not just name your evidence.'},
+ {k:'e1',label:'Evidence 1',pt:'Evidence and analysis (2 points)',inst:'First proof for your claim. Give a specific name, place, date and fact from memory, then say how it proves your thesis.'},
+ {k:'e2',label:'Evidence 2',pt:'Evidence and analysis (2 points)',inst:'Second proof for your claim. A different specific example, with the link back to your thesis.'},
+ {k:'counter',label:'Counter',pt:'Complexity: counterargument',inst:'Start with However. Give evidence that cuts against your thesis: a different cause, a continuity, or a difference. Specific example again.'},
+ {k:'rebuttal',label:'Rebuttal',pt:'Complexity: rebuttal',inst:'Start with Yet. Use a piece of evidence to show why your thesis still holds, or how it must be qualified.'},
+ {k:'conclusion',label:'Conclusion',pt:'Complexity: connection',inst:'Restate your claim in a new way, then add one complexity move: connect across regions or time periods, weigh several causes, or show continuity and change.'},
+ {k:'review',label:'Review',pt:'Score yourself out of 6',inst:''}];
+var W={pid:null,step:0,peek:false,model:false,custom:{prompt:'',type:'Causation'}};
+function getPrompt(){if(W.pid==='custom'){var ty=W.custom.type;var base=LP.filter(function(p){return p.type===ty;})[0]||LP[0];return {id:'custom',type:ty,period:'1750 to 1900',prompt:W.custom.prompt||'(type your prompt above)',stem:base.stem,plan:{e1:[],e2:[],counter:[],rebuttal:[]},model:null};}return LP.filter(function(p){return p.id===W.pid;})[0];}
+function draft(pid){S.drafts[pid]=S.drafts[pid]||{};return S.drafts[pid];}
+function wc(s){return (String(s).trim().match(/\S+/g)||[]).length;}
+function sentences(s){return String(s).split(/(?<=[.!?])\s+/).filter(function(x){return x.trim().length>3;});}
+function years(s){return (String(s).match(/\b1[5-9]\d\d\b/g)||[]);}
+function checks(step,txt,p){var o=[],n=norm(txt),w=wc(txt);
+ function add(ok,m){o.push({ok:ok,m:m});}
+ if(step==='thesis'){add(w>=20,'At least about 20 words ('+w+')');add(/\b(because|since|by|through|as)\b/.test(n),'Has a line of reasoning (because, through, by)');add(/\b(although|while|whereas|even though|despite)\b/.test(n),'Opens with a concession (although, while) for complexity');
+  var pw=words(p.prompt).filter(function(x){return x.length>5;});var hh=pw.filter(function(x){return n.indexOf(x.slice(0,6))>=0;}).length;add(hh>=2,'Uses the prompt\'s key words ('+hh+' found)');}
+ if(step==='context'){var ss=sentences(txt).length;add(ss>=2,'Two or more sentences ('+ss+')');add(w>=25,'Enough detail, about 25 words or more ('+w+')');add(/\b(before|prior|by the|after|during|when|then|since|until)\b/.test(n)||years(txt).length>0,'Places events in time (before, after, dates)');}
+ if(step==='e1'||step==='e2'||step==='counter'||step==='rebuttal'){var mc=matchedCards(txt);var yr=years(txt).length;add(mc.length>=1||yr>=1,'Names a specific example ('+(mc.length?mc.map(function(c){return c.name.split(',')[0];}).slice(0,3).join('; '):yr?yr+' date(s)':'none found')+')');add(yr>=1,'Gives a date');add(w>=30,'Develops it, about 30 words or more ('+w+')');add(/\b(shows|show|because|which|so|led|led to|therefore|this means|proves|as a result|caused)\b/.test(n),'Explains how it proves the point (shows, because, led to)');
+  if(step==='counter')add(/\b(however|but|although|yet|on the other hand|despite)\b/.test(n),'Signals the counterargument (However)');if(step==='rebuttal')add(/\b(yet|still|even|nevertheless|nonetheless|however)\b/.test(n),'Signals the turn back (Yet, Still)');}
+ if(step==='conclusion'){add(w>=25,'About 25 words or more ('+w+')');add(/\b(overall|ultimately|in conclusion|therefore)\b/.test(n),'Signals the conclusion (Overall)');add(/\b(both|connect|across|while|although|but|also|together|uneven|varied|multiple|alongside)\b/.test(n),'Links two ideas, regions or causes (complexity move)');}
+ return o;}
+function vWrite(){
+ if(!W.pid){var h='<h1>LEQ builder</h1><p class="mute">The long essay is one required, broad prompt in 40 minutes, worth 6 points: thesis 1, context 1, evidence 2, analysis and reasoning 2 (the second point is complexity). Pick a prompt and build it in parts: thesis, context, two proofs, a counter, a rebuttal and a conclusion.</p>';
+  h+=LP.map(function(p){var d=S.drafts[p.id]||{};var done=['thesis','context','e1','e2','counter','rebuttal','conclusion'].filter(function(k){return d[k]&&wc(d[k])>5;}).length;return '<div class="card"><span class="chip">'+p.type+'</span><span class="chip g">'+p.period+'</span><p class="big">'+esc(p.prompt)+'</p><div class="row sp"><span class="mute small">'+done+' of 7 parts written</span><button class="pri" data-p="'+p.id+'">'+(done?'Continue':'Start')+'</button></div></div>';}).join('');
+  h+='<div class="card"><p class="lab">Your own prompt</p><p class="mute small">Use a prompt from class or the AP exam. Unit 5 evidence chips will still be available.</p><textarea id="cp" style="min-height:70px" placeholder="Type any LEQ prompt">'+esc(W.custom.prompt)+'</textarea><div class="row"><select id="ct">'+['Causation','Comparison','Continuity and Change'].map(function(x){return '<option'+(W.custom.type===x?' selected':'')+'>'+x+'</option>';}).join('')+'</select><button class="pri" id="cg">Start</button></div></div>';
+  app.innerHTML=h;Array.prototype.forEach.call(app.querySelectorAll('[data-p]'),function(b){b.onclick=function(){W.pid=b.getAttribute('data-p');W.step=0;W.peek=false;W.model=false;vWrite();};});
+  $('cg').onclick=function(){W.custom.prompt=$('cp').value.trim();W.custom.type=$('ct').value;if(!W.custom.prompt){$('cp').focus();return;}W.pid='custom';W.step=0;vWrite();};return;}
+ var p=getPrompt(),d=draft(W.pid),st=STEPS[W.step];
+ var h='<div class="row sp"><button id="bk">← Prompts</button><span class="chip">'+p.type+'</span></div><div class="card"><p class="big" style="margin:0">'+esc(p.prompt)+'</p></div>';
+ h+='<div class="stepbar">'+STEPS.map(function(s,k){var ok=s.k==='review'?false:d[s.k]&&wc(d[s.k])>5;return '<button data-s="'+k+'" class="'+(k===W.step?'on':ok?'ok':'')+'">'+(k+1)+' '+s.label+'</button>';}).join('')+'</div>';
+ if(st.k==='review'){h+=reviewHTML(p,d);app.innerHTML=h;bindReview(p,d);bindTop();return;}
+ h+='<div class="card"><p class="lab">'+st.pt+'</p><p>'+esc(st.inst)+'</p>';
+ var sk=p.stem[st.k==='e1'||st.k==='e2'?'thesis':st.k];
+ if(st.k==='e1'||st.k==='e2')sk='[Specific name or event] in [place and year] [what happened]. This shows that [how it proves your thesis].';
+ h+='<p class="mute small">Starter: '+esc(sk)+'</p><textarea id="tx" placeholder="Write from memory">'+esc(d[st.k]||'')+'</textarea><div class="row"><button id="stb">Insert starter</button><button id="pk" class="'+(W.peek?'on':'')+'">'+(W.peek?'Hide evidence bank':'Peek at evidence bank')+'</button></div><div id="ck"></div></div>';
+ if(W.peek){var ids=(p.plan[st.k]||[]).concat([]);var all=cards;h+='<div class="card"><p class="lab">Evidence bank</p>'+(ids.length?'<p class="mute small">Suggested for this part:</p><div>'+ids.map(function(i){return bankItem(byId[i]);}).join('')+'</div>':'')+'<details><summary>All Unit 5 evidence</summary>'+T.map(function(t){return '<p class="lab" style="margin-top:8px">'+t.n+' '+esc(t.title)+'</p>'+t.cards.map(bankItem).join('');}).join('')+'</details></div>';}
+ h+='<div class="row sp"><button id="pv"'+(W.step===0?' disabled':'')+'>Back</button><button class="pri" id="nx">'+(W.step===STEPS.length-2?'Review':'Next')+'</button></div>';
+ app.innerHTML=h;bindTop();
+ var tx=$('tx');function upd(){d[st.k]=tx.value;save();var c=checks(st.k,tx.value,p);$('ck').innerHTML=c.map(function(x){return '<div class="chk '+(x.ok?'y':'n')+'">'+(x.ok?'✓ ':'○ ')+esc(x.m)+'</div>';}).join('');}
+ tx.oninput=upd;upd();
+ $('stb').onclick=function(){if(!tx.value)tx.value=sk;else tx.value+=(/\s$/.test(tx.value)?'':' ')+sk;upd();tx.focus();};
+ $('pk').onclick=function(){W.peek=!W.peek;vWrite();};
+ $('pv').onclick=function(){W.step=Math.max(0,W.step-1);vWrite();window.scrollTo(0,0);};$('nx').onclick=function(){W.step=Math.min(STEPS.length-1,W.step+1);vWrite();window.scrollTo(0,0);};
+ Array.prototype.forEach.call(app.querySelectorAll('[data-b]'),function(b){b.onclick=function(){var x=b.nextElementSibling;x.style.display=x.style.display==='block'?'none':'block';};});}
+function bankItem(c){return '<div><button data-b="'+c.id+'" style="margin:3px 0">'+c.id+' '+esc(c.name.split(',')[0])+' ('+esc(c.when)+')</button><div class="card" style="display:none;margin:4px 0"><p>'+esc(plain(c.what))+'</p><p class="mute small">'+esc(c.why)+'</p></div></div>';}
+function bindTop(){$('bk').onclick=function(){W.pid=null;vWrite();};Array.prototype.forEach.call(app.querySelectorAll('[data-s]'),function(b){b.onclick=function(){W.step=parseInt(b.getAttribute('data-s'),10);vWrite();window.scrollTo(0,0);};});}
+function assemble(d){return ['thesis','context','e1','e2','counter','rebuttal','conclusion'].map(function(k){return (d[k]||'').trim();}).filter(Boolean);}
+function reviewHTML(p,d){var parts=assemble(d);var full=parts.join(' ');var h='';
+ h+='<div class="card"><p class="lab">Your essay ('+wc(full)+' words)</p>';
+ if(!parts.length)h+='<p class="mute">Nothing written yet. Go back to step 1.</p>';else{var ord=[['thesis','Thesis'],['context','Context'],['e1','Evidence 1'],['e2','Evidence 2'],['counter','Counter'],['rebuttal','Rebuttal'],['conclusion','Conclusion']];h+='<div class="essay">'+ord.map(function(o){return d[o[0]]?'<p><span class="lab">'+o[1]+'</span><br>'+esc(d[o[0]])+'</p>':'';}).join('')+'</div>';}
+ h+='<div class="row"><button id="rd">🔊 Read my essay aloud</button><button id="cc">Copy for Claude to grade</button></div><div id="msg" class="mute small"></div></div>';
+ var th=checks('thesis',d.thesis||'',p),cx=checks('context',d.context||'',p);
+ var ev1=matchedCards((d.e1||'')+' '+(d.e2||'')).length,ev2=matchedCards(d.counter||'').length+matchedCards(d.rebuttal||'').length;
+ var allEvidence=(d.e1||'')+' '+(d.e2||'')+' '+(d.counter||'')+' '+(d.rebuttal||'');
+ var est={th:th.filter(function(x){return x.ok;}).length>=3&&(d.thesis||'').trim()?1:0,cx:cx.filter(function(x){return x.ok;}).length>=3?1:0,ev:Math.min(2,(matchedCards(d.e1||'').length>=1?1:0)+(matchedCards(d.e2||'').length>=1?1:0)),ar:0};
+ var cplx=(d.counter&&wc(d.counter)>=20&&d.rebuttal&&wc(d.rebuttal)>=20&&wc(d.conclusion||'')>=20)?1:0;est.ar=(d.thesis&&d.e1&&d.e2?1:0)+cplx;
+ h+='<div class="card"><p class="lab">Estimated score (a rough guess, not a grader)</p><table><tr><th>Row</th><th>Auto estimate</th><th>Your score</th></tr>'+
+ RUB.map(function(r,k){var key=['th','cx','ev','ar'][k];var mine=d['s'+k];return '<tr><td><b>'+r.row+'</b> ('+r.pt+')<br><span class="mute small">'+esc(r.what)+'</span></td><td>'+est[key]+' of '+r.pt+'</td><td><select data-sc="'+k+'"><option value="">–</option>'+[0,1,2].filter(function(v){return v<=r.pt;}).map(function(v){return '<option value="'+v+'"'+(String(mine)===String(v)?' selected':'')+'>'+v+'</option>';}).join('')+'</select></td></tr>';}).join('')+'</table>'+
+ '<p class="big" id="tot"></p><p class="lab" style="margin-top:10px">Complexity moves you used (tick honestly)</p>'+CX.map(function(x,k){return '<label class="chk" style="display:block"><input type="checkbox" data-cx="'+k+'"'+((d.cx||[]).indexOf(k)>=0?' checked':'')+'> '+esc(x)+'</label>';}).join('')+'</div>';
+ var plan=p.plan;var planned=[].concat(plan.e1,plan.e2,plan.counter,plan.rebuttal);
+ if(planned.length){var seen={};h+='<div class="card"><p class="lab">Recall check: did you use the planned evidence?</p>'+planned.filter(function(i){if(seen[i])return false;seen[i]=1;return true;}).map(function(i){var c=byId[i];var used=cardHit(allEvidence,c)>=1;return '<div class="chk '+(used?'y':'n')+'">'+(used?'✓ ':'○ ')+esc(c.name.split(',')[0])+' ('+esc(c.when)+')</div>';}).join('')+'<p class="mute small">Other correct examples are fine. This only shows which planned ones you remembered.</p></div>';}
+ if(p.model){h+='<div class="card"><div class="row sp"><p class="lab" style="margin:0">Model essay</p><div class="row"><button id="mt" class="'+(W.model?'on':'')+'">'+(W.model?'Hide':'Show')+'</button><button id="mr">🔊 Listen</button></div></div>';
+  if(W.model){var m=p.model;h+='<div class="essay">'+[['thesis','Thesis'],['context','Context'],['e1','Evidence 1'],['e2','Evidence 2'],['counter','Counter'],['rebuttal','Rebuttal'],['conclusion','Conclusion with complexity']].map(function(o){return '<p><span class="lab">'+o[1]+'</span><br>'+esc(m[o[0]])+'</p>';}).join('')+'</div>';}h+='</div>';}
+ return h;}
+function bindReview(p,d){
+ function tot(){var t=0;Array.prototype.forEach.call(app.querySelectorAll('[data-sc]'),function(s){if(s.value!=='')t+=parseInt(s.value,10);});$('tot').textContent='Your total: '+t+' of 6';return t;}
+ Array.prototype.forEach.call(app.querySelectorAll('[data-sc]'),function(s){s.onchange=function(){d['s'+s.getAttribute('data-sc')]=s.value;save();tot();};});tot();
+ Array.prototype.forEach.call(app.querySelectorAll('[data-cx]'),function(b){b.onchange=function(){var a=d.cx||[];var k=parseInt(b.getAttribute('data-cx'),10);a=a.filter(function(x){return x!==k;});if(b.checked)a.push(k);d.cx=a;save();};});
+ var full=assemble(d).join(' ');
+ $('rd').onclick=function(){if(!full){return;}speakCustom(full);};
+ $('cc').onclick=function(){var txt='Please grade this AP World History LEQ against the 6-point rubric (thesis 1, contextualization 1, evidence 2, analysis and reasoning 2 including complexity). Give a score per row with the reason, and the single change that would add the most points.\n\nPrompt: '+p.prompt+'\n\nMy response:\n'+assemble(d).join('\n\n');
+  function ok(){$('msg').textContent='Copied. Paste it into Claude.';}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,function(){$('msg').textContent='Copy failed. Select the essay above and copy by hand.';});else $('msg').textContent='Copy is not available here. Select the essay above and copy by hand.';};
+ if($('mt'))$('mt').onclick=function(){W.model=!W.model;vWrite();};
+ if($('mr'))$('mr').onclick=function(){var m=p.model;speakCustom(['thesis','context','e1','e2','counter','rebuttal','conclusion'].map(function(k){return m[k];}).join(' '));};}
+
+/* ---------- guide ---------- */
+function vGuide(){var kn=cards.filter(function(c){return S.known[c.id];}).length;
+ var h='<h1>Rubric and plan</h1><div class="card"><p class="lab">Your progress</p><p class="big">'+kn+' of '+cards.length+' evidence cards known</p><div class="bar"><i style="width:'+Math.round(kn/cards.length*100)+'%"></i></div><p class="mute small">'+T.filter(function(t){return S.heard[t.n];}).length+' of 10 topics heard · '+S.drills+' drill answers · '+Object.keys(S.drafts).length+' essay drafts</p>'+
+ T.map(function(t){var k=knownCount(t);return '<div class="row sp small"><span>'+t.n+' '+esc(t.title)+'</span><span>'+k+'/'+t.cards.length+'</span></div>';}).join('')+'</div>';
+ h+='<div class="card"><p class="lab">LEQ rubric (6 points)</p><table><tr><th>Row</th><th>Points</th><th>What earns it</th></tr>'+RUB.map(function(r){return '<tr><td><b>'+r.row+'</b></td><td>'+r.pt+'</td><td>'+esc(r.what)+'</td></tr>';}).join('')+'</table></div>';
+ h+='<div class="card"><p class="lab">How to earn the complexity point</p>'+CX.map(function(x){return '<p>• '+esc(x)+'</p>';}).join('')+'<p class="mute small">The rubric calls for a complex understanding shown through sophisticated argumentation or effective use of evidence. Your counterargument and rebuttal are how you show it.</p></div>';
+ h+='<div class="card"><p class="lab">The 40-minute plan</p><p><b>3 min</b> read the prompt, circle the time period and the verb (evaluate, compare). <b>3 min</b> pick two proofs, one counter, one rebuttal from memory. <b>30 min</b> write: thesis, context, proof 1, proof 2, However counter, Yet rebuttal, conclusion. <b>4 min</b> reread the thesis and conclusion.</p></div>';
+ h+='<div class="card"><p class="lab">Reasoning types</p><p><b>Causation:</b> why it happened, which cause mattered most.</p><p><b>Comparison:</b> similarities and differences, and why.</p><p><b>Continuity and change:</b> what changed, what stayed, how much.</p></div>';
+ h+='<div class="card"><p class="lab">Source</p><p class="mute small">Built from the class Unit 5 study guide (topics 5.1 to 5.10). Examples named in the guide are all included. Extra dates and facts are added to support essays. Check anything your teacher stresses differently.</p><p><button id="rs" class="no">Reset my progress</button></p></div>';
+ app.innerHTML=h;$('rs').onclick=function(){if(confirm('Erase saved progress and drafts on this device?')){try{localStorage.removeItem(KEY);}catch(e){}location.reload();}};}
+
+/* ---------- boot ---------- */
+P.items=[];loadVoices();
+render();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){});}
+window.__w5={S:S,P:P,go:go,loadTopic:loadTopic};
+})();
+</script></body></html>
