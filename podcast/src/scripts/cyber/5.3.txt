@@ -2,7 +2,7 @@
 @title The stolen laptop that should've been boring
 @topic Protecting Stored Data with Cryptography
 @desc A burglar took a laptop with information on 26.5 million veterans. One setting decides if that's a disaster or just a missing laptop.
-@story The 2006 VA laptop theft :: U.S. Department of Veterans Affairs, Office of Inspector General report (July 2006)
+@story The 2006 VA laptop theft :: ABA Journal, January 2009 :: https://www.abajournal.com/news/article/va_to_pay_20m_to_settle_case_over_stolen--and_recovered--laptop
 @match Symmetric encryption :: Your house key :: The same key locks it and unlocks it.
 @match Keyspace :: A penny that doubles every day :: After a month it's over five million dollars. Every extra bit doubles the guesses.
 @match Block cipher :: Packing a house into same-size moving boxes :: Fill a box, seal it, next box.
@@ -84,7 +84,7 @@ T: They did. Next episode.
 J: But wait, what happened with the veterans?
 T: It actually turned out okay, mostly. The laptop and the drive were found a couple of months later, and the FBI said it didn't look like anybody had opened the files.
 J: So the burglar had no idea what he had.
-T: No idea. But twenty-six million people spent weeks worrying, the government paid twenty million dollars to settle it, and they made a lot of new rules about encrypting laptops.
+T: Looks that way. But twenty-six million people spent weeks worrying, the government paid twenty million dollars to settle it, and they made a lot of new rules about encrypting laptops.
 J: Twenty million dollars. For one setting.
 
 # FAQ

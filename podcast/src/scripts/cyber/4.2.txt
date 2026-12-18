@@ -2,7 +2,7 @@
 @title The password smoothie
 @topic Authentication
 @desc A good website doesn't know your password, and that's the point. Hashing, salting and every kind of password attack, explained with a blender.
-@story 32 million passwords in plain sight (RockYou, 2009) :: Imperva, "Consumer Password Worst Practices" (2010)
+@story 32 million passwords in plain sight (RockYou, 2009) :: The Register, January 2010 :: https://www.theregister.com/2010/01/21/lame_passwords_exposed_by_rockyou_hack/
 @match Hashing :: Making a smoothie :: Same ingredients, same smoothie. But you can't un-blend it.
 @match Salt :: A random secret ingredient in each person's cup :: Two people with the same recipe get different smoothies.
 @match Rainbow table :: A photo book of every common smoothie :: Match the picture and you know what went in.

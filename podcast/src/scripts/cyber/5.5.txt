@@ -2,7 +2,7 @@
 @title The kid whose name broke the school
 @topic Protecting Applications
 @desc There's a famous cartoon about a boy whose name erases a school's records. It's a joke, and it keeps happening in real life. How to build apps that don't fall for it.
-@story The MOVEit break-ins, 2023 :: CISA and FBI advisory AA23-158A (June 2023)
+@story The MOVEit break-ins, 2023 :: CISA and FBI advisory AA23-158A, June 2023 :: https://cisa.gov/news-events/cybersecurity-advisories/aa23-158a
 @match Secure by design :: You can't add the eggs after the cake is baked :: Security has to go in the mix, not on top.
 @match Secure by default :: A new phone that sets up a passcode unless you go out of your way to skip it :: The safe choice is the one you get if you do nothing special.
 @match Allow list vs. block list :: A guest list vs. a list of people who are banned :: One names who can come. The other has to think of every bad person on Earth.

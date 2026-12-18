@@ -1,7 +1,7 @@
 /* Passing Period: keeps the app on the device so it opens without a connection.
    Episodes are saved separately, only when someone taps Save, and survive app updates.
    Written by src/build.py; the version changes with every build. */
-const SHELL = 'pperiod-shell-9e4d67d363de', AUDIO = 'pperiod-audio';
+const SHELL = 'pperiod-shell-84b95045af8f', AUDIO = 'pperiod-audio';
 const FILES = ["./", "index.html", "app.css", "app.js", "archivo.woff2", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "data/classes.json", "data/cyber.json", "art/cyber-1.1.png", "art/cyber-1.2.png", "art/cyber-1.3.png", "art/cyber-1.4.png", "art/cyber-1.5.png", "art/cyber-2.1.png", "art/cyber-2.2.png", "art/cyber-2.3.png", "art/cyber-2.4.png", "art/cyber-3.1.png", "art/cyber-3.2.png", "art/cyber-3.3.png", "art/cyber-3.4.png", "art/cyber-3.5.png", "art/cyber-4.1.png", "art/cyber-4.2.png", "art/cyber-4.3.png", "art/cyber-4.4.png", "art/cyber-5.1.png", "art/cyber-5.2.png", "art/cyber-5.3.png", "art/cyber-5.4.png", "art/cyber-5.5.png", "art/cyber-5.6.png"];
 
 /* Safari will not use a redirected response for a page served from a service worker, so store a clean copy. */
