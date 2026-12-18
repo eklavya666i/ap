@@ -1,0 +1,101 @@
+@id 2.2
+@title Would you hold the door?
+@topic Physical Vulnerabilities and Attacks
+@desc Being polite is a security hole. How people get into places they shouldn't be, from the school side door to the most famous museum in the world.
+@story The Louvre jewel heist, October 2025 :: Associated Press timeline :: https://www.yahoo.com/news/articles/timeline-jewel-heist-louvre-paris-152635303.html
+@match Tailgating :: Slipping through the turnstile right behind someone who doesn't notice :: They never knew you were there.
+@match Piggybacking :: A friend holding the side door so you don't have to walk around :: They knew, and they were being nice.
+@match Pretexting :: A hi-vis vest and a ladder :: A costume and a believable story gets you almost anywhere.
+@match Shoulder surfing :: Seeing your sister type her phone passcode on the couch :: No hacking. Just eyes.
+@match Dumpster diving :: Reading a note someone crumpled up and threw away :: Trash isn't gone. It's just somewhere else.
+@term Tailgating :: Following someone through a secure door without them knowing.
+@term Piggybacking :: Getting in because someone let you in, even though you shouldn't be there.
+@term Pretexting :: A made-up story that gives you a reason to be there.
+@term Shoulder surfing :: Watching someone type a password or PIN.
+@term Dumpster diving :: Going through trash for papers, drives or notes.
+@term Card cloning :: Copying an access card so you have your own working version.
+@term Consensus, scarcity, familiarity :: "Everyone's doing it," "there's not much left," and "you know me."
+@faq What's the real difference between tailgating and piggybacking? :: Whether the person knows. If they don't notice, it's tailgating. If they hold the door, it's piggybacking.
+@faq Isn't it rude to not hold the door? :: Be nice without opening it: "I can't let you in, but the front desk can help you."
+@faq Can someone really copy my school ID? :: Some older cards, yes, with a cheap device held close to them. That's why good systems add a PIN.
+@faq Why would hackers care about our trash? :: Sticky notes, printed emails and old hard drives. Shred paper, and wipe or destroy drives.
+---
+# Two heavy boxes
+T: You're walking into school. There's a guy behind you. Bright vest, two big heavy boxes, and he can't reach the door. What do you do?
+J: I hold the door. I'm not a monster.
+T: Did you see his badge?
+J: His hands were full!
+T: They're always full.
+
+# Intro
+J: Hey, it's Passing Period. I'm Jonah.
+T: I'm Tess. Today's topic is two point two, physical attacks. No code. No keyboard. Just doors, and people being polite.
+
+# The door trick
+T: So think about how much work it is to break into a computer from the other side of the world. Now think about how much work it is to walk in and sit down at it.
+J: Like, zero work. If nobody stops you.
+T: And usually nobody stops you. So there are two words here, and they're almost twins. Tailgating and piggybacking.
+J: I know tailgating. That's burgers in a parking lot.
+T: Different tailgating! This one is when you slip in right behind somebody, and they don't notice. They badge in, the door's closing slowly, and you catch it.
+J: So they have no idea.
+T: No idea. Piggybacking is when they do know. They hold the door for you. They let you in.
+J: So the guy with the boxes is piggybacking.
+T: Because you held the door. If he'd snuck in behind you while you were looking at your phone, that's tailgating.
+J: So it's not about how close he is. It's about whether I knew.
+T: That's the whole difference. Did the person know? Knew it, piggybacking. Didn't know, tailgating.
+
+# The vest and the ladder
+J: But the thing is, he looked like he was supposed to be there.
+T: That's the trick! It's called pretexting. A pretext is a made-up story that gives you a reason to be somewhere. I'm here to fix the printer. I'm the new sub. I'm delivering pizza for the debate team.
+J: So if you carry a ladder, you can go anywhere.
+T: People have honestly tested that. A vest, a clipboard, and walking like you're a little bit annoyed.
+J: Ha! Okay, so the story does the work.
+T: And then they lean on you, the same way the phishing messages do. Authority, like, the principal sent me. And there are a few new ones. Consensus, which means, everybody else is already doing it.
+J: Everyone else signed the sheet.
+T: Scarcity, which is, hurry, there are only two left. And familiarity. Hey, good to see you again!
+J: Oh, that one would get me. I'd be so busy trying to remember their name.
+T: And you'd never ask, because that would be rude.
+
+# The most famous museum in the world
+T: So, October twenty twenty-five. Paris. The Louvre.
+J: Where the Mona Lisa lives.
+T: It's a Sunday morning. The museum's open, there are people inside. And a truck pulls up on the street outside, with one of those lifts on the back. The kind you'd use to move furniture into an apartment.
+J: Okay, so that looks normal.
+T: That looks totally normal for Paris. And there are guys dressed like construction workers. Yellow vests. They ride the lift up to a balcony, cut through a window, break into the display cases, and take pieces of the French crown jewels.
+J: In the middle of the day? With people there?
+T: The whole thing took less than eight minutes. Less than four of those were inside. And what they took was valued at about a hundred and two million dollars.
+J: And nobody stopped the truck?
+T: They looked like they were working. Oh, and the lift? They'd stolen it about a week earlier, using a fake story.
+J: A pretext to get the lift, to do another pretext.
+T: And you know what they left behind? One of the yellow vests.
+
+# Eyes, trash, and cards
+T: Okay, three more, quick. Shoulder surfing.
+J: That sounds way more fun than it probably is.
+T: It's just looking. You're typing your PIN at the store, or your password on the bus, and somebody's watching your fingers.
+J: My little sister got my phone passcode exactly like that. She just sat next to me on the couch.
+T: Your sister's a shoulder surfer. Next, dumpster diving. Going through the trash.
+J: Gross. Why would anyone want that?
+T: Printed emails. Sticky notes. An old laptop somebody tossed. It's like when you crumple up a note and throw it away, and somebody picks it back out. Trash isn't gone. It's just somewhere else.
+J: Okay, and the last one?
+T: Card cloning. Some access cards just shout out a number when you hold them near a reader. If I can get a little device close enough to your card, I can copy that number onto a blank one.
+J: So now there are two of my badge. And the door thinks you're me.
+T: And in the records, it was you.
+
+# FAQ
+J: Okay, questions.
+Q: What's the real difference between tailgating and piggybacking?
+T: Whether the person knows. If they never noticed you, it's tailgating. If they held the door, it's piggybacking.
+Q: Isn't it kind of rude to not hold the door?
+T: You can be nice without opening it. Try, oh, I can't let you in, but the front desk can totally help you. If they're real, that's fine with them. If they're not, they'll suddenly remember they left something in the car.
+J: That's a great test, actually.
+Q: Can somebody really copy my school ID?
+T: Some older cards, yes, and it doesn't take expensive gear. That's why better systems make you use the card plus a PIN. Then a copied card isn't enough.
+Q: Why would hackers care about our trash?
+T: Because people throw away the most amazing stuff. Passwords on sticky notes. Lists of names. Old hard drives. Shredding helps with paper, but it doesn't do anything for a hard drive. Those have to be wiped, or destroyed.
+
+# The short version
+J: Okay. One. Tailgating, I didn't know. Piggybacking, I held the door. Two. A vest and a good story is a pretext, and it works way too well. Three. People can steal stuff with their eyes, from your trash, or by copying your card.
+T: And for the test, when you get one of those little stories, look for what the employee did. Held it open? That's consent. That's piggybacking. Every time.
+J: Next time, we get a budget, and we build a room that nobody can sneak into.
+T: And I'm going to try to sneak into it. See you next passing period.

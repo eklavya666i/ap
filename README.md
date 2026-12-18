@@ -15,6 +15,7 @@ Offline iPad apps. Each saves its own progress and works without a connection on
 | Chemistry (SC300A/B, all 10 units) | https://eklavya666i.github.io/ap/chem/ |
 | English 10H (Honors Lit Analysis & Composition 2) | https://eklavya666i.github.io/ap/english10/ |
 | AP World Unit 5 (Revolutions): voice study guide, evidence, drills, LEQ builder | https://eklavya666i.github.io/ap/world5/ |
+| Passing Period (a podcast that explains school topics; first class: AP Cybersecurity) | https://eklavya666i.github.io/ap/podcast/ |
 | PROOF (confidence: launch, receipts, affirmations, event prep) | https://eklavya666i.github.io/ap/proof/ |
 | Driver Workbench (golf: GSPro driver and whole-bag analysis) | Runs in Claude, not on this site: [driver-workbench](driver-workbench/README.md) |
 
@@ -116,6 +117,16 @@ Source and build scripts are in [english10/src](english10/src).
 
 Voice recordings and photos stay on the device and aren't part of a backup. Source and build scripts are in [proof/src](proof/src).
 
+**Passing Period.** A podcast app for more than one class. Two hosts, Tess and Jonah, talk through one topic at a time in plain language, with comparisons from everyday life, one true story and the questions people ask. The voices are recorded ahead of time with a natural speech model, so they sound the same on every device and keep playing with the screen locked. AP Cybersecurity is the first class: 24 episodes, one for every topic. AP World History, AP Business, Chemistry, Algebra 2 and English 10 are on the schedule. It has:
+- Read along, which highlights each line as it's spoken; tap a line to jump there
+- It's like, the episode's comparisons; Questions, with answers you can read or hear; Words, the key terms in plain language
+- Find, which searches every episode and jumps to the moment a word comes up
+- speed from 0.8x to 1.5x, 15 and 30 second skips, a playhead with chapter marks, pick up where you left off, and automatic next episode
+- Save for offline, one episode or a whole class
+- a feed for Apple Podcasts: [podcast/cyber.xml](podcast/cyber.xml)
+
+Scripts, recording tools and build steps are in [podcast/src](podcast/src), and [podcast/src/studio/README.md](podcast/src/studio/README.md) explains how to add a class.
+
 **Driver Workbench.** Weekly GSPro range exports for two golfers. The Windows PC beside GSPro is the import station: each golfer's CSV files are dropped there, sorted by club speed and saved with their original lines. The iPad and the Mac show the analysis by player: driver trends, dispersion, strike checks, a realistic outlook and whole-bag gapping. Unlike the apps above, it runs as an installed Claude app, because its data lives in a private Claude database that both devices share; nothing is stored on this site. Code, tests and install steps are in [driver-workbench](driver-workbench/README.md).
 
 ## Put an app on an iPad
@@ -126,7 +137,7 @@ Voice recordings and photos stay on the device and aren't part of a backup. Sour
 
 Each app gets its own icon. Progress is saved on each device, inside the app. Deleting the icon deletes that device's progress.
 
-If the Cyber, Business, SAT, Rational Expressions, Topic 4, Detailed, English 10H or PROOF link shows World History the first time on an iPad that already has World History installed, wait a few seconds and reload the page once.
+If the Cyber, Business, SAT, Rational Expressions, Topic 4, Detailed, English 10H, PROOF or Passing Period link shows World History the first time on an iPad that already has World History installed, wait a few seconds and reload the page once.
 
 ## Updating
 

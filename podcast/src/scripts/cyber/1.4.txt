@@ -1,0 +1,92 @@
+@id 1.4
+@title That voice isn't your friend
+@topic AI-Based Cybersecurity Attacks
+@desc A worker joined a video call full of people he knew. Every one of them was fake. What AI changes about scams, and the boring trick that still beats it.
+@story The $25 million video call :: CNN Business via HKU Data Protection Office :: https://dpo.hku.hk/news/engineering-giant-arup-falls-victim-to-deepfake-scam
+@match Voice cloning :: A friend who does a perfect impression of you :: Funny at lunch. Not funny when they call your grandma.
+@match AI-written phishing :: A form letter vs. a note from someone who read your whole profile :: Same scam, but now it's personal, and there are a million of them.
+@match Out-of-band verification :: Getting a weird text, then walking over to your friend's locker to ask :: You check using a different route that the faker doesn't control.
+@match A safe word :: The password your parents gave the neighbor for school pickup :: A fake can copy your voice. It can't copy a secret it never heard.
+@term Large language model (LLM) :: AI that writes human-sounding text, like a chatbot.
+@term Deepfake :: Fake audio, photo or video that makes a real person seem to say or do something they didn't.
+@term Voice cloning :: Copying someone's voice from a short recording.
+@term Out-of-band verification :: Checking a request through a different, trusted route, like calling a number you already had.
+@faq Can't I just look for weird hands and glitches? :: You can, but the glitches disappear as the tools get better. Check the request, not the pixels.
+@faq How much of my voice do they need? :: Sometimes just a few seconds. A video you posted could be enough.
+@faq Is AI making brand-new kinds of attacks? :: Mostly it's the same old tricks, faster, cheaper and more believable.
+@faq What do I do if I get one of these calls? :: Hang up and call the person back on the number you already have. If it's real, they'll understand.
+---
+# Everybody on the call
+T: I want you to imagine your whole family on a video call. Mom, dad, your aunt, your cousins. Everybody's waving.
+J: Okay. That sounds like Thanksgiving.
+T: And then your aunt says, hey, can you send me some money? It's urgent. And everybody nods.
+J: I mean, if everybody's nodding, I'm probably sending it.
+T: Now imagine you're the only real person on that call.
+J: Wait, what do you mean?
+T: Everyone else is fake. Every face. Every voice. That happened to somebody at work, and it cost twenty-five million dollars.
+
+# Intro
+J: This is Passing Period. I'm Jonah. I'm real. You're just going to have to trust me on that.
+T: And I'm Tess. Funny you should say that. Today is topic one point four. AI attacks. What changes when a scammer gets really, really good tools.
+
+# Same trick, better costume
+T: So here's the most important thing in this whole episode. AI didn't invent new scams. It's the same scams from episode one, in a much better costume.
+J: Same four buttons. Urgency, scaring you, authority, and being friendly.
+T: Same four buttons. But think about what used to give a scam away. Bad spelling. Weird grammar. Dear valued customer.
+J: Kindly do the needful.
+T: Right! And now a large language model, an LLM, which is the kind of AI inside a chatbot, writes it perfectly. In any language. And it can read your public posts first, so the email mentions your team, and your coach's name.
+J: So it's not a form letter anymore. It's a note from somebody who read my whole profile.
+T: And they can send a million of those notes, and every single one is different. That's what changes. How many, and how believable.
+J: So spelling mistakes aren't a clue anymore.
+T: A mistake might still mean it's fake. But no mistakes doesn't mean it's real.
+
+# Faces and voices
+J: Okay, and then there's the voice stuff.
+T: Right. Two words here. Voice cloning is copying how somebody sounds. And a deepfake is the bigger category. Any fake audio, picture, or video that makes a real person look like they did something they didn't do.
+J: My friend Marcus does a perfect impression of our math teacher. It's honestly scary.
+T: So voice cloning is Marcus, except it takes a few seconds of audio, it works for anybody, and it's calling your grandma to say you got arrested and you need money.
+J: Okay, yeah, that's less funny. And they'd get my voice from where?
+T: Do you ever post videos where you're talking?
+J: Every day.
+T: Well, there you go.
+
+# The twenty-five million dollar meeting
+J: So what happened with the work one?
+T: So it's early twenty twenty-four. There's a company called Arup. They're the engineers who worked on the Sydney Opera House. Somebody in their Hong Kong office gets an email from the boss of all the money, the chief financial officer. It's about a secret payment.
+J: Secret payment? That's so sketchy.
+T: And he thought so too! He was suspicious. That's the part I like. But then they invite him to a video call. And there's the boss. And there are other people he recognizes from work.
+J: So he relaxes.
+T: He relaxes. He makes fifteen transfers. About twenty-five million US dollars. And then later he checks with the head office, and they say, what meeting?
+J: Oh, that's a bad feeling.
+T: Police said everyone else on that call was fake. So think about which step went wrong. His gut was right. He just checked it the wrong way. He checked the email, using a video call that the scammers set up.
+J: He asked the liar if the liar was lying.
+T: That's it. He asked the liar.
+
+# The boring trick that works
+J: So what should he have done?
+T: Hang up, and call the boss back on a number he already had. Not a number in the email. One he already had. That's called out-of-band verification. It sounds fancy, but out of band just means, use a different route.
+J: So it's like, if I get a weird text from a friend, I don't text back and go, is this really you? I walk over to their locker.
+T: Yes. Because whoever has the phone can answer the text. They can't be standing at the locker.
+J: And what about for families? Like the grandma call?
+T: A safe word. Pick a weird word at dinner tonight. If somebody calls in a panic and needs money, you ask for the word. A clone can copy a voice. It can't copy a secret it never heard.
+J: Ours is going to be lasagna.
+T: You have got to stop saying these on the air.
+J: And companies do the same thing?
+T: Pretty much. They make rules, like, any big payment needs two people to approve it, and one of them has to make a phone call. It's boring. And it beats the fanciest deepfake in the world, because it never asks, does this look real? It asks, did we check?
+
+# FAQ
+J: Okay, here's what people ask about this one.
+Q: Can't I just look for weird hands and glitches?
+T: You can, but the tools keep getting better, and the glitches keep going away. So don't bet on your eyes. Check the request, not the pixels.
+Q: How much of my voice would somebody need?
+T: With some tools, just a few seconds. One video could be enough.
+Q: Is AI making totally new kinds of attacks?
+T: Mostly, no. It helps write malware faster, it helps guess passwords, it helps scammers do their homework on you. But the goals are the same old goals. Money, passwords, and getting in.
+Q: What do I do if I get one of these calls?
+T: Hang up. Then call that person back, on the number that's already in your phone. If it was real, they'll get it. Nobody who loves you is going to be mad that you checked.
+
+# The short version
+J: Okay. One. AI is the same old scams in a better costume. Two. Good grammar and a familiar voice don't prove anything anymore. Three. Check it on a different route. Call back, or ask for the safe word.
+T: And on the test, if they ask for the best defense against a deepfake, it's almost never, look closer. It's verify it another way. Pick the answer with a process in it.
+J: Next time, we flip it around. The good guys have AI too.
+T: And they've got forty thousand alarms going off. See you next passing period.

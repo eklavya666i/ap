@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passing Period</title>
+<meta name="description" content="A podcast for high schoolers. School topics explained simply, with real-life comparisons and the questions people ask. First class: AP Cybersecurity.">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Passing Period">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101b2b" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="Passing Period: AP Cybersecurity" href="cyber.xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to the episode</a>
+<header class="top">
+  <a class="brand" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="#fff" stroke="#000" stroke-width="2.4"/><path d="M12 12V3.2A8.8 8.8 0 0 1 16.4 4.38Z" fill="#d81e2c"/><path d="M12 12V5.2M12 12l4.1 2.4" stroke="#000" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Passing Period</span></a>
+  <nav aria-label="Main"><a href="#/find">Find</a><a href="#/settings">Settings</a></nav>
+</header>
+<div id="frame">
+  <aside id="side" aria-label="Episodes" hidden></aside>
+  <main id="view" tabindex="-1"></main>
+</div>
+<section id="deck" aria-label="Player" hidden></section>
+<div id="toast" role="status" aria-live="polite"></div>
+<audio id="audio" preload="none"></audio>
+<noscript><p style="padding:2rem">Passing Period needs JavaScript to play episodes.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>

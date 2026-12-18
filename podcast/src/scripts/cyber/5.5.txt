@@ -1,0 +1,113 @@
+@id 5.5
+@title The kid whose name broke the school
+@topic Protecting Applications
+@desc There's a famous cartoon about a boy whose name erases a school's records. It's a joke, and it keeps happening in real life. How to build apps that don't fall for it.
+@story The MOVEit break-ins, 2023 :: CISA and FBI advisory AA23-158A (June 2023)
+@match Secure by design :: You can't add the eggs after the cake is baked :: Security has to go in the mix, not on top.
+@match Secure by default :: A new phone that sets up a passcode unless you go out of your way to skip it :: The safe choice is the one you get if you do nothing special.
+@match Allow list vs. block list :: A guest list vs. a list of people who are banned :: One names who can come. The other has to think of every bad person on Earth.
+@match Parameterized query :: A fill-in-the-blank worksheet :: Whatever you write in the blank is an answer. It can't become an instruction.
+@match Browser-only checks :: Letting customers check their own ID :: Honest people will. That's not who you're worried about.
+@match Output encoding :: A cursed book behind museum glass :: You can read it. It can't do anything to you.
+@term Secure by design :: Security planned from the first day, not added at the end.
+@term Secure by default :: It arrives with the safest settings already on.
+@term Input validation :: Checking that the input is the right type, length and format.
+@term Input sanitization :: Removing or neutralizing risky characters.
+@term Control characters :: Symbols that can change what input means, like quotes, angle brackets, semicolons and slashes.
+@term Parameterized query :: A database question with blanks, where input is always treated as data.
+@term Output encoding :: Showing something as plain text so it can't run.
+@term Bounds checking :: Making sure the data fits before you store it.
+@faq Isn't it enough if the website checks my input in the browser? :: No. Attackers can skip the browser completely. Check again on the server, where they can't touch it.
+@faq Why is an allow list better than a block list? :: You can list what's okay. You can never list every bad thing somebody might think of.
+@faq What's the difference between secure by design and secure by default? :: Design is how it's built. Default is how it's set up when you open the box.
+@faq I'm just starting to code. What's the one thing I should do? :: Don't trust anything a user types. Use the tools that keep data and commands apart, and ask someone to look at your code.
+---
+# Little Bobby
+T: So there's this famous web comic. A mom gets a call from her kid's school. They're having some computer trouble. And they want to know if she really named her son that.
+J: Named him what?
+T: His name is Robert, and then a quote mark, and a parenthesis, and then a database command that deletes all the students.
+J: No way.
+T: They typed his name in. And they lost the whole year's records.
+J: That mom is my hero.
+T: She calls him Little Bobby Tables.
+
+# Intro
+J: This is Passing Period. I'm Jonah, legally just Jonah.
+T: I'm Tess. Topic five point five, protecting applications. Two episodes ago... okay, four episodes ago, we broke everything. Today we fix it.
+
+# Eggs go in the cake
+T: So let's say two people are building the same sign-up page. One of them builds the whole thing, and then, the night before it goes live, says, okay, let's add security.
+J: And the other one?
+T: The other one thinks about it from the first day. Who's going to use this? Who's going to mess with it? What happens if they type something weird?
+J: I feel like the first person is me with every essay.
+T: Have you ever forgotten the eggs in a cake, and tried to add them after it was baked?
+J: Once. It was soup, on a cake.
+T: That's security at the last minute. Building it in from the start is called secure by design. And there's a cousin, secure by default. That's about what you get when you open the box.
+J: Like, what are the settings?
+T: Right. You turn on a new phone, and right away it walks you through making a passcode. You have to go out of your way to skip it. So the safe choice is the one that happens if you do nothing special. No factory password, nothing extra turned on.
+J: So the opposite of the security cameras.
+T: The exact opposite of the security cameras.
+
+# The guest list
+T: Okay, so somebody types something into your app. Rule one. Check it. Is it the right type, is it the right length, is it the right shape?
+J: The coin slot.
+T: The coin slot. If the box is asking for your age, it should take a number. One or two digits, maybe three. It should not take a paragraph.
+J: And it definitely shouldn't take a semicolon.
+T: You're going to want to watch for those. Quotes, semicolons, slashes, those pointy brackets. They're called control characters, because in code, they mean something. They can turn a name into a command. So you clean them out, or you make them harmless. That's called sanitizing.
+J: So I'd just make a list of all the bad stuff, and block it.
+T: Okay. Say you're throwing a party. Would you rather have a list of everyone who's invited, or a list of everybody who's not?
+J: Invited. The other list is, like, eight billion people.
+T: And that's the difference between an allow list and a block list. With a block list, you have to think of every bad thing anybody could ever do. With an allow list, you just say what's okay.
+
+# Fill in the blank
+T: Now, rule two, and this is the one that really saves Bobby's school. Remember the waiter?
+J: He writes down everything I say. And everybody eats free.
+T: So let's fix the waiter. Give him a form. It says, food, and there's a blank. And whatever you put in that blank, it's food. So you say, a burger, and also everybody eats free.
+J: And the kitchen goes, we don't have a dish called that.
+T: We don't have a dish called that! It can't become an order. It's stuck in the food box. That's called a parameterized query. The question's already written, with a blank in it, and whatever you type can only ever be an answer.
+J: So Bobby's just a kid with a really long name.
+T: He's just a kid with a really long name. And he's enrolled. And everybody keeps their records.
+
+# One fix for each
+T: So let's fix the other three. The yearbook, with the spell on the page.
+J: XSS. Um, don't let people write in it?
+T: You can let them write. You just put the page behind glass, like in a museum. Everybody can read the words, but the spell can't do anything. That's called output encoding. You show it as plain text, so the browser never runs it.
+J: Okay, and the guy who climbs the stairs? Directory traversal?
+T: Check the path. You asked for a file in this folder? You can only have files from this folder. An allow list, again.
+J: And the soda's easy. Measure the cup before you pour.
+T: That's bounds checking. You nailed it. And then a few good habits. Give the app the smallest key it needs, so if it does get tricked, it can't do much. Keep your libraries updated. And have another human read your code.
+
+# This still happens
+J: But this is old stuff, right? Like, nobody still falls for the waiter thing.
+T: So in twenty twenty-three, there was a program called MOVEit. Companies used it to send big private files to each other. Banks, schools, governments.
+J: I have a bad feeling.
+T: Somebody found a SQL injection hole in it. And a crime group used it to get into more than two thousand organizations. Tens of millions of people had their information taken.
+J: In twenty twenty-three? With the waiter trick?
+T: With the waiter trick. People have known about it since the nineties. So it's not that nobody knows the fix. It's that somebody forgot to use it, in one place.
+J: One blank on one form.
+
+# Who checks the ID?
+T: Last thing, because it's a favorite on tests. A lot of sites check what you type right there in your browser. Like, it turns red, and says, that's not an email address.
+J: Yeah, that's helpful.
+T: It is helpful! It's not security. Because who controls your browser?
+J: I mean, I do.
+T: So that's like asking customers to check their own ID.
+J: And the honest people will.
+T: And that's not who you're worried about. Attackers can skip the browser completely. So you have to check again on the server, where they can't touch it.
+
+# FAQ
+J: Alright, questions.
+Q: So isn't it enough if the website checks my input in the browser?
+T: No. That's just good manners. The real check has to happen on the server.
+Q: Why is an allow list better than a block list?
+T: Because you can write down everything that's okay. You'll never write down everything that's bad. Somebody out there is always more creative than your list.
+Q: What's the difference between secure by design and secure by default?
+T: Design is how it's built. Default is how it's set when you open the box. You want both. A strong door, that also comes locked.
+Q: I'm just starting to code. What's the one thing I should do?
+T: Don't trust anything that somebody types in. Not because people are bad, but because somebody will paste in a weird emoji and break it anyway. Use the tools that keep data and commands apart. And ask somebody to read your code.
+
+# The short version
+J: Okay. One. Put the eggs in before you bake it. Two. Use a guest list, not a banned list. Three. Make it fill in the blank, so Bobby's just a name. And four, never let the customers check their own ID.
+T: And for the test, match the fix to the attack. SQL injection, parameterized queries. XSS, output encoding. Directory traversal, check the path. Buffer overflow, check the size.
+J: Next time's the last one. And it's about seventy-five cents.
+T: And a spy. See you next passing period.

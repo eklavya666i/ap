@@ -1,0 +1,112 @@
+@id 4.3
+@title The update you keep skipping
+@topic Protecting Devices
+@desc In 2017, a worm locked up computers in 150 countries. The fix had been sitting there for two months. Patches, antivirus, and the bodyguard inside your laptop.
+@story WannaCry, May 2017 :: Wikipedia, with links to the original reports :: https://en.wikipedia.org/wiki/WannaCry_ransomware_attack
+@match Patch :: A recall notice for a car with a bad lock :: The letter tells you how to fix it. It also tells thieves which cars to look for.
+@match Antivirus signatures :: A wanted poster :: If the posters are nine months old, the new guys walk right by.
+@match Quarantine :: A spider under a glass :: It can't go anywhere, and you can still take a look at it.
+@match Host-based firewall vs. network firewall :: Your own bodyguard vs. the bouncer at the club :: The bouncer stays at the club. The bodyguard comes with you.
+@match Outbound rules :: The alarm gates at a store's exit :: They don't care who walks in. They care what's leaving.
+@term Patch :: An update that fixes a security hole.
+@term Anti-malware :: Software that looks for and stops bad software.
+@term Signature :: A pattern that identifies known malware.
+@term Quarantine :: Locking a suspicious file away so it can't run, without deleting it.
+@term Host-based firewall :: A firewall that runs on one device.
+@term Outbound filtering :: Controlling what's allowed to leave.
+@term Acceptable use policy (AUP) :: The rules for what you can do on a device or network.
+@term Software installation policy :: Who can install what.
+@faq Why do updates always show up at the worst time? :: Because there's no good time. Turn on automatic updates and let it happen overnight.
+@faq If my antivirus quarantines a file, is it gone? :: No. It's locked up so it can't run. Someone can look at it, then delete it or put it back if it was a mistake.
+@faq Do I need a firewall on my laptop if my school has one? :: Yes. The school's firewall can't follow you to a hotel or coffee shop. Yours can.
+@faq Why would you block things from leaving? :: Because stolen data has to get out somehow. If a computer has no reason to send files out, don't let it.
+---
+# Remind me tomorrow
+T: Jonah, let me see your laptop. How many times have you clicked, remind me tomorrow?
+J: On the update? I don't know. It's a tradition at this point.
+T: How many tomorrows?
+J: It might be a year of tomorrows.
+T: Okay, I'm going to tell you a story, and then you're going to click the button.
+
+# Intro
+J: This is Passing Period. I'm Jonah, and I feel attacked.
+T: I'm Tess. Topic four point three, protecting devices. And it starts on a Friday, in May of twenty seventeen.
+
+# Two months early
+T: So it's Friday morning, and computers start locking up. First a few, then thousands. Red screen. Your files are encrypted. Pay us in bitcoin.
+J: That's ransomware.
+T: And it's spreading by itself. Nobody's clicking anything.
+J: So it's a worm. It's a ransomware worm?
+T: It's a ransomware worm. It's called WannaCry. It hits hospitals in England, and they have to turn people away. It hits factories, and train stations. More than three hundred thousand computers, in about a hundred and fifty countries.
+J: That's horrible. So how'd they stop it?
+T: A twenty-two-year-old guy in England is looking at the code, and he notices that it keeps checking for a weird website. Just a bunch of random letters. And that website doesn't exist. So he buys the name, for about ten dollars.
+J: Why would he do that?
+T: Mostly to track it. But it turns out that was the off switch. The second that website existed, the worm stopped.
+J: He saved the world for ten dollars, by accident?
+T: He really did. But here's the part I want you to hear. That hole in Windows? Microsoft had already fixed it. Two months earlier.
+J: So everybody who got hit...
+T: Clicked, remind me tomorrow.
+J: Okay. Okay! I'm clicking the button.
+
+# The recall notice
+T: That fix is called a patch. And think of it like a recall on a car. The company sends you a letter. Hey, the lock on this model is broken, bring it in.
+J: That's nice of them.
+T: It is. But who else reads that letter?
+J: Oh. The car thieves.
+T: Car thieves! So now everybody knows which cars have a bad lock. The day a patch comes out, a race starts. You install it, or somebody uses it against you.
+J: So the old holes aren't safer. They're worse, because now there are instructions.
+
+# The spider under the glass
+T: Second thing. Anti-malware. It checks your files against a list of known bad stuff.
+J: The wanted posters again.
+T: Same idea. Signatures. So what happens if your list is nine months old?
+J: All the new bad guys walk right past it.
+T: So the antivirus needs updates, too. And when it finds something suspicious, it doesn't always delete it. It puts it in quarantine.
+J: Like when you find a spider, and you put a glass over it.
+T: That's so good. It can't go anywhere, it can't bite you, and you can still look at it and decide.
+J: And maybe it turns out to be a totally innocent spider.
+T: And then you let it go. So, quarantine is not the same as deleted. That's on the test.
+
+# The bodyguard
+T: Third thing. Your school has a big firewall, right? The bouncer. But then you take your laptop to a hotel. Is the bouncer with you?
+J: No, he's still at the club.
+T: So your laptop needs its own. It's called a host-based firewall, and it's more like a bodyguard. It goes where you go.
+J: And does it have the same kind of list? From the top, first match, all that?
+T: Same exact rules. And it can do one thing that the bouncer can't. Say another laptop in the same classroom is infected, and it tries to get to yours. The traffic never goes near the front door.
+J: So the bouncer never sees it.
+T: But the bodyguard does. And here's the piece people forget. It can also check what's going out.
+J: Why would I care what's leaving?
+T: Why does a store put those alarm gates at the exit, and not the entrance?
+J: Because that's where the stolen stuff goes.
+T: If somebody breaks into a computer, they still have to get the data out. So if a front desk computer has no reason to be sending files across the internet, then block it. That's outbound filtering.
+
+# The rules you signed
+T: And then there's the paper part. Remember the thing you signed at the beginning of the year, to get your school laptop?
+J: I remember signing something.
+T: That was an acceptable use policy. It's what you can and can't do with it. There's usually a software policy too. Who's allowed to install things, and from where.
+J: That's why I can't put games on it.
+T: That's why you can't put free skins on it, and we've met your friend.
+J: He's doing much better.
+
+# Fix this laptop
+J: Okay, give me a broken one to fix.
+T: Here you go. The antivirus list is nine months old. It hasn't had an update since summer. And its firewall lets absolutely everything out.
+J: Alright. Update the antivirus list, so it's got the new posters. Install the patches, all of them. And tighten up what's allowed to leave.
+T: Three problems, three fixes. That's the whole topic.
+
+# FAQ
+J: Let's do questions.
+Q: Why do updates always show up at the worst possible time?
+T: Because there isn't a good time. So don't decide. Turn on automatic updates, plug it in at night, and let it happen while you're asleep.
+Q: If my antivirus quarantines a file, is it gone?
+T: No, it's under the glass. It can't run, but it's still there. Somebody can check it out, and then delete it, or let it go.
+Q: Do I need a firewall on my laptop if my school already has one?
+T: Yes. The school's firewall protects the school. It can't follow you to the coffee shop.
+Q: Why would you block stuff from leaving?
+T: Because stolen data has to get out somehow. Close that door, and even a successful break-in might come away with nothing.
+
+# The short version
+J: Okay. One. Update your stuff, because a patch is a recall notice, and thieves read it too. Two. Quarantine is a spider under a glass. It's not gone. Three. A network firewall is the bouncer, and a host firewall is your bodyguard. And four, check what's leaving.
+T: And if a test question says the laptop was on hotel Wi-Fi, the answer is never the company's network firewall. It wasn't there.
+J: Next time, we read somebody's diary. Well, a computer's diary.
+T: Four hundred failed logins in ninety seconds. See you next passing period.

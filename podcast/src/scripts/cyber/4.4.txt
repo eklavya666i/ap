@@ -1,0 +1,113 @@
+@id 4.4
+@title Four hundred wrong passwords
+@topic Detecting Attacks on Devices
+@desc Every login gets written down. Learn to read that diary and you can tell who's guessing, who's spraying, and who already has the key.
+@story The password spray on Microsoft :: Microsoft Security Response Center, January 2024 :: https://www.microsoft.com/en-us/msrc/blog/2024/01/microsoft-actions-following-attack-by-nation-state-actor-midnight-blizzard
+@match Authentication log :: The hallway camera in a hotel :: You can't see inside the rooms, but you can see who's trying doors.
+@match Brute force in a log :: One person, one door, 400 keys :: Many failures, one username.
+@match Spraying in a log :: One person, one key, 400 doors :: One failure each, hundreds of usernames.
+@match Offline cracking :: Someone took the safe home :: There's nothing on the hallway camera at all.
+@match EDR :: A school nurse who can send you home :: Notices you're sick, and keeps you away from everyone else.
+@term Authentication log :: A record of every login try: who, when, from where, and whether it worked.
+@term Host-based clue :: Something changed on the device, like a new admin account or antivirus turned off.
+@term File-based clue :: A strange new file, or a known file that changed.
+@term Behavior-based clue :: Acting weird, like a login at 3 a.m. or a huge download.
+@term Endpoint detection and response (EDR) :: Software that watches a device all the time, alerts, and can cut it off from the network.
+@term Offline attack :: Cracking stolen password hashes at home, where no log can see it.
+@faq How do I tell brute force from spraying on a test? :: Look at the usernames. Same name over and over is brute force. Lots of different names is spraying.
+@faq If there are no failed logins, are we safe? :: No. Someone with a stolen password gets in on the first try.
+@faq What should you do first when you find a break-in? :: Contain it. Cut that device or account off so it can't spread, then investigate.
+@faq Isn't EDR just antivirus? :: It's a bigger job. Antivirus checks files. EDR watches behavior over time and can take action.
+---
+# The diary
+T: I'm going to read you something. Two oh three a.m. and one second. Amanda. Wrong password. Two seconds. Andre. Wrong password. Three seconds. Ava. Wrong password.
+J: That's alphabetical.
+T: It goes on like that. Four hundred names, in ninety seconds. Everybody gets one try.
+J: And then what happens?
+T: And then there's one that says, success.
+J: Oh no. Who was it?
+T: It was Melissa.
+
+# Intro
+T: This is Passing Period. I'm Tess.
+J: I'm Jonah. And I'm worried about Melissa. This is topic four point four. Detecting attacks on devices. The last one in unit four.
+
+# The hallway camera
+T: So what I just read you is called an authentication log. Every time anybody tries to log in, the computer writes it down. Who, when, from where, and did it work.
+J: So it's like a camera in a hotel hallway. You can't see in the rooms. But you can see who's trying the doors.
+T: Love it. So use the hallway. What were we looking at, with Amanda, and Andre, and Ava?
+J: One guy, walking down the hall, trying one key on every door.
+T: And what's that called?
+J: Password spraying. And Melissa's door opened.
+T: Now, what if it was Melissa, wrong. Melissa, wrong. Melissa, wrong. Four hundred times?
+J: That's a guy standing at one door with a giant ring of keys. Brute force.
+T: So how'd you tell them apart?
+J: The names. The same name over and over, or a bunch of different names.
+T: That's it. That's honestly half of the questions on this topic.
+
+# The quiet one
+T: Okay, harder. Here's another line from the diary. Three fifteen in the morning. Carlos. Success. First try. From a country he's never been to.
+J: No wrong guesses?
+T: Not a single one.
+J: So he's not guessing. He already has the key.
+T: So where'd it come from?
+J: Could've been phishing. Or it leaked from some other site, and Carlos used the same one.
+T: And that's the scary kind. There's no noise. Everybody looks for the guy banging on doors. Nobody looks at the guy who walks in with a key.
+J: But it's still weird, though. Because it's three in the morning, and he's on the other side of the world.
+T: So it's not a guessing clue. It's a behavior clue.
+
+# Three kinds of clues
+T: So let's sort those. Once somebody's on a device, they leave three kinds of clues. Host-based means something about the computer changed. There's a new admin account nobody made. Or the antivirus is switched off.
+J: So that's like coming home, and the furniture's been moved.
+T: File-based. There's a strange file that wasn't there before. Or a normal file that's suddenly different.
+J: There's something in my fridge, and I didn't buy it.
+T: And behavior-based. Nothing's moved, nothing's new, but somebody's acting strange. Logging in at three a.m. Downloading ten thousand files.
+J: My roommate's vacuuming at three in the morning.
+T: And you'd want to ask some questions.
+
+# It happened to Microsoft
+T: And if you think this only happens to small companies, it happened to Microsoft.
+J: Microsoft got sprayed?
+T: In late twenty twenty-three. A hacking group linked to the Russian government sprayed a bunch of accounts, very slowly, very quietly. And one of them opened. It was an old test account that nobody was really using.
+J: So nobody was watching it.
+T: And it didn't have multifactor turned on.
+J: Microsoft? The people who tell everybody to turn on multifactor?
+T: That's why it's such a good story. They had one forgotten account, and from there, the attackers got into some employees' emails. Including people at the top. Microsoft caught it in January.
+J: So it's the back door nobody remembered they had.
+T: And what would've stopped it? MFA on that account. Or just deleting it.
+
+# The nurse
+J: Okay, so who's reading all these diaries? It can't be a person.
+T: It's a tool called EDR. Endpoint detection and response. An endpoint's just a device. A laptop, a phone.
+J: And the response part?
+T: So imagine a really good school nurse. She notices you look sick before you do. And she can send you home, so you don't give it to everybody else.
+J: So it can unplug my laptop from the network?
+T: It can cut it off, yeah. That's called isolating it. And that's usually the first move in real life, too. Before you figure out who did it, or how. You stop it from spreading.
+
+# The thing no log can see
+T: Last one, and it's a trick question. Somebody steals the file with all the smoothies. All the hashed passwords. They take it home, and they crack it on their own computer. What does the log say?
+J: It says... Hm. It doesn't say anything.
+T: Why not?
+J: Because they're not at the hotel. They took the safe home. There's nobody in the hallway.
+T: Nobody's in the hallway. That's the offline attack from a couple episodes ago. And no log is ever going to show it.
+J: Until they come back, and walk right in with the key.
+T: And then it looks like Carlos.
+
+# FAQ
+J: Okay, questions.
+Q: How do I tell brute force from spraying on a test?
+T: Look at the usernames. If it's the same name again and again, that's brute force. If it's lots of names with one or two tries each, that's spraying.
+Q: If there aren't any failed logins, does that mean we're safe?
+T: No. Somebody with a stolen password gets in on the first try. The quiet log can be the bad one.
+Q: What should you do first when you find a break-in?
+T: Contain it. Cut off that device, or that account, so it can't spread. Then you investigate. And don't wipe anything yet, because that's your evidence.
+Q: Isn't EDR just antivirus with a fancier name?
+T: It's a bigger job. Antivirus mostly checks files. EDR watches what's happening over time, and it can do something about it.
+
+# The short version
+J: Okay, unit four, here we go. One. Read the names. Same name, brute force. Lots of names, spraying. Two. No wrong guesses doesn't mean no attack. Three. The clues are, something's been moved, something's new, or somebody's acting weird. And four, the first thing you do is stop it from spreading.
+T: And remember the trick one. Offline cracking never shows up in a log.
+J: So that's unit four! One more to go.
+T: Unit five is the biggest one. And it starts with a nineteen-year-old who made a million friends overnight.
+J: How'd he do that?
+T: He cheated. See you next passing period.

@@ -1,0 +1,114 @@
+@id 5.2
+@title Who gets the keys?
+@topic Protecting Applications and Data: Managerial Controls and Access Controls
+@desc One stolen login exposed more than 60 million students. Why nobody should have a key they don't need, and how to read Linux permissions without panicking.
+@story The PowerSchool breach :: The 74, October 2025 :: https://www.the74million.org/article/powerschool-hacker-thankful-i-got-caught-sentenced-to-4-years-in-prison/
+@match Least privilege :: A substitute gets one classroom key, not the master key :: If it gets lost, you've got one problem instead of two hundred.
+@match Role-based access (RBAC) :: Backstage passes: crew, band, press :: Your job decides where you can go.
+@match Rule-based access (RuBAC) :: The pool closes at nine :: It doesn't matter who you are.
+@match Discretionary access (DAC) :: Sharing your own Google Doc :: You made it, so you pick who sees it.
+@match Mandatory access (MAC) :: A page stamped TOP SECRET :: Even the person who wrote it can't decide to share it.
+@match Separation of duties :: One kid cuts the cake, the other picks the slice :: Nobody can cheat alone.
+@term Least privilege :: Give people only the access they need to do their job.
+@term RBAC :: Access based on your role.
+@term RuBAC :: Access based on rules, like time or place.
+@term DAC :: The owner decides who gets in.
+@term MAC (mandatory access control) :: Labels decide, and the owner can't change that. Not the same MAC as a MAC address.
+@term Separation of duties :: Splitting a risky job between people so no one can do it alone.
+@term chmod :: The Linux command that changes who can read, change or run a file.
+@faq What's the difference between role-based and rule-based? :: Role is who you are: nurse, teacher, admin. Rule is the situation: time, place, device.
+@faq In chmod, does the letter o mean owner? :: No, and it's a classic trap. O is others. The owner is u, for user.
+@faq Why is 777 such a big deal? :: It lets everyone read, change and run the file. It's almost never the right answer.
+@faq What's an access review? :: Going down the list every so often and taking back keys people don't need anymore.
+---
+# One login
+T: Jonah, who's got your grades, your address, and your parents' phone numbers?
+J: My school does.
+T: And whose computer is it on?
+J: Um. The school's?
+T: Probably not. Probably some company your school pays. One of the biggest is called PowerSchool. And in December of twenty twenty-four, somebody used one stolen login, and got information on more than sixty million students.
+J: One login? Whose job needs sixty million students?
+T: And that is exactly the right question.
+
+# Intro
+T: This is Passing Period. I'm Tess.
+J: I'm Jonah. This is topic five point two. Who gets the keys?
+T: And at the end, we're going to read Linux permissions, out loud, and nobody's going to cry.
+
+# The substitute teacher
+T: So let's start with the big idea. A substitute teacher shows up for one day. What key do you give them?
+J: The key to that one classroom.
+T: Why not the master key? It's easier. It opens everything.
+J: Because it opens everything. If they lose it, you've got to change every lock in the school.
+T: That's called least privilege. You give people the access they need, and not one door more. It's not because you think they're bad. It's because keys get lost.
+J: So somebody at PowerSchool lost the master key.
+T: Pretty much. The login was stolen. It didn't have multifactor on it. And it could reach an enormous amount of stuff. So it only took one.
+J: And who did it?
+T: A nineteen-year-old college student. He pleaded guilty, and he got four years in prison. And he has to pay back about fourteen million dollars.
+J: He's basically our age.
+T: He is. So, use your powers for good.
+
+# Four ways to hand out keys
+T: Okay. There are four systems for deciding who gets in, and they all have nearly the same initials, so stay with me. The first one's role-based. RBAC. You're at a concert, and everyone has a pass.
+J: Ooh, a backstage pass!
+T: What does it say on it? Crew. Band. Press. It doesn't say Jonah. It says what your job is. And the job decides which doors open.
+J: So if I quit being crew, I turn in the pass.
+T: And nobody has to remember which doors to take you off of. Number two is rule-based. People call it RuBAC. The pool closes at nine.
+J: For everybody?
+T: For everybody. You could be the best swimmer in town. It's nine oh one, get out. So that one's about the situation. The time, or the place, or the device.
+J: Role is who I am. Rule is what's going on.
+T: Perfect. Number three, discretionary. DAC. You make a Google Doc. Who decides who sees it?
+J: Me. I click share.
+T: Because it's yours. It's at your discretion. And number four is mandatory. And this one's MAC, but it has nothing to do with MAC addresses, and I'm sorry about that.
+J: Who named these things?
+T: Nobody who had to take the test. So imagine you work for the government, and you write a report, and somebody stamps it top secret. Can you show it to your friend?
+J: No, probably not.
+T: But you wrote it!
+J: Doesn't matter. It's stamped.
+T: That's mandatory. The label decides. Not you.
+
+# Who cuts the cake?
+T: One more rule, and I love this one. There's one piece of cake, and two kids. How do you make it fair?
+J: One kid cuts, and the other one picks.
+T: Why does that work?
+J: Because if you cut it unfairly, the other one just takes the big half. You can't cheat by yourself.
+T: That's separation of duties. One person asks for the payment, and a different person approves it. So if you wanted to steal, you'd need to talk somebody else into it.
+J: Everything I needed to know, I learned from birthday cake.
+
+# Four, two, one
+T: Okay. Deep breath. Linux permissions.
+J: I'm scared, but go ahead.
+T: There are three things you can do to a file. You can read it, you can write to it, which means change it, or you can run it. And each one's worth some points. Read is four. Write is two. Run is one.
+J: Four, two, one. Okay.
+T: So if I say you've got a seven?
+J: Four plus two plus one. I can do everything.
+T: What about a six?
+J: Four plus two. I can read it and change it, but I can't run it.
+T: And a five?
+J: Four and one. I can read it and run it. I can't mess with it.
+T: And a zero?
+J: I get nothing.
+T: So now you just need to know there are three people. You, your group, and everybody else. Always in that order. So if a file is seven, five, zero?
+J: Okay. I've got seven, so I can do anything. My group's got five, so they can read it and run it. And everybody else gets zero. Go away.
+T: You just read Linux permissions.
+J: That's it? That's the scary thing?
+T: That's the scary thing. And the command to change them is called chmod. So chmod seven fifty, and then the file name. What about seven seven seven?
+J: Everybody gets everything. The whole planet can change my file.
+T: It's like taping your house key to the front door, with a note that says, feel free to repaint. People do it when something won't work, and they get frustrated. Don't.
+
+# FAQ
+J: Questions! I'm feeling powerful.
+Q: What's the difference between role-based and rule-based again?
+T: Role is who you are. Nurse, teacher, admin. Rule is the situation. What time is it, where are you, what device is that? A hospital might use both. Nurses can see charts, but only during their shift.
+Q: In chmod, does the letter O mean owner?
+T: No! That's the trap. O is others. The owner is U, for user. So O plus R means, let everybody else read it. If you thought that meant owner, you just shared your file with the world.
+Q: Why is seven seven seven such a big deal?
+T: Because anybody can read it, change it, and run it. So if an attacker gets any foothold at all, they can rewrite that file.
+Q: What's an access review?
+T: It's going down the list every few months and asking, does this person still need this key? People change jobs, and they quit, and they collect keys like souvenirs. You've got to take them back.
+
+# The short version
+J: Okay. One. Give out the smallest key that still works. Two. Role is your job, rule is the situation, discretionary means the owner decides, and mandatory means the stamp decides. Three. Four, two, one. Read, write, run. Me, my group, everybody else.
+T: And for the test, when they ask for the best permission, start from zero and add only what they said each person needs. Don't start from seven, and take away.
+J: Next time, somebody steals a laptop with twenty-six million people on it.
+T: And whether that's a disaster comes down to one setting. See you next passing period.

@@ -1,0 +1,116 @@
+@id 2.3
+@title Build a room nobody can sneak into
+@topic Protecting Physical Spaces
+@desc Jonah gets a budget and a server room. Tess tries to break in. Along the way: why Target has giant red balls out front and why your school makes visitors wait between two doors.
+@match Layers of physical security :: A castle: moat, wall, gate, guard, locked treasure room :: Each one slows you down and gives someone a chance to notice.
+@match Bollards :: The big red balls outside Target :: They're not decoration. They stop cars.
+@match Access control vestibule :: The two sets of doors at your school's front office :: You're stuck in the middle until someone says yes.
+@match Badge plus PIN :: A movie ticket plus a matching ID :: Finding a ticket on the ground isn't enough.
+@match Clean-desk policy :: Not leaving your diary open on the lunch table :: Put it away when you walk away.
+@term Perimeter :: The outside edge: fences, lights, gates.
+@term Bollard :: A short, solid post that stops vehicles.
+@term Access control vestibule :: A small space with two doors where only one opens at a time.
+@term Badge reader :: A lock that opens for a card and keeps a record.
+@term Biometric :: Something about your body, like a fingerprint or face.
+@term Clean-desk policy :: Lock up papers and devices when you leave.
+@term Visitor escort :: Guests walk with someone who works there.
+@term Secure disposal :: Shredding, wiping or destroying things before throwing them out.
+@faq If we have a badge reader, why do we need anything else? :: One badge opens the door for as many people as can fit through it. A reader can't count people.
+@faq Does an "Authorized Personnel Only" sign count as security? :: It's a deterrent. It scares off honest people. It doesn't stop anyone.
+@faq Isn't a fingerprint better than a badge? :: It's harder to steal, but you can't change it if it leaks. The strongest setup is two different kinds together.
+@faq What actually happens to old hard drives? :: Deleting files isn't enough. Drives get wiped with special software, or physically shredded.
+---
+# The budget
+T: Okay, I'm giving you a server room. It's on the first floor, right next to a coffee shop that's open to the public.
+J: That's a terrible place for a server room.
+T: It is. And you've got money for a few things to protect it. And I'm going to try to get in.
+J: Oh, it's on.
+
+# Intro
+T: This is Passing Period. I'm Tess.
+J: I'm Jonah, and I'm about to build a fortress. Topic two point three. Protecting physical spaces.
+
+# Start outside
+T: So where do you start?
+J: A huge lock on the door. Like, a bank vault lock.
+T: Okay. I'll drive my truck through the wall.
+J: You can't do that!
+T: Why not? What's stopping me?
+J: I don't know, maybe a fence?
+T: Good! Start outside and work your way in. Fences, lights, gates. That's called the perimeter. And there's a thing for trucks, too. You know the giant red balls in front of Target?
+J: Yeah, I used to climb on those.
+T: They're not decoration. They're there so a car can't go through the front doors. A post that does that is called a bollard.
+J: Those are a security thing? My entire childhood is a lie.
+
+# Like a castle
+T: So think about a castle. There's a moat. Then a wall. Then a gate, with a guard. And then, way inside, a locked room with the treasure.
+J: And if you get over the wall, you're still not at the treasure.
+T: Right. And every layer does two jobs. It slows me down, and it gives somebody a chance to notice me. The more valuable the room, the more layers are in front of it.
+J: Okay, so I've got my fence and my red balls. Now the building. I want badge readers on the doors.
+T: Nice. So only people with a badge get in. I'll just wait for someone with a badge, carry some boxes, and look sad.
+J: No! Piggybacking! Okay, that's fair. That's last episode.
+T: A badge reader can't count people. One badge opens the door, and three people can walk through it.
+
+# Stuck in the middle
+J: So how do I make it count people?
+T: You already know the answer. What happens when a visitor comes to your school?
+J: They go in the first door, and then they're stuck. There's a second door, and it's locked, and the lady in the office looks at them through the window. And then she buzzes them in.
+T: That little space between the doors has a name. It's called an access control vestibule. You might also hear the old name, mantrap. Two doors, and only one opens at a time.
+J: So if you sneak in behind me...
+T: Then we're both standing in a tiny room, and I have to explain myself.
+J: That's so awkward. I love it.
+T: Security loves awkward. That's the best thing there is for tailgating and piggybacking.
+J: Okay, I'm buying one of those. So now you're stuck.
+T: Now I find somebody's badge on the floor of the coffee shop.
+J: Oh, come on.
+T: People drop them all the time!
+J: Fine. Then a badge isn't enough. You need a badge and a PIN.
+T: There it is. Something you have, plus something you know. Or a fingerprint, which is called a biometric. So finding a badge is like finding a movie ticket with somebody else's name on it. You still can't get in.
+
+# The boring rules
+T: Okay, so you've built a really good room. And I'd like you to know that I'm inside it.
+J: Wait, how did you get in there?
+T: I had an appointment. I signed in at the front desk, I said I needed the restroom, and I went for a little walk.
+J: Nobody went with you?
+T: You didn't have a rule about that.
+J: Ohhh. So the rules matter too.
+T: The rules are half of it. Those are managerial controls. Visitors sign in, and somebody walks with them the whole time. That's an escort. Everybody wears their badge where you can see it. And you train people that it's okay to say, hey, can I help you find somebody?
+J: Which is the nice way of saying, who are you?
+T: And then there's the clean-desk policy. When you leave, you lock up your papers and your laptop. Because on my little walk, I took pictures of a sticky note.
+J: With a password on it.
+T: It's always got a password on it. So it's like leaving your diary open on the lunch table. You don't need a better lock. You need to close the diary.
+J: And what about the trash? You're going to go through my trash, aren't you?
+T: Already did. So shred the paper. And for old hard drives, wipe them or destroy them. That's called secure disposal.
+
+# Matching the fix to the problem
+J: Okay, so can we just line these up? Like, problem, fix?
+T: Let's do it. Somebody sneaks in behind you.
+J: The two-door thing. The vestibule.
+T: Somebody's watching you type.
+J: Uh, cover your hand? One of those screens that goes dark from the side?
+T: A privacy screen, yep. Somebody copies your badge.
+J: Badge plus a PIN. Or a fingerprint.
+T: Somebody goes through your trash.
+J: Shred it. Smash it.
+T: Somebody drives a truck at you.
+J: Giant red balls!
+T: You'd pass this unit right now.
+
+# FAQ
+J: Okay, questions.
+Q: If we already have a badge reader, why do we need anything else?
+T: Because one badge opens the door for everybody who can squeeze through it. The reader knows a card was there. It doesn't know how many people were.
+Q: Does a sign that says authorized personnel only count as security?
+T: It's a deterrent. It makes people think twice. But it only works on people who follow signs. It's not a barrier.
+Q: Isn't a fingerprint way better than a badge?
+T: It's a lot harder to steal. But if it ever does get copied, you can't get a new finger. So the strongest setup is two different kinds of proof together.
+Q: What really happens to old hard drives?
+T: Hitting delete doesn't do it. The data's usually still there. So companies wipe them with special software, or they put them in a machine that chews them up.
+J: There's a hard drive shredder?
+T: There is, and the videos are extremely satisfying.
+
+# The short version
+J: Okay, my fortress. One. Work from the outside in, and make every layer count. Two. To stop people sneaking in behind somebody, use the two-door trick. Three. The boring rules matter as much as the locks.
+T: And for the test, they love to ask for the best control for one specific attack. So name the attack first. If it's tailgating, look for the vestibule. If it's a copied card, look for the second factor.
+J: Next time, something gets past all that. How would you even know?
+T: We're going back to the Louvre, because the cameras did see it. See you next passing period.

@@ -1,0 +1,100 @@
+@id 1.2
+@title Somebody logged in as you
+@topic Suspicious Website Logins
+@desc Your phone says someone just signed in from another country. How did they get your password, and what do you do in the next five minutes?
+@story Half a million Roku accounts :: TechCrunch, April 2024 :: https://techcrunch.com/2024/04/12/roku-second-user-accounts-hacked/
+@match Reusing a password :: One key for your house, car, locker and gym bag :: Lose it once and every door is open.
+@match Brute force :: Trying 000, 001, 002 on a bike lock :: Slow for you. A computer never gets bored.
+@match Multifactor authentication (MFA) :: Picking up a package with your name and your ID :: Your name is easy to steal. Both together is hard.
+@match A session :: A concert wristband :: You showed your ticket once. Until someone cuts the wristband, you're in.
+@term Brute force :: A computer trying password after password until one works.
+@term Credential stuffing :: Taking logins leaked from one site and trying them on lots of others.
+@term Password manager :: An app that makes and remembers a long, different password for every site.
+@term Multifactor authentication (MFA) :: Needing two different kinds of proof: something you know, have or are.
+@term One-time password (OTP) :: A code that works once, for a short time.
+@term Session :: Being logged in. Ending the session kicks that device out.
+@faq Is getting a code by text good enough? :: It's much better than nothing. An authenticator app or a security key is stronger, because texts can be intercepted.
+@faq What if I get a code I didn't ask for? :: Someone probably has your password and is stuck at the second door. Never share the code. Change your password.
+@faq How do I know a login page is real? :: Read the address bar, not the page. Pages are easy to copy. Watch for addresses that are one letter off.
+@faq Is a long password better than a complicated one? :: Length wins. Four random words are easier to remember and harder to guess than something short with a dollar sign in it.
+---
+# New sign-in from Brazil
+J: So I'm on my couch last night, I'm watching a show, and my phone buzzes. New sign-in to your account. From Brazil.
+T: Are you in Brazil?
+J: Tess. I'm in sweatpants.
+T: Then somebody's got your password.
+J: Okay, but how? I didn't tell anybody. I didn't click on anything!
+T: You probably didn't do anything wrong last night. You did something wrong, like, three years ago.
+J: Three years ago? What did I do three years ago?
+
+# Intro
+T: This is Passing Period. I'm Tess, that's Jonah, and he's busy changing his passwords.
+J: Typing as fast as I can.
+T: It's AP Cybersecurity, topic one point two. Suspicious logins. Somebody's in your account. How did they get in, and what do you do about it?
+
+# Three ways they get your password
+T: So there are basically three ways somebody gets your password without you ever handing it over. Way one, they guess. And people are really guessable.
+J: Like, password one two three.
+T: Or your dog's name. Or your favorite team, plus the year. Attackers start with a list of the most common passwords, because it works way more often than it should.
+J: So that's like trying one two three four on every phone you find.
+T: Yep. Way two, they let a computer do the guessing. It tries millions of combinations, super fast. That's called brute force.
+J: Oh, that's the bike lock thing. Zero zero zero. Zero zero one. Zero zero two.
+T: On a bike lock, you'd be there all afternoon. A computer doesn't get bored. And way three is the one that got you. Reuse. Have you ever used the same password on more than one site?
+J: I mean, I have one really good one.
+T: And there it is. So three years ago, some little website you forgot about gets hacked. A game forum, a coupon site, whatever. Your email and your password end up on a list. And attackers take that list, and they try it everywhere. Your email. Your streaming. Your bank.
+J: So it's like I had one key made for my house, my car, my locker, and my gym bag. And then I dropped it at the gym.
+T: And now somebody's walking around town, trying it in every door. There's a name for that. Credential stuffing.
+
+# Half a million TVs
+T: This happened to Roku. You know, the streaming boxes?
+J: My grandma has one.
+T: So in twenty twenty-four, Roku says about five hundred and seventy-six thousand accounts got broken into. And nobody had hacked Roku.
+J: Wait, what do you mean, nobody hacked Roku?
+T: The logins came from somewhere else. Other sites had leaked them. But people used the same password on Roku, so the attackers just tried it. And it worked, over half a million times.
+J: And then what? They watched movies?
+T: In a few hundred accounts, they bought stuff with the saved credit card. Roku paid those people back. And then they turned on two-step login for every single account. All eighty million of them.
+
+# How to really lock the door
+J: Okay, so what's the fix? And please don't say, memorize forty different passwords.
+T: Nobody can do that. Don't even try. Get a password manager. It's an app that makes up a long, weird, different password for every site, and it remembers them for you.
+J: But then all my keys are in one place. Isn't that worse?
+T: It's one really good safe, instead of thirty sticky notes. You protect that one thing with a long password that you never use anywhere else.
+J: Okay, I can do one. What's the second thing?
+T: The second thing is the big one. MFA. Multifactor authentication.
+J: That's when it texts me a code.
+T: That's one kind. The idea is, you need two different types of proof. Something you know, like a password. Something you have, like your phone. Or something you are, like your fingerprint.
+J: Oh, it's like when you pick up a package. They want your name, and they want to see your ID.
+T: Perfect. Anybody can learn your name. Your name and your ID together, that's a lot harder. So if somebody in Brazil has your password, they're stuck. They don't have your phone.
+J: And the code it sends me, that's the OTP?
+T: One-time password. It works once, and then it's dead. If somebody finds it tomorrow, it's useless.
+
+# The next five minutes
+J: Okay, so I got the alert. Walk me through it. What do I do first?
+T: First, don't tap the alert. Go to the site yourself.
+J: Oh, right, because the alert could be the fake! That was last episode.
+T: Look at you! Second, change the password. And third, everybody forgets this one, sign out of all your other devices.
+J: Why? I already changed the password.
+T: Because they're already inside. When you log in, the site gives you something called a session. It's like the wristband at a concert. You don't show your ticket every time you go buy a water. You just show the wristband.
+J: So if I lock the front gate, the guy with the wristband is still in there. Dancing.
+T: Still dancing. You have to cut the wristband. That's what sign out everywhere does. And then check your recovery email and your phone number, in case they swapped in their own.
+
+# FAQ
+J: Alright, questions. Go.
+Q: Is getting a code by text good enough?
+T: It's so much better than nothing. But texts can be intercepted, and sometimes a scammer talks the phone company into moving your number to their phone. An app that makes the codes, or a little security key you plug in, is stronger.
+Q: What if I get a code, and I didn't ask for one?
+T: That usually means somebody already has your password, and they're stuck at the second door. Don't give that code to anybody. Don't approve anything. Go change your password.
+J: And nobody real is ever going to call and ask me to read them the code, right?
+T: Never. Not the bank, not the app, nobody.
+Q: How do I know if a login page is real?
+T: Look at the address bar, not the page. Copying a page is easy. So read the address slowly, because the fakes are sometimes just one letter off.
+Q: Is a long password better than a complicated one?
+T: Length wins. Four random words are easier for you to remember, and a lot harder to guess than something short with a dollar sign in it.
+J: So, purple tractor lasagna Tuesday.
+T: Well, not anymore. You just said it on a podcast.
+
+# The short version
+J: Okay, here's what I got. One. The same password everywhere is one key for every door. Two. Turn on MFA, so a stolen password isn't enough. Three. If they're already in, change the password, and cut the wristband.
+T: And that third one shows up on tests. If a question says somebody reset their password, but the attacker is still in the account, the answer is the session. Nobody ended it.
+J: Next time, free Wi-Fi. Two networks, almost the same name, and one of them is a trap.
+T: See you next passing period.

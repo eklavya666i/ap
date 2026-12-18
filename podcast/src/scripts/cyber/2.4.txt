@@ -1,0 +1,102 @@
+@id 2.4
+@title The camera saw everything
+@topic Detecting Physical Attacks
+@desc The Louvre had cameras, and one of them caught the thieves. Nobody was looking. How to read the clues people leave in doors, badges and video.
+@story What the Louvre's cameras caught :: ABC News / Good Morning America on the French inquiry, December 2025 :: https://www.goodmorningamerica.com/news/story/french-watchdog-details-uncertainty-louvre-security-cameras-heist-128277660
+@match Recording without watching :: Finding out from the security tape who ate your lunch yesterday :: Good for blame. Useless for saving the sandwich.
+@match Badge log :: A hall pass sign-out sheet :: It says who signed, where and when. It doesn't prove who actually walked out.
+@match Correlating evidence :: Your parents comparing your story, your location and the car's gas tank :: One clue is an excuse. Three clues are a story.
+@match Motion sensor placement :: A baby monitor goes in the nursery, not the kitchen :: Put it where nobody should be moving.
+@term Detective control :: Something that notices a problem, instead of stopping it.
+@term Badge entry log :: A record of every swipe: which badge, which door, what time, and whether it worked.
+@term Door-open duration :: How long the door stayed open after a swipe.
+@term Motion sensor :: Notices movement where there shouldn't be any.
+@term Facial recognition :: Software that matches a face on camera to a list of known faces.
+@term Stationary and patrolling guards :: One stays at a post. One walks a route.
+@term Correlate :: Put clues from different places side by side.
+@faq If one badge was swiped, doesn't that mean one person went in? :: No. It means one badge was used. Check how long the door was open and what the camera shows.
+@faq What does it mean if a badge is denied over and over? :: Someone's trying a card that doesn't have access. It could be a lost employee, or someone testing doors.
+@faq Are guards better than cameras? :: Different jobs. Cameras don't blink and keep a record. Guards can think, ask questions and react.
+@faq Where's the best place for a camera? :: Cover the way in, at an angle where you can see faces. A great view of the backs of people's heads isn't much help.
+---
+# One swipe, two people
+T: I've got a mystery for you. Last night, ten fourteen p.m., somebody swipes a badge at the server room. One swipe.
+J: Okay. One person went in.
+T: The door stays open for nineteen seconds.
+J: That's kind of a long time. How long does it take to walk through a door?
+T: Like, three. And then I pull up the camera.
+J: And what do you see?
+T: Two people.
+
+# Intro
+J: This is Passing Period. I'm Jonah, and I'm a detective now.
+T: I'm Tess. It's topic two point four, detecting physical attacks. Because sooner or later, something gets past the locks. The question is, do you notice?
+
+# Reading the clues
+J: Okay, so let me solve it. One badge, two people, and the door was open forever. Somebody got let in.
+T: So what was it?
+J: Tailgating. Or piggybacking. I'd have to see if the first guy held the door.
+T: That's really good. And did you notice how you got there? The badge log by itself told you nothing. One swipe, totally normal.
+J: And the door by itself is just, I don't know, maybe he was carrying something.
+T: But put all three together, and there's a story. That's called correlating. Putting clues from different places side by side.
+J: That's what my parents do. I say I was at the library. My phone says I was at the library. But the car has no gas.
+T: And that's when you know you're cooked.
+J: One clue is an excuse. Three clues is a whole conversation in the kitchen.
+
+# What each clue can tell you
+T: So let's go through the tools. A badge log records every swipe. Which badge, which door, what time, and whether it worked.
+J: So it's like the hall pass sign-out sheet.
+T: It is. And what's the problem with the sign-out sheet?
+J: You can write anybody's name on it.
+T: Right! So the log tells you a badge was used. It doesn't tell you who was holding it. So imagine somebody who always works days, and their badge opens a door at three in the morning.
+J: Either they really love their job, or it's not them.
+T: Stolen badge, or a copied one. Now, what if you see the same badge get denied, over and over, at different doors?
+J: Somebody's walking around trying doors.
+T: Yep. And here's a spooky one. Motion inside the room, after hours, and no swipe at all.
+J: So something's moving in there, and nobody used the door. They came in some other way.
+T: Or they never left.
+J: Why would you say that?
+
+# Back to the Louvre
+T: Okay, so let's go back to Paris. The heist. After it happened, the first thing everybody asked was, where were the cameras?
+J: Yeah, it's the Louvre. There must be a thousand cameras.
+T: The museum's director told the French senate that the only outside camera near that balcony was pointing the wrong way.
+J: You're kidding me.
+T: But then investigators kept digging, and it turned out a camera did pick them up. The thieves were right there, on video, working on the window.
+J: So what happened? Somebody called it in?
+T: Nobody was looking at that screen. The security room couldn't show every camera at the same time. By the time somebody pulled up the right one and zoomed in, the thieves were basically leaving.
+J: So the camera saw everything, and it didn't matter.
+T: Think about what a camera really is. If nobody's watching, it's not a guard. It's a diary.
+J: It can tell you who ate your sandwich yesterday. It can't save the sandwich.
+T: That's the lesson of this whole topic. Recording is not the same as detecting. Somebody, or something, has to notice in time.
+
+# Where you put things
+J: So how do you fix that? More screens?
+T: More screens, more people, or smarter cameras that tap you on the shoulder when something moves. Some can even match a face against a list of people they know. That's facial recognition. And you think really hard about where you put things.
+J: Like, not pointing the other way.
+T: That'd be a start. Cover the way in. And get an angle where you can see faces, not just the backs of heads.
+J: And motion sensors?
+T: Those go where nobody should be moving. You don't put one in a busy hallway, it'd go off all day. You put it in the vault, at night.
+J: Like a baby monitor. You put it in the baby's room. You don't put it in the kitchen.
+T: And then there are guards. You've got two kinds. A stationary guard stays in one spot, like a front desk. A patrolling guard walks around.
+J: So if I'm a bad guy, I can't learn where the patrolling one's going to be.
+T: Unless he walks the same route at the same time every night. So, don't do that. And guards do something none of this other stuff can do. They can think. They can walk up and say, hey, can I help you?
+
+# FAQ
+J: Alright, questions from the pile.
+Q: If one badge was swiped, doesn't that mean one person went in?
+T: Nope. It means one badge was used. Check how long the door was open, and check the camera.
+Q: What does it mean if a badge gets denied again and again?
+T: Somebody's trying a card that doesn't have access. It might be a lost new employee. It might be someone testing every door in the building. Either way, go look.
+Q: Are guards better than cameras?
+T: They do different jobs. A camera never blinks, and it keeps a record. A guard can think, and ask a question, and do something about it. You want both.
+Q: Where's the best place for a camera?
+T: Pointed at the way in, at an angle where you can see faces. A perfect view of the back of somebody's head isn't much help.
+
+# The short version
+J: Okay. One. One swipe doesn't mean one person. Two. Line up your clues. The badge, the door, and the video. Three. A camera that nobody's watching is just a diary.
+T: And on the test, if they hand you a log and ask what happened, look for what doesn't match. One swipe, two people. Day worker, middle of the night. Motion, and no swipe.
+J: And that's unit two! So what's unit three?
+T: Networks. And it starts with a kid who wanted to mess with a video game, and broke half the internet.
+J: Hold on, what?
+T: See you next passing period.

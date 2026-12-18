@@ -1,0 +1,99 @@
+@id 1.5
+@title Forty thousand alarms before lunch
+@topic Leveraging AI in Cyber Defense
+@desc A security team gets more alerts than any human could read. How AI helps sort them, and the ways it gets things wrong.
+@story Gmail's filters and curl's fake bug reports :: Google, The Keyword blog; Daniel Stenberg's blog (January 2026)
+@match Triage :: The nurse at the emergency room desk :: Chest pain goes first. The stubbed toe waits.
+@match Anomaly detection :: Your bank texting about a $400 purchase in another state :: Nobody told it that was theft. It just isn't like you.
+@match False positive :: Burnt toast setting off the smoke alarm :: Loud, annoying, and nothing's on fire.
+@match False negative :: A real fire and a silent smoke alarm :: The one you should worry about.
+@match Human in the loop :: Autocorrect :: It suggests. You still hit send, so it's still on you.
+@term Triage :: Sorting alerts by how urgent they are, so the worst ones get looked at first.
+@term Anomaly detection :: Learning what normal looks like, then flagging what doesn't fit.
+@term False positive :: An alarm about something harmless.
+@term False negative :: A real attack that sets off no alarm.
+@term Human in the loop :: A person checks the AI's work and makes the final call.
+@faq Is AI going to replace security analysts? :: It changes the job. Less reading, more checking and deciding. Someone still has to be responsible.
+@faq Which is worse, a false positive or a false negative? :: A false negative is a missed attack, so it's more dangerous. But too many false alarms cause misses too, because people stop listening.
+@faq Can attackers trick the AI? :: Yes. They change small things so an attack looks normal. That's why AI is one layer, not the only one.
+@faq Can I paste a suspicious email into a chatbot? :: Check your school or work rules first. Never paste passwords, private data or other people's information.
+---
+# Forty thousand
+T: Jonah, how many notifications did you get yesterday?
+J: Um... I don't know. A hundred and fifty?
+T: And how many did you read?
+J: Like, twelve.
+T: Okay. So now imagine it's your job, and you get forty thousand.
+J: Forty thousand a week?
+T: A day. And one of them is a real break-in. And you don't know which one.
+
+# Intro
+J: This is Passing Period. I'm Jonah, and I'm turning off my notifications.
+T: I'm Tess. Today we're finishing unit one of AP Cybersecurity, with topic one point five. How the good guys use AI. And how it messes up.
+
+# The front desk at the ER
+T: So a big company has thousands of computers, and they're all writing down everything that happens. Every login. Every download. And security tools read all that and go, hmm, this one looks weird. That's an alert.
+J: And there's forty thousand of them, and, like, three people.
+T: And three people. So the first thing AI is great at is called triage.
+J: That's a hospital word.
+T: It is! You walk into the emergency room, and there's somebody at the front desk deciding who goes first. Chest pain? Come right in. Stubbed your toe? Have a seat.
+J: So the AI doesn't fix anybody. It just decides who the doctor sees first.
+T: That's the perfect way to say it. It doesn't replace the doctor. It makes sure the doctor isn't looking at toes.
+
+# That doesn't look like you
+J: But how does it know which one's chest pain?
+T: It learns what normal looks like. Has your bank ever texted you, like, did you just spend four hundred dollars in Florida?
+J: My dad got one of those. He was not in Florida.
+T: And nobody wrote a rule that says Florida is bad. The computer just knows your dad. He buys gas, he buys coffee, he buys a lot of golf balls. And then suddenly, jet skis in Florida.
+J: So it's not looking for crime. It's looking for, that's not like him.
+T: That's called anomaly detection. An anomaly is just something that doesn't fit the pattern. Somebody who always logs in at eight in the morning from Ohio, and now it's three a.m., from somewhere else, and they're downloading everything.
+J: Yeah, that's a jet ski.
+T: That's a jet ski. And you already use this stuff every day. Your spam folder is AI. Google says Gmail blocks more than ninety-nine point nine percent of spam and phishing before you ever see it.
+J: So the junk I do see is the point one percent? How much junk is there?
+T: Billions. Every day.
+
+# When it's wrong
+J: Okay, so AI's a hero. What's the catch?
+T: The catch is, it makes mistakes. And there are two kinds, and people mix them up all the time. So let's use a smoke alarm.
+J: Okay, sure.
+T: You burn some toast. The alarm goes off. Is there a fire?
+J: No. There's just sad toast.
+T: That's a false positive. It said yes, there's a problem, and it was wrong. Now flip it. There's a real fire, and the alarm doesn't make a sound.
+J: Oh, that's so much worse.
+T: That's a false negative. It said nope, all good, and it was wrong.
+J: So positive means it beeped, negative means it didn't. And false means it got it wrong.
+T: I'm stealing that. That's the cleanest version I've heard.
+J: So then just turn it way up! Make it beep at everything.
+T: Then you get the toast problem. If it goes off every morning, what do you do?
+J: I take the battery out.
+T: Everybody does. And now you've got no alarm. So there's always a balance. We'll get way into that in unit three.
+
+# Confident and wrong
+T: There's one more problem, and it's a weird one. Chatbot AI can be wrong and sound totally sure about it.
+J: Like that kid in group projects.
+T: Every group has one! So there's this free tool called curl. It's tiny, it moves data around, and it's inside pretty much everything. Your phone, your car. And they used to pay people who found security bugs.
+J: That's cool. Like a treasure hunt.
+T: And then people started asking AI to find bugs for them. And it would write these long, serious, professional reports, about bugs that did not exist.
+J: You can't be serious.
+T: And real humans had to read every one. It got so bad that in early twenty twenty-six, they shut the reward program down.
+J: So somebody's confident robot ruined it for everybody.
+T: That's why there's this phrase, human in the loop. The AI can sort, and summarize, and suggest. But a person checks, and a person decides.
+J: It's like autocorrect. It can suggest whatever it wants, but I'm the one who hit send.
+T: And you're the one who has to explain it to your grandmother.
+
+# FAQ
+J: Alright, question time.
+Q: Is AI going to replace security analysts?
+T: It's changing the job more than ending it. Less time reading, more time checking and deciding. And when something goes wrong, you can't blame the robot. A person has to own it.
+Q: Which is worse, a false positive or a false negative?
+T: A false negative is a real attack that nobody saw, so that's the dangerous one. But a thousand false alarms can cause a miss too, because people stop listening.
+Q: Can attackers trick the AI?
+T: Yeah, they try all the time. They go slow, or they copy what normal looks like. So AI is one layer. You never want it to be the only one.
+Q: Can I paste a suspicious email into a chatbot and ask about it?
+T: Check the rules at your school or your job first. And never paste in passwords, or private information about other people. Once you paste it, it's left the building.
+
+# The short version
+J: Okay, unit one, landing the plane. One. AI is the front desk at the emergency room. It sorts. Two. It learns what normal is, and flags what doesn't fit. Three. It can beep at toast, it can miss a fire, and it can be wrong with a straight face. So keep a human in the loop.
+T: And a tip for the test. If an answer choice says AI removes the need for people, it's wrong. And the AI's summary isn't the evidence. The log is.
+J: So that's unit one! Next up, unit two. We leave the computer and go look at doors.
+T: And a museum robbery. See you next passing period.

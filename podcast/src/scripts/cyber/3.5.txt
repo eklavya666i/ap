@@ -1,0 +1,123 @@
+@id 3.5
+@title The alarm everybody ignored
+@topic Detecting Network Attacks
+@desc Target's security system caught the break-in and sent warnings. Nobody acted. How networks notice attacks, and how to match the clue to the crime.
+@story Target's missed warnings :: U.S. Senate Commerce Committee, "Kill Chain" analysis :: https://www.commerce.senate.gov/wp-content/uploads/media/doc/2014%200325%20Target%20Kill%20Chain%20Analysis.pdf
+@match NIDS vs. NIPS :: A smoke alarm vs. a sprinkler :: One makes noise. One does something about it.
+@match SIEM :: The teachers' group chat :: One teacher sees one weird thing. Together they see the pattern.
+@match Signature-based detection :: A wanted poster :: Great if they've got your picture. Useless if you're new.
+@match Anomaly-based detection :: Your dog barking at anyone it doesn't know :: Catches strangers. Also barks at the mail carrier.
+@match Baseline :: Knowing how far you usually hit a 7-iron :: You can't spot a weird shot until you know your normal one.
+@match Alert fatigue :: The car alarm on your street :: After the tenth time, nobody even looks out the window.
+@term NIDS :: Network intrusion detection system. Watches the network and sends alerts.
+@term NIPS :: Network intrusion prevention system. Watches, and can block.
+@term SIEM :: One place that collects everyone's logs and looks for patterns.
+@term Signature-based detection :: Matching traffic to known attacks.
+@term Anomaly-based detection :: Flagging traffic that isn't normal for this network.
+@term Baseline :: The record of what normal looks like.
+@term Threshold :: How sure the system has to be before it raises an alert.
+@term Alert fatigue :: People tuning out because there are too many alarms.
+@faq Why not just use both kinds of detection? :: Plenty of places do. It's called hybrid. It catches the most, but costs more and makes more alerts to check.
+@faq Does a SIEM block attacks? :: Not by itself. It collects, connects and alerts. People or other tools do the blocking.
+@faq How do you pick the right threshold? :: Start with a guess and adjust. Too high misses real attacks. Too low buries people in alarms.
+@faq What's a zero-day? :: An attack nobody has seen yet, so there's no wanted poster for it. That's where anomaly detection helps.
+---
+# It beeped
+J: So, Target. The forty million cards. I've been thinking about it.
+T: Okay, go on.
+J: They're a huge company. They must have had some kind of alarm.
+T: Oh, they had an alarm. They'd just bought a really expensive one.
+J: And it didn't work?
+T: It worked perfectly. It went off. More than once.
+
+# Intro
+T: This is Passing Period. I'm Tess.
+J: I'm Jonah, and I'm already mad. This is topic three point five, detecting network attacks. The end of unit three.
+
+# Smoke alarm or sprinkler
+T: So let's say you want to catch somebody sneaking around your network. You've got two main tools, and their names are almost the same. NIDS, and NIPS.
+J: Those sound like candy.
+T: The D in NIDS is for detection. The P in NIPS is for prevention. So what's the difference between a smoke alarm and a sprinkler?
+J: The smoke alarm yells at you. The sprinkler actually does something.
+T: That's the whole thing. A NIDS sees something bad, and it sends an alert. A NIPS sees something bad, and it can block it, right there.
+J: So why wouldn't you always want the sprinkler?
+T: What happens if you burn toast under a sprinkler?
+J: You ruin your whole kitchen. Okay, yeah.
+T: If a NIPS makes a mistake, it just blocked a real customer. So people are careful about what they let it do.
+
+# Comparing notes
+T: Now, every device is keeping its own diary. The firewall, the switches, the servers. And each one only sees a little piece.
+J: So nobody's got the whole picture.
+T: You know how one teacher thinks, huh, he seems tired today. And another teacher thinks, huh, no homework again. And then they talk.
+J: And then there's an email to my parents.
+T: That's a SIEM. It stands for security information and event management, and all it does is collect everybody's notes in one place and look for the pattern.
+J: So it's the teachers' group chat.
+T: It's the teachers' group chat. It doesn't punish you. It just finally puts it all together.
+
+# Wanted posters and guard dogs
+J: But how does any of it know what's bad?
+T: Two ways. The first one is a wanted poster. There's a list of known bad guys, and what they look like, and if you match the picture, beep. That's signature-based detection.
+J: That seems solid.
+T: It's fast, and it's almost never wrong. So what's the problem?
+J: If you're a new bad guy, there's no poster.
+T: Right. It can't catch what it's never seen. So the second way is a guard dog.
+J: Okay, I like this one already.
+T: The dog doesn't know who's a criminal. The dog knows your family. And anybody who isn't your family, it barks at.
+J: Including the mail carrier.
+T: Every single day. That's anomaly-based detection. First it learns what normal looks like. That's called a baseline. And then it barks at anything that's different.
+J: So it's like golf. I know I hit my seven-iron about a hundred and forty. So if one goes a hundred and ninety, something weird just happened.
+T: You hit the cart path.
+J: I always hit the cart path. But you can't know it's weird until you know what's normal.
+T: So, the poster catches known attacks, and it hardly ever cries wolf. The dog can catch brand-new ones, but it barks a lot more. And if you use both, that's called hybrid.
+
+# How sure is sure?
+T: And a lot of these tools don't just say good or bad. They give you a number. Like, I'm thirty-five percent sure this is bad. I'm ninety-five percent sure about this one.
+J: So you've got to pick a line.
+T: That's the threshold. Say you set it at seventy. Anything seventy or higher sets off an alert. So if something comes in at eighty-two?
+J: Then it goes beep.
+T: And sixty-five?
+J: Nothing. Even though it's still kind of suspicious.
+T: So if your line's too high, you miss real attacks. And if it's too low...
+J: It's toast all day.
+
+# So what happened at Target?
+T: Which brings us back to Target. The system caught the bad software while it was being installed. It sent warnings. The Senate looked into it later, and they said Target didn't act on several of those automatic warnings.
+J: But why? It literally told them!
+T: Have you ever lived near a car with a really sensitive alarm?
+J: Our neighbor's. It goes off if a leaf lands on it.
+T: And when it goes off now, do you look out the window?
+J: No. I put a pillow on my head. Ohhh.
+T: That's called alert fatigue. If you get a ton of alarms, and almost all of them are nothing, you stop hearing them. We don't know exactly what went through people's heads that day. But we know the warning was there, and the cards kept leaving.
+J: So the alarm's not the end. Somebody has to get up.
+
+# Name that attack
+T: Alright, lightning round. I give you the clue, you give me the attack. One IP address, and suddenly two different MAC addresses are claiming it.
+J: That's the burger. ARP poisoning.
+T: A switch sees thousands of brand-new MAC addresses in a minute.
+J: Bob, Bobby, Bob number three. MAC flooding.
+T: Tons of pings going to the broadcast address.
+J: Everybody text me back. Smurf.
+T: The website's working fine, but the number of visitors just fell off a cliff.
+J: Ooh. They're going somewhere else. Somebody changed the contact. DNS poisoning?
+T: Yes! That's the hardest one. A new network shows up called School Wi-Fi Free.
+J: That's an evil twin.
+T: And the whole second floor loses Wi-Fi, and there's a huge amount of radio noise.
+J: Air horn. Jamming!
+T: Six for six. You're hired.
+
+# FAQ
+J: Let's do some questions, before I let that go to my head.
+Q: Why not just use both kinds of detection all the time?
+T: A lot of places do, when the data really matters. But hybrid costs the most, it needs more people, and it makes more alerts to check. So it's a trade.
+Q: Does a SIEM block attacks?
+T: Not by itself. It collects, it connects the dots, and it raises its hand. Then a person, or another tool, does something.
+Q: How do you pick the right threshold?
+T: You start with a guess, and you watch, and you adjust. Too high, and you miss things. Too low, and nobody can keep up.
+Q: What's a zero-day? I keep hearing that.
+T: It's an attack that uses a hole nobody knew about yet. So there's no fix, and there's no wanted poster. That's when you really want the dog.
+
+# The short version
+J: Okay. One. The D detects, the P prevents. Smoke alarm, sprinkler. Two. Signatures are wanted posters, and anomaly detection is a guard dog. Three. A SIEM is the group chat where it all comes together. And four, an alarm only works if somebody gets up.
+T: And that's unit three! On the test, if the question says brand-new attack, think anomaly. If it says fewest false alarms, think signature.
+J: Next, unit four. Actual devices. Phones, laptops, thermostats.
+T: And every kind of bug that can live in them. See you next passing period.

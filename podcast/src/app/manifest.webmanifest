@@ -1,0 +1,13 @@
+{
+ "name": "Passing Period",
+ "short_name": "Passing Period",
+ "description": "School topics explained simply, one short episode at a time.",
+ "id": "./", "start_url": "./", "scope": "./",
+ "display": "standalone", "orientation": "any",
+ "background_color": "#ffffff", "theme_color": "#ffffff", "lang": "en", "categories": ["education"],
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}

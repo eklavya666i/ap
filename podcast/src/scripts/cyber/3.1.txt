@@ -1,0 +1,121 @@
+@id 3.1
+@title The gamer who broke the internet
+@topic Network Vulnerabilities and Attacks
+@desc In 2016, someone trying to knock PlayStation offline took down Twitter, Netflix and PayPal. The network attacks you need to know, explained with burgers, loudspeakers and group texts.
+@story The October 2016 Dyn attack :: U.S. Department of Justice, District of New Hampshire :: https://www.justice.gov/usao-nh/pr/individual-pleads-guilty-participating-internet-things-cyberattack-2016
+@match IP address vs. MAC address :: Your seat number vs. your fingerprint :: Your seat changes. Your fingerprint doesn't.
+@match ARP poisoning :: "Who had the burger?" and the wrong person yells "Me!" :: The waiter believes them, and now your food goes through them first.
+@match MAC flooding :: The front office's student list overflows, so every message goes out on the loudspeaker :: Now anyone listening hears everything.
+@match DNS poisoning :: Someone edits "Mom" in your contacts :: You tapped the right name and reached the wrong person.
+@match Rogue access point :: Someone props open the back door with a brick :: It's a real way into the building. Nobody approved it.
+@match Smurf attack :: Texting the whole school "hit me back!" from your number :: Everyone replies at once, and your phone melts.
+@match DDoS :: A fake crowd jamming the doors of a store :: Nothing's stolen. Real customers just can't get in.
+@term IP address :: Where your device is on the network right now. It can change.
+@term MAC address :: The ID built into your device's network hardware.
+@term ARP poisoning :: Lying about which device an IP address belongs to, so traffic comes to you.
+@term On-path attack :: Secretly sitting between two devices. Also called man-in-the-middle.
+@term MAC flooding :: Overloading a switch with fake addresses so it sends everything to everyone.
+@term DNS poisoning :: Planting a fake record so a real web address leads to a fake site.
+@term DoS and DDoS :: Flooding a target so nobody can use it. DDoS does it from many devices at once.
+@term Smurf attack :: Pinging a whole network with the victim's address as the sender, so every reply hits the victim.
+@term Rogue access point :: Wi-Fi gear someone plugged into the network without permission.
+@faq What's the difference between DoS and DDoS? :: The extra D is for distributed. One attacker device is DoS. Thousands at once is DDoS.
+@faq Can someone across the world ARP poison me? :: No. ARP only works on your local network, so they'd have to be on it already.
+@faq Why is it called a smurf attack? :: It's named after an old program called Smurf. Lots of tiny things ganging up on one big one.
+@faq How do companies find these holes first? :: They run vulnerability scanners on their own networks, then fix the worst problems first.
+---
+# Half the internet is down
+J: Tess. You said a kid broke half the internet.
+T: I did say that.
+J: You can't just say that and leave.
+T: Okay. October twenty-first, twenty sixteen. It's a Friday. Twitter stops loading. Then Netflix. Then PayPal, and Amazon, and Tumblr.
+J: All at once?
+T: All at once. And none of those companies had been attacked. Somebody was trying to knock PlayStation offline.
+
+# Intro
+T: This is Passing Period. I'm Tess.
+J: I'm Jonah, and I have so many questions.
+T: This is the start of unit three, networks. Topic three point one. And don't panic about the names in this one. Every one of these attacks is something you've already seen in real life.
+
+# Two kinds of address
+T: First, the one thing you need before anything else. Every device on a network has two addresses.
+J: Why does it need two?
+T: Think about you in class. You've got a seat. Row three, seat four. That's where you are right now, and tomorrow it could change. That's your IP address.
+J: Okay. And the other one?
+T: Your fingerprint. It's yours, it came with you, and it doesn't change when you switch seats. That's your MAC address. It's built into the hardware.
+J: So IP is where I'm sitting. MAC is who I am.
+T: That's it. And the network is constantly matching the two. Who's in row three, seat four? That matching is called ARP.
+
+# Who had the burger?
+T: Now let's break it. You're at a restaurant. The waiter comes out and says, who had the burger?
+J: And that's me.
+T: But before you can say anything, a guy at the next table yells, me!
+J: Well, that's rude.
+T: And the waiter believes him. Why wouldn't he? So your burger goes to that guy. He looks at it, maybe takes a bite, and then he passes it to you. You get your burger, so you don't complain.
+J: But he got to it first.
+T: Every time. That's ARP poisoning. The attacker keeps telling the network, hey, that IP address? That's me. So your traffic goes to him first.
+J: And he can read it.
+T: He can read it, or change it, and then pass it along so nobody notices. Sitting in the middle like that is called an on-path attack. You'll also hear man-in-the-middle. And faking your MAC address to pull it off is MAC spoofing.
+
+# Put it on the loudspeaker
+T: Next one. The box that connects everybody inside a building is called a switch. And think of it like the front office at school. They've got a list of which student's in which room. A message comes in for you, and they send it only to your room.
+J: So nobody else hears it.
+T: Right. Now imagine I send them ten thousand fake new students. Here's Bob, here's Bobby, here's Bob number three. Their list fills up. And now a message comes in for you, and they can't find you.
+J: So what do they do?
+T: They give up, and read it over the loudspeaker. To every room.
+J: Oh no. So everybody hears everything.
+T: And I'm sitting in the back of one of those rooms, taking notes. That's MAC flooding. Too many fake addresses, the switch's table fills up, and it starts sending everything to everyone.
+
+# You called the wrong Mom
+T: Okay, DNS. When you type in a website, your computer doesn't know where that is. It only knows numbers. DNS is what turns the name into the number.
+J: So it's my contacts. I tap Mom. I have no idea what my mom's number is.
+T: Nobody does! So what if I grabbed your phone, and changed the number under Mom?
+J: Then I'd tap Mom, and I'd get you.
+T: Hi, sweetie. What's your password?
+J: Gross. Please stop.
+T: That's DNS poisoning. You typed the right address. You did everything right. And you still ended up on a fake site, because somebody changed the contact. And when the fake site collects your login, that's called credential harvesting.
+
+# Text me back
+T: Now the loud ones. Denial of service. You've heard this before. It's making something stop working.
+J: The air horn.
+T: The air horn. So picture a fake crowd, standing in the doorway of a store. They're not buying anything, they're not stealing anything. They're just in the way. And if it's a huge crowd from everywhere at once, that's distributed denial of service. DDoS.
+J: And that's what hit Twitter and Netflix?
+T: It is, but let me give you one more first, because it's my favorite. The Smurf attack. I send a text to every single person in school. Hey, text me back! But I fake it, so it looks like it came from your number.
+J: So everyone texts me back. At the same time.
+T: Two thousand texts.
+J: My phone's on fire.
+T: And the messages I sent were tiny. Everybody else did the work. In network terms, I ping the broadcast address, which means everybody, and I put your address as the sender. Everybody answers you.
+
+# The secret plug
+T: And one sneaky one. Somebody finds an empty network plug in the wall, behind a desk, and they plug in their own little Wi-Fi box.
+J: So now there's a secret back door, and they can use it from the parking lot.
+T: That's called a rogue access point. And it's not the same as an evil twin. An evil twin is pretending to be your network. A rogue one is really plugged in to your network. Nobody said it could be there.
+
+# So, about that gamer
+J: Okay. The gamer.
+T: So somebody built an army of hacked stuff. Security cameras, home routers, little internet gadgets that still had the password they came with. That's called a botnet. Thousands of devices, all following orders, and their owners had no idea.
+J: So somebody's doorbell was in an army.
+T: Pretty much. And this person, who was a minor at the time, wanted to take down the PlayStation Network. So they aimed the army at a company called Dyn.
+J: Never heard of it.
+T: Nobody had! But Dyn ran the contact list. The DNS. For PlayStation, and also for Twitter, Netflix, PayPal, and a ton of others.
+J: Ohhh. So those sites were all fine. Nobody could look up the number.
+T: Nobody could look up the number. The store was open, and the phone book was on fire.
+J: That's the craziest thing I've heard all week.
+T: They pleaded guilty a few years later.
+
+# FAQ
+J: Okay, questions, because I bet there are a lot.
+Q: What's the difference between DoS and DDoS?
+T: The extra D is for distributed. One device flooding you is a DoS. Thousands of devices from all over is a DDoS. It's a lot harder to block, because there's no single person to block.
+Q: Could somebody on the other side of the world ARP poison me?
+T: No. ARP only works on your local network, like your school, or your house. They'd have to be in the restaurant to yell, that's my burger.
+Q: Why is it called a Smurf attack?
+T: There was an old program called Smurf that did it. And it fits. A bunch of tiny things, all ganging up on one big one.
+Q: How do companies find these problems before the bad guys do?
+T: They attack themselves, kind of. They run a tool called a vulnerability scanner. It checks everything for known weak spots and prints a list. And they fix the scary ones first. Easy to do, and lots of damage, goes to the top.
+
+# The short version
+J: Okay. One. ARP poisoning. The wrong guy says, that's my burger. Two. MAC flooding. The front office gives up and uses the loudspeaker. Three. DNS poisoning. Somebody changed Mom in my contacts. Four. Smurf. Everybody texts me back.
+T: And five, a DDoS is a giant fake crowd. For the test, also think about what each one breaks. If they're reading your stuff, that's confidentiality. If you land in the wrong place, that's integrity. If it's just down, it's availability.
+J: Next time, the worst Wi-Fi setup in the history of shopping.
+T: See you next passing period.

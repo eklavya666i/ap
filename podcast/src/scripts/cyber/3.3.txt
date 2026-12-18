@@ -1,0 +1,116 @@
+@id 3.3
+@title The casino and the fish tank
+@topic Protecting Networks: Segmentation
+@desc Attackers got into a casino through the thermometer in its aquarium. Why one big network is a bad idea, and four ways to split it up.
+@story The casino fish tank hack :: The Washington Post, July 2017 :: https://www.washingtonpost.com/news/innovations/wp/2017/07/21/how-a-fish-tank-helped-hack-a-casino/
+@match Segmentation :: A ship with sealed compartments :: One room floods. The ship doesn't sink.
+@match DMZ (screened subnet) :: Your front porch :: The pizza guy can stand there. He can't get to your bedroom.
+@match VLANs :: Different group chats on the same phone :: Same device, separate conversations.
+@match Subnet mask :: An area code :: The first part says which neighborhood. The last part says which house.
+@match Port security :: Assigned seats with your name on them :: Someone else sits down, and the teacher notices right away.
+@term Flat network :: Everything on one big network, with nothing in between.
+@term Segmentation :: Splitting a network into separate parts so trouble can't spread.
+@term Screened subnet (DMZ) :: A zone for things the public has to reach, with a firewall on each side.
+@term Subnetting :: Splitting a network using ranges of IP addresses.
+@term VLAN :: Separate virtual networks running on the same switch.
+@term Port security :: Limiting which devices, and how many, can use a switch port.
+@term Security zone :: A group of systems that need the same level of protection.
+@faq Is a DMZ outside the network? :: No. It's a buffer zone with protection on both sides, between the internet and the inside.
+@faq What's the difference between a subnet and a VLAN? :: A subnet splits things up by IP address. A VLAN splits things up on the switch. They're often used together.
+@faq Does splitting the network stop attacks? :: It doesn't stop the first break-in. It stops that break-in from reaching everything else.
+@faq Should I do this at home? :: The easy version is your router's guest network. Put visitors and smart gadgets there.
+---
+# There's something in the aquarium
+T: Jonah, if you were going to rob a casino, how would you do it?
+J: I've seen the movies. You need eleven guys, and one of them has to be an acrobat.
+T: What about the fish tank?
+J: What about the fish tank?
+T: There was a big fancy aquarium in the lobby, with a sensor that checked the temperature. And it was connected to the internet. And that's how they got in.
+J: Through the fish thermometer.
+
+# Intro
+T: This is Passing Period. I'm Tess.
+J: I'm Jonah, and I'm rooting for the fish. This is topic three point three. Segmentation.
+T: Which is a big word for, don't put everything in one room.
+
+# One big room
+J: Okay, so back up. How does a thermometer get you anything? Who cares how warm the fish are?
+T: Nobody cares about the thermometer. But what was it connected to?
+J: The internet.
+T: And what else?
+J: And the casino's network. Ohhh. The same network as the important stuff.
+T: A security company called Darktrace wrote it up in twenty seventeen. Somebody got into the fish tank, used it to look around, found other weak spots, and moved deeper into the network. Then they sent out about ten gigabytes of data, to a device in Finland.
+J: So the fish tank was the unlocked window.
+T: And once you were through the window, there were no more doors. That's called a flat network. One big room, and everything's in it.
+
+# Ships and submarines
+T: So here's the fix. You know how a big ship is built? Inside, it's split into sections, with heavy doors between them.
+J: So if you hit something, one section fills up with water. But the ship doesn't go down.
+T: That's segmentation. You split the network into pieces. If one piece gets hit, you close the door, and the rest of it stays dry.
+J: So if the fish tank had been in its own little section...
+T: Then they'd have gotten the fish tank. Congratulations, you know how warm the fish are.
+J: It doesn't stop them from getting in. It stops them from getting anywhere.
+T: That's the whole episode. You can go to class now.
+
+# The front porch
+J: I've got four minutes. Keep going.
+T: Okay, four ways to split things up. First one. Some stuff has to be open to the public. Like a company's website. Anybody in the world can visit it.
+J: Right, or it's not a website.
+T: But that means anybody in the world can poke at it, too. So where do you put it? You don't want it deep inside, next to the payroll.
+J: And you can't put it outside, because then there's nothing protecting it.
+T: So think about a pizza delivery. Where does the pizza guy go?
+J: The front porch.
+T: He can come up to the porch. He can ring the bell. He can't wander into your bedroom. That porch is called a DMZ. The other name is a screened subnet. There's a firewall on the street side, and another one on the house side.
+J: So if somebody breaks the website, they're standing on the porch, and the front door's still locked.
+T: And that's why people get this wrong on tests. The DMZ isn't outside. It's in between.
+
+# Area codes and group chats
+T: Second way. Subnetting. You split things up using IP addresses. And an address has two parts. The first part is the neighborhood. The last part is the house.
+J: So it's like a phone number. The area code tells you where, and the rest tells you who.
+T: Perfect. And something called the subnet mask tells you where that line is. So all the cameras get one area code, all the printers get another.
+J: Okay, and number three?
+T: VLANs. Virtual local area networks. So imagine one physical switch. One box. Students, teachers, and security cameras are all plugged into the same box.
+J: That sounds like a flat network.
+T: It would be. But a VLAN lets that one box act like three separate boxes. The students can't see the cameras. The cameras can't see the teachers.
+J: So it's like group chats. They're all on my phone. But what I say in one doesn't show up in the other.
+T: Thank goodness.
+J: Thank goodness.
+T: And if somebody in one chat needs to talk to another one, that message has to go through a router or a firewall, and the rules decide if it's allowed. So VLANs separate things, but you still need the rules.
+
+# Assigned seats
+T: And number four is port security. A port, here, is just a hole in the switch or in the wall where you plug in a cable. And you can tell it, only this one device is allowed here.
+J: So it's assigned seats. If some random guy sits down in Emma's seat, the teacher knows right away.
+T: And he gets kicked out. It also stops that flooding attack. Remember the ten thousand fake students?
+J: Bob, Bobby, Bob number three.
+T: If the port only allows one name, Bobby never gets in the door.
+
+# Where does it go?
+J: Okay, quiz me. Give me stuff, and I'll tell you where it goes.
+T: You run a hospital. The public website.
+J: The porch. DMZ.
+T: The Wi-Fi for people in the waiting room.
+J: Its own thing. Guest network. They get the internet, and that's it.
+T: The smart TVs and the cameras.
+J: Their own section, because they're basically fish tanks.
+T: They're all fish tanks. And the patient records?
+J: Way deep inside. Locked up, with really strict rules about who can get in.
+T: That's called a high security zone. You group things by how much you trust them, and how bad it would be to lose them. And then you put the strictest rules around the worst-case stuff.
+
+# FAQ
+J: Alright, questions.
+Q: So is a DMZ outside the network or inside?
+T: It's in between. It's a buffer. It's got a firewall facing the internet, and another one facing the inside.
+Q: What's the difference between a subnet and a VLAN?
+T: A subnet splits things up by address. A VLAN splits things up on the switch. Real networks usually use both together, so each group gets its own VLAN and its own range of addresses.
+Q: Does splitting up the network stop attacks?
+T: It doesn't stop the first break-in. It stops that first break-in from turning into everything. Remember the word lateral movement? This is the cure for it.
+Q: Is this something I can do at home?
+T: The easy version, yeah. Your router probably has a guest network. Put your visitors on it, and your smart plugs, and your TV. Keep your laptop on the main one.
+J: And put the fish on there, too.
+T: And definitely the fish.
+
+# The short version
+J: Okay. One. One big network means one break-in gets everything. Two. Split it up, like a ship. Three. The public stuff goes on the porch, which is the DMZ. Four. VLANs are group chats, subnets are area codes, and port security is assigned seats.
+T: And for the test, if they want to separate people who are plugged into the same switch, the answer is VLAN. If the public has to reach it, the answer is DMZ.
+J: Next time, we meet the bouncer.
+T: And a bank that didn't have one. See you next passing period.

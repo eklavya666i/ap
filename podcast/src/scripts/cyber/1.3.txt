@@ -1,0 +1,99 @@
+@id 1.3
+@title The Wi-Fi that isn't the Wi-Fi
+@topic Best Practices for Public Networks
+@desc A passenger on a plane set up fake Wi-Fi and collected people's logins. Why that's so easy, and what protects you.
+@story Fake Wi-Fi on flights in Australia :: Australian Federal Police, November 2025 :: https://afp.gov.au/news-centre/media-release/wa-man-jailed-stealing-intimate-material-and-using-evil-twin-wifi
+@match SSID (network name) :: A name tag :: Anyone can write "Hi, I'm the manager" on one.
+@match Evil twin :: A mail carrier who opens, reads and reseals your letters :: The mail still arrives, so you never notice.
+@match VPN :: Passing a note in a locked box :: Everyone who carries it can see the box. Nobody can read the note.
+@match Jamming :: An air horn while you're trying to talk :: Nothing is stolen. The conversation just stops working.
+@match War driving :: Walking down the street noting which car doors are unlocked :: Nothing's been taken yet. They're making a list.
+@term SSID :: The name a Wi-Fi network shows you.
+@term Evil twin :: A fake network with the same name, or almost the same name, as a real one.
+@term Auto-join :: Your phone connecting by itself to a network name it remembers.
+@term VPN :: A private, encrypted tunnel for everything leaving your device.
+@term HTTPS :: Encryption between you and one website. That's the lock icon.
+@term Jamming :: Blasting radio noise so nobody can connect.
+@term Denial of service (DoS) :: Making something stop working for the people who need it.
+@term War driving :: Driving around mapping Wi-Fi networks to find weak ones.
+@faq Is it okay to use public Wi-Fi at all? :: Yes, for looking things up. Save banking and shopping for home, or use your phone's data.
+@faq How can I tell which network is the fake one? :: Often you can't, because the name can be identical. Ask the staff, or use your data.
+@faq If a website has a lock icon, is it safe? :: The lock means the trip is private. It doesn't mean the site is honest. Scammers can get a lock too.
+@faq Does a VPN stop viruses? :: No. A VPN protects the trip. If you download something bad, it arrives privately.
+---
+# Seat 14C
+T: Picture this. You're on a plane. You've got your headphones on, you open the Wi-Fi list, and there's the airline's network.
+J: Okay, so I join it.
+T: A page pops up. Sign in with your email, or with one of your social accounts.
+J: Sure, I've done that a hundred times.
+T: Except the Wi-Fi isn't coming from the plane. It's coming from a guy a few rows back, with a little box in his carry-on.
+J: No way. That's a movie.
+T: That's Australia, in twenty twenty-four. And he's in prison.
+
+# Intro
+J: Welcome back to Passing Period. I'm Jonah, and I'm never flying again.
+T: I'm Tess, and you're fine. This is AP Cybersecurity, topic one point three. Public networks. What can go wrong on free Wi-Fi, and how to use it without being weird about it.
+
+# The evil twin
+J: Okay, so how do you even fake Wi-Fi?
+T: It's embarrassingly easy. Every Wi-Fi network has a name. That name is called the SSID. And anybody can pick any name they want.
+J: Like how my neighbor's is, get off my LAN.
+T: Everybody has that neighbor. So nothing stops me from naming mine, Airport Free Wi-Fi. Nobody checks.
+J: So it's a name tag. I can write, hi, I'm the manager, on a name tag.
+T: And people will start handing you stuff. That copycat network is called an evil twin. Your phone connects to it, the internet even works, and everything you do goes through the attacker first.
+J: Hold on, the internet works? So I wouldn't notice anything?
+T: That's what makes it so good. It's like a mail carrier who opens every letter, reads it, seals it back up, and then delivers it. Your mail still shows up.
+J: That's so creepy. So what did the guy on the plane get?
+T: People's logins. His network sent everybody to a page asking them to sign in with an email or a social account, and they typed it right in. He did it at airports, and on flights.
+J: So how'd he get caught?
+T: The airline's own staff spotted a strange network in the air and reported it. Police searched his bag when he landed. And in twenty twenty-five he was sentenced to more than seven years.
+
+# Your phone is too friendly
+T: And here's the part that gets people. Your phone remembers networks. So if you've ever joined one called Coffee House Guest, your phone will happily join anything called Coffee House Guest. By itself. In your pocket.
+J: So I could be on the fake one, and I never even touched my phone?
+T: Right. That's auto-join. Turn it off for public networks.
+J: Okay. What else?
+T: Ask somebody what the real name is. Just ask the person at the counter.
+J: That's so low tech.
+T: The good stuff usually is.
+
+# The locked box
+J: So what about a VPN? Every YouTuber on Earth is sponsored by one.
+T: Okay, forget the ads for a second. Imagine you're passing a note across the classroom. It goes through five people, and any of them can read it.
+J: Which is why I stopped passing notes.
+T: A VPN puts that note in a locked box. It still goes through all five people, but none of them can open it. It only opens at the other end.
+J: So if I'm on the evil twin, the guy's just holding a locked box.
+T: He can tell you're sending something. He can't read it.
+J: Okay, so a VPN makes me safe. Done.
+T: No! And this is where people lose points. The VPN protects the trip. It doesn't check where you're going. If you visit a fake bank site on a VPN, you just delivered your password to a scammer in a very nice locked box.
+J: So, safe road, wrong house.
+T: Ooh, safe road, wrong house. That's good. I'm keeping that.
+J: And the little lock in the browser, the HTTPS thing. Is that the same idea?
+T: Close. HTTPS locks the box between you and one website. A VPN locks up everything leaving your device. On public Wi-Fi, you want both.
+
+# Two more words
+T: Two more words you need. The first one is jamming.
+J: Like, traffic?
+T: Like somebody blowing an air horn while you're trying to talk to a friend. Wi-Fi is radio. If I blast noise on that radio channel, nobody can connect. I'm not stealing anything. I'm just making it stop working.
+J: So that's just being a jerk.
+T: It is! It's called a denial of service, and you'll hear that one a lot. And the second word is war driving. Somebody drives around with a laptop, making a map of everyone's Wi-Fi, looking for weak spots.
+J: So that's like walking down the street, checking which car doors are unlocked.
+T: And not even opening them yet. Just writing it down for later.
+
+# FAQ
+J: Okay, questions people ask. First one.
+Q: Is it okay to use public Wi-Fi at all?
+T: Yeah, it's fine for looking stuff up. Just save the banking and the shopping for home, or switch to your phone's data.
+Q: How can I tell which network is the fake one?
+T: Honestly? A lot of the time you can't. The name can be exactly the same. So don't try to be a detective. Ask the staff, or use your data.
+Q: If a website has the lock icon, is it safe?
+T: The lock means the trip is private. It doesn't mean the site is honest. Scammers can get a lock too.
+J: Safe road, wrong house.
+Q: Does a VPN stop viruses?
+T: Nope. If you download something bad, the VPN just brings it to you, privately.
+
+# The short version
+J: Alright. One. A Wi-Fi name is a name tag, and anybody can write one. Two. A VPN hides the trip, not the destination. Three. When you're not sure, use your data.
+T: And for the test, learn the clues. Two networks with the same name, or almost the same name, is an evil twin. Everybody's Wi-Fi dying at once, with a lot of radio noise, is jamming. And jamming is an attack on availability. Nothing got stolen. It just stopped working.
+J: Next time, you get a call from your best friend. It's definitely their voice. It's not them.
+T: See you next passing period.

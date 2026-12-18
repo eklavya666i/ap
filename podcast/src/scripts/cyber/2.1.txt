@@ -1,0 +1,131 @@
+@id 2.1
+@title What are you protecting, and from who?
+@topic Cyber Foundations
+@desc The big ideas the whole course is built on: three things to protect, four ways to handle risk, and how one air conditioning company led to 40 million stolen cards.
+@story The 2013 Target breach :: U.S. Senate Commerce Committee, "Kill Chain" analysis :: https://www.commerce.senate.gov/wp-content/uploads/media/doc/2014%200325%20Target%20Kill%20Chain%20Analysis.pdf
+@match Confidentiality, integrity, availability :: Your grades get posted, get changed, or the site is down the night before finals :: Three different problems, one grade book.
+@match Asset, vulnerability, threat :: Your bike, the cheap lock, and the bike thief :: Risk is when all three line up.
+@match The four risk responses :: A golf hole with a lake in front of the green :: Play around it, practice the shot, use an old ball, or have someone else pay.
+@match Lateral movement :: Coming in through the gym and ending up in the principal's office :: Getting in was step one. Moving around was the real damage.
+@match Defense in depth :: Dressing for snow :: If one layer gets soaked, you've still got the others.
+@term Confidentiality :: Only the right people can see it.
+@term Integrity :: It's accurate, and nobody changed it who shouldn't have.
+@term Availability :: You can get to it when you need it.
+@term Asset, vulnerability, threat :: The thing you care about, its weak spot, and who could use that weak spot.
+@term Avoid, mitigate, transfer, accept :: Skip the risk, shrink it, make it someone else's bill, or live with it.
+@term Residual risk :: The risk that's still left after you've done all that.
+@term Reconnaissance :: Looking around before attacking.
+@term Lateral movement :: Going from the first computer they got into to others on the network.
+@term Exfiltration :: Sneaking the data out.
+@term Defense in depth :: Several layers of protection, so one failure isn't the end.
+@faq How do I keep threat and vulnerability straight? :: The vulnerability is about you: your weak spot. The threat is about them: who could use it.
+@faq Why not just fix every risk? :: There are too many, and fixing costs time and money. Rank them by how likely and how bad, then start at the top.
+@faq Are insiders always bad guys? :: An insider attack means someone misused access they were given. But careless people cause plenty of damage too.
+@faq Does a security camera prevent crime? :: It might scare someone off, but on the test a camera is detective. It records. It doesn't block the door.
+---
+# You run a hospital
+T: Okay, you're in charge of a hospital. What's worth protecting?
+J: The patient records.
+T: Good. What else?
+J: Um, the medicine? The giant MRI machine?
+T: Yep. What about the parking garage?
+J: Why would anybody hack a parking garage?
+T: They wouldn't. They'd just walk in that way.
+
+# Intro
+T: This is Passing Period. I'm Tess.
+J: I'm Jonah, and I'm suddenly worried about parking garages.
+T: Today is topic two point one, the foundations. This one's a big one. If you get this episode, the rest of the course gets a lot easier.
+
+# Three things that can go wrong
+T: Everything in cybersecurity is about protecting three things. And the initials are C, I, A. Which has nothing to do with spies.
+J: Well, that's a letdown.
+T: Confidentiality, integrity, availability. So let's use your grades.
+J: Let's not use my grades.
+T: Confidentiality means only the right people can see them. So if somebody posts your report card in the group chat...
+J: Confidentiality, gone. Also my social life.
+T: Integrity means they're accurate, and nobody messed with them. So if you sneak in and turn a C into an A...
+J: That's an integrity problem. In, like, two different ways.
+T: And availability means you can get to it when you need it. So it's the night before finals, and the grade site is down.
+J: Nobody stole anything, nobody changed anything. I just can't get in.
+T: Right. And every attack in this whole course breaks at least one of those three.
+J: Okay, so what about ransomware? Where they lock up all your files and make you pay?
+T: You tell me. You can't open your files. So that's...
+J: That's availability!
+T: Mostly, yeah. And if they copy the files before they lock them, now it's confidentiality too.
+
+# Your bike, the lock, and the thief
+T: Next. Three words that sound the same, and they're not. Asset. Vulnerability. Threat.
+J: I'd have guessed they all mean, bad stuff.
+T: Think about your bike. The bike is the asset. It's the thing you care about. The cheap little lock is the vulnerability. That's the weak spot. And the threat is the person who steals bikes.
+J: So you need all three. If there's no bike, nobody cares. If it's a great lock, the thief's out of luck.
+T: And risk is when they line up. You size it up with two questions. How likely is it? And how bad would it be?
+
+# The lake in front of the green
+T: Once you know the risk, you've got four choices. You play a little golf, right?
+J: I lose a lot of golf balls, if that counts.
+T: Perfect. So the green's on the other side of a lake. Choice one, play around the lake. Now the water's not even in the picture. That's called avoid.
+J: Boring, but dry.
+T: Choice two. Pick the right club, aim for the fat part of the green, practice that shot. You're still going over water, but it's a lot less likely to go wrong. That's mitigate. It means, make the risk smaller.
+J: Okay. Choice three?
+T: You grab an old, scuffed-up ball you don't care about.
+J: Oh, I only do that one.
+T: That's accept. You know it might get wet, and you've decided you can live with it. And choice four is transfer. That's insurance. If it goes wrong, somebody else pays.
+J: I don't think they make insurance for golf balls.
+T: They should, for you. But companies do buy cyber insurance. And here's the trap. Insurance doesn't make an attack any less likely. It just changes who gets the bill.
+J: So, skip it, shrink it, live with it, or make it somebody else's bill.
+T: And whatever risk is left over after all that has a name too. Residual risk. It's never zero.
+
+# Who's the thief?
+J: So who are the bike thieves in this? Like, who's doing the attacking?
+T: A few types. Script kiddies use tools that other people built, and they don't really know how they work.
+J: So they bought the magic kit, but they can't do the trick.
+T: Hacktivists have a cause, and they want attention. Organized crime wants money, and that's a huge chunk of it. Cyberterrorists want fear. And then there's the one everybody forgets. Insiders.
+J: Like, people who work there.
+T: They don't have to break in. They've already got a key.
+
+# The air conditioning guys
+T: Okay, let me show you how an attack really moves. It's twenty thirteen, and it's Target.
+J: Target, the store? I love Target.
+T: Everybody does. And the attackers don't start with Target. They start with a small heating and air conditioning company that does work for Target.
+J: The air conditioning guys?
+T: They had a login to part of Target's network. And the attackers stole it. So, looking around and finding a way in, that's reconnaissance. Getting your first foot in the door, that's initial access.
+J: Okay, but if you're logged in as the air conditioning guys, what can you even do? Make the store cold?
+T: That's how it should have worked. But they kept moving, from system to system, until they got to the cash registers. That's called lateral movement. Sideways.
+J: So that's like somebody who walks in through the gym door, and ends up in the principal's office.
+T: Yes. And along the way, they set things up so they can stay. That's persistence. And they run it all from far away. That's command and control. And at the end, they carry the data out. That's exfiltration.
+J: And how much data are we talking about?
+T: About forty million credit and debit cards. Right in the middle of holiday shopping.
+J: Because of the air conditioning.
+T: Because of the air conditioning.
+
+# Dress for snow
+J: So how do you stop something like that? Like, a bigger wall?
+T: Not one big wall. Layers. The fancy name is defense in depth.
+J: So it's like dressing for snow. You've got the jacket, the sweater, the weird long underwear.
+T: And if the jacket gets soaked, you're still okay. Each layer is called a control. And you can describe any control with two questions. First, what is it? Physical, technical, or managerial.
+J: Physical is, like, a door.
+T: A locked door, yeah. Technical is inside the computer, like a firewall. And managerial is a rule. Like, nobody shares passwords.
+J: Got it. A thing you can touch, a thing in the computer, or a rule.
+T: And second question, when does it help? Preventive stops it from happening. Detective notices it. Corrective cleans up afterward. So, a security camera?
+J: Physical. And detective, because it sees stuff.
+T: And a backup copy of your files?
+J: That's technical. And corrective, because you use it after things go wrong.
+T: You just answered a test question in four seconds.
+
+# FAQ
+J: Let's do some questions.
+Q: I keep mixing up threat and vulnerability. How do I keep them straight?
+T: The vulnerability is about you. It's your weak spot. The threat is about them. It's who could use it.
+Q: Why don't companies just fix every risk?
+T: Because there are thousands, and every fix costs money and time. So you rank them. How likely, and how bad. Then you start at the top.
+Q: Are insiders always bad guys?
+T: When we say insider attack, we mean somebody took access they were given, and misused it. But careless people cause plenty of damage too. And from the outside, it can look the same.
+Q: Does a security camera prevent crime?
+T: It might scare somebody off. But on the test, a camera is detective. It records. It doesn't hold the door shut.
+
+# The short version
+J: Okay. One. You're protecting three things. Can the wrong people see it, did somebody change it, and can I get to it. Two. Risk is the bike, the bad lock, and the thief, all at once. Three. You can skip it, shrink it, live with it, or insure it. And four, wear layers.
+T: And the sneaky test question is insurance. If a company buys cyber insurance, that's transfer. It is not mitigate. Nothing got safer.
+J: Next time, there's a guy at the door with a vest and two heavy boxes. Do you hold it open for him?
+T: See you next passing period.

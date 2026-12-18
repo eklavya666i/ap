@@ -1,0 +1,107 @@
+@id 1.1
+@title How to hack a person
+@topic Understanding Social Engineering
+@desc A 17-year-old got into some of the most famous Twitter accounts on Earth by making phone calls. Here's how that works, and how to hear it coming.
+@story The 2020 Twitter takeover :: New York Department of Financial Services, Twitter Investigation Report :: https://www.dfs.ny.gov/Twitter_Report
+@match Social engineering :: Ringing the doorbell and saying "Pizza!" :: You didn't pick the lock. Somebody let you in because you seemed normal.
+@match Urgency :: The countdown clock on a concert ticket site :: A timer makes you stop thinking and start clicking.
+@match Elicitation :: "Your rock star name is your first pet plus your street" :: It's fun, it's friendly, and you just gave away two security answers.
+@match Indicator of compromise :: Muddy footprints and an open window :: The break-in already happened. This is the clue it left behind.
+@term Social engineering :: Tricking a person into opening the door, instead of breaking into the computer.
+@term Phishing :: A fake message pretending to be someone you trust, to get your password, your money or a bad click.
+@term Urgency :: Rushing you so you don't stop to check.
+@term Intimidation :: Scaring you into doing it: fines, police, getting in trouble.
+@term Authority :: Pretending to be someone you don't argue with, like a boss, IT or the principal.
+@term Elicitation :: Getting information out of you through friendly, normal-sounding chat.
+@term Indicator of compromise (IoC) :: A clue that an attack already happened, like a password reset you never asked for.
+@faq If a message has perfect spelling and a real logo, is it safe? :: No. Logos take two seconds to copy and AI writes perfect emails. Judge what it's asking for, not how it looks.
+@faq I already clicked the link. Am I doomed? :: No. Typing your password is the bigger problem. If you did, change it from the real site, turn on two-step login, and tell an adult or school IT right away.
+@faq What's an indicator of compromise? :: A clue that an attack already happened: a reset email you never asked for, or a message in your sent folder you never sent.
+@faq Why don't companies just train people better? :: They do, and it helps. But someone is always tired or new, so you also set things up so one mistake can't sink the whole company.
+---
+# How did he get in?
+T: Okay, Jonah. Quick one. How do you think somebody broke into Barack Obama's Twitter account?
+J: Uh... some genius in a hoodie, typing really fast in a dark room?
+T: A seventeen-year-old. With a phone.
+J: Like, an app on his phone?
+T: No. He called people. He just... talked to them.
+J: That's it?
+T: That's it. And that same day he had Elon Musk's account, and Bill Gates's too.
+
+# Intro
+J: You're listening to Passing Period, the show that explains school stuff in about the time it takes to get to your next class. I'm Jonah.
+T: And I'm Tess. We're starting with AP Cybersecurity, and today is the very first topic. Social engineering.
+
+# Tricking people, not computers
+T: So here's the whole idea. Computers are pretty hard to trick. People are way easier. Social engineering just means tricking a person into opening the door for you.
+J: So instead of picking the lock, I ring the doorbell and go, hi, pizza!
+T: Yes! And somebody says, ooh, who ordered pizza, and lets you in. You didn't break anything. They helped you.
+J: Okay, that's kind of messed up. You're using the fact that people are nice.
+T: Nice, or busy, or scared. That's what it runs on. Feelings.
+J: And phishing is part of this, right? Phishing with a P H?
+T: Right, that's the most common kind. Phishing is a fake message pretending to be someone you trust. A text from your bank. An email from your school. And it wants one of three things. Your password, your money, or for you to open something nasty.
+
+# The four buttons
+T: Now, these messages all look different, but they almost always push one of four buttons. And once you can hear the button, you can't un-hear it.
+J: Okay, hit me. Button one.
+T: Urgency. Your account closes in fifteen minutes!
+J: Oh, like those concert ticket sites with the little countdown clock. My brain just turns off.
+T: And that's why it works. A timer makes you stop thinking and start clicking. Button two is intimidation. Pay this fine, or we're calling the police.
+J: So that one's fear. Somebody's threatening me.
+T: Mm-hm. Button three is authority. Hi, this is the principal, I need you to do something for me right now.
+J: And you don't argue with the principal.
+T: You don't! That's the point. And button four is the sneaky one. Elicitation.
+J: Hang on. What was that word?
+T: Elicitation. It means getting information out of you through normal, friendly chat. So, you know those posts that go around, like, your rock star name is your first pet, plus the street you grew up on?
+J: Mine's Biscuit Maple.
+J>: Wait a second...
+T: What are two really common security questions, Jonah?
+J: First pet. And the street I grew up on. I gave them both, and I thought it was funny!
+T: Nobody threatened you. Nobody rushed you. You had a nice time, and you handed it over. That's elicitation.
+
+# How to spot it
+J: Okay, so how do I catch this stuff? Because some of these texts look really real.
+T: Don't judge how it looks. Judge what it's asking for.
+J: Like, why does my bank need my password? It's the bank.
+T: There you go. So look for the clues. The sender's address is a little bit off. It's rushing you. It wants a secret, or it wants you to skip the normal way of doing things. And the link doesn't really go where it says it goes.
+J: How do I check that without clicking it?
+T: On a laptop, hover over it, and the real address shows up. On a phone, that's harder, so honestly? Don't use the link at all. Open the app yourself, or type the address in yourself.
+J: So if my account's really locked, it'll tell me when I log in the normal way.
+T: Yep. And if it's not locked, you just beat them.
+
+# The day Twitter got tricked
+J: Okay, back to the Obama thing. How does a teenager talk his way into that?
+T: So it's July, twenty twenty. Everybody at Twitter is working from home, and the work connection, the VPN, keeps acting up.
+J: Like, that was really happening?
+T: Really happening. So this group starts calling employees, and they say, hi, this is the help desk. We heard you're having VPN trouble.
+J: And the employee's like, finally, somebody's calling me back!
+T: Right? Then they send them to a login page that looks just like Twitter's. It's fake. The employee types in their password, and now the attackers have it.
+J: Did anybody notice?
+T: Some people did! Some of them reported the calls. But at least one person believed it. And one was enough.
+J: Wow. One was enough.
+T: They went after a hundred and thirty accounts, and they tweeted from forty-five of them. Send me bitcoin, and I'll send you back double. And people did it. About a hundred and eighteen thousand dollars' worth.
+J: So on that phone call, which button was that? Authority?
+T: Authority, because they said they were from I.T. Plus a really believable problem. Nobody picked a lock that day. They rang the doorbell.
+
+# FAQ
+J: Okay, question time. These are the ones that always come up.
+Q: If a message has perfect spelling and a real logo, is it safe?
+T: Nope. A logo takes two seconds to copy, and AI can write a perfect email in any language. Look at what it wants, not how pretty it is.
+Q: I already clicked the link. Am I doomed?
+T: No! Clicking isn't great, but typing in your password is a lot worse. If you typed it, go to the real site, change it right now, and turn on two-step login. Then tell somebody. A parent, or I.T., if it's a school account.
+J: And don't just sit there being embarrassed about it.
+T: Please don't. Waiting is what makes it worse.
+Q: What's an indicator of compromise? My teacher keeps saying it.
+T: It's a clue that an attack already happened. Like a password reset email you never asked for, or a message in your sent folder that you never sent.
+J: So it's like, you come home, the window's open, and there are muddy footprints on the carpet.
+T: That's it. Indicator of compromise. Muddy footprints.
+Q: Why don't companies just train people better?
+T: They do, and it helps. But somebody is always tired, or new, or having a bad day. So you train people, and you also set things up so that one mistake can't sink the whole company. We'll get there in a few episodes.
+
+# The short version
+J: Okay, let me try to land this. One. Social engineering is tricking the person, not the computer. Two. Listen for the button. Urgency, intimidation, authority, or somebody being a little too friendly.
+T: Elicitation.
+J: Elicitation! And three. Don't use their link. Go there yourself.
+T: Nailed it. And here's a tip for the test. If a question shows you a message and asks which trick it is, find the one sentence that's doing the pushing. Ten minutes left? Urgency. Legal action? Intimidation. This is your boss? Authority.
+J: Next time. You get an alert that somebody just logged into your account from another country. And you're sitting on your couch.
+T: See you next passing period.

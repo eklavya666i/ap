@@ -1,0 +1,116 @@
+@id 4.1
+@title Your doorbell joined an army
+@topic Device Vulnerabilities and Attacks
+@desc How thousands of cameras and routers got drafted with about sixty passwords, plus a field guide to viruses, worms, trojans and everything else that can live in a device.
+@story How Mirai recruited its army :: U.S. Department of Justice, December 2017 :: https://justice.gov/opa/pr/justice-department-announces-charges-and-guilty-pleas-three-computer-crime-cases-involving
+@match Default password :: A hotel safe still set to 0000 :: Everyone knows the code it came with.
+@match Virus vs. worm :: Catching a cold by sharing a drink vs. just being in the room :: A virus needs you to do something. A worm doesn't.
+@match Trojan :: The free game mod that isn't a mod :: You invited it in because it looked fun.
+@match Ransomware :: Someone puts their own padlock on your locker and sells you the key :: Your stuff's still there. You just can't get to it.
+@match Rootkit :: Someone living in your attic who answers the door and says "nobody's home" :: It hides, and it lies about hiding.
+@match Fileless malware :: A burglar who shows up empty-handed and uses your kitchen knives :: Nothing strange to find, because it's all yours.
+@term Embedded system :: A small computer built into something else, like a car or a microwave.
+@term Internet of Things (IoT) :: Everyday stuff that's online: cameras, doorbells, thermostats.
+@term Virus :: Attaches to a file and spreads when someone opens it.
+@term Worm :: Spreads by itself across a network.
+@term Trojan :: Looks like something you want, and isn't.
+@term Remote access trojan (RAT) :: A trojan that gives someone else control of your device.
+@term Ransomware :: Locks your files and demands money.
+@term Keylogger :: Records everything you type.
+@term Logic bomb :: Sits quietly until a certain date or event.
+@term Rootkit :: Hides deep in the system and keeps control.
+@term Fileless malware :: Lives in memory and uses tools already on the computer.
+@faq What's the easiest way to remember virus versus worm? :: A virus needs you. A worm worms its way in by itself.
+@faq Can my phone get a virus? :: It's harder than on a laptop, but phones do get bad apps and fake links. Stick to the official app store and keep it updated.
+@faq Should I pay if I get ransomware? :: The FBI says it doesn't support paying. There's no promise you'll get your files back. A backup is the real answer.
+@faq Is a USB stick I found really that dangerous? :: Yes. Some run programs as soon as you plug them in. Turn it in. Don't plug it in.
+---
+# Recruiting day
+J: So, the army. The one that broke the internet. Cameras, and routers, and doorbells.
+T: I had a feeling you'd want to come back to that.
+J: How do you get a hundred thousand doorbells to work for you? That must've taken some genius code.
+T: You want to know how they did it? They knocked on the door and said, is the password, password?
+J: No way. Come on.
+T: And if that didn't work, is it, admin?
+
+# Intro
+J: This is Passing Period. I'm Jonah, and I'm about to go home and check my doorbell.
+T: I'm Tess. This is the start of unit four, devices. Topic four point one. What's weak about them, and what can live inside them.
+
+# The password it came with
+T: So the thing that built that army was called Mirai. And it was made by three young guys. One of them was a college student. And it started, believe it or not, with people fighting over Minecraft servers.
+J: Of course it did.
+T: What Mirai did was really simple. It wandered around the internet, looking for gadgets. And when it found one, it tried about sixty usernames and passwords. The ones that come from the factory.
+J: So it's the hotel safe thing. If nobody changes it, it's just zero zero zero zero.
+T: And nobody changes it! Because who thinks about the password on a security camera? So hundreds of thousands of devices got taken over.
+J: With sixty guesses.
+T: With sixty guesses.
+
+# Why the small stuff is weak
+T: So let's talk about why. You've got big obvious computers, like servers and laptops. You've got handhelds, like your phone. And then you've got the sneaky ones. Embedded systems are little computers inside something else. Your car, your microwave. And when everyday stuff goes online, that's the Internet of Things. IoT.
+J: So the fish tank.
+T: The fish tank, always. And these things have the same problems over and over. They come with a factory password. Nobody updates them. Nobody's watching them.
+J: When's the last time anybody updated a thermostat?
+T: Never. And there's some other stuff, for any device. Ports that are open and don't need to be, like our old friend Telnet. Laptops that automatically run whatever's on a USB stick. And no password on the startup settings, which are called the BIOS, so somebody can just start your computer off their own drive.
+J: So it's not some genius hacker. It's just doors nobody locked.
+
+# The field guide, part one
+T: Okay. Now let's do the bugs. Malware just means bad software. And there are a bunch of kinds, and tests love to ask which one's which.
+J: I'm ready. Give me the gross ones first.
+T: A virus. It sticks itself onto a file, and it spreads when somebody opens that file.
+J: So it needs me to do something.
+T: It needs you. It's like catching a cold because you shared somebody's drink. A worm doesn't need you at all. It crawls from computer to computer by itself.
+J: So that's like catching a cold just because you were in the same room.
+T: And that's why worms are so scary. Nobody has to click anything. Next, a trojan.
+J: Like the horse. The Greek thing.
+T: Right. Ooh, a present! It looks like something you want. A free game mod. A cracked version of some expensive app. And you install it yourself.
+J: I've got a friend who did this. He wanted free skins, and he got, um, not free skins.
+T: And one special kind of trojan is a RAT. A remote access trojan. That one hands somebody else the remote control to your computer.
+J: So there's a guy across the street, and he's got a second remote for my TV.
+T: And your camera. And your files.
+
+# The field guide, part two
+T: Ransomware. You know this one.
+J: They lock up all my stuff, and they want money.
+T: It's like somebody puts their own padlock on your locker, and then offers to sell you the key. Then there's spyware, and the famous one is a keylogger. It writes down every single key you press.
+J: That's somebody reading over my shoulder. Forever.
+T: And then, logic bombs. A logic bomb sits there and does nothing, until something sets it off. A certain date. Or somebody's name getting deleted from the payroll.
+J: Wait, so somebody could plant one, and then get fired, and then, boom?
+T: That has really happened. And now my two favorites. A rootkit. Imagine somebody's living in your attic.
+J: No, thank you.
+T: And when the police come to check, that person answers the door, and says, nobody's up there.
+J: I hate that. So it hides, and it lies about hiding.
+T: It gets so deep in the system that the system itself covers for it. And the last one's fileless malware. A normal burglar brings tools. A crowbar, a bag. This one shows up with nothing, and uses your own kitchen knives.
+J: So if you search for anything weird, you won't find it. It's all my stuff.
+T: It runs in memory, using tools that are already on the computer. So the antivirus looks for a bad file, and there isn't one.
+
+# Speed round
+J: Okay, quiz me on those. Go fast.
+T: It spreads by itself.
+J: That's a worm.
+T: You thought it was a free game.
+J: That's a trojan.
+T: It's been waiting since March, and it goes off on the last day of school.
+J: That's a logic bomb.
+T: Nothing on the hard drive, and something's definitely wrong.
+J: Fileless. Kitchen knives.
+T: Your antivirus swears that everything's fine, and everything is not fine.
+J: Guy in the attic. Rootkit!
+
+# FAQ
+J: Alright, questions.
+Q: What's the easiest way to remember virus versus worm?
+T: A virus needs you. Somebody has to open something. A worm worms its way in, all by itself.
+Q: Can my phone even get a virus?
+T: It's harder, because phones keep every app in its own little box. But people still get tricked into bad apps and fake links. So stick to the official app store, and run your updates.
+Q: If I get ransomware, should I just pay?
+T: The FBI says it doesn't support paying. You're trusting a criminal to keep a promise. And sometimes the key doesn't even work. The real answer is having a backup, before anything happens.
+Q: Is a USB stick that I found on the ground really that dangerous?
+T: It really is. Some of them start running something the moment you plug them in. That's a classic trick. Hand it to I.T. Don't be curious.
+J: That's the hardest advice you've ever given me.
+
+# The short version
+J: Okay. One. The weakest things are the ones nobody thinks about, with the password they came with. Two. A virus needs you, a worm doesn't, and a trojan tricks you. Three. A rootkit hides in the attic, and fileless malware uses your own knives.
+T: On the test, look for how it spreads. Nobody clicked anything, and it's on every computer? That's a worm. They installed something that looked normal? Trojan.
+J: Next time, we find out what a website really does with your password.
+T: And it involves a blender. See you next passing period.

@@ -1,0 +1,119 @@
+@id 5.1
+@title A million friends overnight
+@topic Application and Data Vulnerabilities and Attacks
+@desc A 19-year-old hid a little code in his MySpace page and woke up famous. Four attacks that all come from one mistake: the app believed what somebody typed.
+@story The Samy worm :: Vice, "The MySpace Worm that Changed the Internet Forever" :: https://www.vice.com/en/article/the-myspace-worm-that-changed-the-internet-forever/
+@match SQL injection :: Telling the waiter "a burger, and also everyone eats free" :: The kitchen does whatever's on the paper.
+@match Cross-site scripting (XSS) :: A spell written in a yearbook :: It doesn't hurt the book. It gets everyone who reads that page.
+@match Directory traversal :: "Room 204, then out, up the stairs, and into the principal's office" :: You asked for one room and wrote directions to another.
+@match Buffer overflow :: Pouring two liters of soda into a small cup :: It spills onto whatever's next to the cup.
+@match Input validation :: A coin slot that only takes quarters :: If it isn't the right shape, it doesn't go in.
+@term SQL injection :: Typing a piece of a database command into a box that expected normal text.
+@term Cross-site scripting (XSS) :: Getting a website to run your code in other people's browsers.
+@term Directory traversal :: Using ../ to climb out of the folder you're supposed to stay in.
+@term Buffer overflow :: Sending more data than the space set aside, so it overwrites what's next to it.
+@term Input validation :: Checking that what someone typed is the right kind of thing.
+@faq What's the quickest way to tell SQL injection from XSS? :: Ask who gets hurt. SQL injection goes after the database. XSS goes after the people visiting the page.
+@faq Is it illegal to try this on a website? :: Yes, if you don't own it or have permission. Use practice sites that are built for it.
+@faq Why do programmers still make these mistakes? :: Deadlines, old code, and trusting people to type normal things.
+@faq Can antivirus stop this? :: Not really. The hole is in the app, so the app has to be fixed.
+---
+# Most popular kid on the internet
+T: Okay, Jonah. You go to bed, and you've got seventy-three friends on your account. You wake up, and you've got two hundred requests.
+J: Okay, I'm having a good morning.
+T: An hour later, it's more. By lunchtime, it's thousands. And that evening it goes past one million.
+J: What did I post?
+T: You didn't post anything. You cheated.
+
+# Intro
+J: This is Passing Period. I'm Jonah, and I'd like a million friends.
+T: I'm Tess. This is the start of unit five, apps and data. The biggest unit. Topic five point one. Four attacks, and they're all really the same mistake.
+
+# The waiter who writes down everything
+T: So imagine a waiter. He writes down exactly what you say, he hands the paper to the kitchen, and the kitchen does whatever's on the paper.
+J: That's a regular waiter.
+T: Okay. So you say, I'll have a burger. And also, everybody's meal is free.
+J: And he writes that down?
+T: He writes it down. And the kitchen reads it, and goes, okay! Everybody's meal is free!
+J: Because nobody stopped and said, hey, that part's not food.
+T: That's it. That's the whole unit. The app asked for one thing, you gave it something else, and nobody checked. When you do that to a database, it's called SQL injection.
+J: What's SQL?
+T: It's the language apps use to ask a database for stuff. So the login box says, type your name. And instead of a name, you type a little piece of a command. And the app glues it right onto its question.
+J: So it meant to ask, find Jonah. And now it's asking, find Jonah, and also show me everybody.
+T: And the database says, sure, here's everybody.
+
+# The spell in the yearbook
+T: Second one. Cross-site scripting. XSS. This one doesn't go after the kitchen. It goes after the other customers.
+J: How does that work?
+T: So you're passing your yearbook around. And somebody writes a spell on your page. And anybody who reads that page has to do what it says.
+J: So the yearbook's fine. It's the people reading it.
+T: Right. On a website, somebody leaves a comment. But hidden in the comment, there's a little bit of code. The site doesn't check, so it puts it right there on the page. And now everybody who opens that page, their browser runs it.
+J: In their browser. Not on the website's computer.
+T: And that's the difference. And what could it steal from your browser? Remember the wristband?
+J: The session! So they'd be logged in as me.
+
+# Samy is my hero
+T: So now you're ready for the million friends. It's two thousand five. The place to be is MySpace.
+J: My aunt talks about MySpace.
+T: You had a page, and you could decorate it. And there's this nineteen-year-old, Samy Kamkar, and he figures out how to hide some code in his profile. So if you looked at his page, three things happened. One, you sent him a friend request. Two, it added a line to your page that said, but most of all, Samy is my hero.
+J: That's hilarious.
+T: And three, it copied the code onto your page.
+J: Wait. So then anybody who looks at my page...
+T: Catches it from you.
+J: It's a worm! It's a friendship worm.
+T: In less than a day, it was over a million people. MySpace had to shut the whole site down to clean it up.
+J: And he did it to be funny?
+T: Pretty much. And then he got a visit from the feds, so, a little less funny. But he turned it around. He's a well-known security researcher now. He finds the holes so people can fix them.
+
+# Up the stairs
+T: Okay, number three. Directory traversal. You go to the front desk, and you say, can I have the attendance sheet from room two oh four?
+J: Sure, why not.
+T: But on the form, you write, room two oh four, then go back out, up the stairs, into the principal's office, top drawer.
+J: And they just follow the directions?
+T: They just follow the directions. On a computer, dot dot slash means, go up one folder. So somebody types dot dot slash, dot dot slash, dot dot slash, and climbs right out of the folder they were supposed to stay in.
+J: And goes shopping through the other folders.
+T: Settings, password files, whatever's there.
+
+# Two liters of soda
+T: And number four. Buffer overflow. The program asks for your name, and it sets out a little cup to hold it. Enough room for, like, sixteen letters.
+J: Okay, sure.
+T: And you pour in two liters.
+J: It goes everywhere.
+T: So what's on the table, next to the cup?
+J: My homework.
+T: In a computer, what's next to the cup might be the program's own instructions. So if you just spill, it crashes. But if you're really careful about what you spill...
+J: You can write over the instructions.
+T: And now the program is running yours.
+J: That one's actually kind of beautiful. In a terrible way.
+
+# Same mistake, four times
+J: So the app just trusted people. Every time.
+T: Every time. It asked for something, and it never checked what it got. A name box should only take a name. Think of a coin slot that only takes quarters. If it's not the right shape, it doesn't go in. That's called input validation.
+J: And is that the fix?
+T: That's the beginning of the fix. We've got a whole episode on it coming up. But let me see if you've got the four. Somebody types a piece of a command into a login box.
+J: SQL injection. The waiter.
+T: A comment on a page makes everyone's browser do something.
+J: XSS. The yearbook.
+T: A web address with dot dot slash in it, over and over.
+J: Up the stairs. Directory traversal.
+T: And somebody puts ten thousand letters in a box made for sixteen.
+J: Soda. Buffer overflow.
+
+# FAQ
+J: Okay, questions.
+Q: What's the quickest way to tell SQL injection from XSS?
+T: Ask who gets hurt. SQL injection goes after the database, so it's the site's own data. XSS goes after the people visiting the page.
+Q: Is it illegal to try this on a website, just to see?
+T: Yes, if you don't own it, and you don't have permission. Even if you don't break anything. But there are practice sites that are built for exactly this, and they're really fun. Go there.
+J: So, no friendship worms.
+T: No friendship worms.
+Q: Why do programmers still make these mistakes?
+T: They're in a hurry, or the code is twenty years old, or they just never pictured somebody typing a command into the name box. Most people don't. Attackers do.
+Q: Can antivirus stop this?
+T: Not really. There's no virus on your computer. The hole's in the app, so the app has to be fixed.
+
+# The short version
+J: Okay. One. They're all the same mistake. The app trusted what somebody typed. Two. SQL injection is the waiter, and it hits the database. XSS is the yearbook, and it hits the readers. Three. Directory traversal goes up the stairs. Buffer overflow is too much soda.
+T: And for the test, look at where it lands. Database, browser, folders, or memory. That one word gives it away.
+J: Next time, one stolen password, and sixty million students.
+T: See you next passing period.

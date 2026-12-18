@@ -1,0 +1,116 @@
+@id 5.4
+@title The magic words are squeamish ossifrage
+@topic Asymmetric Cryptography
+@desc A secret message in a 1977 magazine was supposed to stay safe for quadrillions of years. How two keys let total strangers share a secret, and how you sign something nobody can fake.
+@story The 1977 puzzle that took 17 years :: Wikipedia, "The Magic Words are Squeamish Ossifrage" :: https://en.wikipedia.org/wiki/The_Magic_Words_are_Squeamish_Ossifrage
+@match Public key :: A box of open padlocks you hand out to everybody :: Anyone can snap one shut. That doesn't help them open it.
+@match Private key :: The one key in your pocket :: It opens all of those padlocks, and it never leaves you.
+@match Digital signature :: Signing your golf scorecard :: It proves it was you, and if a number changes afterward, everyone can tell.
+@match Using both kinds together :: An armored truck that delivers one house key :: Slow and careful once. Then you just use the key.
+@match RSA's hard problem :: Mixing two paint colors is easy. Un-mixing them isn't. :: Multiplying is quick. Working backward takes forever.
+@term Asymmetric encryption :: Two matching keys. What one locks, only the other opens.
+@term Public key :: The one you share with everybody.
+@term Private key :: The one you never share with anybody.
+@term RSA :: A two-key system built on how hard it is to split a giant number back into its two factors.
+@term ECC :: Elliptic curve cryptography. Similar strength with much shorter keys, so it's good for phones.
+@term Digital signature :: Proof of who sent something, and that it hasn't been changed.
+@term Session key :: A temporary symmetric key used for one conversation.
+@faq If everybody has my public key, can't they read my messages? :: No. The public key only locks. Only your private key opens what it locked.
+@faq Which key do I use to send somebody a secret? :: Theirs. Their public key. Always the receiver's.
+@faq What if my private key gets stolen? :: Throw out the whole pair and make a new one. The matching public key can't be trusted anymore either.
+@faq Will quantum computers break this? :: A big enough one could break RSA and ECC someday, so new systems are already being rolled out.
+---
+# Forty quadrillion years
+T: It's nineteen seventy-seven. Three professors put a secret message in a magazine. And they say, if you can crack this, we'll give you a hundred dollars.
+J: A hundred dollars? That's it?
+T: They weren't worried about it. The estimate was that it'd take about forty quadrillion years.
+J: How long did it take?
+T: It took seventeen.
+J: Seventeen quadrillion?
+T: Seventeen. Just, seventeen years. And when they finally opened it, the message said... The magic words are squeamish ossifrage.
+J: The magic words are what?
+
+# Intro
+T: This is Passing Period. I'm Tess.
+J: I'm Jonah. And I'm sorry, I'm still on ossifrage.
+T: It's a kind of vulture. Topic five point four. Asymmetric cryptography. Which is the answer to the question you asked last time. How do you share a secret with somebody you've never met?
+
+# A box of open padlocks
+T: So here's the problem. You want to send me a locked box. But if you lock it with your key, I can't open it. And if you mail me the key, somebody could copy it on the way.
+J: Right. That's where I got stuck.
+T: So I'm going to flip it around. I mail you a padlock. It's open. And I keep the key.
+J: You mail me an open padlock.
+T: You put your secret in the box, and you snap my padlock on it. Now, can you open it?
+J: No. I don't have the key. I locked it, and even I can't open it.
+T: Can the mail carrier open it?
+J: No. Only you. Oh my gosh. The key never went anywhere.
+T: The key never went anywhere! It's been in my pocket this whole time.
+J: That's the best thing I've heard in this whole show.
+T: So that padlock is called my public key. I can make a million of them and hand them out on the street. I want people to have them. And the thing in my pocket is my private key. And nobody ever gets that.
+J: And it's fine if bad guys have your padlock.
+T: What are they going to do, lock things for me?
+
+# Whose key?
+T: So here's the question that gets everybody. You want to send a secret to Alice. Which key do you use?
+J: I use my... no. I use her padlock. Alice's public key.
+T: And what does Alice use to open it?
+J: Her private key. The one in her pocket.
+T: So your own keys never came into it. If you're sending a secret, it's always the other person's padlock.
+
+# Signing your scorecard
+T: Now here's the cool part. It works backwards, too. You know how in a golf tournament, you sign your scorecard?
+J: Yeah, and if it's wrong, you're in huge trouble.
+T: So what does the signature do?
+J: It says, this was me. And this is the score I'm standing behind.
+T: A digital signature is the same idea, except you can't forge it. I use my private key to sign something. Only I could've done that, because nobody else has that key. And then anybody with my public key can check it.
+J: So the padlock people can check your signature.
+T: Right. And if somebody changes even one number after I signed, the check fails.
+J: So you can't turn a six into a five in the parking lot.
+T: You can not. So a signature proves two things. Who it came from, and that nobody messed with it. But notice what it doesn't do. It doesn't hide anything.
+J: Everyone can read the scorecard.
+T: Everybody can read it. They just can't fake it.
+
+# Why can't you work backward?
+J: Okay, but if the two keys match, can't somebody look at the padlock and figure out the key?
+T: In theory. So let's do some paint. If I give you blue and yellow, can you make green?
+J: That's easy.
+T: If I give you a bucket of green, can you give me back my blue and my yellow?
+J: No. It's the smoothie again.
+T: The most famous version of this is called RSA, and it uses multiplication. Take two gigantic prime numbers and multiply them. A computer does that instantly. But if I only show you the answer, and ask which two numbers I started with...
+J: You'd be guessing forever.
+T: Now, there's a newer one called ECC. Elliptic curve cryptography. You don't need the math. Just know that it's about as strong, with a much shorter key. So it's great for phones and little devices.
+
+# So what about the vulture?
+J: Okay, so how'd they crack the magazine one, if it takes forever?
+T: So the number in the magazine was a hundred and twenty-nine digits long. And back then, that seemed huge. But computers got faster, people found better math, and then the internet showed up. In nineteen ninety-four, about six hundred volunteers split up the work, on about sixteen hundred computers. And a couple of fax machines.
+J: Fax machines?
+T: I'm not kidding. Two of them were fax machines. It took about six months.
+J: And after all that, they got squeamish ossifrage.
+T: The professors just picked random words. They never thought anybody would see it.
+J: So that means RSA is broken?
+T: It means that size is broken. The numbers people use now are more than six hundred digits long. Remember the penny.
+
+# The armored truck
+J: So why don't we just use this for everything?
+T: Because it's slow. Really slow. So real life uses both kinds. Think of an armored truck. You're not going to take an armored truck to school every day.
+J: I mean, I would.
+T: But you could use it one time, to deliver a house key. And after that, you both just use the key. So your computer uses the fancy two-key system for one thing. To share one little temporary key. That's called a session key. And then it switches to the fast one, AES, for everything else.
+J: And when does that happen?
+T: Every time you open a website with that little lock on it. It takes a fraction of a second, and you've never noticed.
+
+# FAQ
+J: Okay, questions. People have a lot of questions about this one.
+Q: If everybody has my public key, can't they read my messages?
+T: No. It's a padlock. It only locks. Having a thousand of somebody's padlocks doesn't get you into their box.
+Q: So which key do I use to send somebody a secret?
+T: Theirs. Their public key. If you remember one sentence from this episode, it's that one.
+Q: What happens if my private key gets stolen?
+T: You throw out the whole set and start over. New pocket key, new padlocks. Because now somebody can open your mail, and they can also sign things as you.
+Q: Are quantum computers going to break all this?
+T: A big enough one could break RSA and ECC someday. So people aren't waiting around. There are new systems that are built to survive that, and they're already showing up in browsers and messaging apps.
+
+# The short version
+J: Okay. One. Public key is the open padlock, private key is the key in your pocket. Two. To send a secret, use their padlock. Three. To sign something, use your own private key, and anybody can check it. And four, real life uses the slow one to share a key, and then the fast one for everything.
+T: For the test, ask yourself, am I hiding this, or am I proving it's me? Hiding it uses the receiver's public key. Proving it uses the sender's private key.
+J: Next time, a mom gives her kid a really weird name, and it deletes the whole school.
+T: See you next passing period.

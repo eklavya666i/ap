@@ -1,0 +1,107 @@
+@id 5.3
+@title The stolen laptop that should've been boring
+@topic Protecting Stored Data with Cryptography
+@desc A burglar took a laptop with information on 26.5 million veterans. One setting decides if that's a disaster or just a missing laptop.
+@story The 2006 VA laptop theft :: U.S. Department of Veterans Affairs, Office of Inspector General report (July 2006)
+@match Symmetric encryption :: Your house key :: The same key locks it and unlocks it.
+@match Keyspace :: A penny that doubles every day :: After a month it's over five million dollars. Every extra bit doubles the guesses.
+@match Block cipher :: Packing a house into same-size moving boxes :: Fill a box, seal it, next box.
+@match Stream cipher :: Whispering a secret word by word as you say it :: Great for things that keep flowing, like a call.
+@match Bad key management :: The spare key under the doormat :: It doesn't matter how good the lock is.
+@term Plaintext :: The readable version.
+@term Ciphertext :: The scrambled version.
+@term Key :: The secret that scrambles it and unscrambles it.
+@term Symmetric encryption :: One shared key does both jobs.
+@term AES :: The standard symmetric cipher. Keys are 128, 192 or 256 bits.
+@term Keyspace :: How many possible keys there are.
+@term Block cipher :: Scrambles data in fixed-size chunks. AES is one.
+@term Stream cipher :: Scrambles data a little at a time, as it flows.
+@faq Is my phone encrypted? :: Modern phones are, as long as you set a passcode. So pick a good one.
+@faq If my files are encrypted, can ransomware still hurt me? :: Yes. They can lock or delete your files without reading them. Encryption protects secrets, not access.
+@faq Is AES-256 twice as strong as AES-128? :: Way more than twice. Every extra bit doubles it, so it's 128 more doublings.
+@faq Can't a supercomputer just guess the key? :: Not with a key this long. That's why attackers go after the key, or the person holding it.
+---
+# Gone from the house
+T: May, two thousand six. Somebody breaks into a house in Maryland. They take some stuff, including a laptop and a hard drive.
+J: Okay. That's bad, but it's pretty normal bad.
+T: The person who lives there works for the government. And on that drive, there are names, birthdays, and Social Security numbers for twenty-six and a half million military veterans.
+J: On a laptop? At his house?
+T: And none of it was encrypted.
+
+# Intro
+J: This is Passing Period. I'm Jonah, and I'm going to go hug my laptop.
+T: I'm Tess. Topic five point three, encryption. And this one's going to make the next one make sense, so don't skip ahead.
+
+# What encryption does
+T: So think about what that burglar had. He opens the laptop, or he plugs in the drive, and there it is. Everybody's information.
+J: Like a notebook on a table.
+T: Right. That's called plaintext. Anybody can read it. Encryption takes that and scrambles it, so it looks like nonsense. The nonsense is called ciphertext. And the only thing that turns it back is the key.
+J: So if that drive was encrypted...
+T: Then he stole a drive full of nonsense. And the government needs to buy a new laptop. That's it. That's the whole story. It's not even on the news.
+J: So the same burglary is either a national disaster, or really boring.
+T: And the difference is one setting.
+
+# One key, both ways
+T: The kind we're doing today is called symmetric encryption. And you already use it. How many keys do you need for your front door?
+J: Just one.
+T: The same key locks it and unlocks it. That's symmetric. One key, both directions. It's simple, and it's really fast, so it's what you use for big stuff. A whole hard drive. A whole database.
+J: And is there a name for the lock?
+T: The standard one is AES. Advanced Encryption Standard. If you see AES, think symmetric.
+
+# The doubling penny
+J: But couldn't somebody just try every key? Bike lock style?
+T: Let's talk about that. So here's a question. I'll give you a penny today, and I'll double it every day for a month. Or you can have a thousand dollars right now.
+J: The way you're asking that makes me think it's the penny.
+T: On day thirty, it's over five million dollars.
+J: From a penny?
+T: Doubling is ridiculous. And that's how keys work. A key is a bunch of ones and zeros, and every time you add one more, you double how many keys there are. So the number of possible keys is called the keyspace. And AES has at least a hundred and twenty-eight of those doublings.
+J: The penny had, like, twenty-nine.
+T: So take every computer on the planet, start guessing at the beginning of the universe, and you still wouldn't be done.
+J: So nobody's guessing it.
+T: Nobody's guessing it. A bike lock is three digits. This is not a bike lock.
+
+# Boxes and whispers
+T: Quick vocabulary stop. There are two ways to scramble things. A block cipher works in chunks. It's like moving to a new house. You fill a box, you tape it up, next box. And they're all the same size.
+J: Okay, and the other one?
+T: A stream cipher does it a tiny bit at a time, as it goes by. Like whispering to somebody, one word at a time, while you're still talking.
+J: So boxes for stuff that's sitting still. Whispering for stuff that's moving.
+T: That's a great way to remember it. Files and hard drives, block. AES is a block cipher. Things that flow, like a phone call, can use a stream cipher.
+
+# The spare key under the mat
+T: So if nobody can guess the key, how do people lose?
+J: They lose the key.
+T: Where do people hide their spare house key?
+J: Under the doormat.
+T: And who knows that?
+J: Literally everyone.
+T: I can give you the best lock in the world, and if you put the key on a sticky note on the laptop, you've got nothing. Taking care of the keys is called key management, and it's the weak spot of this whole system.
+J: And there's another problem, right? If I lock something, and I want you to open it, I've got to get you the key. And if I text you the key, somebody could read the text.
+T: You have just discovered the problem that drove smart people crazy for about two thousand years.
+J: Did they solve it?
+T: They did. Next episode.
+
+# What happened to the laptop
+J: But wait, what happened with the veterans?
+T: It actually turned out okay, mostly. The laptop and the drive were found a couple of months later, and the FBI said it didn't look like anybody had opened the files.
+J: So the burglar had no idea what he had.
+T: No idea. But twenty-six million people spent weeks worrying, the government paid twenty million dollars to settle it, and they made a lot of new rules about encrypting laptops.
+J: Twenty million dollars. For one setting.
+
+# FAQ
+J: Okay, let's do questions.
+Q: Is my phone encrypted?
+T: If it's a modern phone and you've got a passcode, yes. The passcode is protecting the key. So if your passcode is one one one one one one, you've got a great lock, with the key under the mat.
+Q: If my files are encrypted, can ransomware still hurt me?
+T: Yes. They don't need to read your files to wreck your day. They can lock them up again, or delete them. Encryption keeps secrets. It doesn't guarantee you can get to your stuff.
+J: Confidentiality, not availability.
+T: Look at you, going all the way back to unit two.
+Q: Is AES-256 twice as strong as AES-128?
+T: Way more than twice. Remember the penny. Every single bit doubles it. So that's a hundred and twenty-eight more doublings.
+Q: Can't a supercomputer just guess it?
+T: Not with a key that long. So attackers don't try. They go after wherever the key's hiding, or they trick the person who has it.
+
+# The short version
+J: Okay. One. Encryption turns a disaster into a missing laptop. Two. Symmetric means one key, both ways, and AES is the famous one. Three. Every extra bit doubles the work. And four, don't put the key under the mat.
+T: And on the test, if the story says the laptop was encrypted, the next thing to ask is, where was the key?
+J: Next time, how do you send a secret to a total stranger?
+T: With some magic words. And I promise you won't guess them. See you next passing period.

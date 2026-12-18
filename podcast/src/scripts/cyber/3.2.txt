@@ -1,0 +1,115 @@
+@id 3.2
+@title The Wi-Fi that reached the parking lot
+@topic Protecting Networks: Managerial Controls and Wireless Security
+@desc Hackers sat outside a discount clothing store and walked off with more than 45 million card numbers. How to set up Wi-Fi so that doesn't happen, and why the boring rules matter.
+@story The TJX breach :: Computerworld, on the Canadian privacy commissioners' findings :: https://www.computerworld.com/article/1588640/canadian-probe-finds-tjx-breach-followed-wireless-hack.html
+@match Telnet vs. SSH :: A postcard vs. a sealed envelope :: Same message. One of them, the mail carrier can read.
+@match Wi-Fi signal range :: Music you can hear from the street :: If they can hear it out there, they can try to join in.
+@match One shared Wi-Fi password vs. EAP :: One house key for 200 people vs. everyone having their own badge :: When someone leaves, you turn off one badge.
+@match Hiding your network name :: Taking the number off your mailbox :: Slightly harder to find. Still very much a house.
+@match Split tunneling :: One foot in the vault, one foot on the sidewalk, holding the door open :: The open side becomes a way in.
+@term Managerial control :: A rule or policy about how things must be done.
+@term WPA3 :: The current Wi-Fi security standard. WPA2 is the minimum.
+@term WEP :: Old Wi-Fi security that's broken. Never use it.
+@term WPS :: The push-button or PIN shortcut for joining Wi-Fi. Turn it off.
+@term AES :: The strong encryption that WPA2 and WPA3 use.
+@term EAP :: A way for each person to log in to Wi-Fi with their own account.
+@term Split tunneling :: Some of your traffic uses the VPN and some goes straight to the internet.
+@term Beacon frames :: The little announcements a Wi-Fi network sends out all day, with its name in them.
+@term MAC filtering :: Only letting approved devices on. Helpful, but easy to fake.
+@faq Should I hide my Wi-Fi name at home? :: It won't hurt, but don't count on it. The name still leaks out when your devices connect.
+@faq Is MAC filtering good security? :: It's a small speed bump. Someone can copy an approved device's MAC address.
+@faq WPA2 or WPA3? :: WPA3 if your router and devices support it. WPA2 with AES is the minimum.
+@faq What should I change on my router at home? :: The admin password first, then updates, then WPA3 or WPA2, then turn off WPS.
+---
+# Outside the store
+T: It's the mid two thousands. You're in the parking lot of a discount clothing store in Miami.
+J: Okay, I'm looking for deals.
+T: And there's a car parked nearby with a couple of guys in it, and a laptop. And they've been there a while.
+J: That's suspicious.
+T: The store's Wi-Fi reaches the parking lot. And the security on it is basically a screen door. And by the time anybody figures it out, more than forty-five million card numbers are gone.
+
+# Intro
+J: This is Passing Period. I'm Jonah.
+T: I'm Tess. Topic three point two. Keeping a network safe with good rules and good Wi-Fi settings. And yes, I know, rules sound boring.
+J: I didn't say anything.
+T: I could hear your face.
+
+# Why rules matter
+T: So you've got two kinds of protection here. Technical controls, that's the gear. And managerial controls, that's the rules about how you set up the gear.
+J: Why do you need rules, though? Just, like, set it up right.
+T: Okay. There's a pizza place with forty locations. And every manager sets up their own Wi-Fi, however they feel like it.
+J: Yeah, okay. One of them's going to make the password, pizza.
+T: One of them's going to make the password, pizza. A policy says, here's the minimum, everybody does this, every time. So you're not depending on forty people having a good day.
+J: Fine. What kinds of rules?
+
+# Postcards and envelopes
+T: Let's do routers first. A router connects your network to the outside world. So rule one, no secret little local accounts. Every admin logs in through one central server.
+J: Why does that matter?
+T: Because when somebody quits, you shut off one account, in one place. And you can see who did what. Rule two, no Telnet.
+J: What's Telnet?
+T: It's an old way to control a machine from far away. And it sends everything as plain text. Even your password. It's like mailing your password on a postcard.
+J: And everyone who touches the postcard can read it.
+T: So you use SSH instead. It's the same letter, in a sealed envelope.
+J: Okay, and what about switches? The front office thing.
+T: Same idea. Plus, you can tell each port which devices are allowed to plug in. And then there's a rule for VPNs. No split tunneling.
+J: That sounds like a skateboard trick.
+T: So when you use your work's VPN, you're basically standing inside the company. Split tunneling means some of your traffic goes through the VPN, and the rest goes straight out to the regular internet.
+J: So I've got one foot in the bank vault, and one foot out on the sidewalk.
+T: And you're holding the door open. So a lot of companies say, nope. Everything goes through the tunnel, or nothing does.
+
+# Alphabet soup, sorted
+J: Okay, so let's do the Wi-Fi part. What was wrong with the store's Wi-Fi?
+T: It was using something called WEP. That's the oldest Wi-Fi security there is. And it's broken. With free tools, somebody can crack it in minutes.
+J: So that's the screen door.
+T: That's the screen door. So let me sort the alphabet soup for you. WEP, dead, never use it. WPA, the original one, also old, also no. WPA2 is the minimum. WPA3 is what you want. Those last two use AES, which is really strong encryption, and we'll come back to that.
+J: So the bigger the number, the better. What about WPS? I see that button on my router.
+T: Turn it off. WPS is the shortcut where you push a button, or type a short PIN, to connect something. And a short PIN can be guessed.
+J: It's the bike lock again.
+T: It's always the bike lock.
+
+# Everybody gets their own badge
+T: Now, at your house, how many people know the Wi-Fi password?
+J: Um. My family. My friends. My friends' friends. The guy who fixed the dishwasher.
+T: And that's fine at home. But think about a company with two hundred people, and one password. Somebody gets fired. What do you do?
+J: Change the password, and tell the other hundred and ninety-nine people.
+T: Every time anybody leaves. So instead, they use something called EAP. You don't need to remember what it stands for, just what it does. Every person logs in to the Wi-Fi with their own account.
+J: So instead of one house key with two hundred copies, everybody's got their own badge. And you shut off one badge.
+T: That's it.
+
+# Turn the music down
+T: And then there's the parking lot problem. Wi-Fi is radio, and it doesn't stop at the walls.
+J: It's like music. If your speaker's loud enough, the whole street's at your party.
+T: So turn it down. Really! You can lower the power, or aim the antenna, so the signal covers the building and not much else.
+J: And can't you just hide it? Like, there's that setting where your network name doesn't show up.
+T: You can. Your Wi-Fi is always announcing itself, and those little announcements are called beacon frames. You can turn them off, and it's a little bit helpful. But it's like taking the number off your mailbox. The house is still there. The mail still comes. And anybody paying attention can figure it out, because your own devices keep saying the name out loud.
+J: So it's hiding behind a curtain with your feet sticking out.
+T: Yes! And same thing with MAC filtering, where you only let in approved devices. Remember, you can fake a MAC address. So those two are speed bumps. They're fine as extras. They're not the wall.
+
+# How it went for the store
+J: So what happened with the store?
+T: It was TJX. They own T.J. Maxx and Marshalls. Investigators found that the attackers got in through poorly protected Wi-Fi at two Marshalls stores in Miami. And from there, they worked their way to the computers that handled everybody's cards.
+J: Lateral movement!
+T: Lateral movement. And they were in there for more than a year and a half.
+J: A year and a half? And nobody noticed?
+T: So count how many things could've stopped it. Better Wi-Fi encryption. Less signal in the parking lot. A wall between the store's Wi-Fi and the card computers.
+J: And we're getting to that last one, aren't we.
+T: Next episode.
+
+# FAQ
+J: Okay, questions.
+Q: Should I hide my Wi-Fi name at home?
+T: It won't hurt anything, but don't count on it. The name still leaks out whenever your stuff connects. Good encryption is what actually protects you.
+Q: Is MAC filtering good security?
+T: It's a speed bump. Somebody can listen for an approved device, copy its address, and walk right in.
+Q: Should I pick WPA2 or WPA3?
+T: WPA3, if your router and your devices can do it. If something in your house is older, WPA2 is okay. Anything below that, no.
+Q: What should I change on my router at home?
+T: In order? The admin password, because it probably came with a really obvious one. Then run the updates. Then WPA3 or WPA2. Then turn off WPS. That's about ten minutes, and you're ahead of most people.
+J: I'm doing that tonight, and I'm telling my mom I'm a network engineer.
+
+# The short version
+J: Okay. One. Rules make sure everybody sets things up right, even on a bad day. Two. WPA3, or at least WPA2. WEP is a screen door. Three. Hiding the name and filtering devices are speed bumps, not walls. Four. Turn the signal down.
+T: And test tip. If the question is about two hundred employees sharing one Wi-Fi password, they're fishing for EAP. Everyone gets their own login.
+J: Next time, a casino gets hacked by a fish tank.
+T: And I'm not exaggerating. See you next passing period.

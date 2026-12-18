@@ -1,0 +1,112 @@
+@id 4.2
+@title The password smoothie
+@topic Authentication
+@desc A good website doesn't know your password, and that's the point. Hashing, salting and every kind of password attack, explained with a blender.
+@story 32 million passwords in plain sight (RockYou, 2009) :: Imperva, "Consumer Password Worst Practices" (2010)
+@match Hashing :: Making a smoothie :: Same ingredients, same smoothie. But you can't un-blend it.
+@match Salt :: A random secret ingredient in each person's cup :: Two people with the same recipe get different smoothies.
+@match Rainbow table :: A photo book of every common smoothie :: Match the picture and you know what went in.
+@match Brute force vs. password spraying :: Every key on one door vs. one key on every door :: Spraying never gets any single door locked.
+@match Account lockout :: "Three wrong guesses and you're out" :: Great at the front door. Useless if they took the safe home.
+@term Hash :: The scrambled result of running data through a one-way function.
+@term Plaintext :: Readable, with no protection at all.
+@term Salt :: Random data added to each password before hashing.
+@term Rainbow table :: A giant pre-made list of hashes for common passwords.
+@term Dictionary attack :: Trying likely words instead of every combination.
+@term Password spraying :: Trying a few common passwords on lots of accounts.
+@term Credential stuffing :: Trying logins leaked from one site on others.
+@term Collision :: Two different inputs that make the same hash.
+@term Authentication factors :: Something you know, have or are, and sometimes where you are.
+@faq Is hashing the same as encryption? :: No. Encryption can be undone with a key. A hash has no key. It only goes one way.
+@faq How does the site check my password if it doesn't know it? :: It hashes what you typed and compares it with the hash it saved.
+@faq Why are MD5 and SHA-1 bad now? :: They've been broken. People can make two different inputs with the same hash, and they're so fast that guessing is cheap. SHA-256 is a current choice.
+@faq If an account locks after five tries, how does spraying work? :: They only try once or twice per account, so nothing ever locks.
+@faq Why does my school make me change my password? :: It's a password policy: how long it must be, how often it expires, and no reusing old ones. A stolen old password stops working.
+@term Password policy :: Rules for length, how often it expires, not reusing old ones, and locking after too many wrong tries.
+---
+# The worst list ever
+T: It's two thousand nine. There's a company called RockYou, that makes little games and apps for social media. They get hacked. And the attackers get thirty-two million passwords.
+J: Okay, but passwords are protected. They're, like, scrambled.
+T: They were in a list. Just, written down. In plain English.
+J: Thirty-two million of them?
+T: And you want to guess the most popular one?
+J: Please don't say one two three four five six.
+T: One, two, three, four, five, six.
+
+# Intro
+T: This is Passing Period. I'm Tess.
+J: I'm Jonah, and I'm disappointed in everyone. This is topic four point two, authentication. Which is proving you are who you say you are.
+
+# The blender
+J: So how's a website supposed to store my password? It's got to write it down somewhere.
+T: See, that's the surprise. A good website doesn't know your password. It never writes it down at all.
+J: Then how does it know I got it right?
+T: Okay. Imagine your password is a list of ingredients. Banana, spinach, peanut butter. When you sign up, the site throws it all in a blender, and it saves the smoothie.
+J: The smoothie.
+T: The smoothie is called a hash. And here's the thing about a smoothie. Can you turn it back into a banana?
+J: No. That banana's gone.
+T: So it only goes one way. The test calls that pre-image resistance. If somebody steals all the smoothies, they can't just read the recipes.
+J: Okay, so when I log in...
+T: You type your password, the site makes a brand-new smoothie, and it holds the two cups next to each other. Same smoothie? You're in.
+J: That is so much smarter than I expected.
+
+# The photo book
+T: Now, there's a problem. If you and I both pick banana, spinach, peanut butter, what do we get?
+J: The same smoothie.
+T: So if I'm an attacker, and I see four thousand cups that look identical, I know those people all have the same password. And it's probably a common one.
+J: One two three four five six.
+T: And attackers get lazy. They blend every common password ahead of time, and they make a giant photo book. This color is banana spinach. This color is strawberry mango. That's called a rainbow table.
+J: So they don't un-blend it. They just flip through the book until they find a match.
+T: So here's the fix. When you sign up, the site drops a random extra ingredient in your cup. Just yours. Maybe it's a pickle. In mine, it's a gummy bear.
+J: A pickle. In my smoothie.
+T: That's called a salt. And now, you and I can have the same password, and our cups look totally different.
+J: And the photo book's useless. Because nobody took a picture of banana, spinach, peanut butter and pickle.
+T: That's the whole reason salts exist.
+
+# One door, or every door
+T: Okay, let's do the attacks. You know brute force. Every combination. A dictionary attack is a smarter version. It tries real words, and names, and stuff people actually pick.
+J: So instead of zero zero zero, zero zero one, it's, like, dragon. Football. Princess.
+T: Right. And then there's password spraying. And I want you to picture a hotel hallway. Brute force is standing at one door, and trying four hundred keys.
+J: And somebody's going to hear that. And it locks you out after five.
+T: Exactly, that's called account lockout. So spraying flips it. You take one key, and you try it once, on four hundred doors.
+J: Ohhh. So no single door ever gets five wrong tries.
+T: Nothing locks. Nobody notices. And somebody, somewhere in that hallway, picked, Summer twenty twenty-six.
+J: And credential stuffing is different, because they already have a real key. It's just from a different hotel.
+T: Yes! You're getting scary good at this.
+
+# Front door, or the safe at home
+J: So if account lockout works so well, why doesn't everybody just do that?
+T: They do. But it only works at the front door. It's an online attack. They're talking to the website, and the website can say, that's enough.
+J: Okay, sure.
+T: But if somebody steals the whole file of smoothies, they can take it home. There's no website to stop them. They can blend guesses all night long, millions at a time.
+J: So it's like the difference between guessing the code on a safe in the bank, with a guard watching, and taking the whole safe home with you.
+T: That's an offline attack. And no lockout on Earth helps you there. What helps is a long password, a good hash, and a salt.
+
+# More than a password
+T: And then there's the part that saves you even if the password's gone. Factors.
+J: Something I know, something I have, something I am.
+T: And sometimes there's a fourth one. Where you are. Like, this account only works from inside the building. And mixing two of them is MFA.
+J: So a password and a PIN. That's two?
+T: Trick question! Those are both things you know. That's one factor, twice.
+J: Oh, that's sneaky.
+T: It's on every test.
+
+# FAQ
+J: Okay, questions.
+Q: Is hashing the same thing as encryption?
+T: No, and it matters. Encryption is a locked box. With the key, you get your stuff back. A hash is a smoothie. There's no key. There's no getting it back.
+Q: So how does the site check my password, if it doesn't know it?
+T: It blends what you just typed, with your pickle, and compares it to the cup it saved.
+Q: Why do people say MD5 and SHA-1 are bad?
+T: They've been broken. People figured out how to make two different inputs that turn into the same hash. That's called a collision. Plus, they're so fast that guessing is cheap. SHA-256 is one that's still considered strong.
+Q: If an account locks after five tries, how does spraying even work?
+T: Because they only try once or twice on each account. They're patient. They'd rather get one person out of ten thousand than fight with you.
+
+Q: Why does my school make me change my password, and not let me use an old one?
+T: That's a password policy. It says how long it has to be, how often it expires, and no going back to your last few. So if somebody's holding one of your old passwords, it's already dead.
+
+# The short version
+J: Okay. One. A good site saves the smoothie, not the recipe. Two. A salt is the pickle that makes every cup different, and it kills the rainbow table. Three. Brute force is lots of keys on one door. Spraying is one key on lots of doors. And four, two passwords isn't two factors.
+T: And if the test asks what defeats a rainbow table, it's salting. If it says the attacker stole the password file, then account lockout won't help. That's offline.
+J: Next time. You know that little red dot that says you have an update?
+T: We need to talk about the red dot. See you next passing period.

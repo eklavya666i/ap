@@ -1,0 +1,119 @@
+@id 3.4
+@title The bouncer reads from the top
+@topic Protecting Networks: Firewalls
+@desc A bank that moved billions of dollars had no firewall. What a firewall really does, why the order of the rules changes everything, and how to read one out loud.
+@story The Bangladesh Bank heist :: The Register, April 2016 :: https://www.theregister.com/2016/04/29/bangladesh_swift_mega_hack_analysis/
+@match Firewall :: A bouncer with a list at the door :: Checks everyone, and the list decides.
+@match First match wins :: The bouncer stops reading at the first line that fits you :: If "everyone's allowed" is on top, the ban list below never gets read.
+@match Implicit deny :: "If you're not on the list, you're not coming in" :: Nobody has to write that down. It's just how it works.
+@match Stateless vs. stateful :: A bouncer with no memory vs. one who remembers you stepped out for a call :: One cards you again. One waves you back in.
+@match Next-generation firewall :: The bouncer who also looks in your bag :: Not just who you are, but what you're carrying.
+@match Port numbers :: Suite numbers in one big building :: Same street address. The number says which office you want.
+@term Firewall :: Something that checks network traffic against rules and lets it through or blocks it.
+@term Access control list (ACL) :: The firewall's list of rules.
+@term First match wins :: The firewall uses the first rule that fits and ignores the rest.
+@term Implicit deny :: Anything not allowed by a rule is blocked.
+@term Stateless firewall :: Checks each packet by itself. Fast, no memory.
+@term Stateful firewall :: Remembers conversations, so replies you asked for get back in.
+@term Next-generation firewall (NGFW) :: Also looks at which app it is and what's inside.
+@term Port :: A number that says which service you want, like 443 for secure websites.
+@faq Do I have to memorize all the port numbers? :: Know the common ones: 22 SSH, 23 Telnet, 25 email, 53 DNS, 80 web, 443 secure web, 3389 remote desktop.
+@faq Where do you put a firewall? :: Anywhere two zones meet: between the internet and you, and between the sections inside.
+@faq My laptop has a firewall too. Is that the same thing? :: Same idea, smaller job. That one is host-based. It protects one device and goes wherever it goes.
+@faq If I have a firewall, do I still need everything else? :: Yes. It can't stop you from typing your password into a fake site.
+@faq What's iptables? :: The firewall list on a Linux computer. INPUT is traffic coming in, the port says which service, and DROP throws it away without answering.
+---
+# A billion-dollar typo
+T: Okay, true story. Some hackers tried to steal almost a billion dollars from a bank, and one of the things that stopped them was spelling.
+J: What do you mean, spelling?
+T: They typed "fandation" instead of "foundation."
+J: They lost a billion dollars because of a typo?
+T: Well, most of a billion. They still got away with eighty-one million. And when investigators looked at how it happened, they found something kind of amazing. The bank didn't have a firewall.
+
+# Intro
+J: This is Passing Period. I'm Jonah, and I'm going to start using spell check.
+T: I'm Tess. Topic three point four, firewalls. If you only learn one skill from unit three, make it this one. Because it's basically a logic puzzle, and once you see it, it's free points.
+
+# The bouncer
+T: So a firewall is a bouncer. There's a door, there's a line of people, and there's a list.
+J: And he checks everybody.
+T: Everybody who's coming in, and everybody who's going out. That list is called the access control list. The ACL. And each line says who it's about, and whether to let them through or turn them away.
+J: Okay, so what's he checking? In the computer version.
+T: A few things. Where are you coming from. Where are you going. Are you coming in or going out. And what port do you want.
+J: What's a port?
+T: Think about a big office building. It's got one street address, but there are a lot of offices. So you need a suite number. Suite four forty-three is secure websites. Suite eighty is regular websites. Suite twenty-two is SSH, for admins.
+J: So the IP address is the building, and the port is which office I'm going to.
+T: Yes. And a good bouncer goes, the website's open to everybody, but nobody goes to suite twenty-two unless I know them.
+
+# He reads from the top
+T: Now here's the part that gets tested. He reads the list from the top. And the very first line that fits you, he does that, and he stops reading.
+J: So he doesn't read the whole list?
+T: Nope. So let me give you one. Line one says, anybody who wants the website can come in. Line two says, nobody from the Smith family, ever.
+J: Okay, go on.
+T: Here comes Jake Smith. He wants the website. What happens?
+J: He's a Smith. So, no.
+T: Read it from the top.
+J: Line one. Anybody who wants the website can... Oh. He gets in!
+T: He gets in. The bouncer never got to line two.
+J: So the ban is just sitting there, and nobody's reading it.
+T: So how do you fix it?
+J: Flip them. Put the Smith thing on top.
+T: That's the rule. Specific bans go above the big, general yes.
+J: And what if somebody shows up, and they're not on the list at all?
+T: Then they're not coming in. If nothing matches, it's a no. That's called implicit deny.
+J: Implicit, like, nobody has to say it.
+T: Nobody has to say it. If you're not on the list, you're not on the list.
+
+# Three kinds of bouncer
+T: Okay, there are three kinds of bouncer. The first one has no memory at all. You come out to take a phone call, you walk back up to the door, and he goes, who are you?
+J: I was just here!
+T: Doesn't matter. He checks every single person like it's the first time. That's a stateless firewall. It's super fast, and it's not very smart.
+J: And the second one remembers me.
+T: The second one's a stateful firewall. It remembers conversations. So if your computer asks a website for something, the firewall writes that down. And when the answer comes back, it goes, oh yeah, she asked for that. Come on in.
+J: But if somebody random walks up and goes, hey, I've got an answer for her...
+T: She didn't ask you anything. Goodbye.
+J: Okay, I like him. And number three?
+T: Number three looks in your bag. That's a next-generation firewall. It doesn't just check who you are and where you're going. It looks at what you're carrying, and which app you're using. So it can say, regular web browsing is fine, but file sharing isn't.
+J: So no memory, good memory, and looks in your bag.
+T: Stateless, stateful, next-gen.
+
+# Reading one out loud
+J: Can we do a real one? Because on paper they look terrifying.
+T: Sure. Allow, inbound, TCP, port twenty-two, from all. Just go one word at a time.
+J: Allow. So it's a yes. Inbound, they're coming in. TCP is, what, the type of traffic?
+T: Yep, it's the kind of conversation. Keep going.
+J: Port twenty-two. That's the admin office. From all. So from anybody?
+T: Anybody on Earth. So is that a good rule?
+J: No! You just let the whole planet walk up to the admin office.
+T: And that's a test question. You just did it. So you'd change, from all, to, only from this one address that belongs to the I.T. team.
+
+# The bank with no bouncer
+J: So what happened with the bank?
+T: So this was in twenty sixteen. It was the central bank of Bangladesh. The attackers got into the network, and they reached the computer that sends money around the world. And they sent out a bunch of fake orders, adding up to almost a billion dollars.
+J: And there was no firewall in the way.
+T: Investigators said there was no firewall. And the network was running on used switches that cost about ten dollars each.
+J: Ten dollars? To protect a billion?
+T: So there was no bouncer, and there were no rooms. Once somebody was in, they could just walk up to the money machine.
+J: And then, fandation.
+T: One of the transfers had that typo in it, and another bank stopped and asked about it. And that helped the whole thing fall apart. But eighty-one million was already gone.
+
+# FAQ
+J: Alright, questions.
+Q: Do I really have to memorize all those port numbers?
+T: Not all of them. Learn the famous ones. Twenty-two is SSH. Twenty-three is Telnet, that's the postcard, so block it. Fifty-three is DNS. Eighty is the web, and four forty-three is the secure web. Then add twenty-five for email, and thirty-three eighty-nine for remote desktop.
+Q: Where do you put a firewall?
+T: Anywhere two zones meet. One between you and the internet, for sure. But also between the sections inside. On the porch, and at the front door.
+Q: My laptop says it has a firewall. Is that the same thing?
+T: Same idea, smaller job. It's called a host-based firewall, and it only protects that one laptop. But it goes wherever the laptop goes, even to the hotel with the bad Wi-Fi.
+Q: If I have a firewall, do I still need all the other stuff?
+T: Yeah. The bouncer can't help if you walk outside and hand somebody your wallet. If you type your password into a fake site, that's regular web traffic. It goes right through.
+
+Q: What's iptables? It's in my class notes.
+T: That's the bouncer's list, on a Linux computer. You type a command, and it adds a line to the list. INPUT means it's about traffic coming in. The port number says which office. And DROP means, don't even answer the door.
+J: So he doesn't say no. He just pretends he's not home.
+
+# The short version
+J: Okay. One. A firewall's a bouncer with a list. Two. He reads from the top, and he stops at the first match. Three. If you're not on the list, it's a no. And four, there's the one with no memory, the one who remembers you, and the one who looks in your bag.
+T: And when you get one of these on a test, don't look at the whole list. Put your finger on rule one, and go down. The second something matches, stop. That's your answer, even if it's a dumb rule.
+J: Next time, an alarm goes off at one of the biggest stores in America.
+T: And nobody does anything. See you next passing period.

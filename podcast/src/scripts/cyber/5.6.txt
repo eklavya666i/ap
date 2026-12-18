@@ -1,0 +1,113 @@
+@id 5.6
+@title Seventy-five cents and a spy
+@topic Detecting Attacks on Data and Applications
+@desc In 1986 an astronomer was asked to find out why a bill was off by 75 cents. He ended up setting a trap for a spy. The last episode of AP Cybersecurity.
+@story The Cuckoo's Egg :: Berkeley Lab, "Our History" :: https://cs.lbl.gov/about/history/
+@match Accounting logs :: Receipts :: Boring until something's missing. Then they're everything.
+@match Hash check :: Making the smoothie again :: If today's doesn't match yesterday's, somebody changed the recipe.
+@match Honeypot :: A fake diary labeled TOP SECRET, left out on purpose :: No one has a good reason to open it, so whoever does has told on themselves.
+@match Data loss prevention (DLP) :: The person checking receipts at the warehouse store exit :: They don't care that you came in. They care what's in the cart.
+@match False negative :: The quiet kid who's actually passing all the notes :: Nothing looks wrong, so nobody looks.
+@term Accounting :: Keeping a record of who did what, and when.
+@term Hash digest :: A short fingerprint of a file. Change anything, and it changes completely.
+@term File integrity monitoring :: Checking file fingerprints over and over to catch changes.
+@term Honeypot :: A decoy that's only there to attract attackers.
+@term Data loss prevention (DLP) :: Tools that look for private data on its way out.
+@term False negative :: A real attack that nobody noticed.
+@faq Does a hash tell me who changed the file? :: No. It only tells you that something changed. The logs help you find out who.
+@faq What if a real employee touches the honeypot by accident? :: It happens, and that's a short conversation. It's still worth checking every single time.
+@faq Can my school's DLP see my stuff? :: On school accounts and devices, it may scan for things like card numbers or ID numbers. Check the acceptable use policy.
+@faq What's the hardest attack to catch? :: The one that looks like a normal day: a real login, a normal hour, and small amounts at a time.
+---
+# Off by seventy-five cents
+T: Okay. Last one. It's nineteen eighty-six. There's a guy named Cliff Stoll. He's an astronomer, but the money for his telescope job ran out, so he's helping run the computers at a lab in Berkeley, California.
+J: That's a weird career change.
+T: And on about his second day, his boss says, hey, our books are off. By seventy-five cents. Can you figure out why?
+J: I would've given him seventy-five cents.
+T: And a spy would've gotten away.
+
+# Intro
+T: This is Passing Period. I'm Tess.
+J: I'm Jonah, and this is the last topic in AP Cybersecurity. Five point six. How you catch somebody messing with your data.
+T: And it's my favorite story in the whole course.
+
+# Receipts
+T: So back then, computer time cost money. Every person who used that lab's computer got billed for every second. So there was a record of who was on, and for how long.
+J: Like receipts.
+T: Just like receipts. That's called accounting. And it's not about money, really. It's about keeping track of who did what, and when. Which files did you open? What did you download? What did you change?
+J: That sounds so boring.
+T: It's the most boring thing in the world, until the day something's missing. And then it's the only thing that matters. So Cliff's going through the receipts, and he finds nine seconds of computer time that nobody paid for.
+J: Nine seconds.
+T: Somebody he'd never heard of was on that computer. And he could've deleted the account, and gone to lunch. But he wanted to know who it was.
+
+# The same smoothie
+T: Let's pause there, because I want to give you the modern version. Say somebody changes one of your files. How would you even know?
+J: I'd open it and look?
+T: You've got a million files.
+J: Okay, then I wouldn't know.
+T: So remember the smoothie. The hash. You can blend anything. Not just a password, a whole file. And you write down what the smoothie looks like. And tomorrow, you blend it again.
+J: And if it looks different, somebody changed the recipe.
+T: And it doesn't matter how small the change was. One comma, and the whole smoothie's a different color. Doing that over and over, on purpose, is called file integrity monitoring.
+J: So it's like taking a picture of your room before you leave. And then you come home, and the pillow's been moved.
+T: But notice what it can't do. It can't tell you who moved it. And it didn't stop them.
+J: It just says, somebody was in here.
+
+# The fake diary
+T: Okay. Back to Cliff. He watches this person for months. He hooks up printers, so every key they press comes out on paper. He's sleeping on the floor of the lab.
+J: That's dedication.
+T: And he notices something. This person keeps searching for military words. Nuclear. Missile.
+J: Oh, this isn't a kid.
+T: This is not a kid. But the call's coming in from really far away, and the hacker never stays on long enough to trace it. So Cliff needs a way to keep him on the line.
+J: What does he do?
+T: He makes something up. He invents a whole fake department, with a fake secret military project, and he fills it with pages and pages of fake official documents. And then he just leaves them there.
+J: Like leaving out a fake diary that says top secret, to see if your brother reads it.
+T: Yes! And does the brother read it?
+J: He always reads it.
+T: The hacker couldn't help himself. He stayed on, downloading all of it, and they traced the call. All the way to West Germany. He'd been selling what he found to the KGB.
+J: The Soviet spies?
+T: The Soviet spies. Over seventy-five cents.
+
+# Why the trap works so well
+T: That fake department has a name now. It's called a honeypot. And here's why people love them. Think about all the false alarms we've talked about.
+J: Toast. So much toast.
+T: A honeypot almost never has toast. Because nobody real has any reason to touch it. It's not used for anything. So if somebody opens it...
+J: They just told on themselves.
+T: And you get to watch them, and learn how they work, while they waste their time.
+
+# Checking the cart
+T: And there's one more tool. Let's say somebody's already in, and they've got the good stuff. What's left?
+J: They've got to get it out.
+T: You know those warehouse stores, where somebody checks your receipt at the door?
+J: With the highlighter. My mom always gets so nervous.
+T: That's DLP. Data loss prevention. It watches what's leaving. Emails, uploads, USB drives. And if it sees something that looks like a credit card number, or four thousand student ID numbers, it stops it, or it tells somebody.
+J: So there's a fake diary to catch people looking, there's the smoothie to catch people changing things, and the cart guy catches people leaving.
+T: And the receipts tie it all together. That's the whole toolbox.
+
+# What still slips through
+J: Okay, but what doesn't get caught?
+T: Somebody who looks normal. They've got a real login. They work during normal hours. And they take ten files a day, instead of ten thousand.
+J: So nothing beeps.
+T: Nothing beeps. That's a false negative. And that's why no one tool is ever enough. And why it helps to have a person who sees seventy-five cents and goes, huh. That's weird.
+
+# FAQ
+J: Last set of questions.
+Q: Does a hash tell me who changed the file?
+T: No. It tells you that something changed. Then you go to the logs to figure out who.
+Q: What if a real employee touches the honeypot by accident?
+T: It happens. Somebody's curious, or they're lost. And then it's a two-minute conversation. But you check every single time, because the next one might not be lost.
+Q: Can my school see my stuff with one of these DLP things?
+T: On a school account, or a school laptop, it might be scanning for things like card numbers or ID numbers. So read that policy you signed. And keep your private stuff on your own devices.
+Q: What's the hardest attack to catch?
+T: The one that looks like a regular Tuesday. A real password, a normal time, a small amount. Slow and boring is the scariest kind.
+
+# The short version
+J: Okay, one more time. One. Receipts. Keep track of who did what. Two. Blend your files, and if the smoothie changes, somebody touched them. Three. A honeypot is a fake diary, and nobody good ever opens it. Four. Check the cart on the way out.
+T: And for the test, a hash detects a change. It doesn't prevent it. And if the question says nobody should ever be using that server, it's a honeypot.
+J: And that's it? We did the whole class?
+T: All five units. Twenty-four episodes.
+J: So if I only remember one thing from all of it, what is it?
+T: Three questions. What am I protecting? Who'd want it? And if they got in, who would notice?
+J: That's good. That kind of works for everything.
+T: It does. And there's a whole hallway of other classes. So we'll see you in the next one.
+J: Seriously, though. Change your password.
+T: See you next passing period.

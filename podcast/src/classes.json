@@ -1,0 +1,30 @@
+{
+ "show": "Passing Period",
+ "tagline": "School topics, explained on the way to your next class.",
+ "site": "https://eklavya666i.github.io/ap/podcast/",
+ "classes": [
+  {
+   "id": "cyber", "name": "AP Cybersecurity", "live": true, "feed": "cyber.xml", "practice": "../cyber/",
+   "about": "Every topic in the course, one short episode each. Tess knows this stuff. Jonah asks what you'd ask.",
+   "units": [
+    {"n": 1, "name": "Introduction to Security", "paper": "canary"},
+    {"n": 2, "name": "Securing Spaces", "paper": "pink"},
+    {"n": 3, "name": "Securing Networks", "paper": "blue"},
+    {"n": 4, "name": "Securing Devices", "paper": "green"},
+    {"n": 5, "name": "Securing Applications and Data", "paper": "orange"}
+   ],
+   "flyers": {
+    "1.1": "How to hack/a person", "1.2": "Somebody/logged in/as you", "1.3": "The Wi-Fi/that isn't/the Wi-Fi", "1.4": "That voice/isn't your/friend", "1.5": "Forty thousand/alarms/before lunch",
+    "2.1": "What are you/protecting,/and from who?", "2.2": "Would you/hold the/door?", "2.3": "Build a room/nobody can/sneak into", "2.4": "The camera/saw everything",
+    "3.1": "The gamer/who broke/the internet", "3.2": "The Wi-Fi/that reached/the parking lot", "3.3": "The casino/and the/fish tank", "3.4": "The bouncer/reads from/the top", "3.5": "The alarm/everybody/ignored",
+    "4.1": "Your doorbell/joined/an army", "4.2": "The password/smoothie", "4.3": "The update/you keep/skipping", "4.4": "Four hundred/wrong/passwords",
+    "5.1": "A million/friends/overnight", "5.2": "Who gets/the keys?", "5.3": "The stolen laptop/that should've/been boring", "5.4": "The magic words/are squeamish/ossifrage", "5.5": "The kid/whose name/broke the school", "5.6": "Seventy-five/cents/and a spy"
+   }
+  },
+  {"id": "world", "name": "AP World History", "live": false, "plan": "Nine units, from 1200 to now."},
+  {"id": "business", "name": "AP Business with Personal Finance", "live": false, "plan": "Marketing, money and running something real."},
+  {"id": "chem", "name": "Chemistry", "live": false, "plan": "Atoms, bonds, moles and gases."},
+  {"id": "alg2", "name": "Algebra 2", "live": false, "plan": "What the functions mean and when you'd use them."},
+  {"id": "english10", "name": "English 10", "live": false, "plan": "The books, rhetoric and building an argument."}
+ ]
+}
