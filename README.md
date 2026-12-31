@@ -12,6 +12,7 @@ Offline iPad apps. Each saves its own progress and works without a connection on
 | Algebra 2: Topic 4 Prep (Rational Functions) | https://eklavya666i.github.io/ap/alg2-topic4/ |
 | Algebra 2: Topic 5 Prep (Function Operations & Inverses, with voice lessons) | https://eklavya666i.github.io/ap/alg2-topic5/ |
 | Algebra 2: Topic 6 Prep (Exponential & Logarithmic Functions, with voice lessons) | https://eklavya666i.github.io/ap/alg2-topic6/ |
+| Algebra 2: Chapter 5 Complete (Radicals, Functions & Inverses, with practice tests) | https://eklavya666i.github.io/ap/alg2-chapter5/ |
 | Algebra 2: Rational Expressions, Detailed | https://eklavya666i.github.io/ap/alg2-detailed/ |
 | Chemistry (SC300A/B, all 10 units) | https://eklavya666i.github.io/ap/chem/ |
 | English 10H (Honors Lit Analysis & Composition 2) | https://eklavya666i.github.io/ap/english10/ |
